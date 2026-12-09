@@ -1,0 +1,365 @@
+
+import requests
+import json
+import re
+import time
+
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+from datetime import datetime, timedelta, timezone
+
+BASE_URL = "https://auto.drom.ru/chelyabinsk/do-200000/"
+MAX_PRICE = 200000
+MAX_AGE_DAYS = 10
+MAX_DISTANCE_KM = 250
+MAX_PAGES = 10
+
+LOCAL_TZ = timezone(timedelta(hours=5))
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+    )
+}
+
+MONTHS = {
+    "января": 1, "февраля": 2, "марта": 3,
+    "апреля": 4, "мая": 5, "июня": 6,
+    "июля": 7, "августа": 8, "сентября": 9,
+    "октября": 10, "ноября": 11, "декабря": 12
+}
+
+MONTH_PATTERN = "|".join(MONTHS.keys())
+
+DATE_PATTERN = re.compile(
+    r"только что|сегодня|вчера|"
+    r"\d+\s*(?:минут\w*|час\w*|недел\w*|"
+    r"д(?:ень|ня|ней|н\w*)|месяц\w*|лет|год\w*)\s+назад|"
+    r"\d{1,2}\s+(?:" + MONTH_PATTERN + r")",
+    re.IGNORECASE
+)
+
+STATUS_PATTERN = re.compile(
+    r"снят(?:а|о|ы)?\s+с\s+продажи|продан(?:а|о|ы)?",
+    re.IGNORECASE
+)
+
+DAMAGE_PATTERNS = (
+    r"\bбит(?:ый|ая|ое|ые|ого|ую|ым|ых)\b",
+    r"\bдтп\b",
+    r"\bаварийн(?:ый|ая|ое|ые|ого|ую)\b",
+    r"\bпод\s+восстановлени(?:е|я)\b",
+    r"\bтребует\s+(?:кузовного\s+)?ремонта\b",
+    r"\bкузовн(?:ой|ого)\s+ремонт\b",
+    r"\bперевертыш\b",
+    r"\bне\s+на\s+ходу\b",
+    r"\bнеисправн(?:ый|ая|ое|ые)\b",
+    r"\bбез\s+(?:птс|стс|документ(?:ов|ы)?)\b",
+    r"\b(?:нет|отсутствуют)\s+(?:птс|стс|документ(?:ов|ы)?)\b",
+    r"\bдокумент(?:ов)?\s+нет\b",
+    r"\bне\s+на\s+ходу\b",
+    r"\bнеисправн(?:ый|ая|ое|ые)\b",
+)
+
+def get_damage_reason(text):
+    value = " ".join((text or "").lower().replace("ё", "е").split())
+    for pattern in DAMAGE_PATTERNS:
+        for match in re.finditer(pattern, value):
+            before = value[max(0, match.start() - 65):match.start()]
+            after = value[match.end():match.end() + 40]
+            matched_word = match.group(0)
+            negated = (
+                not matched_word.startswith("не ")
+                and (
+                    re.search(r"(?:\bбез\s+|\bне\s+|\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$", before)
+                    or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                )
+            )
+            if not negated:
+                return f"«{match.group(0)}»"
+    return None
+
+DISTANCE_PATTERN = re.compile(r"≈\s*(\d+)\s*км", re.IGNORECASE)
+
+
+def normalize_url(url):
+    return urljoin(BASE_URL, url).split("?")[0].rstrip("/")
+
+
+def find_offers(data):
+    results = []
+
+    if isinstance(data, dict):
+        if data.get("@type") == "Offer":
+            name = data.get("name")
+            price = data.get("price")
+            url = data.get("url")
+
+            if name and price and url:
+                try:
+                    price = int(float(price))
+
+                    if 0 < price <= MAX_PRICE:
+                        results.append({
+                            "title": name,
+                            "price": price,
+                            "url": normalize_url(url)
+                        })
+                except (ValueError, TypeError):
+                    pass
+
+        for value in data.values():
+            results.extend(find_offers(value))
+
+    elif isinstance(data, list):
+        for item in data:
+            results.extend(find_offers(item))
+
+    return results
+
+
+def get_age_days(text):
+    text = text.lower()
+    match = DATE_PATTERN.search(text)
+
+    if not match:
+        return None
+
+    value = match.group(0)
+
+    if value in ("только что", "сегодня"):
+        return 0
+
+    if value == "вчера":
+        return 1
+
+    calendar_match = re.search(
+        r"(\d{1,2})\s+(" + MONTH_PATTERN + r")",
+        value
+    )
+
+    if calendar_match:
+        day = int(calendar_match.group(1))
+        month = MONTHS[calendar_match.group(2)]
+        today = datetime.now(LOCAL_TZ).date()
+
+        try:
+            published = datetime(today.year, month, day).date()
+        except ValueError:
+            return None
+
+        if published > today:
+            published = datetime(today.year - 1, month, day).date()
+
+        return (today - published).days
+
+    number_match = re.search(r"\d+", value)
+
+    if not number_match:
+        return None
+
+    number = int(number_match.group())
+
+    if "минут" in value or "час" in value:
+        return 0
+
+    if "недел" in value:
+        return number * 7
+
+    if "месяц" in value:
+        return number * 30
+
+    if "год" in value or "лет" in value:
+        return number * 365
+
+    if re.search(r"\bд", value):
+        return number
+
+    return None
+
+
+def get_card_text(soup):
+    cards = {}
+
+    for link in soup.find_all("a", href=True):
+        href = link["href"]
+
+        if not re.search(r"/\d+\.html(?:\?|$)", href):
+            continue
+
+        parent = link
+
+        for _ in range(10):
+            if parent is None:
+                break
+
+            text = parent.get_text(" ", strip=True)
+
+            if DATE_PATTERN.search(text.lower()):
+                cards[normalize_url(href)] = text
+                break
+
+            parent = parent.parent
+
+    return cards
+
+
+def get_page_url(page):
+    if page == 1:
+        return BASE_URL + "?distance=250"
+
+    return BASE_URL + f"page{page}/?distance=250"
+
+
+def get_distance(card_text, location):
+    match = DISTANCE_PATTERN.search(card_text)
+
+    if match:
+        return int(match.group(1))
+
+    if location.lower() == "chelyabinsk":
+        return 0
+
+    return None
+
+
+def get_ads():
+    all_ads = {}
+
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    try:
+        for page in range(1, MAX_PAGES + 1):
+            print(f"\n========== СТРАНИЦА {page} ==========")
+
+            response = session.get(get_page_url(page), timeout=30)
+            response.raise_for_status()
+
+            soup = BeautifulSoup(response.text, "html.parser")
+            cards = get_card_text(soup)
+
+            offers = []
+
+            for script in soup.find_all(
+                "script",
+                type="application/ld+json"
+            ):
+                try:
+                    data = json.loads(
+                        script.string or script.get_text()
+                    )
+                    offers.extend(find_offers(data))
+                except (json.JSONDecodeError, TypeError):
+                    continue
+
+            unique = {
+                ad["url"]: ad
+                for ad in offers
+            }
+
+            print("Объявлений найдено:", len(unique))
+
+            if not unique:
+                print("Объявления не найдены. Останавливаем проверку.")
+                break
+
+            page_ages = []
+
+            for ad_url, ad in unique.items():
+                card_text = cards.get(ad_url, "")
+                status_match = STATUS_PATTERN.search(card_text)
+                damage = get_damage_reason(card_text or ad.get("title", ""))
+                date_match = DATE_PATTERN.search(card_text)
+                age = get_age_days(card_text)
+
+                parts = ad_url.split("/")
+                location = parts[-2].replace("-", " ").title()
+
+                distance = get_distance(card_text, location)
+
+                print("\n--------------------------------")
+                print("Название:", ad["title"])
+                print("Цена:", ad["price"], "₽")
+                print("Место из ссылки:", location)
+                print(
+                    "Дата:",
+                    date_match.group(0) if date_match else "НЕ НАЙДЕНА"
+                )
+                print(
+                    "Возраст:",
+                    str(age) + " дней" if age is not None else "НЕ ОПРЕДЕЛЁН"
+                )
+                print(
+                    "Расстояние:",
+                    str(distance) + " км" if distance is not None else "НЕ ОПРЕДЕЛЕНО"
+                )
+                print(
+                    "Статус:",
+                    "СНЯТО С ПРОДАЖИ / ПРОДАНО"
+                    if status_match else "Статус не обнаружен в карточке"
+                )
+
+                if not card_text:
+                    print("ВНИМАНИЕ: текст карточки не найден.")
+
+                if status_match:
+                    print("РЕШЕНИЕ: ПРОПУСК — не продаётся")
+                    continue
+
+                if damage:
+                    print("Повреждения:", damage)
+                    print("РЕШЕНИЕ: ПРОПУСК — битое / неисправное авто")
+                    continue
+
+                if age is None:
+                    print("РЕШЕНИЕ: ПРОПУСК — дата не определена")
+                    continue
+
+                page_ages.append(age)
+
+                if age > MAX_AGE_DAYS:
+                    print("РЕШЕНИЕ: ПРОПУСК — старше 10 дней")
+                    continue
+
+                if distance is None:
+                    print("РЕШЕНИЕ: ПРОПУСК — расстояние не определено")
+                    continue
+
+                if distance > MAX_DISTANCE_KM and location.lower() != "ekaterinburg":
+                    print(f"РЕШЕНИЕ: ПРОПУСК — дальше {MAX_DISTANCE_KM} км")
+                    continue
+
+                ad["id"] = ad_url.split("/")[-1]
+                ad["location"] = location
+                ad["age_days"] = age
+                ad["distance_km"] = distance
+
+                all_ads[ad_url] = ad
+
+                print("РЕШЕНИЕ: ПОДХОДИТ ПО ВСЕМ ФИЛЬТРАМ")
+
+            print(
+                "\nПодходящих объявлений на странице:",
+                sum(
+                    1 for ad in all_ads.values()
+                    if ad["url"] in unique
+                )
+            )
+
+            if page_ages and all(age > MAX_AGE_DAYS for age in page_ages):
+                print("Достигнута граница 10 дней.")
+                break
+
+            time.sleep(1)
+
+    finally:
+        session.close()
+
+    result = list(all_ads.values())
+
+    print("\n========== ИТОГ ==========")
+    print("Всего подходящих объявлений:", len(result))
+
+    return result
