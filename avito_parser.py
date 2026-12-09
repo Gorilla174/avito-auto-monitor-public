@@ -342,6 +342,14 @@ def validate_drom_detail(url):
             return False, f"страница объявления вернула HTTP {response.status_code}"
         soup = BeautifulSoup(response.text, "html.parser")
         detail_text = soup.get_text(" ", strip=True)
+        # Drom injects a site-wide vehicle-history promo into every detail page;
+        # its generic "поиск ДТП и расчетов ремонтов" text is not the car's history.
+        detail_text = re.sub(
+            r"поиск\s+дтп\s+и\s+расчетов\s+ремонтов",
+            " ",
+            detail_text,
+            flags=re.IGNORECASE,
+        )
         if len(detail_text) < 100:
             return False, "не удалось прочитать описание объявления"
         reason = get_damage_reason(detail_text)
