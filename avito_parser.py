@@ -221,6 +221,7 @@ def extract_drom_card_offers(soup):
                 break
             candidate = node.get_text(" ", strip=True)
             print("DEBUG DROM fallback candidate:", candidate)
+            print("DEBUG DROM fallback matches:", bool(price_re.search(candidate)), bool(DATE_PATTERN.search(candidate.lower())))
             if price_re.search(candidate) and DATE_PATTERN.search(candidate.lower()):
                 card_text = candidate
                 break
