@@ -1,5 +1,6 @@
 import unittest
 from bs4 import BeautifulSoup
+from unittest.mock import Mock, patch
 from datetime import datetime, timezone
 
 from avito_search_parser import (
@@ -132,6 +133,33 @@ class AvitoFilterTests(unittest.TestCase):
         self.assertEqual(len(ads), 1, f"Fallback returned: {ads!r}")
         self.assertEqual(ads[0]["price"], 150000)
         self.assertIn("ВАЗ 2114", ads[0]["title"])
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_allows_explicitly_undamaged_listing(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(status_code=200, text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке.</body></html>")
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_rejects_damage_in_description(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(status_code=200, text="<html><body>Автомобиль битый, после ДТП требуется ремонт кузова. Описание достаточно длинное.</body></html>")
+        mock_get.return_value = response
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("повреждения", reason)
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_fails_closed_when_page_unavailable(self, mock_get):
+        from avito_parser import validate_drom_detail
+        mock_get.side_effect = TimeoutError("timeout")
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("не удалось проверить", reason)
 
 
 class DuplicateProtectionTests(unittest.TestCase):
