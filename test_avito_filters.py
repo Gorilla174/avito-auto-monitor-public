@@ -1,0 +1,111 @@
+import unittest
+from datetime import datetime, timezone
+
+from avito_search_parser import (
+    get_distance_km,
+    get_listing_location,
+    parse_atom_feed,
+    is_allowed_location,
+    MAX_DISTANCE_KM,
+)
+from bot import ad_fingerprint, fingerprints_match
+
+
+def atom_entry(city_slug, summary, listing_id="1234567890"):
+    published = datetime.now(timezone.utc).isoformat()
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <id>avito:{listing_id}</id>
+        <title>ВАЗ 2114</title>
+        <summary>{summary}</summary>
+        <published>{published}</published>
+        <link href="https://www.avito.ru/{city_slug}/avtomobili/{listing_id}"/>
+      </entry>
+    </feed>"""
+
+
+class AvitoFilterTests(unittest.TestCase):
+    def test_known_locality_distance_is_calculated(self):
+        self.assertEqual(get_distance_km("Челябинск"), 0)
+        self.assertGreater(get_distance_km("Магнитогорск"), 200)
+
+    def test_unknown_locality_is_not_assumed_to_be_chelyabinsk(self):
+        self.assertIsNone(
+            get_listing_location(
+                "https://www.avito.ru/unknown-city/avtomobili/1234567890",
+                "Адрес не указан",
+            )
+        )
+
+    def test_atom_rejects_unknown_locality(self):
+        ads = parse_atom_feed(
+            atom_entry("unknown-city", "Цена 150 000 ₽, адрес не указан")
+        )
+        self.assertEqual(ads, [])
+
+    def test_radius_is_250_km_and_ekaterinburg_is_exception(self):
+        self.assertEqual(MAX_DISTANCE_KM, 250)
+        self.assertTrue(is_allowed_location("Екатеринбург", get_distance_km("Екатеринбург")))
+        self.assertFalse(is_allowed_location("Магнитогорск", get_distance_km("Магнитогорск")))
+
+    def test_atom_rejects_locality_outside_250_km(self):
+        ads = parse_atom_feed(
+            atom_entry("magnitogorsk", "Магнитогорск, цена 150 000 ₽")
+        )
+        self.assertEqual(ads, [])
+
+    def test_atom_rejects_explicitly_inactive_listing(self):
+        ads = parse_atom_feed(
+            atom_entry(
+                "chelyabinsk",
+                "Челябинск, цена 150 000 ₽. Объявление снято с продажи",
+            )
+        )
+        self.assertEqual(ads, [])
+
+    def test_atom_accepts_ekaterinburg_exception(self):
+        ads = parse_atom_feed(
+            atom_entry("ekaterinburg", "Екатеринбург, цена 150 000 ₽")
+        )
+        self.assertEqual(len(ads), 1)
+        self.assertEqual(ads[0]["location"], "Екатеринбург")
+
+    def test_atom_accepts_recent_listing_inside_radius(self):
+        ads = parse_atom_feed(
+            atom_entry("chelyabinsk", "Челябинск, цена 150 000 ₽")
+        )
+        self.assertEqual(len(ads), 1)
+        self.assertEqual(ads[0]["distance_km"], 0)
+
+
+class DuplicateProtectionTests(unittest.TestCase):
+    def test_identical_cross_source_fingerprints_match(self):
+        left = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        self.assertTrue(fingerprints_match(left, right))
+
+    def test_different_prices_do_not_match(self):
+        left = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "price": 190000,
+            "location": "Челябинск",
+        })
+        self.assertFalse(fingerprints_match(left, right))
+
+
+if __name__ == "__main__":
+    unittest.main()
