@@ -179,6 +179,69 @@ def get_age_days(text):
     return None
 
 
+def extract_drom_card_offers(soup):
+    """Fallback parser for visible Drom listing cards when JSON-LD Offer is absent."""
+    results = []
+    seen = set()
+    price_re = re.compile(r"(?<!\\d)(\\d[\\d\\s]{2,})\\s*₽")
+    city_names = {
+        "челябинск": "chelyabinsk", "копейск": "kopeysk",
+        "коркино": "korkino", "еманжелинск": "emanzhelinsk",
+        "южноуральск": "yuzhnouralsk", "троицк": "troitsk",
+        "чебаркуль": "chebarkul", "миасс": "miass",
+        "златоуст": "zlatoust", "магнитогорск": "magnitogorsk",
+        "екатеринбург": "ekaterinburg",
+    }
+
+    for link in soup.find_all("a", href=True):
+        href = link.get("href", "")
+        if not re.search(r"/\\d+\\.html(?:[?#]|$)", href):
+            continue
+        url = normalize_url(href)
+        if url in seen:
+            continue
+
+        node = link
+        card_text = ""
+        for _ in range(10):
+            node = node.parent
+            if node is None:
+                break
+            candidate = node.get_text(" ", strip=True)
+            if price_re.search(candidate) and DATE_PATTERN.search(candidate.lower()):
+                card_text = candidate
+                break
+
+        if not card_text:
+            continue
+
+        price_match = price_re.search(card_text)
+        if not price_match:
+            continue
+        price = int(re.sub(r"\\D", "", price_match.group(1)))
+        if not (0 < price <= MAX_PRICE):
+            continue
+
+        title = link.get_text(" ", strip=True)
+        if not title:
+            title = card_text[:120]
+        normalized_text = card_text.lower().replace("ё", "е")
+        location = next(
+            (slug for name, slug in city_names.items() if name in normalized_text),
+            "",
+        )
+        results.append({
+            "title": title,
+            "price": price,
+            "url": url,
+            "card_text": card_text,
+            "location": location,
+        })
+        seen.add(url)
+
+    return results
+
+
 def get_card_text(soup):
     cards = {}
 
@@ -276,6 +339,11 @@ def get_ads():
                 except (json.JSONDecodeError, TypeError):
                     continue
 
+            # Current Drom pages may render listing cards without JSON-LD Offer.
+            # Merge a visible-card fallback so the parser does not silently report 0.
+            for card_ad in extract_drom_card_offers(soup):
+                offers.append(card_ad)
+
             unique = {
                 ad["url"]: ad
                 for ad in offers
@@ -300,7 +368,7 @@ def get_ads():
             diagnostic_samples = 0
 
             for ad_url, ad in unique.items():
-                card_text = cards.get(ad_url, "")
+                card_text = cards.get(ad_url, "") or ad.get("card_text", "")
                 status_match = STATUS_PATTERN.search(card_text)
                 damage = get_damage_reason(card_text or ad.get("title", ""))
                 date_match = DATE_PATTERN.search(card_text)
@@ -308,7 +376,7 @@ def get_ads():
 
                 path_parts = [part.lower() for part in urlsplit(ad_url).path.split("/") if part]
                 known_slugs = set(DROM_LOCALITIES)
-                location_slug = next((part for part in path_parts if part in known_slugs), None)
+                location_slug = ad.get("location") or next((part for part in path_parts if part in known_slugs), None)
                 if not location_slug:
                     location_slug = path_parts[-2] if len(path_parts) >= 2 else ""
                 location = location_slug.replace("-", " ").title()
