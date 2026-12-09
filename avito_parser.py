@@ -87,7 +87,9 @@ def get_damage_reason(text):
                 )
             )
             if not negated:
-                return f"«{phrase}»"
+                start = max(0, match.start() - 70)
+                end = min(len(value), match.end() + 70)
+                return f"«{phrase}» ({value[start:end]})"
     return None
 
 DISTANCE_PATTERN = re.compile(r"≈\s*(\d+)\s*км", re.IGNORECASE)
