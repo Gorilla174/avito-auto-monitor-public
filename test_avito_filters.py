@@ -1,5 +1,6 @@
 import unittest
 from bs4 import BeautifulSoup
+import requests
 from unittest.mock import Mock, patch
 from datetime import datetime, timezone
 
@@ -137,7 +138,7 @@ class AvitoFilterTests(unittest.TestCase):
     @patch("avito_parser.requests.get")
     def test_drom_detail_allows_explicitly_undamaged_listing(self, mock_get):
         from avito_parser import validate_drom_detail
-        response = Mock(status_code=200, text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке.</body></html>")
+        response = Mock(status_code=200, text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке. Состояние хорошее, двигатель работает ровно, коробка переключает нормально, салон чистый.</body></html>")
         mock_get.return_value = response
         self.assertEqual(
             validate_drom_detail("https://auto.drom.ru/example/123.html"),
@@ -147,7 +148,7 @@ class AvitoFilterTests(unittest.TestCase):
     @patch("avito_parser.requests.get")
     def test_drom_detail_rejects_damage_in_description(self, mock_get):
         from avito_parser import validate_drom_detail
-        response = Mock(status_code=200, text="<html><body>Автомобиль битый, после ДТП требуется ремонт кузова. Описание достаточно длинное.</body></html>")
+        response = Mock(status_code=200, text="<html><body>Автомобиль битый, после ДТП требуется ремонт кузова. Есть повреждения передней части, подробности указаны в описании объявления.</body></html>")
         mock_get.return_value = response
         ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
         self.assertFalse(ok)
@@ -156,7 +157,7 @@ class AvitoFilterTests(unittest.TestCase):
     @patch("avito_parser.requests.get")
     def test_drom_detail_fails_closed_when_page_unavailable(self, mock_get):
         from avito_parser import validate_drom_detail
-        mock_get.side_effect = TimeoutError("timeout")
+        mock_get.side_effect = requests.Timeout("timeout")
         ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
         self.assertFalse(ok)
         self.assertIn("не удалось проверить", reason)
