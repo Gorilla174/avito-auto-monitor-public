@@ -339,19 +339,9 @@ def get_distance(card_text, location):
 
 
 def extract_drom_listing_description(soup):
-    """Extract only the seller's own description block, never site-wide content."""
-    headings = re.compile(r"^\s*(?:описание|дополнительно\s*:?)\s*$", re.IGNORECASE)
-    for node in soup.find_all(string=headings):
-        container = node.parent
-        if container is None or container.name not in ("div", "section"):
-            continue
-        description = container.get_text(" ", strip=True)
-        description = re.sub(
-            r"^\s*(?:описание|дополнительно\s*:?)\s*",
-            "",
-            description,
-            flags=re.IGNORECASE,
-        ).strip()
+    """Extract Drom's seller-description text component, excluding reviews/site chrome."""
+    for node in soup.select("span.e1kauou20"):
+        description = node.get_text(" ", strip=True)
         if len(description) >= 20:
             return description
     return ""
