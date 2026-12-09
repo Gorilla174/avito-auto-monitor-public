@@ -72,6 +72,14 @@ jobs:
                               for v in x:
                                   walk(v)
                       walk(data)
+                  for node in soup.find_all(string=re.compile(r"продам|продаю|мотор отлично|шину за", re.I))[:4]:
+                      parent = node.parent
+                      print("SELLER TEXT NODE:", re.sub(r"\\s+", " ", str(node))[:250])
+                      for level in range(4):
+                          if parent is None:
+                              break
+                          print("ANCESTOR", level, parent.name, "class=", parent.get("class"), "id=", parent.get("id"), "text=", re.sub(r"\\s+", " ", parent.get_text(" ", strip=True))[:350])
+                          parent = parent.parent
               except Exception as e:
                   print("DETAIL ERROR:", type(e).__name__, str(e)[:200])
           PY
