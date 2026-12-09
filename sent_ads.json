@@ -57,6 +57,7 @@
     "avito:8595095517",
     "avito:8616860403",
     "avito:8617251946",
+    "avito:8617753674",
     "avito:8653699352",
     "avito:8673218910",
     "avito:8673570586",
@@ -117,9 +118,16 @@
     "listing:avito:8595095517",
     "listing:avito:8616860403",
     "listing:avito:8617251946",
+    "listing:avito:8617753674",
     "listing:avito:8653699352",
     "listing:avito:8673218910",
-    "listing:avito:8673570586"
+    "listing:avito:8673570586",
+    "listing:telegram:atvochelyabinsk:38860",
+    "listing:telegram:atvochelyabinsk:38957",
+    "listing:telegram:atvochelyabinsk:38967",
+    "tg:AtvoChelyabinsk/38860",
+    "tg:AtvoChelyabinsk/38957",
+    "tg:AtvoChelyabinsk/38967"
   ],
   "messages": {
     "avito:8497548831": {
@@ -1140,6 +1148,74 @@
       },
       "canonical_key": "listing:avito:8460466885",
       "sent_at": "2026-12-09T17:48:16.415997+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8617753674": {
+      "message_id": 1127,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2012_240_000_km_8617753674",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2012, 240 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2012 240 000 км",
+        "price": 200000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8617753674",
+      "sent_at": "2026-12-09T17:52:59.036812+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/38967": {
+      "message_id": 1128,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/38967",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: # калина 1 📏 Пробег: 134381 📆 Год: 2013 📝 КПП: # подхоустывает 2 ⚙️ Описание: Кали",
+      "price": 170000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель калина 1 пробег 134381 год 2013 кпп подхоустывает 2 описание кали",
+        "price": 170000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:38967",
+      "sent_at": "2026-12-09T17:53:00.406605+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/38957": {
+      "message_id": 1129,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/38957",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2114 🚗 📍 Город: Копейск ✅ СОСТОЯНИЕ: • ДВС 8‑клапанный работает ровно, не дымит • КПП: ",
+      "price": 85000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "продам ваз 2114 город копейск состояние двс 8 клапанный работает ровно не дымит кпп",
+        "price": 85000,
+        "location": "копейск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:38957",
+      "sent_at": "2026-12-09T17:53:01.934265+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/38860": {
+      "message_id": 1130,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/38860",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: #Lifan smily (320) 📏 Пробег: 180.000 📆 Год: 2013 📝 КПП: #Механическая ⚙️ Описание:",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель lifan smily 320 пробег 180 000 год 2013 кпп механическая описание",
+        "price": 135000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:38860",
+      "sent_at": "2026-12-09T17:53:03.332320+00:00",
       "unavailable_checks": 0
     }
   }
