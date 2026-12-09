@@ -40,7 +40,7 @@ jobs:
         run: |
           python - <<'PY'
           import avito_parser as d
-          d.MAX_PAGES = 1
+          d.MAX_PAGES = 3
           ads = d.get_ads()
           checked = []
           for ad in ads:
