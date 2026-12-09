@@ -86,6 +86,21 @@ class AvitoFilterTests(unittest.TestCase):
         from bot import damage_reason
         self.assertIsNotNone(damage_reason("После ДТП требуется кузовной ремонт"))
 
+    def test_damage_filter_ignores_negated_dtp_variants(self):
+        from bot import damage_reason
+        self.assertIsNone(damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(damage_reason("ДТП не было, машина не битая"))
+
+    def test_atom_damage_filter_ignores_negated_dtp_after_phrase(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(get_damage_reason("Автомобиль не участвовал в ДТП"))
+        self.assertIsNone(get_damage_reason("ДТП не было, машина не битая"))
+
+    def test_atom_damage_filter_still_rejects_positive_damage(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason("Автомобиль битый после ДТП"))
+
     def test_drom_distance_estimate_for_known_city(self):
         from avito_parser import get_distance
         self.assertEqual(get_distance("", "chelyabinsk"), 0)
