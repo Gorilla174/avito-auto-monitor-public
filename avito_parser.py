@@ -212,16 +212,38 @@ def get_page_url(page):
     return BASE_URL + f"page{page}/?distance=250"
 
 
-def get_distance(card_text, location):
-    match = DISTANCE_PATTERN.search(card_text)
+DROM_LOCALITIES = {
+    "chelyabinsk": (55.1644, 61.4368),
+    "kopeysk": (55.1167, 61.6182),
+    "korkino": (54.8913, 61.4035),
+    "emanzhelinsk": (54.7550, 61.3243),
+    "yuzhnouralsk": (54.4425, 61.2581),
+    "troitsk": (54.0844, 61.5586),
+    "chebarkul": (54.9749, 60.3707),
+    "miass": (55.0450, 60.1083),
+    "zlatoust": (55.1711, 59.6508),
+    "magnitogorsk": (53.4072, 58.9791),
+    "ekaterinburg": (56.8389, 60.6057),
+}
 
+
+def get_distance(card_text, location):
+    # Prefer the distance explicitly shown by Drom; otherwise estimate from
+    # the recognized city slug instead of silently rejecting every other city.
+    match = DISTANCE_PATTERN.search(card_text or "")
     if match:
         return int(match.group(1))
 
-    if location.lower() == "chelyabinsk":
-        return 0
+    coords = DROM_LOCALITIES.get((location or "").lower())
+    if not coords:
+        return None
 
-    return None
+    from math import radians, sin, cos, asin, sqrt
+    lat1, lon1 = map(radians, (55.1644, 61.4368))
+    lat2, lon2 = map(radians, coords)
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    value = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
+    return int(round(6371 * 2 * asin(sqrt(value))))
 
 
 def get_ads():
@@ -274,8 +296,12 @@ def get_ads():
                 date_match = DATE_PATTERN.search(card_text)
                 age = get_age_days(card_text)
 
-                parts = ad_url.split("/")
-                location = parts[-2].replace("-", " ").title()
+                path_parts = [part.lower() for part in urlsplit(ad_url).path.split("/") if part]
+                known_slugs = set(DROM_LOCALITIES)
+                location_slug = next((part for part in path_parts if part in known_slugs), None)
+                if not location_slug:
+                    location_slug = path_parts[-2] if len(path_parts) >= 2 else ""
+                location = location_slug.replace("-", " ").title()
 
                 distance = get_distance(card_text, location)
 
