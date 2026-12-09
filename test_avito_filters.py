@@ -146,6 +146,21 @@ class AvitoFilterTests(unittest.TestCase):
         )
 
     @patch("avito_parser.requests.get")
+    def test_drom_detail_ignores_site_wide_dtp_promo(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке. "
+                 "Состояние хорошее, двигатель работает ровно. Поиск ДТП и расчетов ремонтов "
+                 "проверка наличия залогов и прочие услуги сайта.</body></html>",
+        )
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
     def test_drom_detail_rejects_damage_in_description(self, mock_get):
         from avito_parser import validate_drom_detail
         response = Mock(status_code=200, text="<html><body>Автомобиль битый, после ДТП требуется ремонт кузова. Есть повреждения передней части, подробности указаны в описании объявления.</body></html>")
