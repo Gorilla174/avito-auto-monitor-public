@@ -155,7 +155,11 @@ def damage_reason(text):
                     r"\bотсутствует\s+)$",
                     before,
                 )
-                or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                or re.match(
+                    r"(?:\s+[а-яё]+){0,3}\s+не\s+"
+                    r"(?:был[аои]?|участвовал[аои]?|попадал[аои]?)\b",
+                    after,
+                )
             )
             if negated:
                 continue
