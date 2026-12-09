@@ -140,23 +140,28 @@ DAMAGE_PATTERNS = (
 )
 
 def damage_reason(text):
+    """Find positive damage/condition/document warnings, ignoring clear negations."""
     value = " ".join((text or "").lower().replace("ё", "е").split())
     for pattern in DAMAGE_PATTERNS:
         for match in re.finditer(pattern, value):
-            before = value[max(0, match.start() - 65):match.start()]
-            after = value[match.end():match.end() + 40]
-            matched_word = match.group(0)
+            before = value[max(0, match.start() - 85):match.start()]
+            after = value[match.end():match.end() + 55]
+            phrase = match.group(0)
+            # Clear statements that the negative condition is absent.
             negated = (
-                not matched_word.startswith("не ")
-                and (
-                    re.search(r"(?:\bбез\s+|\bне\s+|\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$", before)
-                    or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                re.search(
+                    r"(?:\\bбез\\s+|\\bне\\s+|\\bне\\s+был(?:а|о|и)?\\s+|"
+                    r"\\bне\\s+(?:участвовал[аои]?|попадал[аои]?)\\s+в\\s+|"
+                    r"\\bотсутствует\\s+)$",
+                    before,
                 )
+                or re.match(r"\\s+не\\s+был(?:а|о|и)?\\b", after)
             )
-            if not negated:
-                start = max(0, match.start() - 45)
-                end = min(len(value), match.end() + 45)
-                return f"«{match.group(0)}» ({value[start:end]})"
+            if negated:
+                continue
+            start = max(0, match.start() - 55)
+            end = min(len(value), match.end() + 55)
+            return f"«{phrase}» ({value[start:end]})"
     return None
 
 def distance_km(point_a, point_b):
