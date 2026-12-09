@@ -37,7 +37,7 @@ jobs:
         run: python -m unittest -v test_avito_filters
       - name: Diagnose Drom without sending Telegram messages
         if: github.ref != 'refs/heads/main'
-        run: python -c "import avito_parser as d; d.MAX_PAGES=1; ads=d.get_ads(); print('Проверка описания Drom:', d.validate_drom_detail(ads[0]['url']) if ads else 'нет объявлений')"
+        run: python -c "import avito_parser as d; d.MAX_PAGES=1; ads=d.get_ads(); print('Проверка первого объявления Drom:', (ads[0]['title'], ads[0]['url'], d.validate_drom_detail(ads[0]['url'])) if ads else 'нет объявлений')"
       - name: Run bot
         if: github.ref == 'refs/heads/main'
         env:
