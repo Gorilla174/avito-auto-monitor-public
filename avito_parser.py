@@ -233,6 +233,7 @@ def extract_drom_card_offers(soup):
         if not price_match:
             continue
         price = int(re.sub(r"\D", "", price_match.group(1)))
+        print("DEBUG DROM parsed price:", repr(price_match.group(1)), price, MAX_PRICE)
         if not (0 < price <= MAX_PRICE):
             continue
 
@@ -244,6 +245,7 @@ def extract_drom_card_offers(soup):
             (slug for name, slug in city_names.items() if name in normalized_text),
             "",
         )
+        print("DEBUG DROM appending:", title, price, url)
         results.append({
             "title": title,
             "price": price,
