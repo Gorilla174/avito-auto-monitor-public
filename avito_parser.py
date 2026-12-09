@@ -183,7 +183,7 @@ def extract_drom_card_offers(soup):
     """Fallback parser for visible Drom listing cards when JSON-LD Offer is absent."""
     results = []
     seen = set()
-    price_re = re.compile(r"(?<!\\d)(\\d[\\d\\s]{2,})\\s*₽")
+    price_re = re.compile(r"(?<!\d)(\d[\d\s]{2,})\s*₽")
     city_names = {
         "челябинск": "chelyabinsk", "копейск": "kopeysk",
         "коркино": "korkino", "еманжелинск": "emanzhelinsk",
@@ -195,7 +195,7 @@ def extract_drom_card_offers(soup):
 
     for link in soup.find_all("a", href=True):
         href = link.get("href", "")
-        if not re.search(r"/\\d+\\.html(?:[?#]|$)", href):
+        if not re.search(r"/\d+\.html(?:[?#]|$)", href):
             continue
         url = normalize_url(href)
         if url in seen:
@@ -218,7 +218,7 @@ def extract_drom_card_offers(soup):
         price_match = price_re.search(card_text)
         if not price_match:
             continue
-        price = int(re.sub(r"\\D", "", price_match.group(1)))
+        price = int(re.sub(r"\D", "", price_match.group(1)))
         if not (0 < price <= MAX_PRICE):
             continue
 
