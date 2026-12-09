@@ -193,7 +193,7 @@ def extract_drom_card_offers(soup):
     """Fallback parser for visible Drom listing cards when JSON-LD Offer is absent."""
     results = []
     seen = set()
-    price_re = re.compile(r"(?<!\d)(\d[\d\s]{2,})\s*₽")
+    price_re = re.compile(r"(?<!\d)(\d{1,3}(?:[\s\u00a0\u202f]\d{3})+|\d{5,7})\s*₽")
     city_names = {
         "челябинск": "chelyabinsk", "копейск": "kopeysk",
         "коркино": "korkino", "еманжелинск": "emanzhelinsk",
@@ -205,9 +205,7 @@ def extract_drom_card_offers(soup):
 
     for link in soup.find_all("a", href=True):
         href = link.get("href", "")
-        print("DEBUG DROM fallback href:", href)
         if not re.search(r"/\d+\.html(?:[?#]|$)", href):
-            print("DEBUG DROM fallback href rejected")
             continue
         url = normalize_url(href)
         if url in seen:
@@ -220,8 +218,6 @@ def extract_drom_card_offers(soup):
             if node is None:
                 break
             candidate = node.get_text(" ", strip=True)
-            print("DEBUG DROM fallback candidate:", candidate)
-            print("DEBUG DROM fallback matches:", bool(price_re.search(candidate)), bool(DATE_PATTERN.search(candidate.lower())))
             if price_re.search(candidate) and DATE_PATTERN.search(candidate.lower()):
                 card_text = candidate
                 break
@@ -233,7 +229,6 @@ def extract_drom_card_offers(soup):
         if not price_match:
             continue
         price = int(re.sub(r"\D", "", price_match.group(1)))
-        print("DEBUG DROM parsed price:", repr(price_match.group(1)), price, MAX_PRICE)
         if not (0 < price <= MAX_PRICE):
             continue
 
@@ -245,7 +240,6 @@ def extract_drom_card_offers(soup):
             (slug for name, slug in city_names.items() if name in normalized_text),
             "",
         )
-        print("DEBUG DROM appending:", title, price, url)
         results.append({
             "title": title,
             "price": price,
