@@ -1,3 +1,4 @@
+# Повторный изолированный контрольный прогон Drom; main и Telegram не затрагиваются.
 name: Avito Auto Monitor
 
 on:
