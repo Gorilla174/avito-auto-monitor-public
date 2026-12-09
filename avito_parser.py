@@ -338,27 +338,38 @@ def get_distance(card_text, location):
     return int(round(6371 * 2 * asin(sqrt(value))))
 
 
+def extract_drom_listing_description(soup):
+    """Extract only the seller's own description block, never site-wide content."""
+    headings = re.compile(r"^\\s*(?:описание|дополнительно\\s*:?)\\s*$", re.IGNORECASE)
+    for node in soup.find_all(string=headings):
+        container = node.parent
+        if container is None or container.name not in ("div", "section"):
+            continue
+        description = container.get_text(" ", strip=True)
+        description = re.sub(
+            r"^\\s*(?:описание|дополнительно\\s*:?)\\s*",
+            "",
+            description,
+            flags=re.IGNORECASE,
+        ).strip()
+        if len(description) >= 20:
+            return description
+    return ""
+
+
 def validate_drom_detail(url):
-    """Fetch a candidate's detail page before sending; fail closed if unavailable."""
+    """Fetch and inspect only the seller description; fail closed if it is absent."""
     try:
-        response = requests.get(url, headers=HEADERS, timeout=8)
+        response = requests.get(url, headers=HEADERS, timeout=12)
         if response.status_code != 200:
             return False, f"страница объявления вернула HTTP {response.status_code}"
         soup = BeautifulSoup(response.text, "html.parser")
-        detail_text = soup.get_text(" ", strip=True)
-        # Drom injects a site-wide vehicle-history promo into every detail page;
-        # its generic "поиск ДТП и расчетов ремонтов" text is not the car's history.
-        detail_text = re.sub(
-            r"поиск\s+дтп\s+и\s+расчетов\s+ремонтов",
-            " ",
-            detail_text,
-            flags=re.IGNORECASE,
-        )
-        if len(detail_text) < 100:
-            return False, "не удалось прочитать описание объявления"
+        detail_text = extract_drom_listing_description(soup)
+        if len(detail_text) < 20:
+            return False, "описание продавца не найдено — нельзя подтвердить состояние автомобиля"
         reason = get_damage_reason(detail_text)
         if reason:
-            return False, f"в описании обнаружен признак повреждения: {reason}"
+            return False, f"в описании продавца обнаружен признак повреждения: {reason}"
         return True, None
     except requests.RequestException as error:
         return False, f"не удалось проверить описание: {error.__class__.__name__}"
