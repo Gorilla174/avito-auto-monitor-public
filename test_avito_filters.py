@@ -122,6 +122,22 @@ class AvitoFilterTests(unittest.TestCase):
         from avito_parser import get_damage_reason
         self.assertIsNotNone(get_damage_reason("Автомобиль битый после ДТП"))
 
+    def test_all_sources_reject_non_running_and_missing_documents(self):
+        from bot import damage_reason
+        from avito_search_parser import get_damage_reason as avito_damage_reason
+        from avito_parser import get_damage_reason as drom_damage_reason
+        bad_texts = (
+            "Двигатель не заводится",
+            "Мотор не запускается",
+            "Документы утеряны",
+            "Документы не в порядке",
+        )
+        for text in bad_texts:
+            self.assertIsNotNone(damage_reason(text), text)
+            self.assertIsNotNone(avito_damage_reason(text), text)
+            self.assertIsNotNone(drom_damage_reason(text), text)
+
+
     def test_drom_visible_card_fallback_extracts_listing(self):
         from avito_parser import extract_drom_card_offers
         html = """
