@@ -205,7 +205,9 @@ def extract_drom_card_offers(soup):
 
     for link in soup.find_all("a", href=True):
         href = link.get("href", "")
+        print("DEBUG DROM fallback href:", href)
         if not re.search(r"/\d+\.html(?:[?#]|$)", href):
+            print("DEBUG DROM fallback href rejected")
             continue
         url = normalize_url(href)
         if url in seen:
@@ -218,6 +220,7 @@ def extract_drom_card_offers(soup):
             if node is None:
                 break
             candidate = node.get_text(" ", strip=True)
+            print("DEBUG DROM fallback candidate:", candidate)
             if price_re.search(candidate) and DATE_PATTERN.search(candidate.lower()):
                 card_text = candidate
                 break
