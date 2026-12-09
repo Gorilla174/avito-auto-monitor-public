@@ -5,7 +5,7 @@ import re
 import time
 
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from datetime import datetime, timedelta, timezone
 
 BASE_URL = "https://auto.drom.ru/chelyabinsk/do-200000/"
