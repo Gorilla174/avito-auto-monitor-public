@@ -66,18 +66,28 @@ def get_damage_reason(text):
     value = " ".join((text or "").lower().replace("ё", "е").split())
     for pattern in DAMAGE_PATTERNS:
         for match in re.finditer(pattern, value):
-            before = value[max(0, match.start() - 65):match.start()]
-            after = value[match.end():match.end() + 40]
-            matched_word = match.group(0)
+            before = value[max(0, match.start() - 85):match.start()]
+            after = value[match.end():match.end() + 55]
+            phrase = match.group(0)
             negated = (
-                not matched_word.startswith("не ")
+                not phrase.startswith("не ")
                 and (
-                    re.search(r"(?:\bбез\s+|\bне\s+|\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$", before)
-                    or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                    re.search(
+                        r"\b(?:без|не)\s+(?:[а-я]+\s+){0,4}$|"
+                        r"\bне\s+(?:был[аои]?|участвовал[аои]?|попадал[аои]?)"
+                        r"(?:\s+[а-я]+){0,4}\s+в\s+$",
+                        before,
+                    )
+                    or re.match(
+                        r"(?:\s+[а-я]+){0,3}\s+не\s+"
+                        r"(?:был[аои]?|участвовал[аои]?|попадал[аои]?)\b",
+                        after,
+                    )
+                    or re.search(r"\bдтп\s+не\s+был[оаи]?\b", value)
                 )
             )
             if not negated:
-                return f"«{match.group(0)}»"
+                return f"«{phrase}»"
     return None
 
 DISTANCE_PATTERN = re.compile(r"≈\s*(\d+)\s*км", re.IGNORECASE)
@@ -291,11 +301,24 @@ DROM_LOCALITIES = {
 
 
 def get_distance(card_text, location):
-    # Prefer the distance explicitly shown by Drom; otherwise estimate from
-    # the recognized city slug instead of silently rejecting every other city.
+    # Prefer Drom's displayed distance, then resolve the city name printed
+    # in the card, and only then fall back to a URL locality slug.
     match = DISTANCE_PATTERN.search(card_text or "")
     if match:
         return int(match.group(1))
+
+    normalized = (card_text or "").lower().replace("ё", "е")
+    city_names = {
+        "челябинск": "chelyabinsk", "копейск": "kopeysk",
+        "коркино": "korkino", "еманжелинск": "emanzhelinsk",
+        "южноуральск": "yuzhnouralsk", "троицк": "troitsk",
+        "чебаркуль": "chebarkul", "миасс": "miass",
+        "златоуст": "zlatoust", "магнитогорск": "magnitogorsk",
+        "екатеринбург": "ekaterinburg",
+    }
+    text_city = next((slug for name, slug in city_names.items() if name in normalized), None)
+    if text_city:
+        location = text_city
 
     coords = DROM_LOCALITIES.get((location or "").lower())
     if not coords:
