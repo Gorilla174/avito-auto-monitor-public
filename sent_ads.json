@@ -20,6 +20,7 @@
     "avito:8468082007",
     "avito:8468419307",
     "avito:8468811989",
+    "avito:8494360649",
     "avito:8494391449",
     "avito:8494632999",
     "avito:8496620338",
@@ -29,6 +30,7 @@
     "avito:8510132531",
     "avito:8510582058",
     "avito:8515942587",
+    "avito:8515961044",
     "avito:8516326460",
     "avito:8516423305",
     "avito:8518003549",
@@ -90,6 +92,7 @@
     "listing:avito:8468082007",
     "listing:avito:8468419307",
     "listing:avito:8468811989",
+    "listing:avito:8494360649",
     "listing:avito:8494391449",
     "listing:avito:8494632999",
     "listing:avito:8496620338",
@@ -99,6 +102,7 @@
     "listing:avito:8510132531",
     "listing:avito:8510582058",
     "listing:avito:8515942587",
+    "listing:avito:8515961044",
     "listing:avito:8516326460",
     "listing:avito:8516423305",
     "listing:avito:8518003549",
@@ -1406,6 +1410,40 @@
       },
       "canonical_key": "listing:avito:8567237224",
       "sent_at": "2026-12-09T20:42:59.199193+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8515961044": {
+      "message_id": 1141,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_sunny_1.5_at_2002_300_000_km_8515961044",
+      "source": "Avito",
+      "title": "Nissan Sunny 1.5 AT, 2002, 300 000 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan sunny 1 5 at 2002 300 000 км",
+        "price": 185000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8515961044",
+      "sent_at": "2026-12-09T22:43:26.541997+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8494360649": {
+      "message_id": 1142,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.4_mt_2012_186_975_km_8494360649",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.4 MT, 2012, 186 975 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 4 mt 2012 186 975 км",
+        "price": 195000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8494360649",
+      "sent_at": "2026-12-09T22:43:28.026656+00:00",
       "unavailable_checks": 0
     }
   }
