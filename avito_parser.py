@@ -288,6 +288,16 @@ def get_ads():
                 break
 
             page_ages = []
+            reject_counts = {
+                "card_text_missing": 0,
+                "inactive": 0,
+                "damage": 0,
+                "date_missing": 0,
+                "too_old": 0,
+                "distance_missing": 0,
+                "too_far": 0,
+            }
+            diagnostic_samples = 0
 
             for ad_url, ad in unique.items():
                 card_text = cards.get(ad_url, "")
@@ -328,32 +338,46 @@ def get_ads():
                 )
 
                 if not card_text:
+                    reject_counts["card_text_missing"] += 1
                     print("ВНИМАНИЕ: текст карточки не найден.")
+                if not card_text and diagnostic_samples < 2:
+                    print("ДИАГНОСТИКА URL:", ad_url)
+                    print("ДИАГНОСТИКА JSON-LD title:", ad.get("title", "")[:120])
+                    diagnostic_samples += 1
 
                 if status_match:
+                    reject_counts["inactive"] += 1
                     print("РЕШЕНИЕ: ПРОПУСК — не продаётся")
                     continue
 
                 if damage:
+                    reject_counts["damage"] += 1
                     print("Повреждения:", damage)
                     print("РЕШЕНИЕ: ПРОПУСК — битое / неисправное авто")
                     continue
 
                 if age is None:
+                    reject_counts["date_missing"] += 1
                     print("РЕШЕНИЕ: ПРОПУСК — дата не определена")
+                    if diagnostic_samples < 2:
+                        print("ДИАГНОСТИКА ТЕКСТА КАРТОЧКИ:", card_text[:240] or "<пусто>")
+                        diagnostic_samples += 1
                     continue
 
                 page_ages.append(age)
 
                 if age > MAX_AGE_DAYS:
+                    reject_counts["too_old"] += 1
                     print("РЕШЕНИЕ: ПРОПУСК — старше 10 дней")
                     continue
 
                 if distance is None:
+                    reject_counts["distance_missing"] += 1
                     print("РЕШЕНИЕ: ПРОПУСК — расстояние не определено")
                     continue
 
                 if distance > MAX_DISTANCE_KM and location.lower() != "ekaterinburg":
+                    reject_counts["too_far"] += 1
                     print(f"РЕШЕНИЕ: ПРОПУСК — дальше {MAX_DISTANCE_KM} км")
                     continue
 
@@ -366,6 +390,7 @@ def get_ads():
 
                 print("РЕШЕНИЕ: ПОДХОДИТ ПО ВСЕМ ФИЛЬТРАМ")
 
+            print("Причины отсева Drom:", reject_counts)
             print(
                 "\nПодходящих объявлений на странице:",
                 sum(
