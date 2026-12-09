@@ -1,0 +1,4 @@
+sent_ads.json
+__pycache__/
+*.py[cod]
+.env
