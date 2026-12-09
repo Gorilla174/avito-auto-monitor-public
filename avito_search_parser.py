@@ -256,19 +256,22 @@ def _is_negated_damage_match(value, match):
     before = value[max(0, match.start() - 70):match.start()]
     after = value[match.end():match.end() + 45]
 
-    # Explicit negation immediately before the damage phrase:
-    # "без ДТП", "не битая", "не был/была в ДТП",
-    # "не участвовал(а) в ДТП", "не попадал(а) в ДТП".
+    # Negation may include a qualifier: "в серьёзных ДТП не участвовал".
     prefix_negation = re.search(
-        r"(?:\bбез\s+|\bне\s+|\bне\s+был(?:а|о|и)?\s+|"
-        r"\bне\s+имеет(?:ся)?\s+|"
-        r"\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$",
+        r"\b(?:без|не)\s+(?:[а-яё]+\s+){0,4}$|"
+        r"\bне\s+(?:был[аои]?|участвовал[аои]?|попадал[аои]?)"
+        r"(?:\s+[а-яё]+){0,4}\s+в\s+$",
         before,
     )
-
-    # "ДТП не было", "аварии не было".
-    suffix_negation = re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
-    return bool(prefix_negation or suffix_negation)
+    suffix_negation = re.match(
+        r"\s+не\s+(?:был[аои]?|имеется|обнаружено)\b",
+        after,
+    )
+    # "ДТП не было" is a negative statement about the event.
+    event_not_happened = bool(
+        re.search(r"\bдтп\s+не\s+был[оаи]?\b", value)
+    )
+    return bool(prefix_negation or suffix_negation or event_not_happened)
 
 
 DAMAGE_PATTERNS = (
