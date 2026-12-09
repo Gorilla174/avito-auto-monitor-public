@@ -1,0 +1,1100 @@
+
+import os
+import json
+import time
+import re
+import requests
+
+from datetime import datetime, timedelta, timezone
+from bs4 import BeautifulSoup
+from difflib import SequenceMatcher
+from urllib.parse import urlsplit, unquote
+
+from avito_parser import get_ads
+from avito_search_parser import get_ads as get_avito_ads
+
+
+# ==================================================
+# НАСТРОЙКИ
+# ==================================================
+
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+SENT_FILE = "sent_ads.json"
+
+MAX_SEND_PER_RUN = 20
+MAX_PRICE = 200000
+MAX_AGE_DAYS = 10
+PAGES_PER_CHANNEL = 10
+
+DUPLICATE_SIMILARITY = 0.88
+
+CHANNELS = [
+    "carnest74",
+    "perekup_174",
+    "AtvoChelyabinsk",
+    "bazaauto74",
+    "avtodarom74",
+    "cheap_avto74",
+    "AUTOSALE174",
+    "avto_74v",
+    "avtovukup001",
+    "kayfariki_2"
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0"
+}
+
+MSK_TZ = timezone(timedelta(hours=3))
+
+
+# ==================================================
+# МАРКИ И ФИЛЬТРЫ TELEGRAM
+# ==================================================
+
+BRANDS = [
+    "ваз", "лада", "газ", "уаз", "москвич",
+    "toyota", "nissan", "mazda", "ford",
+    "volkswagen", "opel", "hyundai", "kia",
+    "renault", "mitsubishi", "honda", "bmw",
+    "mercedes", "chevrolet", "skoda", "daewoo",
+    "peugeot", "citroen", "audi", "volvo",
+    "subaru", "suzuki", "chery", "geely",
+    "great wall", "datsun", "fiat", "seat",
+    "lexus", "infiniti", "land rover",
+    "mini", "lifan", "калина", "приора",
+    "самара", "нива", "нексия", "ланос",
+    "акцент", "спектра", "мондео", "фокус"
+]
+
+EXCLUDE = [
+    "продана", "продано", "продан",
+    "куплю", "купим", "выкупим",
+    "готовы выкупить", "запчасти",
+    "разборка", "розыгрыш"
+]
+
+ACCESSORY_PATTERNS = [
+    r"комплект\s+кол[её]с",
+    r"комплект\s+дисков",
+    r"диски\s+slik",
+    r"разболтовк",
+    r"продам\s+(?:диски|кол[её]са|резину|шины|покрышки)",
+    r"шины?\s+r\d+",
+    r"резина\s+r\d+"
+]
+
+VEHICLE_CONTEXT = [
+    "авто", "автомобиль", "машина",
+    "седан", "хэтчбек", "универсал",
+    "внедорожник", "кроссовер",
+    "на ходу", "птс", "пробег",
+    "год выпуска", "владельц",
+    "л.с.", "кузов", "двигатель",
+    "коробка", "комплектация"
+]
+
+CHELYABINSK_COORDS = (55.1644, 61.4368)
+LOCALITIES = {
+    "челябинск": (55.1644, 61.4368), "копейск": (55.1167, 61.6182),
+    "коркино": (54.8913, 61.4035), "еманжелинск": (54.7550, 61.3243),
+    "южноуральск": (54.4425, 61.2581), "пласт": (54.3692, 60.8153),
+    "троицк": (54.0844, 61.5586), "чебаркуль": (54.9749, 60.3707),
+    "миасс": (55.0450, 60.1083), "златоуст": (55.1711, 59.6508),
+    "сатка": (55.0425, 59.0288), "киштима": (55.7068, 60.5560),
+    "касли": (55.8909, 60.7616), "озерск": (55.7632, 60.7076),
+    "аргаяш": (55.4906, 60.8767), "кунашак": (55.7030, 61.5490),
+    "эткуль": (54.8250, 61.5880), "увельский": (54.4447, 61.3570),
+    "варна": (53.3819, 60.9750), "магнитогорск": (53.4072, 58.9791),
+    "екатеринбург": (56.8389, 60.6057), "уфа": (54.7388, 55.9721),
+    "курган": (55.4443, 65.3161), "оренбург": (51.7682, 55.0969),
+    "тюмень": (57.1522, 65.5272),
+}
+LOCATION_ALIASES = {
+    "челяба": "челябинск", "челяб": "челябинск",
+    "челябинске": "челябинск", "копейске": "копейск",
+    "магнитогорске": "магнитогорск", "магнитка": "магнитогорск",
+    "миассе": "миасс", "златоусте": "златоуст",
+    "чебаркуле": "чебаркуль", "троицке": "троицк",
+    "южноуральске": "южноуральск", "екатеринбурге": "екатеринбург",
+    "уфе": "уфа", "кургане": "курган",
+}
+
+DAMAGE_PATTERNS = (
+    r"\bбит(?:ый|ая|ое|ые|ого|ую|ым|ых)\b",
+    r"\bдтп\b",
+    r"\bаварийн(?:ый|ая|ое|ые|ого|ую)\b",
+    r"\bпод\s+восстановлени(?:е|я)\b",
+    r"\bтребует\s+(?:кузовного\s+)?ремонта\b",
+    r"\bкузовн(?:ой|ого)\s+ремонт\b",
+    r"\bперевертыш\b",
+    r"\bне\s+на\s+ходу\b",
+    r"\bнеисправн(?:ый|ая|ое|ые)\b",
+    r"\bбез\s+(?:птс|стс|документ(?:ов|ы)?)\b",
+    r"\b(?:нет|отсутствуют)\s+(?:птс|стс|документ(?:ов|ы)?)\b",
+    r"\bдокумент(?:ов)?\s+нет\b",
+    r"\bне\s+на\s+ходу\b",
+    r"\bнеисправн(?:ый|ая|ое|ые)\b",
+)
+
+def damage_reason(text):
+    value = " ".join((text or "").lower().replace("ё", "е").split())
+    for pattern in DAMAGE_PATTERNS:
+        for match in re.finditer(pattern, value):
+            before = value[max(0, match.start() - 65):match.start()]
+            after = value[match.end():match.end() + 40]
+            matched_word = match.group(0)
+            negated = (
+                not matched_word.startswith("не ")
+                and (
+                    re.search(r"(?:\bбез\s+|\bне\s+|\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$", before)
+                    or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                )
+            )
+            if not negated:
+                start = max(0, match.start() - 45)
+                end = min(len(value), match.end() + 45)
+                return f"«{match.group(0)}» ({value[start:end]})"
+    return None
+
+def distance_km(point_a, point_b):
+    from math import radians, sin, cos, asin, sqrt
+    lat1, lon1 = map(radians, point_a)
+    lat2, lon2 = map(radians, point_b)
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    value = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
+    return int(round(6371 * 2 * asin(sqrt(value))))
+
+def is_allowed_telegram_distance(location, distance):
+    """250 km from Chelyabinsk, with Ekaterinburg explicitly allowed."""
+    if not location or distance is None:
+        return False
+    if location.strip().lower().replace("ё", "е") == "екатеринбург":
+        return True
+    return distance <= 250
+
+
+def get_telegram_location(text):
+    value = " ".join((text or "").lower().replace("ё", "е").split())
+    matches = []
+    for alias, canonical in LOCATION_ALIASES.items():
+        match = re.search(r"(?<![а-я])" + re.escape(alias) + r"(?![а-я])", value)
+        if match:
+            matches.append((match.start(), canonical))
+    for name in LOCALITIES:
+        match = re.search(r"(?<![а-я])" + re.escape(name) + r"(?![а-я])", value)
+        if match:
+            matches.append((match.start(), name))
+    if not matches:
+        return None, None
+    canonical = min(matches, key=lambda item: item[0])[1]
+    km = distance_km(CHELYABINSK_COORDS, LOCALITIES[canonical])
+    return canonical.title(), km
+
+
+# ==================================================
+# TELEGRAM BOT
+# ==================================================
+
+def send_message(message):
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+
+    data = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "disable_web_page_preview": True
+    }
+
+    for attempt in range(1, 4):
+        try:
+            response = requests.post(
+                url,
+                data=data,
+                timeout=30
+            )
+
+            result = response.json()
+
+            if result.get("ok"):
+                return result.get("result", {}).get("message_id")
+
+            print("Ошибка Telegram:", result)
+            return None
+
+        except Exception as error:
+            print(f"Попытка отправки {attempt}:", error)
+
+            if attempt < 3:
+                time.sleep(10)
+
+    return None
+
+
+# ==================================================
+# СОХРАНЕНИЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ
+# ==================================================
+
+def load_state():
+    try:
+        with open(SENT_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        # Совместимость со старым sent_ads.json, где хранился только список ID.
+        if isinstance(data, list):
+            return set(str(x) for x in data), {}
+
+        if isinstance(data, dict):
+            ids = data.get("ids", [])
+            messages = data.get("messages", {})
+            return set(str(x) for x in ids), (
+                messages if isinstance(messages, dict) else {}
+            )
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return set(), {}
+
+
+def load_sent():
+    return load_state()[0]
+
+
+def save_sent(sent, messages=None):
+    if messages is None:
+        messages = load_state()[1]
+
+    with open(SENT_FILE, "w", encoding="utf-8") as file:
+        json.dump(
+            {"ids": sorted(sent), "messages": messages},
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+
+def check_listing_status(record):
+    """Return removed, active or unknown. Unknown is never grounds for deletion."""
+    url = (record.get("url") or "").strip()
+    source = record.get("source", "")
+
+    if not url:
+        return "unknown"
+
+    expected_post = None
+    if source == "Telegram":
+        match = re.search(r"https?://t\.me/(?:s/)?([^/?#]+)/([0-9]+)", url)
+        if not match:
+            return "unknown"
+        channel, post_id = match.groups()
+        expected_post = f"{channel}/{post_id}"
+        url = f"https://t.me/s/{channel}/{post_id}"
+
+    try:
+        response = requests.get(
+            url,
+            headers=HEADERS,
+            timeout=20,
+            allow_redirects=True
+        )
+    except requests.RequestException as error:
+        print(f"Проверка снятия: временная ошибка {url}: {error}")
+        return "unknown"
+
+    if response.status_code in (404, 410):
+        return "removed"
+
+    # Rate limits, access blocks and server errors never confirm removal.
+    if response.status_code in (403, 429, 439, 500, 502, 503, 504):
+        print(
+            f"Проверка снятия: сайт ограничил запрос (HTTP {response.status_code}); "
+            f"объявление оставляем, статус неизвестен: {url}"
+        )
+        return "unknown"
+
+    if response.status_code != 200:
+        print(
+            f"Проверка снятия: HTTP {response.status_code}; "
+            f"статус неизвестен: {url}"
+        )
+        return "unknown"
+
+    body = response.text.lower()
+
+    if any(term in body for term in (
+        "captcha", "robot check", "проверка браузера",
+        "доступ ограничен", "подтвердите, что вы не робот"
+    )):
+        return "unknown"
+
+    if source == "Telegram":
+        soup = BeautifulSoup(response.text, "html.parser")
+        found = soup.select_one(
+            f'.tgme_widget_message[data-post="{expected_post}"]'
+        )
+        if found:
+            return "active"
+
+        removed_phrases = (
+            "message not found",
+            "this message is not available",
+            "сообщение не найдено",
+            "публикация не найдена",
+            "сообщение удалено"
+        )
+        if any(phrase in body for phrase in removed_phrases):
+            return "removed"
+
+        # Отсутствие поста в выдаче само по себе не доказывает удаление.
+        return "unknown"
+
+    removed_phrases = (
+        "объявление снято с продажи",
+        "снято с продажи",
+        "объявление удалено",
+        "объявление не найдено",
+        "страница не найдена",
+        "объявление недоступно",
+        "объявление больше не существует",
+        "объявление продано",
+        "срок размещения объявления истек",
+        "срок размещения объявления истёк"
+    )
+    if any(phrase in body for phrase in removed_phrases):
+        return "removed"
+
+    return "active"
+
+
+def check_and_delete_removed_messages():
+    sent, messages = load_state()
+    now = datetime.now(timezone.utc)
+    changed = False
+
+    for listing_id, record in list(messages.items()):
+        try:
+            sent_at = datetime.fromisoformat(
+                record["sent_at"].replace("Z", "+00:00")
+            )
+        except (KeyError, ValueError, TypeError):
+            # Старые/неполные записи не дают права на удаление.
+            messages.pop(listing_id, None)
+            changed = True
+            continue
+
+        age = now - sent_at.astimezone(timezone.utc)
+        if age >= timedelta(hours=48):
+            # Telegram уже не разрешает удалять старое сообщение, но запись
+            # сохраняем для постоянной защиты от повторов между источниками.
+            if not record.get("deletion_window_expired"):
+                record["deletion_window_expired"] = True
+                changed = True
+            continue
+
+        status = check_listing_status(record)
+
+        if status == "removed":
+            record["unavailable_checks"] = int(
+                record.get("unavailable_checks", 0)
+            ) + 1
+            changed = True
+            print(
+                f"Объявление {listing_id}: снятие подтверждено "
+                f"{record['unavailable_checks']}/2 проверок"
+            )
+        elif status == "active":
+            if record.get("unavailable_checks", 0):
+                record["unavailable_checks"] = 0
+                changed = True
+            continue
+        else:
+            # Ошибка/блокировка/неясный ответ прерывает последовательность.
+            if record.get("unavailable_checks", 0):
+                record["unavailable_checks"] = 0
+                changed = True
+            continue
+
+        if record["unavailable_checks"] < 2:
+            continue
+
+        delete_url = f"https://api.telegram.org/bot{BOT_TOKEN}/deleteMessage"
+        try:
+            result = requests.post(
+                delete_url,
+                data={
+                    "chat_id": record["chat_id"],
+                    "message_id": int(record["message_id"])
+                },
+                timeout=20
+            ).json()
+
+            if result.get("ok"):
+                print(f"Удалено сообщение Telegram для объявления {listing_id}")
+                messages.pop(listing_id, None)
+                changed = True
+            else:
+                print(
+                    f"Telegram не удалил сообщение {listing_id}: "
+                    f"{result.get('description', result)}"
+                )
+        except Exception as error:
+            print(f"Ошибка удаления сообщения {listing_id}: {error}")
+
+    if changed:
+        save_sent(sent, messages)
+
+
+# ==================================================
+# РАСПОЗНАВАНИЕ ЦЕНЫ
+# ==================================================
+
+def get_price(text):
+    text = text.lower()
+    text = text.replace("\u00a0", " ")
+    text = text.replace("\u202f", " ")
+
+    pattern = re.compile(
+        r"(?:цена|денег\s+надо|стоимость|ценник)"
+        r"\s*[:\-]?\s*"
+        r"(?P<num>\d{1,3}(?:[\s.,]\d{3})+|\d+(?:[.,]\d+)?)"
+        r"\s*"
+        r"(?P<unit>млн|миллион(?:а|ов)?|"
+        r"тыс(?:яч)?\.?(?:\s*р\.?)?|"
+        r"т\.?\s*р\.?|"
+        r"к\b|₽|руб(?:лей)?|р\.)?",
+        re.IGNORECASE
+    )
+
+    match = pattern.search(text)
+
+    if not match:
+        return None
+
+    raw = match.group("num")
+    unit = (match.group("unit") or "").strip().lower()
+
+    if unit.startswith(("млн", "миллион")):
+        return 1000000
+
+    if unit.startswith(("тыс", "т.")) or unit == "к":
+        raw = raw.replace(" ", "").replace(",", ".")
+
+        try:
+            return int(float(raw) * 1000)
+        except ValueError:
+            return None
+
+    raw = raw.replace(" ", "")
+
+    if re.fullmatch(r"\d{1,3}[.,]\d{3}", raw):
+        raw = raw.replace(".", "").replace(",", "")
+
+    elif "," in raw:
+        parts = raw.split(",")
+
+        if len(parts[-1]) == 3:
+            raw = "".join(parts)
+        else:
+            raw = ".".join(parts)
+
+    elif "." in raw:
+        parts = raw.split(".")
+
+        if len(parts[-1]) == 3:
+            raw = "".join(parts)
+
+    try:
+        number = int(float(raw))
+    except ValueError:
+        return None
+
+    if not unit and number < 10000:
+        return None
+
+    return number
+
+
+# ==================================================
+# ПРОВЕРКА ТЕКСТА
+# ==================================================
+
+def normalize_text(text):
+    text = text.lower()
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"@\w+", " ", text)
+    # Не удаляем последовательности цифр с пробелами: это часто модель,
+    # объём двигателя, год выпуска и пробег автомобиля, а не телефон.
+    text = re.sub(r"[^a-zа-яё0-9]", " ", text)
+    text = re.sub(r"\s+", " ", text)
+
+    return text.strip()
+
+
+def is_accessory_only(text):
+    lower = text.lower()
+
+    has_accessory = any(
+        re.search(pattern, lower)
+        for pattern in ACCESSORY_PATTERNS
+    )
+
+    if not has_accessory:
+        return False
+
+    has_vehicle_context = any(
+        word in lower for word in VEHICLE_CONTEXT
+    )
+
+    return not has_vehicle_context
+
+
+def get_post_date(post):
+    date_element = post.select_one(
+        ".tgme_widget_message_date time"
+    )
+
+    if not date_element:
+        return None
+
+    raw_date = date_element.get("datetime")
+
+    if not raw_date:
+        return None
+
+    try:
+        return datetime.fromisoformat(
+            raw_date.replace("Z", "+00:00")
+        )
+
+    except ValueError:
+        return None
+
+
+def check_post(post, channel):
+    block = post.select_one(
+        ".tgme_widget_message_text"
+    )
+
+    if not block:
+        return None
+
+    text = block.get_text(" ", strip=True)
+    lower = text.lower()
+
+    bad_reason = damage_reason(text)
+    if bad_reason:
+        print(f"Telegram {channel}: пропуск повреждённого авто: {bad_reason}")
+        return None
+
+    if any(word in lower for word in EXCLUDE):
+        return None
+
+    has_brand = any(
+        re.search(
+            r"(?<!\w)" + re.escape(brand) + r"(?!\w)",
+            lower
+        )
+        for brand in BRANDS
+    )
+
+    if not has_brand:
+        return None
+
+    if is_accessory_only(text):
+        return None
+
+    price = get_price(text)
+
+    if price is None or price > MAX_PRICE:
+        return None
+
+    post_date = get_post_date(post)
+
+    if post_date is None:
+        return None
+
+    now = datetime.now(timezone.utc)
+
+    if now - post_date.astimezone(timezone.utc) > timedelta(
+        days=MAX_AGE_DAYS
+    ):
+        return None
+
+    location, distance = get_telegram_location(text)
+    if location is None:
+        print(f"Telegram {channel}: пропуск — населённый пункт не определён")
+        return None
+    if not is_allowed_telegram_distance(location, distance):
+        print(f"Telegram {channel}: пропуск — {location}, {distance} км от Челябинска (лимит 250 км)")
+        return None
+
+    data_post = post.get("data-post", "")
+
+    if not data_post:
+        return None
+
+    date_element = post.select_one(
+        ".tgme_widget_message_date"
+    )
+
+    link = date_element.get("href") if date_element else ""
+
+    if not link:
+        link = f"https://t.me/{data_post}"
+
+    post_id = "tg:" + data_post
+
+    first_line = text.split("\n")[0].strip()
+
+    title = first_line[:100]
+
+    if len(title) < 5:
+        title = text[:100]
+
+    return {
+        "id": post_id,
+        "title": title,
+        "price": price,
+        "location": location,
+        "distance_km": distance,
+        "age_days": max(
+            0,
+            (now - post_date.astimezone(timezone.utc)).days
+        ),
+        "url": link,
+        "text": text,
+        "source": "Telegram",
+        "channel": channel
+    }
+
+
+# ==================================================
+# ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ
+# ==================================================
+
+def get_telegram_ads():
+    print("\n" + "=" * 60)
+    print("ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ")
+    print("=" * 60)
+
+    unique_ads = []
+    seen_posts = set()
+
+    total_found = 0
+
+    for channel in CHANNELS:
+        print("\n" + "-" * 50)
+        print("КАНАЛ:", channel)
+
+        before = None
+        found = 0
+        duplicates = 0
+
+        for page in range(PAGES_PER_CHANNEL):
+            url = f"https://t.me/s/{channel}"
+
+            if before:
+                url += f"?before={before}"
+
+            try:
+                response = requests.get(
+                    url,
+                    headers=HEADERS,
+                    timeout=25
+                )
+
+                if response.status_code != 200:
+                    print(
+                        "Ошибка загрузки:",
+                        response.status_code
+                    )
+                    break
+
+                soup = BeautifulSoup(
+                    response.text,
+                    "html.parser"
+                )
+
+                posts = soup.select(
+                    ".tgme_widget_message"
+                )
+
+                if not posts:
+                    print("Публикации не найдены")
+                    break
+
+                ids = []
+
+                for post in posts:
+                    data_post = post.get("data-post", "")
+
+                    if "/" in data_post:
+                        try:
+                            ids.append(
+                                int(data_post.split("/")[-1])
+                            )
+                        except ValueError:
+                            pass
+
+                    if not data_post or data_post in seen_posts:
+                        continue
+
+                    seen_posts.add(data_post)
+
+                    ad = check_post(post, channel)
+
+                    if not ad:
+                        continue
+
+                    normalized = normalize_text(ad["text"])
+
+                    duplicate = False
+
+                    for old in unique_ads:
+                        if old["price"] != ad["price"]:
+                            continue
+
+                        similarity = SequenceMatcher(
+                            None,
+                            normalized,
+                            old["normalized"]
+                        ).ratio()
+
+                        if similarity >= DUPLICATE_SIMILARITY:
+                            duplicate = True
+                            break
+
+                    if duplicate:
+                        duplicates += 1
+                        continue
+
+                    ad["normalized"] = normalized
+
+                    unique_ads.append(ad)
+
+                    found += 1
+                    total_found += 1
+
+                    print("\nНАЙДЕНО ОБЪЯВЛЕНИЕ")
+                    print("ЦЕНА:", ad["price"])
+                    print("ТЕКСТ:", ad["text"][:300])
+                    print("ССЫЛКА:", ad["url"])
+
+                if not ids:
+                    print(
+                        "Не удалось определить номера публикаций"
+                    )
+                    break
+
+                oldest = min(ids)
+
+                if before == oldest:
+                    break
+
+                before = oldest
+
+                print(
+                    f"Страница {page + 1}: "
+                    f"публикаций {len(posts)}"
+                )
+
+                time.sleep(0.5)
+
+            except Exception as error:
+                print("Ошибка канала:", error)
+                break
+
+        print("Найдено:", found)
+        print("Повторов пропущено:", duplicates)
+
+    print("\nВсего уникальных объявлений Telegram:", total_found)
+
+    return unique_ads
+
+
+# ==================================================
+# ЗАЩИТА ОТ ПОВТОРНЫХ ОБЪЯВЛЕНИЙ
+# ==================================================
+
+def canonical_listing_key(ad):
+    """Stable listing identity, independent of URL query parameters."""
+    source = str(ad.get("source", "Drom")).lower()
+    url = (ad.get("url") or "").strip()
+    parsed = urlsplit(url)
+    path = unquote(parsed.path).rstrip("/")
+
+    if "avito.ru" in (parsed.netloc or "").lower():
+        match = re.search(r"(\d{8,})", path)
+        if match:
+            return "listing:avito:" + match.group(1)
+
+    if "drom.ru" in (parsed.netloc or "").lower():
+        match = re.search(r"/(\d+)\.html$", path)
+        if match:
+            return "listing:drom:" + match.group(1)
+
+    if "t.me" in (parsed.netloc or "").lower():
+        match = re.search(r"/(?:s/)?([^/]+)/([0-9]+)$", path)
+        if match:
+            return "listing:telegram:" + match.group(1).lower() + ":" + match.group(2)
+
+    raw_id = str(ad.get("id", "")).strip()
+    return f"listing:{source}:{raw_id}" if raw_id else ""
+
+
+def ad_fingerprint(ad):
+    """Conservative text/price/location fingerprint for cross-source duplicates."""
+    title = normalize_text(str(ad.get("title", "")))
+    location = normalize_text(str(ad.get("location", "")))
+    try:
+        price = int(ad.get("price", 0))
+    except (TypeError, ValueError):
+        price = 0
+
+    if len(title) < 8 or price <= 0:
+        return None
+
+    return {"title": title, "price": price, "location": location}
+
+
+def fingerprints_match(left, right):
+    if not left or not right:
+        return False
+
+    p1, p2 = left.get("price", 0), right.get("price", 0)
+    if not p1 or not p2 or abs(p1 - p2) / max(p1, p2) > 0.01:
+        return False
+
+    t1, t2 = left.get("title", ""), right.get("title", "")
+    if min(len(t1), len(t2)) < 10:
+        return False
+    # Чуть мягче порог: один и тот же автомобиль часто публикуют
+    # в разных источниках с сокращённым/изменённым заголовком.
+    if SequenceMatcher(None, t1, t2).ratio() < 0.90:
+        return False
+
+    l1, l2 = left.get("location", ""), right.get("location", "")
+    if l1 and l2 and SequenceMatcher(None, l1, l2).ratio() < 0.85:
+        return False
+
+    return True
+
+
+# ==================================================
+# ОБЪЕДИНЕНИЕ И ОТПРАВКА
+# ==================================================
+
+def process_ads(ads):
+    sent, message_records = load_state()
+    new_count = 0
+
+    known_keys = set(sent)
+    known_fingerprints = []
+
+    for record in message_records.values():
+        record_url = record.get("url", "")
+        if record_url:
+            key = canonical_listing_key({
+                "url": record_url,
+                "source": record.get("source", "Drom"),
+                "id": ""
+            })
+            if key:
+                known_keys.add(key)
+
+        fingerprint = record.get("fingerprint")
+        if not fingerprint and record.get("title") and record.get("price"):
+            try:
+                fingerprint = {
+                    "title": normalize_text(str(record["title"])),
+                    "price": int(record["price"]),
+                    "location": normalize_text(str(record.get("location", "")))
+                }
+            except (TypeError, ValueError):
+                fingerprint = None
+        if fingerprint:
+            known_fingerprints.append(fingerprint)
+
+    print("\\nУже отправлено ранее:", len(sent))
+    print("Канонических ID в истории:", len(known_keys))
+
+    for ad in ads:
+        if new_count >= MAX_SEND_PER_RUN:
+            print("Достигнут лимит отправки.")
+            break
+
+        ad_id = str(ad["id"])
+        canonical_key = canonical_listing_key(ad)
+        fingerprint = ad_fingerprint(ad)
+
+        if ad_id in sent or (canonical_key and canonical_key in known_keys):
+            print("Повтор пропущен по ID/ссылке:", ad.get("title", ad_id))
+            continue
+
+        if fingerprint and any(
+            fingerprints_match(fingerprint, old)
+            for old in known_fingerprints
+        ):
+            print("Похожее уже отправленное объявление пропущено:",
+                  ad.get("title", ad_id))
+            continue
+
+        price = ad["price"]
+
+        if ad.get("source") == "Telegram":
+            message = (
+                f"🚗 {ad['title']}\\n"
+                f"💰 Цена: {price:,} ₽\\n"
+                f"📍 {ad['location']} — {ad['distance_km']} км от Челябинска\\n"
+                f"📡 Источник: Telegram / {ad['channel']}\\n"
+                f"📅 Объявление: {ad['age_days']} дн.\\n\\n"
+                f"{ad['text'][:2500]}\\n\\n"
+                f"🔗 {ad['url']}"
+            )
+        elif ad.get("source") == "Avito":
+            message = (
+                f"🚗 {ad['title']}\\n"
+                f"💰 Цена: {price:,} ₽\\n"
+                f"📍 {ad['location']}\\n"
+                f"📅 Объявление: {ad['age_days']} дн.\\n"
+                f"🌐 Источник: Avito\\n"
+                f"🔗 {ad['url']}"
+            )
+        else:
+            message = (
+                f"🚗 {ad['title']}\\n"
+                f"💰 Цена: {price:,} ₽\\n"
+                f"📍 {ad['location']}\\n"
+                f"📏 Расстояние: {ad['distance_km']} км\\n"
+                f"📅 Объявление: {ad['age_days']} дн.\\n"
+                f"🔗 {ad['url']}"
+            )
+
+        message_id = send_message(message)
+
+        if message_id:
+            sent.add(ad_id)
+            if canonical_key:
+                sent.add(canonical_key)
+
+            message_records[ad_id] = {
+                "message_id": int(message_id),
+                "chat_id": CHAT_ID,
+                "url": ad["url"],
+                "source": ad.get("source", "Drom"),
+                "title": ad.get("title", ""),
+                "price": int(price),
+                "location": ad.get("location", ""),
+                "fingerprint": fingerprint,
+                "canonical_key": canonical_key,
+                "sent_at": datetime.now(timezone.utc).isoformat(),
+                "unavailable_checks": 0
+            }
+
+            # Save immediately after each successful Telegram send.
+            save_sent(sent, message_records)
+            if canonical_key:
+                known_keys.add(canonical_key)
+            if fingerprint:
+                known_fingerprints.append(fingerprint)
+
+            new_count += 1
+            print("Отправлено:", ad["title"], "|", ad.get("source", "Drom"))
+            time.sleep(1)
+        else:
+            print("Ошибка отправки:", ad["title"])
+            break
+
+    print("\\nНовых объявлений отправлено:", new_count)
+
+
+# ЗАПУСК
+# ==================================================
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("АВТОМОБИЛЬНЫЙ МОНИТОР ЗАПУЩЕН")
+    print("=" * 60)
+
+    print("Источники: Drom + Avito + Telegram")
+    print("Город поиска Drom: Челябинск")
+    print("Радиус Drom: 250 км (Екатеринбург разрешён отдельно)")
+    print("Максимальная цена:", MAX_PRICE, "руб.")
+    print("Возраст Telegram-публикаций:", MAX_AGE_DAYS, "дней")
+    print("Telegram-каналов:", len(CHANNELS))
+
+    if not BOT_TOKEN or not CHAT_ID:
+        raise RuntimeError(
+            "Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID"
+        )
+
+    print("\nПРОВЕРКА РАНЕЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ")
+    check_and_delete_removed_messages()
+
+    all_ads = []
+
+    # ЭТАП 1. DROM
+
+    print("\n" + "=" * 60)
+    print("ЭТАП 1. ПОИСК НА DROM")
+    print("=" * 60)
+
+    try:
+        drom_ads = get_ads()
+
+        print("Подходящих объявлений Drom:", len(drom_ads))
+
+        for ad in drom_ads:
+            ad["source"] = "Drom"
+
+        all_ads.extend(drom_ads)
+
+    except Exception as error:
+        print("Ошибка поиска Drom:", error)
+
+    # ЭТАП 2. AVITO
+
+    print("\n" + "=" * 60)
+    print("ЭТАП 2. ПОИСК НА AVITO")
+    print("=" * 60)
+
+    try:
+        avito_ads = get_avito_ads()
+        print("Подходящих объявлений Avito:", len(avito_ads))
+        all_ads.extend(avito_ads)
+    except Exception as error:
+        print("Ошибка поиска Avito:", error)
+
+    # ЭТАП 3. TELEGRAM
+
+    print("\n" + "=" * 60)
+    print("ЭТАП 3. ПОИСК В TELEGRAM")
+    print("=" * 60)
+
+    try:
+        telegram_ads = get_telegram_ads()
+
+        print(
+            "Подходящих объявлений Telegram:",
+            len(telegram_ads)
+        )
+
+        all_ads.extend(telegram_ads)
+
+    except Exception as error:
+        print("Ошибка поиска Telegram:", error)
+
+    # ЭТАП 3. ОТПРАВКА
+
+    print("\n" + "=" * 60)
+    print("ЭТАП 4. ОТПРАВКА ОБЪЯВЛЕНИЙ")
+    print("=" * 60)
+
+    print("Всего найдено:", len(all_ads))
+
+    process_ads(all_ads)
+
+    print("\nПроверка завершена.")
