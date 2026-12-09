@@ -78,6 +78,19 @@ class AvitoFilterTests(unittest.TestCase):
         self.assertEqual(len(ads), 1)
         self.assertEqual(ads[0]["distance_km"], 0)
 
+    def test_damage_filter_ignores_explicit_negation(self):
+        from bot import damage_reason
+        self.assertIsNone(damage_reason("Не битая, ДТП не было, документы в порядке"))
+
+    def test_damage_filter_rejects_positive_damage(self):
+        from bot import damage_reason
+        self.assertIsNotNone(damage_reason("После ДТП требуется кузовной ремонт"))
+
+    def test_drom_distance_estimate_for_known_city(self):
+        from avito_parser import get_distance
+        self.assertEqual(get_distance("", "chelyabinsk"), 0)
+        self.assertGreater(get_distance("", "ekaterinburg"), 150)
+
 
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
