@@ -1,0 +1,56 @@
+name: Avito Auto Monitor
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bot.py'
+      - 'avito_parser.py'
+      - 'avito_search_parser.py'
+      - 'test_avito_filters.py'
+      - 'test_pages.py'
+      - 'requirements.txt'
+      - '.github/workflows/telegram-test.yml'
+
+concurrency:
+  group: avito-auto-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Check syntax
+        run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py
+      - name: Run regression tests
+        run: python -m unittest -v test_avito_filters
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AVITO_ATOM_FEED_URL: ${{ secrets.AVITO_ATOM_FEED_URL }}
+          AVITO_SEARCH_URL: ${{ secrets.AVITO_SEARCH_URL }}
+        run: python bot.py
+      - name: Save sent ads state
+        if: always() && success()
+        run: |
+          if [ -f sent_ads.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sent_ads.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update sent ads state"
+              git push
+            fi
+          fi
