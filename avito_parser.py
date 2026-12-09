@@ -332,6 +332,24 @@ def get_distance(card_text, location):
     return int(round(6371 * 2 * asin(sqrt(value))))
 
 
+def validate_drom_detail(url):
+    """Fetch a candidate's detail page before sending; fail closed if unavailable."""
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=8)
+        if response.status_code != 200:
+            return False, f"страница объявления вернула HTTP {response.status_code}"
+        soup = BeautifulSoup(response.text, "html.parser")
+        detail_text = soup.get_text(" ", strip=True)
+        if len(detail_text) < 100:
+            return False, "не удалось прочитать описание объявления"
+        reason = get_damage_reason(detail_text)
+        if reason:
+            return False, f"в описании обнаружен признак повреждения: {reason}"
+        return True, None
+    except requests.RequestException as error:
+        return False, f"не удалось проверить описание: {error.__class__.__name__}"
+
+
 def get_ads():
     all_ads = {}
 
