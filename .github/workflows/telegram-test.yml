@@ -43,10 +43,10 @@ jobs:
           d.MAX_PAGES = 1
           ads = d.get_ads()
           checked = []
-          for ad in ads[:10]:
+          for ad in ads:
               ok, reason = d.validate_drom_detail(ad["url"])
               checked.append((ad["title"][:75], ok, reason))
-          print("\\nПроверка описаний продавцов Drom (первые 10 кандидатов):")
+          print("\\nПроверка описаний продавцов Drom (все найденные кандидаты):")
           for item in checked:
               print(item)
           print("ПОДТВЕРЖДЕНО:", sum(1 for _, ok, _ in checked if ok))
