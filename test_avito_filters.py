@@ -129,7 +129,7 @@ class AvitoFilterTests(unittest.TestCase):
         </div>
         """
         ads = extract_drom_card_offers(BeautifulSoup(html, "html.parser"))
-        self.assertEqual(len(ads), 1)
+        self.assertEqual(len(ads), 1, f"Fallback returned: {ads!r}")
         self.assertEqual(ads[0]["price"], 150000)
         self.assertIn("ВАЗ 2114", ads[0]["title"])
 
