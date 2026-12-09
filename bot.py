@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit, unquote
 
-from avito_parser import get_ads
+from avito_parser import get_ads, validate_drom_detail
 from avito_search_parser import get_ads as get_avito_ads
 
 
@@ -949,6 +949,17 @@ def process_ads(ads):
             print("Похожее уже отправленное объявление пропущено:",
                   ad.get("title", ad_id))
             continue
+
+        if ad.get("source") == "Drom":
+            detail_ok, detail_reason = validate_drom_detail(ad.get("url", ""))
+            if not detail_ok:
+                print(
+                    "Drom: объявление пропущено до отправки —",
+                    ad.get("title", ad_id),
+                    "|",
+                    detail_reason,
+                )
+                continue
 
         price = ad["price"]
 
