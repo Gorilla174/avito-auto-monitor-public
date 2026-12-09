@@ -150,12 +150,12 @@ def damage_reason(text):
             # Clear statements that the negative condition is absent.
             negated = (
                 re.search(
-                    r"(?:\\bбез\\s+|\\bне\\s+|\\bне\\s+был(?:а|о|и)?\\s+|"
-                    r"\\bне\\s+(?:участвовал[аои]?|попадал[аои]?)\\s+в\\s+|"
-                    r"\\bотсутствует\\s+)$",
+                    r"(?:\bбез\s+|\bне\s+|\bне\s+был(?:а|о|и)?\s+|"
+                    r"\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+|"
+                    r"\bотсутствует\s+)$",
                     before,
                 )
-                or re.match(r"\\s+не\\s+был(?:а|о|и)?\\b", after)
+                or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
             )
             if negated:
                 continue
