@@ -264,7 +264,8 @@ def _is_negated_damage_match(value, match):
         before,
     )
     suffix_negation = re.match(
-        r"\s+не\s+(?:был[аои]?|имеется|обнаружено)\b",
+        r"(?:\s+[а-яё]+){0,3}\s+не\s+"
+        r"(?:был[аои]?|участвовал[аои]?|попадал[аои]?|имеется|обнаружено)\b",
         after,
     )
     # "ДТП не было" is a negative statement about the event.
