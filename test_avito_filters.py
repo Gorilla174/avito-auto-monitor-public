@@ -154,7 +154,7 @@ class AvitoFilterTests(unittest.TestCase):
     @patch("avito_parser.requests.get")
     def test_drom_detail_allows_explicitly_undamaged_listing(self, mock_get):
         from avito_parser import validate_drom_detail
-        response = Mock(status_code=200, text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке. Состояние хорошее, двигатель работает ровно, коробка переключает нормально, салон чистый.</body></html>")
+        response = Mock(status_code=200, text="<html><body><div>Описание <span>Автомобиль не битый, ДТП не было. Документы в порядке. Состояние хорошее, двигатель работает ровно, коробка переключает нормально, салон чистый.</span></div></body></html>")
         mock_get.return_value = response
         self.assertEqual(
             validate_drom_detail("https://auto.drom.ru/example/123.html"),
@@ -166,9 +166,10 @@ class AvitoFilterTests(unittest.TestCase):
         from avito_parser import validate_drom_detail
         response = Mock(
             status_code=200,
-            text="<html><body>Автомобиль не битый, ДТП не было. Документы в порядке. "
-                 "Состояние хорошее, двигатель работает ровно. Поиск ДТП и расчетов ремонтов "
-                 "проверка наличия залогов и прочие услуги сайта.</body></html>",
+            text="<html><body><div>Описание <span>Автомобиль не битый, ДТП не было. Документы в порядке. "
+                 "Состояние хорошее, двигатель работает ровно.</span></div>"
+                 "<div>Отзывы: Купил машину, видел, что это битый вариант.</div>"
+                 "Поиск ДТП и расчетов ремонтов проверка наличия залогов и прочие услуги сайта.</body></html>",
         )
         mock_get.return_value = response
         self.assertEqual(
@@ -179,11 +180,38 @@ class AvitoFilterTests(unittest.TestCase):
     @patch("avito_parser.requests.get")
     def test_drom_detail_rejects_damage_in_description(self, mock_get):
         from avito_parser import validate_drom_detail
-        response = Mock(status_code=200, text="<html><body>Автомобиль битый, после ДТП требуется ремонт кузова. Есть повреждения передней части, подробности указаны в описании объявления.</body></html>")
+        response = Mock(status_code=200, text="<html><body><div>Описание <span>Автомобиль битый, после ДТП требуется ремонт кузова. Есть повреждения передней части, подробности указаны в описании объявления.</span></div></body></html>")
         mock_get.return_value = response
         ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
         self.assertFalse(ok)
         self.assertIn("повреждения", reason)
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_ignores_damage_words_outside_seller_description(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body><div>Описание <span>Машина в хорошем состоянии, "
+                 "двигатель и коробка работают нормально, документы в порядке.</span></div>"
+                 "<div>Отзывы других пользователей: видел, что это битый вариант.</div></body></html>",
+        )
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_fails_closed_when_seller_description_missing(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body><div>Отзывы: автомобиль битый после ДТП.</div></body></html>",
+        )
+        mock_get.return_value = response
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("описание продавца не найдено", reason)
 
     @patch("avito_parser.requests.get")
     def test_drom_detail_fails_closed_when_page_unavailable(self, mock_get):
