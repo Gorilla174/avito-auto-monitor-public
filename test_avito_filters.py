@@ -1,4 +1,5 @@
 import unittest
+from bs4 import BeautifulSoup
 from datetime import datetime, timezone
 
 from avito_search_parser import (
@@ -105,6 +106,32 @@ class AvitoFilterTests(unittest.TestCase):
         from avito_parser import get_distance
         self.assertEqual(get_distance("", "chelyabinsk"), 0)
         self.assertGreater(get_distance("", "ekaterinburg"), 150)
+
+    def test_drom_distance_uses_city_and_distance_from_card(self):
+        from avito_parser import get_distance
+        self.assertEqual(get_distance("Копейск (≈ 20 км)", "chelyabinsk"), 20)
+
+    def test_drom_damage_filter_ignores_negated_dtp(self):
+        from avito_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(get_damage_reason("ДТП не было, машина не битая"))
+
+    def test_drom_damage_filter_rejects_positive_damage(self):
+        from avito_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason("Автомобиль битый после ДТП"))
+
+    def test_drom_visible_card_fallback_extracts_listing(self):
+        from avito_parser import extract_drom_card_offers
+        html = """
+        <div class="listing">
+          <a href="/chelyabinsk/auto/1234567890.html">ВАЗ 2114, 2008</a>
+          <div>150 000 ₽ Челябинск сегодня</div>
+        </div>
+        """
+        ads = extract_drom_card_offers(BeautifulSoup(html, "html.parser"))
+        self.assertEqual(len(ads), 1)
+        self.assertEqual(ads[0]["price"], 150000)
+        self.assertIn("ВАЗ 2114", ads[0]["title"])
 
 
 class DuplicateProtectionTests(unittest.TestCase):
