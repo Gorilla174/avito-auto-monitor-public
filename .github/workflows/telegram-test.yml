@@ -35,53 +35,22 @@ jobs:
         run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py
       - name: Run regression tests
         run: python -m unittest -v test_avito_filters
-      - name: Diagnose Drom detail structure without sending Telegram messages
+      - name: Validate Drom seller descriptions without sending Telegram messages
         if: github.ref != 'refs/heads/main'
         run: |
           python - <<'PY'
-          import json, re, requests
-          from bs4 import BeautifulSoup
           import avito_parser as d
           d.MAX_PAGES = 1
           ads = d.get_ads()
-          print("\\n========== СТРУКТУРА СТРАНИЦ ОБЪЯВЛЕНИЙ DROM ==========")
-          for ad in ads[:5]:
-              print("\\nURL:", ad["url"])
-              try:
-                  response = requests.get(ad["url"], headers=d.HEADERS, timeout=15)
-                  print("HTTP:", response.status_code, "bytes:", len(response.text))
-                  soup = BeautifulSoup(response.text, "html.parser")
-                  selectors = ['meta[property="og:description"]', 'meta[name="description"]', '[itemprop="description"]', '[class*="description"]', '[class*="Description"]']
-                  for selector in selectors:
-                      for node in soup.select(selector)[:5]:
-                          value = node.get("content") or node.get_text(" ", strip=True)
-                          if value:
-                              print("SELECTOR", selector, "=>", re.sub(r"\\s+", " ", value)[:500])
-                  for script in soup.find_all("script", type="application/ld+json"):
-                      try:
-                          data = json.loads(script.string or script.get_text())
-                      except Exception:
-                          continue
-                      def walk(x):
-                          if isinstance(x, dict):
-                              if x.get("@type") and x.get("description"):
-                                  print("JSONLD", x.get("@type"), "=>", str(x["description"])[:500])
-                              for v in x.values():
-                                  walk(v)
-                          elif isinstance(x, list):
-                              for v in x:
-                                  walk(v)
-                      walk(data)
-                  for node in soup.find_all(string=re.compile(r"продам|продаю|мотор отлично|шину за", re.I))[:4]:
-                      parent = node.parent
-                      print("SELLER TEXT NODE:", re.sub(r"\\s+", " ", str(node))[:250])
-                      for level in range(4):
-                          if parent is None:
-                              break
-                          print("ANCESTOR", level, parent.name, "class=", parent.get("class"), "id=", parent.get("id"), "text=", re.sub(r"\\s+", " ", parent.get_text(" ", strip=True))[:350])
-                          parent = parent.parent
-              except Exception as e:
-                  print("DETAIL ERROR:", type(e).__name__, str(e)[:200])
+          checked = []
+          for ad in ads[:10]:
+              ok, reason = d.validate_drom_detail(ad["url"])
+              checked.append((ad["title"][:75], ok, reason))
+          print("\\nПроверка описаний продавцов Drom (первые 10 кандидатов):")
+          for item in checked:
+              print(item)
+          print("ПОДТВЕРЖДЕНО:", sum(1 for _, ok, _ in checked if ok))
+          print("ОТКЛОНЕНО:", sum(1 for _, ok, _ in checked if not ok))
           PY
       - name: Run bot
         if: github.ref == 'refs/heads/main'
