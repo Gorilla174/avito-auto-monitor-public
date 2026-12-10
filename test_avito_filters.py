@@ -1,4 +1,7 @@
 import unittest
+from bs4 import BeautifulSoup
+import requests
+from unittest.mock import Mock, patch
 from datetime import datetime, timezone
 
 from avito_search_parser import (
@@ -77,6 +80,146 @@ class AvitoFilterTests(unittest.TestCase):
         )
         self.assertEqual(len(ads), 1)
         self.assertEqual(ads[0]["distance_km"], 0)
+
+    def test_damage_filter_ignores_explicit_negation(self):
+        from bot import damage_reason
+        self.assertIsNone(damage_reason("Не битая, ДТП не было, документы в порядке"))
+
+    def test_damage_filter_rejects_positive_damage(self):
+        from bot import damage_reason
+        self.assertIsNotNone(damage_reason("После ДТП требуется кузовной ремонт"))
+
+    def test_damage_filter_ignores_negated_dtp_variants(self):
+        from bot import damage_reason
+        self.assertIsNone(damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(damage_reason("ДТП не было, машина не битая"))
+
+    def test_atom_damage_filter_ignores_negated_dtp_after_phrase(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(get_damage_reason("Автомобиль не участвовал в ДТП"))
+        self.assertIsNone(get_damage_reason("ДТП не было, машина не битая"))
+
+    def test_atom_damage_filter_still_rejects_positive_damage(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason("Автомобиль битый после ДТП"))
+
+    def test_drom_distance_estimate_for_known_city(self):
+        from avito_parser import get_distance
+        self.assertEqual(get_distance("", "chelyabinsk"), 0)
+        self.assertGreater(get_distance("", "ekaterinburg"), 150)
+
+    def test_drom_distance_uses_city_and_distance_from_card(self):
+        from avito_parser import get_distance
+        self.assertEqual(get_distance("Копейск (≈ 20 км)", "chelyabinsk"), 20)
+
+    def test_drom_damage_filter_ignores_negated_dtp(self):
+        from avito_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason("В серьёзных ДТП автомобиль не участвовал"))
+        self.assertIsNone(get_damage_reason("ДТП не было, машина не битая"))
+
+    def test_drom_damage_filter_rejects_positive_damage(self):
+        from avito_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason("Автомобиль битый после ДТП"))
+
+    def test_all_sources_reject_non_running_and_missing_documents(self):
+        from bot import damage_reason
+        from avito_search_parser import get_damage_reason as avito_damage_reason
+        from avito_parser import get_damage_reason as drom_damage_reason
+        bad_texts = (
+            "Двигатель не заводится",
+            "Мотор не запускается",
+            "Документы утеряны",
+            "Документы не в порядке",
+        )
+        for text in bad_texts:
+            self.assertIsNotNone(damage_reason(text), text)
+            self.assertIsNotNone(avito_damage_reason(text), text)
+            self.assertIsNotNone(drom_damage_reason(text), text)
+
+
+    def test_drom_visible_card_fallback_extracts_listing(self):
+        from avito_parser import extract_drom_card_offers
+        html = """
+        <div class="listing">
+          <a href="/chelyabinsk/auto/1234567890.html">ВАЗ 2114, 2008</a>
+          <div>150 000 ₽ Челябинск сегодня</div>
+        </div>
+        """
+        ads = extract_drom_card_offers(BeautifulSoup(html, "html.parser"))
+        self.assertEqual(len(ads), 1, f"Fallback returned: {ads!r}")
+        self.assertEqual(ads[0]["price"], 150000)
+        self.assertIn("ВАЗ 2114", ads[0]["title"])
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_allows_explicitly_undamaged_listing(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(status_code=200, text="<html><body><div>Описание <span class='e1kauou20'>Автомобиль не битый, ДТП не было. Документы в порядке. Состояние хорошее, двигатель работает ровно, коробка переключает нормально, салон чистый.</span></div></body></html>")
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_ignores_site_wide_dtp_promo(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body><div>Описание <span class='e1kauou20'>Автомобиль не битый, ДТП не было. Документы в порядке. "
+                 "Состояние хорошее, двигатель работает ровно.</span></div>"
+                 "<div>Отзывы: Купил машину, видел, что это битый вариант.</div>"
+                 "Поиск ДТП и расчетов ремонтов проверка наличия залогов и прочие услуги сайта.</body></html>",
+        )
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_rejects_damage_in_description(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(status_code=200, text="<html><body><div>Описание <span class='e1kauou20'>Автомобиль битый, после ДТП требуется ремонт кузова. Есть повреждения передней части, подробности указаны в описании объявления.</span></div></body></html>")
+        mock_get.return_value = response
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("повреждения", reason)
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_ignores_damage_words_outside_seller_description(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body><div>Описание <span class='e1kauou20'>Машина в хорошем состоянии, "
+                 "двигатель и коробка работают нормально, документы в порядке.</span></div>"
+                 "<div>Отзывы других пользователей: видел, что это битый вариант.</div></body></html>",
+        )
+        mock_get.return_value = response
+        self.assertEqual(
+            validate_drom_detail("https://auto.drom.ru/example/123.html"),
+            (True, None),
+        )
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_fails_closed_when_seller_description_missing(self, mock_get):
+        from avito_parser import validate_drom_detail
+        response = Mock(
+            status_code=200,
+            text="<html><body><div>Отзывы: автомобиль битый после ДТП.</div></body></html>",
+        )
+        mock_get.return_value = response
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("описание продавца не найдено", reason)
+
+    @patch("avito_parser.requests.get")
+    def test_drom_detail_fails_closed_when_page_unavailable(self, mock_get):
+        from avito_parser import validate_drom_detail
+        mock_get.side_effect = requests.Timeout("timeout")
+        ok, reason = validate_drom_detail("https://auto.drom.ru/example/123.html")
+        self.assertFalse(ok)
+        self.assertIn("не удалось проверить", reason)
 
 
 class DuplicateProtectionTests(unittest.TestCase):

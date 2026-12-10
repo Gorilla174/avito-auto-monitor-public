@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit, unquote
 
-from avito_parser import get_ads
+from avito_parser import get_ads, validate_drom_detail
 from avito_search_parser import get_ads as get_avito_ads
 
 
@@ -131,6 +131,10 @@ DAMAGE_PATTERNS = (
     r"\bкузовн(?:ой|ого)\s+ремонт\b",
     r"\bперевертыш\b",
     r"\bне\s+на\s+ходу\b",
+    r"\bне\s+заводится\b",
+    r"\bне\s+запускается\b",
+    r"\bдвигатель\s+не\s+работает\b",
+    r"\bдокументы\s+(?:утеряны|отсутствуют|не\s+в\s+порядке)\b",
     r"\bнеисправн(?:ый|ая|ое|ые)\b",
     r"\bбез\s+(?:птс|стс|документ(?:ов|ы)?)\b",
     r"\b(?:нет|отсутствуют)\s+(?:птс|стс|документ(?:ов|ы)?)\b",
@@ -140,23 +144,32 @@ DAMAGE_PATTERNS = (
 )
 
 def damage_reason(text):
+    """Find positive damage/condition/document warnings, ignoring clear negations."""
     value = " ".join((text or "").lower().replace("ё", "е").split())
     for pattern in DAMAGE_PATTERNS:
         for match in re.finditer(pattern, value):
-            before = value[max(0, match.start() - 65):match.start()]
-            after = value[match.end():match.end() + 40]
-            matched_word = match.group(0)
+            before = value[max(0, match.start() - 85):match.start()]
+            after = value[match.end():match.end() + 55]
+            phrase = match.group(0)
+            # Clear statements that the negative condition is absent.
             negated = (
-                not matched_word.startswith("не ")
-                and (
-                    re.search(r"(?:\bбез\s+|\bне\s+|\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+)$", before)
-                    or re.match(r"\s+не\s+был(?:а|о|и)?\b", after)
+                re.search(
+                    r"(?:\bбез\s+|\bне\s+|\bне\s+был(?:а|о|и)?\s+|"
+                    r"\bне\s+(?:участвовал[аои]?|попадал[аои]?)\s+в\s+|"
+                    r"\bотсутствует\s+)$",
+                    before,
+                )
+                or re.match(
+                    r"(?:\s+[а-яё]+){0,3}\s+не\s+"
+                    r"(?:был[аои]?|участвовал[аои]?|попадал[аои]?)\b",
+                    after,
                 )
             )
-            if not negated:
-                start = max(0, match.start() - 45)
-                end = min(len(value), match.end() + 45)
-                return f"«{match.group(0)}» ({value[start:end]})"
+            if negated:
+                continue
+            start = max(0, match.start() - 55)
+            end = min(len(value), match.end() + 55)
+            return f"«{phrase}» ({value[start:end]})"
     return None
 
 def distance_km(point_a, point_b):
@@ -940,6 +953,17 @@ def process_ads(ads):
             print("Похожее уже отправленное объявление пропущено:",
                   ad.get("title", ad_id))
             continue
+
+        if ad.get("source") == "Drom":
+            detail_ok, detail_reason = validate_drom_detail(ad.get("url", ""))
+            if not detail_ok:
+                print(
+                    "Drom: объявление пропущено до отправки —",
+                    ad.get("title", ad_id),
+                    "|",
+                    detail_reason,
+                )
+                continue
 
         price = ad["price"]
 
