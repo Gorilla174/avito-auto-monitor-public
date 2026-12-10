@@ -587,7 +587,11 @@
     "tg:AtvoChelyabinsk/39010",
     "tg:AtvoChelyabinsk/39038",
     "108832199.html",
-    "listing:drom:108832199"
+    "listing:drom:108832199",
+    "201294661.html",
+    "624507216.html",
+    "listing:drom:201294661",
+    "listing:drom:624507216"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5673,6 +5677,40 @@
       },
       "canonical_key": "listing:drom:108832199",
       "sent_at": "2026-12-10T12:57:32.263664+00:00",
+      "unavailable_checks": 0
+    },
+    "201294661.html": {
+      "message_id": 1507,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/201294661.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2008 1.6 л (81 л.с.) , бензин , механика , передний , 180 000 км 85 000 ₽ без оценки Челябинск 3 минут",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2008 1 6 л 81 л с бензин механика передний 180 000 км 85 000 без оценки челябинск 3 минут",
+        "price": 85000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:201294661",
+      "sent_at": "2026-12-10T13:22:53.006492+00:00",
+      "unavailable_checks": 0
+    },
+    "624507216.html": {
+      "message_id": 1508,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/624507216.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2008 1.6 MT 21054-30 1.6 л (72 л.с.) , бензин , механика , задний , 200 000 км 40 000 ₽ без оценки Восток-Лад",
+      "price": 40000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2008 1 6 mt 21054 30 1 6 л 72 л с бензин механика задний 200 000 км 40 000 без оценки восток лад",
+        "price": 40000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:624507216",
+      "sent_at": "2026-12-10T13:22:56.121490+00:00",
       "unavailable_checks": 0
     }
   }
