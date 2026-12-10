@@ -66,6 +66,7 @@
     "420307792.html",
     "421301203.html",
     "423286898.html",
+    "427229793.html",
     "433010319.html",
     "434093866.html",
     "437910315.html",
@@ -433,6 +434,7 @@
     "listing:drom:420307792",
     "listing:drom:421301203",
     "listing:drom:423286898",
+    "listing:drom:427229793",
     "listing:drom:433010319",
     "listing:drom:434093866",
     "listing:drom:437910315",
@@ -1309,7 +1311,8 @@
       },
       "canonical_key": "listing:avito:8494632999",
       "sent_at": "2026-12-09T17:47:49.483191+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8468082007": {
       "message_id": 1108,
@@ -1326,7 +1329,8 @@
       },
       "canonical_key": "listing:avito:8468082007",
       "sent_at": "2026-12-09T17:47:52.012971+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8444520949": {
       "message_id": 1109,
@@ -1343,7 +1347,8 @@
       },
       "canonical_key": "listing:avito:8444520949",
       "sent_at": "2026-12-09T17:47:53.333289+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8455994258": {
       "message_id": 1110,
@@ -1360,7 +1365,8 @@
       },
       "canonical_key": "listing:avito:8455994258",
       "sent_at": "2026-12-09T17:47:54.824100+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8569368072": {
       "message_id": 1111,
@@ -1377,7 +1383,8 @@
       },
       "canonical_key": "listing:avito:8569368072",
       "sent_at": "2026-12-09T17:47:56.141928+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8494391449": {
       "message_id": 1112,
@@ -1394,7 +1401,8 @@
       },
       "canonical_key": "listing:avito:8494391449",
       "sent_at": "2026-12-09T17:47:57.469829+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8535842731": {
       "message_id": 1113,
@@ -1411,7 +1419,8 @@
       },
       "canonical_key": "listing:avito:8535842731",
       "sent_at": "2026-12-09T17:47:58.962779+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8566477386": {
       "message_id": 1114,
@@ -1428,7 +1437,8 @@
       },
       "canonical_key": "listing:avito:8566477386",
       "sent_at": "2026-12-09T17:48:00.281881+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:25:27.613826+00:00"
     },
     "avito:8456757819": {
       "message_id": 1115,
@@ -5457,6 +5467,23 @@
       },
       "canonical_key": "listing:drom:847728593",
       "sent_at": "2026-12-10T10:30:16.802879+00:00",
+      "unavailable_checks": 0
+    },
+    "427229793.html": {
+      "message_id": 1482,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/niva/427229793.html",
+      "source": "Drom",
+      "title": "Chevrolet Niva, 2004 1.7 MT GLS 1.7 л (80 л.с.) , бензин , механика , 4WD , 299 900 км только на Дроме 169 000 ₽ без оце",
+      "price": 169000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet niva 2004 1 7 mt gls 1 7 л 80 л с бензин механика 4wd 299 900 км только на дроме 169 000 без оце",
+        "price": 169000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:427229793",
+      "sent_at": "2026-12-10T11:27:41.993911+00:00",
       "unavailable_checks": 0
     }
   }
