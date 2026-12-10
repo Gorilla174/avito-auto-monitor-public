@@ -90,29 +90,29 @@ jobs:
               git reset --hard FETCH_HEAD
 
               python - <<'PY'
-              import json
-              from pathlib import Path
+          import json
+          from pathlib import Path
 
-              remote_path = Path("sent_ads.json")
-              local_path = Path("/tmp/sent_ads_local.json")
-              remote = json.loads(remote_path.read_text(encoding="utf-8"))
-              local = json.loads(local_path.read_text(encoding="utf-8"))
+          remote_path = Path("sent_ads.json")
+          local_path = Path("/tmp/sent_ads_local.json")
+          remote = json.loads(remote_path.read_text(encoding="utf-8"))
+          local = json.loads(local_path.read_text(encoding="utf-8"))
 
-              # Сохраняем все ID; существующие записи из main приоритетнее,
-              # чтобы не затирать более свежие статусы из другого запуска.
-              for key, value in local.items():
-                  if key not in remote:
-                      remote[key] = value
-                  elif key == "ids" and isinstance(value, list) and isinstance(remote[key], list):
-                      remote[key] = list(dict.fromkeys(remote[key] + value))
-                  elif isinstance(value, dict) and isinstance(remote[key], dict):
-                      for item_key, item_value in value.items():
-                          remote[key].setdefault(item_key, item_value)
+          # Сохраняем все ID; существующие записи из main приоритетнее,
+          # чтобы не затирать более свежие статусы из другого запуска.
+          for key, value in local.items():
+              if key not in remote:
+                  remote[key] = value
+              elif key == "ids" and isinstance(value, list) and isinstance(remote[key], list):
+                  remote[key] = list(dict.fromkeys(remote[key] + value))
+              elif isinstance(value, dict) and isinstance(remote[key], dict):
+                  for item_key, item_value in value.items():
+                      remote[key].setdefault(item_key, item_value)
 
-              remote_path.write_text(
-                  json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
-                  encoding="utf-8",
-              )
+          remote_path.write_text(
+              json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
           PY
 
               git add -f sent_ads.json
