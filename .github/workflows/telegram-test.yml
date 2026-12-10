@@ -12,6 +12,8 @@ on:
       - 'test_pages.py'
       - 'requirements.txt'
       - '.github/workflows/telegram-test.yml'
+      - 'telegram_commands.py'
+      - 'test_telegram_commands.py'
 
 concurrency:
   group: avito-auto-monitor-${{ github.ref }}
@@ -34,9 +36,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Check syntax
-        run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py
+        run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py telegram_commands.py test_telegram_commands.py
       - name: Run regression tests
-        run: python -m unittest -v test_avito_filters
+        run: python -m unittest -v test_avito_filters test_telegram_commands
       - name: Validate Drom seller descriptions without sending Telegram messages
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 15
@@ -67,6 +69,12 @@ jobs:
           print("ОТКЛОНЕНО:", sum(1 for _, ok, _ in checked if not ok))
           print("ПРОВЕРКА ЗАВЕРШЕНА:", len(checked) == len(ads))
           PY
+      - name: Register Telegram command menu and answer pending commands
+        if: github.ref == 'refs/heads/main'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_commands.py
       - name: Run bot
         if: github.ref == 'refs/heads/main'
         env:
@@ -110,7 +118,7 @@ jobs:
                       remote[key].setdefault(item_key, item_value)
 
           remote_path.write_text(
-              json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
+              json.dumps(remote, ensure_ascii=False, indent=2) + "\\n",
               encoding="utf-8",
           )
           PY
