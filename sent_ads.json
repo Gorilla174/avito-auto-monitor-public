@@ -621,7 +621,9 @@
     "410449141.html",
     "listing:drom:410449141",
     "682853668.html",
-    "listing:drom:682853668"
+    "listing:drom:682853668",
+    "listing:telegram:atvochelyabinsk:39101",
+    "tg:AtvoChelyabinsk/39101"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5996,6 +5998,23 @@
       },
       "canonical_key": "listing:drom:682853668",
       "sent_at": "2026-12-10T17:48:01.331267+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/39101": {
+      "message_id": 1529,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39101",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2110, 1998 г. 🚗 📍 Город: Копейск ✅ СОСТОЯНИЕ: • ДВС работает отлично, не дымит, запуска",
+      "price": 60000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "продам ваз 2110 1998 г город копейск состояние двс работает отлично не дымит запуска",
+        "price": 60000,
+        "location": "копейск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39101",
+      "sent_at": "2026-12-10T17:52:42.626838+00:00",
       "unavailable_checks": 0
     }
   }
