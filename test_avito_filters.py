@@ -293,5 +293,22 @@ class AvitoBoilerplateDamageTests(unittest.TestCase):
         ))
 
 
+    def test_atom_ignores_mixed_keyboard_no_accident_phrases(self):
+        from avito_search_parser import get_damage_reason
+        # These exact-style fragments appeared in the production Atom feed.
+        self.assertIsNone(get_damage_reason(
+            "стекла все родные, бeз дтп (зеленая автотека)"
+        ))
+        self.assertIsNone(get_damage_reason(
+            "сeрьезныx дтп не былo (менялось переднее пассажирское крыло и дверь)"
+        ))
+
+    def test_atom_still_rejects_mixed_keyboard_positive_accident(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason(
+            "автомобиль участвовал в дтп, повреждена передняя часть"
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
