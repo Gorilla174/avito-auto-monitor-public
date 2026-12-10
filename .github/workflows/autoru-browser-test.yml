@@ -2,6 +2,10 @@ name: Auto.ru isolated multipage check
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'test_autoru_multipage.py'
+      - '.github/workflows/autoru-browser-test.yml'
   push:
     paths:
       - 'test_autoru_multipage.py'
