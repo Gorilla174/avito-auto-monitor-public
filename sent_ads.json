@@ -623,7 +623,9 @@
     "682853668.html",
     "listing:drom:682853668",
     "listing:telegram:atvochelyabinsk:39101",
-    "tg:AtvoChelyabinsk/39101"
+    "tg:AtvoChelyabinsk/39101",
+    "206378776.html",
+    "listing:drom:206378776"
   ],
   "messages": {
     "avito:8497548831": {
@@ -6015,6 +6017,23 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:39101",
       "sent_at": "2026-12-10T17:52:42.626838+00:00",
+      "unavailable_checks": 0
+    },
+    "206378776.html": {
+      "message_id": 1530,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/206378776.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2009 1.6 л (98 л.с.) , бензин , механика , передний , 350 000 км 140 000 ₽ без оценки Челябинск 5 минут наз",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2009 1 6 л 98 л с бензин механика передний 350 000 км 140 000 без оценки челябинск 5 минут наз",
+        "price": 140000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:206378776",
+      "sent_at": "2026-12-10T18:22:55.519401+00:00",
       "unavailable_checks": 0
     }
   }
