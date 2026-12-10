@@ -471,7 +471,7 @@ class SourceHealthTests(unittest.TestCase):
                         with redirect_stdout(output):
                             process_ads([ad])
 
-        self.assertIn("[DRY RUN] Подходящее новое объявление", output.getvalue())
+        self.assertIn("[DRY RUN] до 200 000 ₽: подходящее новое объявление", output.getvalue())
         self.assertIn("Новых объявлений отправлено: 1", output.getvalue())
 
 
