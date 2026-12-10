@@ -556,10 +556,12 @@
     "listing:telegram:atvochelyabinsk:38957",
     "listing:telegram:atvochelyabinsk:38967",
     "listing:telegram:atvochelyabinsk:39010",
+    "listing:telegram:atvochelyabinsk:39038",
     "tg:AtvoChelyabinsk/38860",
     "tg:AtvoChelyabinsk/38957",
     "tg:AtvoChelyabinsk/38967",
-    "tg:AtvoChelyabinsk/39010"
+    "tg:AtvoChelyabinsk/39010",
+    "tg:AtvoChelyabinsk/39038"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5303,6 +5305,23 @@
       },
       "canonical_key": "listing:avito:8671372610",
       "sent_at": "2026-12-10T08:45:22.253069+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/39038": {
+      "message_id": 1474,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39038",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: #Лада гранта 📏 Пробег: 300 000 📆 Год: 2013 📝 КПП: #Механическая ⚙️ Описание: Прода",
+      "price": 170000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель лада гранта пробег 300 000 год 2013 кпп механическая описание прода",
+        "price": 170000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39038",
+      "sent_at": "2026-12-10T09:50:15.122350+00:00",
       "unavailable_checks": 0
     }
   }
