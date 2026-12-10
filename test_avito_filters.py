@@ -263,10 +263,6 @@ class DuplicateProtectionTests(unittest.TestCase):
         self.assertFalse(fingerprints_match(left, right))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class AvitoBoilerplateDamageTests(unittest.TestCase):
     def test_atom_ignores_conditional_accident_disclaimer(self):
         from avito_search_parser import get_damage_reason
@@ -295,3 +291,7 @@ class AvitoBoilerplateDamageTests(unittest.TestCase):
         self.assertIsNotNone(get_damage_reason(
             "После ДТП требуется кузовной ремонт"
         ))
+
+
+if __name__ == "__main__":
+    unittest.main()
