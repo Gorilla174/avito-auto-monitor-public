@@ -138,6 +138,7 @@
     "713816175.html",
     "717909150.html",
     "724204285.html",
+    "724648599.html",
     "728666542.html",
     "731363074.html",
     "736181606.html",
@@ -484,6 +485,7 @@
     "listing:drom:713816175",
     "listing:drom:717909150",
     "listing:drom:724204285",
+    "listing:drom:724648599",
     "listing:drom:728666542",
     "listing:drom:731363074",
     "listing:drom:736181606",
@@ -2749,23 +2751,6 @@
       "canonical_key": "listing:drom:946475125",
       "sent_at": "2026-12-10T05:54:17.670895+00:00",
       "unavailable_checks": 0
-    },
-    "227355822.html": {
-      "message_id": 1199,
-      "chat_id": "855965031",
-      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/227355822.html",
-      "source": "Drom",
-      "title": "Лада Калина, 2005 1.6 л (81 л.с.) , бензин , механика , передний , 245 574 км 120 000 ₽ хорошая цена 114 000 ₽ цена со с",
-      "price": 120000,
-      "location": "Chelyabinsk",
-      "fingerprint": {
-        "title": "лада калина 2005 1 6 л 81 л с бензин механика передний 245 574 км 120 000 хорошая цена 114 000 цена со с",
-        "price": 120000,
-        "location": "chelyabinsk"
-      },
-      "canonical_key": "listing:drom:227355822",
-      "sent_at": "2026-12-10T05:54:19.980354+00:00",
-      "unavailable_checks": 1
     },
     "553379775.html": {
       "message_id": 1200,
@@ -5111,6 +5096,23 @@
       },
       "canonical_key": "listing:avito:8533803864",
       "sent_at": "2026-12-10T08:19:51.858076+00:00",
+      "unavailable_checks": 0
+    },
+    "724648599.html": {
+      "message_id": 1458,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/724648599.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 л (98 л.с.) , бензин , механика , передний , 210 000 км 195 000 ₽ нормальная цена Челябинск 5 мину",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 л 98 л с бензин механика передний 210 000 км 195 000 нормальная цена челябинск 5 мину",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:724648599",
+      "sent_at": "2026-12-10T08:29:50.135505+00:00",
       "unavailable_checks": 0
     }
   }
