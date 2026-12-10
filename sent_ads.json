@@ -42,6 +42,7 @@
     "avito:8532947728",
     "avito:8532954020",
     "avito:8533363703",
+    "avito:8533614768",
     "avito:8533627806",
     "avito:8535842731",
     "avito:8536029776",
@@ -66,10 +67,12 @@
     "avito:8586883484",
     "avito:8586998557",
     "avito:8595095517",
+    "avito:8610404373",
     "avito:8616860403",
     "avito:8617251946",
     "avito:8617753674",
     "avito:8639810800",
+    "avito:8639825871",
     "avito:8653699352",
     "avito:8673218910",
     "avito:8673570586",
@@ -116,6 +119,7 @@
     "listing:avito:8532947728",
     "listing:avito:8532954020",
     "listing:avito:8533363703",
+    "listing:avito:8533614768",
     "listing:avito:8533627806",
     "listing:avito:8535842731",
     "listing:avito:8536029776",
@@ -140,10 +144,12 @@
     "listing:avito:8586883484",
     "listing:avito:8586998557",
     "listing:avito:8595095517",
+    "listing:avito:8610404373",
     "listing:avito:8616860403",
     "listing:avito:8617251946",
     "listing:avito:8617753674",
     "listing:avito:8639810800",
+    "listing:avito:8639825871",
     "listing:avito:8653699352",
     "listing:avito:8673218910",
     "listing:avito:8673570586",
@@ -1482,6 +1488,57 @@
       },
       "canonical_key": "listing:avito:8497312471",
       "sent_at": "2026-12-10T00:42:55.825993+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8639825871": {
+      "message_id": 1147,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_21099_1.5_mt_1999_100_000_km_8639825871",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1999, 100 000 км",
+      "price": 90000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1999 100 000 км",
+        "price": 90000,
+        "location": "троицк"
+      },
+      "canonical_key": "listing:avito:8639825871",
+      "sent_at": "2026-12-10T04:43:29.675190+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8610404373": {
+      "message_id": 1148,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2007_350_000_km_8610404373",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2007, 350 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2007 350 000 км",
+        "price": 150000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8610404373",
+      "sent_at": "2026-12-10T04:43:31.179533+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8533614768": {
+      "message_id": 1149,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2106_1.6_mt_1996_99_000_km_8533614768",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.6 MT, 1996, 99 000 км",
+      "price": 75000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 6 mt 1996 99 000 км",
+        "price": 75000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8533614768",
+      "sent_at": "2026-12-10T04:43:32.696539+00:00",
       "unavailable_checks": 0
     }
   }
