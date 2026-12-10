@@ -595,7 +595,9 @@
     "388714396.html",
     "listing:drom:388714396",
     "239701819.html",
-    "listing:drom:239701819"
+    "listing:drom:239701819",
+    "518370438.html",
+    "listing:drom:518370438"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5749,6 +5751,23 @@
       },
       "canonical_key": "listing:drom:239701819",
       "sent_at": "2026-12-10T14:12:40.558710+00:00",
+      "unavailable_checks": 0
+    },
+    "518370438.html": {
+      "message_id": 1516,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/518370438.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2006 260 000 км 145 000 ₽ нормальная цена Челябинск 3 минуты назад",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2006 260 000 км 145 000 нормальная цена челябинск 3 минуты назад",
+        "price": 145000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:518370438",
+      "sent_at": "2026-12-10T15:22:43.180660+00:00",
       "unavailable_checks": 0
     }
   }
