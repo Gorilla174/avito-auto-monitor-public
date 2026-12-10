@@ -89,6 +89,7 @@
     "514406037.html",
     "520495920.html",
     "521914089.html",
+    "527317090.html",
     "528658581.html",
     "536567521.html",
     "548626528.html",
@@ -234,6 +235,7 @@
     "avito:8515961044",
     "avito:8516326460",
     "avito:8516423305",
+    "avito:8517828623",
     "avito:8518003549",
     "avito:8518250736",
     "avito:8518546623",
@@ -283,6 +285,7 @@
     "avito:8671372610",
     "avito:8671626515",
     "avito:8673218910",
+    "avito:8673220644",
     "avito:8673570586",
     "avito:8673586602",
     "listing:avito:8442862015",
@@ -321,6 +324,7 @@
     "listing:avito:8515961044",
     "listing:avito:8516326460",
     "listing:avito:8516423305",
+    "listing:avito:8517828623",
     "listing:avito:8518003549",
     "listing:avito:8518250736",
     "listing:avito:8518546623",
@@ -370,6 +374,7 @@
     "listing:avito:8671372610",
     "listing:avito:8671626515",
     "listing:avito:8673218910",
+    "listing:avito:8673220644",
     "listing:avito:8673570586",
     "listing:avito:8673586602",
     "listing:drom:101890773",
@@ -461,6 +466,7 @@
     "listing:drom:514406037",
     "listing:drom:520495920",
     "listing:drom:521914089",
+    "listing:drom:527317090",
     "listing:drom:528658581",
     "listing:drom:536567521",
     "listing:drom:548626528",
@@ -2037,7 +2043,8 @@
       },
       "canonical_key": "listing:avito:8533614768",
       "sent_at": "2026-12-10T04:43:32.696539+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "454478766.html": {
       "message_id": 1150,
@@ -2054,7 +2061,8 @@
       },
       "canonical_key": "listing:drom:454478766",
       "sent_at": "2026-12-10T05:43:16.604911+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "474983305.html": {
       "message_id": 1151,
@@ -2071,7 +2079,8 @@
       },
       "canonical_key": "listing:drom:474983305",
       "sent_at": "2026-12-10T05:43:19.210396+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "712459654.html": {
       "message_id": 1152,
@@ -2088,7 +2097,8 @@
       },
       "canonical_key": "listing:drom:712459654",
       "sent_at": "2026-12-10T05:43:21.547987+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "802907778.html": {
       "message_id": 1153,
@@ -2105,7 +2115,8 @@
       },
       "canonical_key": "listing:drom:802907778",
       "sent_at": "2026-12-10T05:43:23.664768+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "121970460.html": {
       "message_id": 1154,
@@ -2122,7 +2133,8 @@
       },
       "canonical_key": "listing:drom:121970460",
       "sent_at": "2026-12-10T05:43:26.175616+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "679411888.html": {
       "message_id": 1155,
@@ -2139,7 +2151,8 @@
       },
       "canonical_key": "listing:drom:679411888",
       "sent_at": "2026-12-10T05:43:28.264238+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "742312856.html": {
       "message_id": 1156,
@@ -2156,7 +2169,8 @@
       },
       "canonical_key": "listing:drom:742312856",
       "sent_at": "2026-12-10T05:43:30.409482+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:48:31.544796+00:00"
     },
     "930731703.html": {
       "message_id": 1157,
@@ -5573,6 +5587,57 @@
       },
       "canonical_key": "listing:drom:901768193",
       "sent_at": "2026-12-10T11:47:31.727737+00:00",
+      "unavailable_checks": 0
+    },
+    "527317090.html": {
+      "message_id": 1487,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/demio/527317090.html",
+      "source": "Drom",
+      "title": "Mazda Demio, 2004 1.3 Casual 1.3 л (91 л.с.) , бензин , АКПП , передний , 100 000 км 93 000 ₽ без оценки Челябинск 4 мин",
+      "price": 93000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda demio 2004 1 3 casual 1 3 л 91 л с бензин акпп передний 100 000 км 93 000 без оценки челябинск 4 мин",
+        "price": 93000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:527317090",
+      "sent_at": "2026-12-10T11:50:35.525955+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8673220644": {
+      "message_id": 1488,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2012_151_000_km_8673220644",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2012, 151 000 км",
+      "price": 126000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2012 151 000 км",
+        "price": 126000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8673220644",
+      "sent_at": "2026-12-10T11:50:36.875810+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8517828623": {
+      "message_id": 1489,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2010_230_000_km_8517828623",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2010, 230 000 км",
+      "price": 138000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2010 230 000 км",
+        "price": 138000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8517828623",
+      "sent_at": "2026-12-10T11:50:38.274194+00:00",
       "unavailable_checks": 0
     }
   }
