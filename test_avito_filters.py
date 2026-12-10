@@ -310,5 +310,49 @@ class AvitoBoilerplateDamageTests(unittest.TestCase):
         ))
 
 
+class SourceHealthTests(unittest.TestCase):
+    def test_collect_source_records_success_and_adds_ads(self):
+        from bot import collect_source
+
+        ads = [{"id": "drom:1"}]
+        collected = []
+        failures = []
+
+        result = collect_source("Drom", lambda: ads, collected, failures)
+
+        self.assertTrue(result)
+        self.assertEqual(collected, ads)
+        self.assertEqual(failures, [])
+
+    def test_collect_source_accepts_valid_empty_result(self):
+        from bot import collect_source
+
+        collected = []
+        failures = []
+
+        result = collect_source("Avito", lambda: [], collected, failures)
+
+        self.assertTrue(result)
+        self.assertEqual(collected, [])
+        self.assertEqual(failures, [])
+
+    def test_collect_source_records_exception_without_stopping_other_sources(self):
+        from bot import collect_source
+
+        collected = []
+        failures = []
+
+        def unavailable():
+            raise TimeoutError("source timed out")
+
+        result = collect_source("Telegram", unavailable, collected, failures)
+
+        self.assertFalse(result)
+        self.assertEqual(collected, [])
+        self.assertEqual(len(failures), 1)
+        self.assertEqual(failures[0][0], "Telegram")
+        self.assertIsInstance(failures[0][1], TimeoutError)
+
+
 if __name__ == "__main__":
     unittest.main()
