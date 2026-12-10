@@ -62,7 +62,7 @@ def set_search_mode(mode, state_path=STATE_FILE):
 def command_reply(text):
     """Return a Russian reply for a supported Telegram command."""
     value = (text or "").strip()
-    match = re.match(r"^/(start|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
+    match = re.match(r"^/(start|status|sources|help|search200|search100)(?:@\w+)?(?:\s|$)", value, re.I)
     if not match:
         return None
 
