@@ -99,6 +99,7 @@
     "560552359.html",
     "570024826.html",
     "571906518.html",
+    "573638905.html",
     "574903093.html",
     "578012842.html",
     "585264856.html",
@@ -140,6 +141,7 @@
     "711063880.html",
     "712459654.html",
     "713816175.html",
+    "714013665.html",
     "717909150.html",
     "724204285.html",
     "724648599.html",
@@ -463,6 +465,7 @@
     "listing:drom:560552359",
     "listing:drom:570024826",
     "listing:drom:571906518",
+    "listing:drom:573638905",
     "listing:drom:574903093",
     "listing:drom:578012842",
     "listing:drom:585264856",
@@ -504,6 +507,7 @@
     "listing:drom:711063880",
     "listing:drom:712459654",
     "listing:drom:713816175",
+    "listing:drom:714013665",
     "listing:drom:717909150",
     "listing:drom:724204285",
     "listing:drom:724648599",
@@ -5360,6 +5364,40 @@
       },
       "canonical_key": "listing:drom:780965793",
       "sent_at": "2026-12-10T10:00:17.448305+00:00",
+      "unavailable_checks": 0
+    },
+    "573638905.html": {
+      "message_id": 1477,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/573638905.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2009 1.6 л (81 л.с.) , бензин , механика , передний , 272 000 км 160 000 ₽ высокая цена Челябинск 6 ми",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2009 1 6 л 81 л с бензин механика передний 272 000 км 160 000 высокая цена челябинск 6 ми",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:573638905",
+      "sent_at": "2026-12-10T10:15:17.617247+00:00",
+      "unavailable_checks": 0
+    },
+    "714013665.html": {
+      "message_id": 1478,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/714013665.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2007 1.5 MT SOHC GLE 1.5 л (75 л.с.) , бензин , механика , передний , 150 000 км только на Дроме 63 000 ₽ ",
+      "price": 63000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2007 1 5 mt sohc gle 1 5 л 75 л с бензин механика передний 150 000 км только на дроме 63 000",
+        "price": 63000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:714013665",
+      "sent_at": "2026-12-10T10:15:19.841717+00:00",
       "unavailable_checks": 0
     }
   }
