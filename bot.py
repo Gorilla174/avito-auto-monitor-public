@@ -942,6 +942,11 @@ def fingerprints_match(left, right):
 # ОБЪЕДИНЕНИЕ И ОТПРАВКА
 # ==================================================
 
+def filter_ads_by_price(ads, max_price):
+    """Return ads within one inclusive price ceiling."""
+    return [ad for ad in ads if int(ad.get("price", 0)) <= max_price]
+
+
 def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
     """Send matching ads into an independent price-mode history."""
     sent, message_records = load_state()
@@ -1026,7 +1031,6 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
 
         if ad.get("source") == "Telegram":
             message = (
-                f"🔎 Поиск {mode_label}\\n"
                 f"🚗 {ad['title']}\\n"
                 f"💰 Цена: {price:,} ₽\\n"
                 f"📍 {ad['location']} — {ad['distance_km']} км от Челябинска\\n"
@@ -1053,6 +1057,8 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
                 f"📅 Объявление: {ad['age_days']} дн.\\n"
                 f"🔗 {ad['url']}"
             )
+
+        message = f"🔎 Поиск {mode_label}\\n" + message
 
         if dry_run_enabled():
             print(
