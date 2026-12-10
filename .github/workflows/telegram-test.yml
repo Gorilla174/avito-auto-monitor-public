@@ -113,7 +113,7 @@ jobs:
                   json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
                   encoding="utf-8",
               )
-              PY
+          PY
 
               git add -f sent_ads.json
               if git diff --cached --quiet; then
