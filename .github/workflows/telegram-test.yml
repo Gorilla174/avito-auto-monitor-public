@@ -110,7 +110,7 @@ jobs:
                           remote[key].setdefault(item_key, item_value)
 
               remote_path.write_text(
-                  json.dumps(remote, ensure_ascii=False, indent=2) + "\\n",
+                  json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
                   encoding="utf-8",
               )
               PY
