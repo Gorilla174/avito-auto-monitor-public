@@ -725,7 +725,19 @@
     "200k|105331361.html",
     "200k|139321108.html",
     "200k|listing:drom:105331361",
-    "200k|listing:drom:139321108"
+    "200k|listing:drom:139321108",
+    "200k|161070522.html",
+    "200k|193784148.html",
+    "200k|205214521.html",
+    "200k|265874178.html",
+    "200k|283027110.html",
+    "200k|302878934.html",
+    "200k|listing:drom:161070522",
+    "200k|listing:drom:193784148",
+    "200k|listing:drom:205214521",
+    "200k|listing:drom:265874178",
+    "200k|listing:drom:283027110",
+    "200k|listing:drom:302878934"
   ],
   "messages": {
     "avito:8497548831": {
@@ -7034,6 +7046,114 @@
       "canonical_key": "listing:drom:105331361",
       "mode": "200k",
       "sent_at": "2026-12-10T21:17:44.552080+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|302878934.html": {
+      "message_id": 1593,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/festiva/302878934.html",
+      "source": "Drom",
+      "title": "Ford Festiva, 1999 1.3 л (83 л.с.) , бензин , АКПП , передний , 312 580 км только на Дроме 127 000 ₽ хорошая цена Челяби",
+      "price": 127000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford festiva 1999 1 3 л 83 л с бензин акпп передний 312 580 км только на дроме 127 000 хорошая цена челяби",
+        "price": 127000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:302878934",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:22:50.786960+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|283027110.html": {
+      "message_id": 1594,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/283027110.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2006 1.6i MT 21104 1.6 л (89 л.с.) , бензин , механика , передний , 330 000 км только на Дроме 99 000 ₽ хорош",
+      "price": 99000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2006 1 6i mt 21104 1 6 л 89 л с бензин механика передний 330 000 км только на дроме 99 000 хорош",
+        "price": 99000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:283027110",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:22:53.790230+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|265874178.html": {
+      "message_id": 1595,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/moskvitch/2140/265874178.html",
+      "source": "Drom",
+      "title": "Москвич 2140, 1980 1.5 л (75 л.с.) , бензин , механика , задний , 100 000 км 145 000 ₽ нормальная цена Челябинск 4 минут",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "москвич 2140 1980 1 5 л 75 л с бензин механика задний 100 000 км 145 000 нормальная цена челябинск 4 минут",
+        "price": 145000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:265874178",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:22:56.053073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|205214521.html": {
+      "message_id": 1596,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/kia/rio/205214521.html",
+      "source": "Drom",
+      "title": "Kia Rio, 2002 1.5 AT Base 1.5 л (108 л.с.) , бензин , АКПП , передний , 270 000 км только на Дроме 120 000 ₽ хорошая цен",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia rio 2002 1 5 at base 1 5 л 108 л с бензин акпп передний 270 000 км только на дроме 120 000 хорошая цен",
+        "price": 120000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:205214521",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:22:58.403711+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|193784148.html": {
+      "message_id": 1597,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/193784148.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2011 1.6 л (109 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 90 000 ₽ без оценки Челя",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2011 1 6 л 109 л с бензин механика передний 250 000 км только на дроме 90 000 без оценки челя",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:193784148",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:23:01.006530+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|161070522.html": {
+      "message_id": 1598,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/symbol/161070522.html",
+      "source": "Drom",
+      "title": "Renault Symbol, 2006 1.4 л (75 л.с.) , бензин , механика , передний , 232 000 км только на Дроме 170 000 ₽ без оценки Че",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault symbol 2006 1 4 л 75 л с бензин механика передний 232 000 км только на дроме 170 000 без оценки че",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:161070522",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:23:03.611182+00:00",
       "unavailable_checks": 0
     }
   },
