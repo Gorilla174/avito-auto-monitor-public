@@ -589,7 +589,8 @@
       },
       "canonical_key": "listing:avito:8497548831",
       "sent_at": "2026-12-09T11:18:28.528889+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8536029776": {
       "message_id": 1048,
@@ -606,7 +607,8 @@
       },
       "canonical_key": "listing:avito:8536029776",
       "sent_at": "2026-12-09T11:18:29.886546+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8444329630": {
       "message_id": 1049,
@@ -623,7 +625,8 @@
       },
       "canonical_key": "listing:avito:8444329630",
       "sent_at": "2026-12-09T11:18:31.250733+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8586001531": {
       "message_id": 1050,
@@ -640,7 +643,8 @@
       },
       "canonical_key": "listing:avito:8586001531",
       "sent_at": "2026-12-09T11:18:32.690448+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8460688916": {
       "message_id": 1051,
@@ -657,7 +661,8 @@
       },
       "canonical_key": "listing:avito:8460688916",
       "sent_at": "2026-12-09T11:18:34.041218+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8519686456": {
       "message_id": 1052,
@@ -674,7 +679,8 @@
       },
       "canonical_key": "listing:avito:8519686456",
       "sent_at": "2026-12-09T11:18:35.388533+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8616860403": {
       "message_id": 1053,
@@ -691,7 +697,8 @@
       },
       "canonical_key": "listing:avito:8616860403",
       "sent_at": "2026-12-09T11:18:36.815675+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8569760120": {
       "message_id": 1054,
@@ -708,7 +715,8 @@
       },
       "canonical_key": "listing:avito:8569760120",
       "sent_at": "2026-12-09T11:18:38.176859+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:02:30.006497+00:00"
     },
     "avito:8518546623": {
       "message_id": 1055,
