@@ -611,7 +611,9 @@
     "listing:drom:803300755",
     "listing:drom:830373164",
     "524866312.html",
-    "listing:drom:524866312"
+    "listing:drom:524866312",
+    "175027851.html",
+    "listing:drom:175027851"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5901,6 +5903,23 @@
       },
       "canonical_key": "listing:drom:524866312",
       "sent_at": "2026-12-10T15:57:39.477342+00:00",
+      "unavailable_checks": 0
+    },
+    "175027851.html": {
+      "message_id": 1524,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2113/175027851.html",
+      "source": "Drom",
+      "title": "Лада 2113 Самара, 2010 1.6 MT Стандарт 21134-40-010 1.6 л (80 л.с.) , бензин , механика , передний , 150 000 км 105 000 ",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2113 самара 2010 1 6 mt стандарт 21134 40 010 1 6 л 80 л с бензин механика передний 150 000 км 105 000",
+        "price": 105000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:175027851",
+      "sent_at": "2026-12-10T16:13:09.831985+00:00",
       "unavailable_checks": 0
     }
   }
