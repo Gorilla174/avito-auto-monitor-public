@@ -441,3 +441,5 @@ class SourceHealthTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Regression coverage for conservative duplicate matching.
