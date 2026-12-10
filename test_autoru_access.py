@@ -44,7 +44,7 @@ def main():
     found_challenges = [marker for marker in challenge_markers if marker in lowered]
     print(f"CHALLENGE_MARKERS: {', '.join(found_challenges) if found_challenges else 'none'}")
 
-    pattern = re.compile(r"/cars/used/sale/[^\\"'?#]+")
+    pattern = re.compile(r'/cars/used/sale/[^"?# ]+')
     links = []
     seen = set()
     for match in pattern.findall(html):
