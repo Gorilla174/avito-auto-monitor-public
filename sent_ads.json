@@ -180,6 +180,7 @@
     "873516069.html",
     "875359853.html",
     "884148103.html",
+    "894845353.html",
     "896669810.html",
     "900015636.html",
     "905082674.html",
@@ -548,6 +549,7 @@
     "listing:drom:873516069",
     "listing:drom:875359853",
     "listing:drom:884148103",
+    "listing:drom:894845353",
     "listing:drom:896669810",
     "listing:drom:900015636",
     "listing:drom:905082674",
@@ -1455,7 +1457,8 @@
       },
       "canonical_key": "listing:avito:8456757819",
       "sent_at": "2026-12-09T17:48:01.622118+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8617251946": {
       "message_id": 1116,
@@ -1472,7 +1475,8 @@
       },
       "canonical_key": "listing:avito:8617251946",
       "sent_at": "2026-12-09T17:48:02.944155+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8515942587": {
       "message_id": 1117,
@@ -1489,7 +1493,8 @@
       },
       "canonical_key": "listing:avito:8515942587",
       "sent_at": "2026-12-09T17:48:04.374137+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8653699352": {
       "message_id": 1118,
@@ -1506,7 +1511,8 @@
       },
       "canonical_key": "listing:avito:8653699352",
       "sent_at": "2026-12-09T17:48:05.709440+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8460194245": {
       "message_id": 1119,
@@ -1523,7 +1529,8 @@
       },
       "canonical_key": "listing:avito:8460194245",
       "sent_at": "2026-12-09T17:48:07.032462+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8466794175": {
       "message_id": 1120,
@@ -1540,7 +1547,8 @@
       },
       "canonical_key": "listing:avito:8466794175",
       "sent_at": "2026-12-09T17:48:08.467633+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8673218910": {
       "message_id": 1121,
@@ -1557,7 +1565,8 @@
       },
       "canonical_key": "listing:avito:8673218910",
       "sent_at": "2026-12-09T17:48:09.785601+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8586998557": {
       "message_id": 1122,
@@ -1574,7 +1583,8 @@
       },
       "canonical_key": "listing:avito:8586998557",
       "sent_at": "2026-12-09T17:48:11.110862+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:30:43.719556+00:00"
     },
     "avito:8468061769": {
       "message_id": 1123,
@@ -5484,6 +5494,23 @@
       },
       "canonical_key": "listing:drom:427229793",
       "sent_at": "2026-12-10T11:27:41.993911+00:00",
+      "unavailable_checks": 0
+    },
+    "894845353.html": {
+      "message_id": 1483,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/894845353.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2008 1.6 л (81 л.с.) , бензин , механика , передний , 322 000 км 140 000 ₽ нормальная цена Челябинск 9",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2008 1 6 л 81 л с бензин механика передний 322 000 км 140 000 нормальная цена челябинск 9",
+        "price": 140000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:894845353",
+      "sent_at": "2026-12-10T11:33:00.585688+00:00",
       "unavailable_checks": 0
     }
   }
