@@ -309,9 +309,23 @@ DAMAGE_PATTERNS = (
 )
 
 
+def _normalize_damage_text(text):
+    """Normalize common Latin lookalikes found in copied Russian Avito descriptions."""
+    value = (text or "").lower().replace("ё", "е")
+    # Sellers often paste text with a mixed Cyrillic/Latin keyboard layout:
+    # e.g. "бeз дтп" and "сeрьезныx дтп не былo". Normalize only
+    # characters that are visually identical or near-identical in Russian.
+    lookalikes = str.maketrans({
+        "a": "а", "c": "с", "e": "е", "o": "о", "p": "р",
+        "x": "х", "y": "у", "k": "к", "m": "м", "t": "т",
+        "b": "в", "h": "н",
+    })
+    return " ".join(value.translate(lookalikes).split())
+
+
 def get_damage_reason(text):
     """Return the exact positive damage match for diagnostics, or None."""
-    value = " ".join((text or "").lower().replace("ё", "е").split())
+    value = _normalize_damage_text(text)
     for pattern in DAMAGE_PATTERNS:
         for match in re.finditer(pattern, value):
             if not _is_negated_damage_match(value, match):
