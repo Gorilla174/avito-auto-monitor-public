@@ -1220,13 +1220,9 @@ if __name__ == "__main__":
 
     print("Всего найдено:", len(all_ads))
 
-    active_mode = get_active_search_mode()
-    active_max_price = 100000 if active_mode == "100k" else 200000
-    print(
-        "Активный режим поиска:",
-        "до 100 000 ₽" if active_mode == "100k" else "до 200 000 ₽"
-    )
-    process_ads(all_ads, mode_key=active_mode, max_price=active_max_price)
+    # В рабочем боте оставлен один постоянный режим: до 200 000 ₽.
+    # Логика переключения сохранена в тестах для возможного возврата функции.
+    process_ads(all_ads, mode_key="200k", max_price=MAX_PRICE)
 
     if source_failures:
         failed_names = ", ".join(name for name, _ in source_failures)

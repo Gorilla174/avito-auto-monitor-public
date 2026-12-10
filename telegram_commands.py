@@ -18,8 +18,6 @@ COMMANDS = [
     {"command": "status", "description": "Состояние и расписание поиска"},
     {"command": "sources", "description": "Источники объявлений"},
     {"command": "help", "description": "Список команд"},
-    {"command": "search200", "description": "Переключить поиск до 200 000 ₽"},
-    {"command": "search100", "description": "Переключить поиск до 100 000 ₽"},
 ]
 
 
@@ -97,15 +95,11 @@ def set_update_offset(offset, state_path=STATE_FILE):
 def command_reply(text):
     """Return a Russian reply for a supported Telegram command."""
     value = (text or "").strip()
-    match = re.match(r"^/(start|status|sources|help|search200|search100)(?:@\w+)?(?:\s|$)", value, re.I)
+    match = re.match(r"^/(start|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
     if not match:
         return None
 
     command = match.group(1).lower()
-    if command == "search200":
-        return "Выбран поиск до 200 000 ₽. Новый режим начнёт действовать при следующем запуске поиска (не позднее 5 минут)."
-    if command == "search100":
-        return "Выбран поиск до 100 000 ₽. Новый режим начнёт действовать при следующем запуске поиска (не позднее 5 минут)."
     if command == "sources":
         return (
             "Источники поиска:\n"
@@ -121,14 +115,12 @@ def command_reply(text):
         )
     if command == "start":
         return (
-            "Привет! Я ищу автомобили в выбранном ценовом режиме. "
+            "Привет! Я ищу автомобили стоимостью до 200 000 ₽. "
             "Используй /status для состояния, /sources для списка источников "
             "и /help для подсказки."
         )
     return (
         "Доступные команды:\n"
-        "/search200 — поиск до 200 000 ₽\n"
-        "/search100 — поиск до 100 000 ₽\n"
         "/status — состояние и расписание поиска\n"
         "/sources — источники объявлений\n"
         "/start — приветствие\n"
