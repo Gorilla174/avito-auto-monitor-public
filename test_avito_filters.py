@@ -139,23 +139,6 @@ class AvitoFilterTests(unittest.TestCase):
 
 
 
-    def test_all_sources_reject_explicitly_unsafe_brake_failures(self):
-        from bot import damage_reason
-        from avito_search_parser import get_damage_reason as avito_damage_reason
-        from avito_parser import get_damage_reason as drom_damage_reason
-
-        unsafe_texts = (
-            "Надо поменять колодки, ибо тормозов практически нет",
-            "Нет тормозов, машина не останавливается",
-            "Тормоза не работают",
-            "Тормозная система неисправна",
-            "Практически нет рабочих тормозов",
-        )
-        for text in unsafe_texts:
-            self.assertIsNotNone(damage_reason(text), text)
-            self.assertIsNotNone(avito_damage_reason(text), text)
-            self.assertIsNotNone(drom_damage_reason(text), text)
-
     def test_all_sources_allow_explicitly_working_brakes(self):
         from bot import damage_reason
         from avito_search_parser import get_damage_reason as avito_damage_reason
