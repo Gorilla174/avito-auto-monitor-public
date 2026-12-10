@@ -251,6 +251,26 @@ class AvitoFilterTests(unittest.TestCase):
         self.assertEqual(save.call_count, 1)
         self.assertEqual(sum(1 for r in messages.values() if r.get("last_status_check")), 8)
 
+class DualPriceSearchTests(unittest.TestCase):
+    def test_listing_under_100k_is_in_both_searches(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-80k", "price": 80000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [ad])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [ad])
+
+    def test_listing_between_100k_and_200k_is_only_in_main_search(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-150k", "price": 150000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [ad])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [])
+
+    def test_listing_above_200k_is_in_neither_search(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-220k", "price": 220000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [])
+
+
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
         left = ad_fingerprint({
