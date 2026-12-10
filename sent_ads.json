@@ -46,6 +46,7 @@
     "319800315.html",
     "320580545.html",
     "324316308.html",
+    "326240961.html",
     "335689795.html",
     "336229062.html",
     "337571446.html",
@@ -152,6 +153,7 @@
     "769871099.html",
     "772067344.html",
     "776208366.html",
+    "780965793.html",
     "784287814.html",
     "798180656.html",
     "802907778.html",
@@ -408,6 +410,7 @@
     "listing:drom:319800315",
     "listing:drom:320580545",
     "listing:drom:324316308",
+    "listing:drom:326240961",
     "listing:drom:335689795",
     "listing:drom:336229062",
     "listing:drom:337571446",
@@ -514,6 +517,7 @@
     "listing:drom:769871099",
     "listing:drom:772067344",
     "listing:drom:776208366",
+    "listing:drom:780965793",
     "listing:drom:784287814",
     "listing:drom:798180656",
     "listing:drom:802907778",
@@ -5322,6 +5326,40 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:39038",
       "sent_at": "2026-12-10T09:50:15.122350+00:00",
+      "unavailable_checks": 0
+    },
+    "326240961.html": {
+      "message_id": 1475,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/326240961.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 2000 1.7 MT 1.7 л (79 л.с.) , бензин , механика , 4WD , 190 000 км 120 000 ₽ без оценки Челябинск 2 ",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 2000 1 7 mt 1 7 л 79 л с бензин механика 4wd 190 000 км 120 000 без оценки челябинск 2",
+        "price": 120000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:326240961",
+      "sent_at": "2026-12-10T10:00:15.537758+00:00",
+      "unavailable_checks": 0
+    },
+    "780965793.html": {
+      "message_id": 1476,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/780965793.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2011 1.6 л (74 л.с.) , бензин , механика , задний , 66 666 км только на Дроме 90 000 ₽ без оценки Челябинск 1",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2011 1 6 л 74 л с бензин механика задний 66 666 км только на дроме 90 000 без оценки челябинск 1",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:780965793",
+      "sent_at": "2026-12-10T10:00:17.448305+00:00",
       "unavailable_checks": 0
     }
   }
