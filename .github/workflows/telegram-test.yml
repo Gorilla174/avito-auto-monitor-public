@@ -76,6 +76,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python telegram_commands.py
       - name: Run bot
+        id: run_bot
         if: github.ref == 'refs/heads/main'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -84,7 +85,7 @@ jobs:
           AVITO_SEARCH_URL: ${{ secrets.AVITO_SEARCH_URL }}
         run: python bot.py
       - name: Save sent ads state
-        if: github.ref == 'refs/heads/main' && success()
+        if: always() && github.ref == 'refs/heads/main' && steps.run_bot.outcome != 'skipped' && steps.run_bot.outcome != 'cancelled'
         run: |
           if [ -f sent_ads.json ]; then
             git config user.name "github-actions[bot]"
