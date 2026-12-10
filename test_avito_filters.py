@@ -283,6 +283,24 @@ class DualPriceSearchTests(unittest.TestCase):
                 json.dump({"ids": [], "messages": {}, "settings": {"active_search_mode": "100k"}}, file)
             self.assertEqual(get_active_search_mode(path), "100k")
 
+    def test_saving_listing_history_preserves_selected_search_mode(self):
+        import json
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from bot import save_sent
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"ids": [], "messages": {}, "settings": {"active_search_mode": "100k"}}, file)
+            with patch("bot.SENT_FILE", path):
+                save_sent({"100k|listing-1"}, {})
+            with open(path, "r", encoding="utf-8") as file:
+                saved = json.load(file)
+            self.assertEqual(saved["settings"]["active_search_mode"], "100k")
+            self.assertIn("100k|listing-1", saved["ids"])
+
 
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
