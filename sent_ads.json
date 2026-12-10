@@ -2331,7 +2331,8 @@
       },
       "canonical_key": "listing:drom:691171553",
       "sent_at": "2026-12-10T05:43:48.288895+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "665510469.html": {
       "message_id": 1166,
@@ -2348,7 +2349,8 @@
       },
       "canonical_key": "listing:drom:665510469",
       "sent_at": "2026-12-10T05:43:50.504302+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "644255789.html": {
       "message_id": 1167,
@@ -2365,7 +2367,8 @@
       },
       "canonical_key": "listing:drom:644255789",
       "sent_at": "2026-12-10T05:43:52.639909+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "612312261.html": {
       "message_id": 1168,
@@ -2382,7 +2385,8 @@
       },
       "canonical_key": "listing:drom:612312261",
       "sent_at": "2026-12-10T05:43:54.503849+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "604189739.html": {
       "message_id": 1169,
@@ -2399,7 +2403,8 @@
       },
       "canonical_key": "listing:drom:604189739",
       "sent_at": "2026-12-10T05:43:56.451802+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "599662259.html": {
       "message_id": 1170,
@@ -2416,7 +2421,8 @@
       },
       "canonical_key": "listing:drom:599662259",
       "sent_at": "2026-12-10T05:48:19.796245+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "551160889.html": {
       "message_id": 1171,
@@ -2433,7 +2439,8 @@
       },
       "canonical_key": "listing:drom:551160889",
       "sent_at": "2026-12-10T05:48:22.224517+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "514406037.html": {
       "message_id": 1172,
@@ -2450,7 +2457,8 @@
       },
       "canonical_key": "listing:drom:514406037",
       "sent_at": "2026-12-10T05:48:24.354716+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T12:00:50.758983+00:00"
     },
     "497588208.html": {
       "message_id": 1173,
