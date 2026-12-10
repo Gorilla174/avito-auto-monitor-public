@@ -24,6 +24,8 @@ CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 SENT_FILE = "sent_ads.json"
 
 MAX_SEND_PER_RUN = 20
+MAX_STATUS_CHECKS_PER_RUN = 8
+STATUS_REQUEST_TIMEOUT = 8
 MAX_PRICE = 200000
 MAX_AGE_DAYS = 10
 PAGES_PER_CHANNEL = 10
@@ -309,7 +311,7 @@ def check_listing_status(record):
         response = requests.get(
             url,
             headers=HEADERS,
-            timeout=20,
+            timeout=STATUS_REQUEST_TIMEOUT,
             allow_redirects=True
         )
     except requests.RequestException as error:
@@ -385,79 +387,61 @@ def check_and_delete_removed_messages():
     sent, messages = load_state()
     now = datetime.now(timezone.utc)
     changed = False
+    candidates = []
 
-    for listing_id, record in list(messages.items()):
+    # Ограничиваем число проверок за запуск; сначала берём давно не проверявшиеся объявления.
+    for listing_id, record in messages.items():
         try:
-            sent_at = datetime.fromisoformat(
-                record["sent_at"].replace("Z", "+00:00")
-            )
+            sent_at = datetime.fromisoformat(record["sent_at"].replace("Z", "+00:00"))
         except (KeyError, ValueError, TypeError):
-            # Старые/неполные записи не дают права на удаление.
-            messages.pop(listing_id, None)
-            changed = True
             continue
-
         age = now - sent_at.astimezone(timezone.utc)
         if age >= timedelta(hours=48):
-            # Telegram уже не разрешает удалять старое сообщение, но запись
-            # сохраняем для постоянной защиты от повторов между источниками.
             if not record.get("deletion_window_expired"):
                 record["deletion_window_expired"] = True
                 changed = True
             continue
+        last_check = record.get("last_status_check")
+        try:
+            last_check_dt = datetime.fromisoformat(last_check.replace("Z", "+00:00")) if last_check else datetime.min.replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError):
+            last_check_dt = datetime.min.replace(tzinfo=timezone.utc)
+        candidates.append((last_check_dt, listing_id, record))
 
+    candidates.sort(key=lambda item: item[0])
+    selected = candidates[:MAX_STATUS_CHECKS_PER_RUN]
+    if len(candidates) > len(selected):
+        print(f"Проверка снятия: {len(selected)} из {len(candidates)} объявлений; остальные — в следующих запусках.")
+
+    for _, listing_id, record in selected:
+        record["last_status_check"] = now.isoformat()
+        changed = True
         status = check_listing_status(record)
-
         if status == "removed":
-            record["unavailable_checks"] = int(
-                record.get("unavailable_checks", 0)
-            ) + 1
-            changed = True
-            print(
-                f"Объявление {listing_id}: снятие подтверждено "
-                f"{record['unavailable_checks']}/2 проверок"
-            )
+            record["unavailable_checks"] = int(record.get("unavailable_checks", 0)) + 1
+            print(f"Объявление {listing_id}: снятие подтверждено {record['unavailable_checks']}/2 проверок")
         elif status == "active":
             if record.get("unavailable_checks", 0):
                 record["unavailable_checks"] = 0
-                changed = True
             continue
         else:
-            # Ошибка/блокировка/неясный ответ прерывает последовательность.
             if record.get("unavailable_checks", 0):
                 record["unavailable_checks"] = 0
-                changed = True
             continue
-
         if record["unavailable_checks"] < 2:
             continue
-
         delete_url = f"https://api.telegram.org/bot{BOT_TOKEN}/deleteMessage"
         try:
-            result = requests.post(
-                delete_url,
-                data={
-                    "chat_id": record["chat_id"],
-                    "message_id": int(record["message_id"])
-                },
-                timeout=20
-            ).json()
-
+            result = requests.post(delete_url, data={"chat_id": record["chat_id"], "message_id": int(record["message_id"])}, timeout=STATUS_REQUEST_TIMEOUT).json()
             if result.get("ok"):
                 print(f"Удалено сообщение Telegram для объявления {listing_id}")
                 messages.pop(listing_id, None)
-                changed = True
             else:
-                print(
-                    f"Telegram не удалил сообщение {listing_id}: "
-                    f"{result.get('description', result)}"
-                )
+                print(f"Telegram не удалил сообщение {listing_id}: {result.get('description', result)}")
         except Exception as error:
             print(f"Ошибка удаления сообщения {listing_id}: {error}")
-
     if changed:
         save_sent(sent, messages)
-
 
 # ==================================================
 # РАСПОЗНАВАНИЕ ЦЕНЫ
