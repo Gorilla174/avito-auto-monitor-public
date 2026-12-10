@@ -14,6 +14,7 @@ on:
       - '.github/workflows/telegram-test.yml'
       - 'telegram_commands.py'
       - 'test_telegram_commands.py'
+      - 'test_autoru_access.py'
 
 concurrency:
   group: avito-auto-monitor-${{ github.ref }}
