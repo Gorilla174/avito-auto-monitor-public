@@ -680,6 +680,7 @@ def get_telegram_ads():
     seen_posts = set()
 
     total_found = 0
+    accessible_channels = 0
 
     for channel in CHANNELS:
         print("\n" + "-" * 50)
@@ -688,6 +689,7 @@ def get_telegram_ads():
         before = None
         found = 0
         duplicates = 0
+        channel_accessible = False
 
         for page in range(PAGES_PER_CHANNEL):
             url = f"https://t.me/s/{channel}"
@@ -721,6 +723,10 @@ def get_telegram_ads():
                 if not posts:
                     print("Публикации не найдены")
                     break
+
+                if not channel_accessible:
+                    accessible_channels += 1
+                    channel_accessible = True
 
                 ids = []
 
@@ -806,7 +812,16 @@ def get_telegram_ads():
         print("Найдено:", found)
         print("Повторов пропущено:", duplicates)
 
+    print(
+        f"Доступных Telegram-каналов: {accessible_channels} из {len(CHANNELS)}"
+    )
     print("\nВсего уникальных объявлений Telegram:", total_found)
+
+    if accessible_channels == 0:
+        raise RuntimeError(
+            "Telegram: ни один канал не вернул распознаваемые публикации; "
+            "возможны блокировка или изменение разметки."
+        )
 
     return unique_ads
 
@@ -1018,6 +1033,24 @@ def process_ads(ads):
     print("\\nНовых объявлений отправлено:", new_count)
 
 
+def collect_source(source_name, fetch, all_ads, source_failures):
+    """Run one source independently and retain failures for the final health report."""
+    try:
+        found = fetch()
+        if found is None:
+            raise RuntimeError("источник вернул None вместо списка объявлений")
+        all_ads.extend(found)
+        print(f"Источник {source_name}: успешно, найдено {len(found)} объявлений.")
+        return True
+    except Exception as error:
+        source_failures.append((source_name, error))
+        print(
+            f"ОШИБКА ИСТОЧНИКА {source_name}: "
+            f"{error.__class__.__name__}: {error}"
+        )
+        return False
+
+
 # ЗАПУСК
 # ==================================================
 
@@ -1043,59 +1076,37 @@ if __name__ == "__main__":
     check_and_delete_removed_messages()
 
     all_ads = []
+    source_failures = []
 
-    # ЭТАП 1. DROM
-
+    # Каждый источник запускается независимо: ошибка одного не мешает остальным.
     print("\n" + "=" * 60)
     print("ЭТАП 1. ПОИСК НА DROM")
     print("=" * 60)
 
-    try:
-        drom_ads = get_ads()
-
-        print("Подходящих объявлений Drom:", len(drom_ads))
-
-        for ad in drom_ads:
+    def fetch_drom():
+        ads = get_ads()
+        for ad in ads:
             ad["source"] = "Drom"
+        return ads
 
-        all_ads.extend(drom_ads)
-
-    except Exception as error:
-        print("Ошибка поиска Drom:", error)
-
-    # ЭТАП 2. AVITO
+    collect_source("Drom", fetch_drom, all_ads, source_failures)
 
     print("\n" + "=" * 60)
     print("ЭТАП 2. ПОИСК НА AVITO")
     print("=" * 60)
-
-    try:
-        avito_ads = get_avito_ads()
-        print("Подходящих объявлений Avito:", len(avito_ads))
-        all_ads.extend(avito_ads)
-    except Exception as error:
-        print("Ошибка поиска Avito:", error)
-
-    # ЭТАП 3. TELEGRAM
+    collect_source("Avito", get_avito_ads, all_ads, source_failures)
 
     print("\n" + "=" * 60)
     print("ЭТАП 3. ПОИСК В TELEGRAM")
     print("=" * 60)
+    collect_source("Telegram", get_telegram_ads, all_ads, source_failures)
 
-    try:
-        telegram_ads = get_telegram_ads()
+    print("\nСВОДКА ДОСТУПНОСТИ ИСТОЧНИКОВ")
+    print(f"Успешно: {3 - len(source_failures)} из 3")
+    for source_name, error in source_failures:
+        print(f"НЕДОСТУПЕН {source_name}: {error.__class__.__name__}: {error}")
 
-        print(
-            "Подходящих объявлений Telegram:",
-            len(telegram_ads)
-        )
-
-        all_ads.extend(telegram_ads)
-
-    except Exception as error:
-        print("Ошибка поиска Telegram:", error)
-
-    # ЭТАП 3. ОТПРАВКА
+    # ЭТАП 4. ОТПРАВКА
 
     print("\n" + "=" * 60)
     print("ЭТАП 4. ОТПРАВКА ОБЪЯВЛЕНИЙ")
@@ -1105,4 +1116,10 @@ if __name__ == "__main__":
 
     process_ads(all_ads)
 
-    print("\nПроверка завершена.")
+    if source_failures:
+        failed_names = ", ".join(name for name, _ in source_failures)
+        raise RuntimeError(
+            "Поиск завершён с недоступными источниками: " + failed_names
+        )
+
+    print("\nПроверка завершена. Все три источника отработали.")
