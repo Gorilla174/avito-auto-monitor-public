@@ -248,6 +248,7 @@
     "avito:8536029776",
     "avito:8536772133",
     "avito:8541488288",
+    "avito:8559151133",
     "avito:8559181464",
     "avito:8559208021",
     "avito:8566326534",
@@ -334,6 +335,7 @@
     "listing:avito:8536029776",
     "listing:avito:8536772133",
     "listing:avito:8541488288",
+    "listing:avito:8559151133",
     "listing:avito:8559181464",
     "listing:avito:8559208021",
     "listing:avito:8566326534",
@@ -1601,7 +1603,8 @@
       },
       "canonical_key": "listing:avito:8468061769",
       "sent_at": "2026-12-09T17:48:12.437474+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "avito:8466275618": {
       "message_id": 1124,
@@ -1618,7 +1621,8 @@
       },
       "canonical_key": "listing:avito:8466275618",
       "sent_at": "2026-12-09T17:48:13.775723+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "avito:8506027142": {
       "message_id": 1125,
@@ -1635,7 +1639,8 @@
       },
       "canonical_key": "listing:avito:8506027142",
       "sent_at": "2026-12-09T17:48:15.105600+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "avito:8460466885": {
       "message_id": 1126,
@@ -1652,7 +1657,8 @@
       },
       "canonical_key": "listing:avito:8460466885",
       "sent_at": "2026-12-09T17:48:16.415997+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "avito:8617753674": {
       "message_id": 1127,
@@ -1669,7 +1675,8 @@
       },
       "canonical_key": "listing:avito:8617753674",
       "sent_at": "2026-12-09T17:52:59.036812+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "tg:AtvoChelyabinsk/38967": {
       "message_id": 1128,
@@ -1686,7 +1693,8 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:38967",
       "sent_at": "2026-12-09T17:53:00.406605+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "tg:AtvoChelyabinsk/38957": {
       "message_id": 1129,
@@ -1703,7 +1711,8 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:38957",
       "sent_at": "2026-12-09T17:53:01.934265+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "tg:AtvoChelyabinsk/38860": {
       "message_id": 1130,
@@ -1720,7 +1729,8 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:38860",
       "sent_at": "2026-12-09T17:53:03.332320+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:34:28.256142+00:00"
     },
     "tg:AtvoChelyabinsk/39010": {
       "message_id": 1131,
@@ -5511,6 +5521,23 @@
       },
       "canonical_key": "listing:drom:894845353",
       "sent_at": "2026-12-10T11:33:00.585688+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8559151133": {
+      "message_id": 1484,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_230_000_km_8559151133",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 230 000 км",
+      "price": 168000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 230 000 км",
+        "price": 168000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8559151133",
+      "sent_at": "2026-12-10T11:36:44.594733+00:00",
       "unavailable_checks": 0
     }
   }
