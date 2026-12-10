@@ -894,6 +894,16 @@ def ad_fingerprint(ad):
     return {"title": title, "price": price, "location": location}
 
 
+def fingerprint_vehicle_details(title):
+    """Extract year and mileage so similar model titles cannot merge different cars."""
+    value = normalize_text(str(title or ""))
+    year_match = re.search(r"\\b((?:19|20)\\d{2})\\b", value)
+    mileage_match = re.search(r"\\b(\\d[\\d ]{2,})\\s*км\\b", value)
+    year = int(year_match.group(1)) if year_match else None
+    mileage = int(re.sub(r"\\D", "", mileage_match.group(1))) if mileage_match else None
+    return year, mileage
+
+
 def fingerprints_match(left, right):
     if not left or not right:
         return False
@@ -905,8 +915,19 @@ def fingerprints_match(left, right):
     t1, t2 = left.get("title", ""), right.get("title", "")
     if min(len(t1), len(t2)) < 10:
         return False
-    # Чуть мягче порог: один и тот же автомобиль часто публикуют
-    # в разных источниках с сокращённым/изменённым заголовком.
+
+    # Fuzzy matching is allowed only when both titles identify the same
+    # production year and nearly identical mileage. Otherwise two cars of
+    # the same model and price could be mistaken for one another.
+    year1, mileage1 = fingerprint_vehicle_details(t1)
+    year2, mileage2 = fingerprint_vehicle_details(t2)
+    if year1 is None or year2 is None or mileage1 is None or mileage2 is None:
+        return False
+    if year1 != year2:
+        return False
+    if abs(mileage1 - mileage2) / max(mileage1, mileage2, 1) > 0.02:
+        return False
+
     if SequenceMatcher(None, t1, t2).ratio() < 0.90:
         return False
 
