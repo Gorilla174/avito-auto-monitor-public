@@ -268,11 +268,25 @@ def _is_negated_damage_match(value, match):
         r"(?:был[аои]?|участвовал[аои]?|попадал[аои]?|имеется|обнаружено)\b",
         after,
     )
+    # Generic seller-service disclaimers are not evidence that this car was damaged:
+    # "inform the client if there was an accident" and "vehicle history may include
+    # accidents" are boilerplate, not statements about this specific listing.
+    conditional_dtp_reference = (
+        match.group(0) == "дтп"
+        and (
+            re.search(r"\\bпри наличии(?:\\s+[а-яё-]+){0,2}\\s*$", before)
+            or re.search(r"\\bмогла?\\s+включать(?:\\s+[а-яё-]+){0,2}\\s*$", before)
+        )
+    )
+
     # "ДТП не было" is a negative statement about the event.
     event_not_happened = bool(
-        re.search(r"\bдтп\s+не\s+был[оаи]?\b", value)
+        re.search(r"\\bдтп\\s+не\\s+(?:был[оаи]?|произошло|случилось)\\b", value)
     )
-    return bool(prefix_negation or suffix_negation or event_not_happened)
+    return bool(
+        prefix_negation or suffix_negation or event_not_happened
+        or conditional_dtp_reference
+    )
 
 
 DAMAGE_PATTERNS = (
