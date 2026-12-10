@@ -1,0 +1,37 @@
+name: Auto.ru isolated multipage check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'test_autoru_multipage.py'
+      - '.github/workflows/autoru-browser-test.yml'
+  push:
+    paths:
+      - 'test_autoru_multipage.py'
+      - '.github/workflows/autoru-browser-test.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoru-browser-test
+  cancel-in-progress: false
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install requests beautifulsoup4
+      - name: Check script syntax
+        run: python -m py_compile test_autoru_multipage.py
+      - name: Fetch two public Auto.ru search pages (no Telegram, no production state)
+        run: python test_autoru_multipage.py
