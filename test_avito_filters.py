@@ -265,3 +265,33 @@ class DuplicateProtectionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AvitoBoilerplateDamageTests(unittest.TestCase):
+    def test_atom_ignores_conditional_accident_disclaimer(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason(
+            "Обязательно информируем клиента при наличии ДТП, сколов, дефектов лакокрасочного покрытия"
+        ))
+
+    def test_atom_ignores_generic_vehicle_history_disclaimer(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason(
+            "История эксплуатации автомобиля могла включать ДТП или иные повреждения, "
+            "в том числе незначительные как и в любом автомобиле"
+        ))
+
+    def test_atom_ignores_explicit_no_accident_statement_with_repair_history(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNone(get_damage_reason(
+            "Серьезных ДТП не было (менялось переднее пассажирское крыло и дверь)"
+        ))
+
+    def test_atom_still_rejects_actual_accident_and_damage(self):
+        from avito_search_parser import get_damage_reason
+        self.assertIsNotNone(get_damage_reason(
+            "Автомобиль участвовал в ДТП, повреждена передняя часть"
+        ))
+        self.assertIsNotNone(get_damage_reason(
+            "После ДТП требуется кузовной ремонт"
+        ))
