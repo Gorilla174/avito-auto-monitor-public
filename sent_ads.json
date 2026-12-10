@@ -1,8 +1,28 @@
 {
   "ids": [
+    "102764291.html",
     "121970460.html",
+    "181672222.html",
+    "205851862.html",
+    "267161871.html",
+    "274298087.html",
+    "288914472.html",
+    "289204394.html",
+    "292166697.html",
+    "313935768.html",
+    "336229062.html",
+    "342402123.html",
+    "347655548.html",
+    "405113921.html",
+    "450494202.html",
     "454478766.html",
     "474983305.html",
+    "497588208.html",
+    "514406037.html",
+    "551160889.html",
+    "551747172.html",
+    "570024826.html",
+    "599662259.html",
     "604189739.html",
     "612312261.html",
     "644255789.html",
@@ -174,9 +194,29 @@
     "listing:avito:8673218910",
     "listing:avito:8673570586",
     "listing:avito:8673586602",
+    "listing:drom:102764291",
     "listing:drom:121970460",
+    "listing:drom:181672222",
+    "listing:drom:205851862",
+    "listing:drom:267161871",
+    "listing:drom:274298087",
+    "listing:drom:288914472",
+    "listing:drom:289204394",
+    "listing:drom:292166697",
+    "listing:drom:313935768",
+    "listing:drom:336229062",
+    "listing:drom:342402123",
+    "listing:drom:347655548",
+    "listing:drom:405113921",
+    "listing:drom:450494202",
     "listing:drom:454478766",
     "listing:drom:474983305",
+    "listing:drom:497588208",
+    "listing:drom:514406037",
+    "listing:drom:551160889",
+    "listing:drom:551747172",
+    "listing:drom:570024826",
+    "listing:drom:599662259",
     "listing:drom:604189739",
     "listing:drom:612312261",
     "listing:drom:644255789",
@@ -1919,6 +1959,346 @@
       },
       "canonical_key": "listing:drom:604189739",
       "sent_at": "2026-12-10T05:43:56.451802+00:00",
+      "unavailable_checks": 0
+    },
+    "599662259.html": {
+      "message_id": 1170,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/escort/599662259.html",
+      "source": "Drom",
+      "title": "Ford Escort, 1999 1.6 MT CLX 1.6 л (90 л.с.) , бензин , механика , передний , 212 000 км только на Дроме 75 000 ₽ без оц",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford escort 1999 1 6 mt clx 1 6 л 90 л с бензин механика передний 212 000 км только на дроме 75 000 без оц",
+        "price": 75000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:599662259",
+      "sent_at": "2026-12-10T05:48:19.796245+00:00",
+      "unavailable_checks": 0
+    },
+    "551160889.html": {
+      "message_id": 1171,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/551160889.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2002 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 215 000 км 77 000 ₽ без оценки Челябинск ",
+      "price": 77000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2002 1 5i mt 21102 1 5 л 78 л с бензин механика передний 215 000 км 77 000 без оценки челябинск",
+        "price": 77000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:551160889",
+      "sent_at": "2026-12-10T05:48:22.224517+00:00",
+      "unavailable_checks": 0
+    },
+    "514406037.html": {
+      "message_id": 1172,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/514406037.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2008 1.6 MT 21144-22-010 1.6 л (81 л.с.) , бензин , механика , передний , 249 999 км только на Дроме 1",
+      "price": 127000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2008 1 6 mt 21144 22 010 1 6 л 81 л с бензин механика передний 249 999 км только на дроме 1",
+        "price": 127000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:514406037",
+      "sent_at": "2026-12-10T05:48:24.354716+00:00",
+      "unavailable_checks": 0
+    },
+    "497588208.html": {
+      "message_id": 1173,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/granta/497588208.html",
+      "source": "Drom",
+      "title": "Лада Гранта, 2014 1.6 л (82 л.с.) , бензин , механика , передний , 244 457 км 190 000 ₽ без оценки Сатурн, автомобили с ",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада гранта 2014 1 6 л 82 л с бензин механика передний 244 457 км 190 000 без оценки сатурн автомобили с",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:497588208",
+      "sent_at": "2026-12-10T05:48:27.070376+00:00",
+      "unavailable_checks": 0
+    },
+    "450494202.html": {
+      "message_id": 1174,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/450494202.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2001 1.5i MT 21103 1.5 л (92 л.с.) , бензин , механика , передний , 2 850 км только на Дроме 90 000 ₽ хорошая",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2001 1 5i mt 21103 1 5 л 92 л с бензин механика передний 2 850 км только на дроме 90 000 хорошая",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:450494202",
+      "sent_at": "2026-12-10T05:48:29.400847+00:00",
+      "unavailable_checks": 0
+    },
+    "405113921.html": {
+      "message_id": 1175,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/405113921.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 132 000 км только на Дроме 150 000 ₽ но",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 mt sx 1 5 л 86 л с бензин механика передний 132 000 км только на дроме 150 000 но",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:405113921",
+      "sent_at": "2026-12-10T05:48:31.772098+00:00",
+      "unavailable_checks": 0
+    },
+    "347655548.html": {
+      "message_id": 1176,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/347655548.html",
+      "source": "Drom",
+      "title": "Лада 2109, 1997 1.5 л (75 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 95 000 ₽ нормальная цена Чел",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 1997 1 5 л 75 л с бензин механика передний 180 000 км только на дроме 95 000 нормальная цена чел",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:347655548",
+      "sent_at": "2026-12-10T05:48:33.877578+00:00",
+      "unavailable_checks": 0
+    },
+    "342402123.html": {
+      "message_id": 1177,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/citroen/xsara_picasso/342402123.html",
+      "source": "Drom",
+      "title": "Citroen Xsara Picasso, 2003 2.0 AT Exclusive 2.0 л (137 л.с.) , бензин , АКПП , передний , 350 000 км без пробега по РФ ",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "citroen xsara picasso 2003 2 0 at exclusive 2 0 л 137 л с бензин акпп передний 350 000 км без пробега по рф",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:342402123",
+      "sent_at": "2026-12-10T05:48:36.278122+00:00",
+      "unavailable_checks": 0
+    },
+    "336229062.html": {
+      "message_id": 1178,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/corsa/336229062.html",
+      "source": "Drom",
+      "title": "Opel Corsa, 2007 1.2 л (80 л.с.) , бензин , робот , передний , 154 000 км от собственника 200 000 ₽ без оценки Челябинск",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel corsa 2007 1 2 л 80 л с бензин робот передний 154 000 км от собственника 200 000 без оценки челябинск",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:336229062",
+      "sent_at": "2026-12-10T05:48:38.991578+00:00",
+      "unavailable_checks": 0
+    },
+    "313935768.html": {
+      "message_id": 1179,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/bora/313935768.html",
+      "source": "Drom",
+      "title": "Volkswagen Bora, 2004 1.6 MT 1.6 л (105 л.с.) , бензин , механика , передний , 431 400 км только на Дроме 200 000 ₽ хоро",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen bora 2004 1 6 mt 1 6 л 105 л с бензин механика передний 431 400 км только на дроме 200 000 хоро",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:313935768",
+      "sent_at": "2026-12-10T05:48:41.559161+00:00",
+      "unavailable_checks": 0
+    },
+    "292166697.html": {
+      "message_id": 1180,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chery/qq/292166697.html",
+      "source": "Drom",
+      "title": "Chery QQ Sweet, 2006 0.8 л (52 л.с.) , бензин , механика , передний , 32 500 км только на Дроме 65 000 ₽ без оценки Челя",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery qq sweet 2006 0 8 л 52 л с бензин механика передний 32 500 км только на дроме 65 000 без оценки челя",
+        "price": 65000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:292166697",
+      "sent_at": "2026-12-10T05:48:43.778814+00:00",
+      "unavailable_checks": 0
+    },
+    "288914472.html": {
+      "message_id": 1181,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/vitz/288914472.html",
+      "source": "Drom",
+      "title": "Toyota Vitz, 2001 1.0 л (70 л.с.) , бензин , АКПП , передний , 293 668 км только на Дроме 195 000 ₽ без оценки Челябинск",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota vitz 2001 1 0 л 70 л с бензин акпп передний 293 668 км только на дроме 195 000 без оценки челябинск",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:288914472",
+      "sent_at": "2026-12-10T05:48:46.233071+00:00",
+      "unavailable_checks": 0
+    },
+    "274298087.html": {
+      "message_id": 1182,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/274298087.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.6 MT Норма 11193-40-044 1.6 л (84 л.с.) , бензин , механика , передний , 225 000 км 200 000 ₽ нормал",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 6 mt норма 11193 40 044 1 6 л 84 л с бензин механика передний 225 000 км 200 000 нормал",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:274298087",
+      "sent_at": "2026-12-10T05:48:48.733834+00:00",
+      "unavailable_checks": 0
+    },
+    "267161871.html": {
+      "message_id": 1183,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/faw/v5/267161871.html",
+      "source": "Drom",
+      "title": "FAW V5, 2013 1.5 MT Deluxe 1.5 л (102 л.с.) , бензин , механика , передний , 105 000 км только на Дроме 195 000 ₽ нормал",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "faw v5 2013 1 5 mt deluxe 1 5 л 102 л с бензин механика передний 105 000 км только на дроме 195 000 нормал",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:267161871",
+      "sent_at": "2026-12-10T05:48:50.912008+00:00",
+      "unavailable_checks": 0
+    },
+    "205851862.html": {
+      "message_id": 1184,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/205851862.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1998 1.5 л (72 л.с.) , бензин , механика , задний , 30 000 км 180 000 ₽ без оценки Челябинск 8 часов назад",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1998 1 5 л 72 л с бензин механика задний 30 000 км 180 000 без оценки челябинск 8 часов назад",
+        "price": 180000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:205851862",
+      "sent_at": "2026-12-10T05:48:53.088603+00:00",
+      "unavailable_checks": 0
+    },
+    "181672222.html": {
+      "message_id": 1185,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/181672222.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2007 1.5 MT DOHC GL 1.5 л (85 л.с.) , бензин , механика , передний , 170 846 км 150 000 ₽ нормальная цена ",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2007 1 5 mt dohc gl 1 5 л 85 л с бензин механика передний 170 846 км 150 000 нормальная цена",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:181672222",
+      "sent_at": "2026-12-10T05:48:55.769704+00:00",
+      "unavailable_checks": 0
+    },
+    "102764291.html": {
+      "message_id": 1186,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/subaru/sambar/102764291.html",
+      "source": "Drom",
+      "title": "Subaru Sambar, 2007 0.7 л (48 л.с.) , бензин , механика , задний , 230 000 км 170 000 ₽ без оценки Челябинск 8 часов наз",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "subaru sambar 2007 0 7 л 48 л с бензин механика задний 230 000 км 170 000 без оценки челябинск 8 часов наз",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:102764291",
+      "sent_at": "2026-12-10T05:48:57.816550+00:00",
+      "unavailable_checks": 0
+    },
+    "289204394.html": {
+      "message_id": 1187,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2102/289204394.html",
+      "source": "Drom",
+      "title": "Лада 2102, 1979 180 000 км 95 000 ₽ без оценки Челябинск 9 часов назад",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2102 1979 180 000 км 95 000 без оценки челябинск 9 часов назад",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:289204394",
+      "sent_at": "2026-12-10T05:49:00.297559+00:00",
+      "unavailable_checks": 0
+    },
+    "551747172.html": {
+      "message_id": 1188,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/vectra/551747172.html",
+      "source": "Drom",
+      "title": "Opel Vectra, 2004 1.8 л (122 л.с.) , бензин , механика , передний , 338 000 км только на Дроме 115 000 ₽ без оценки Челя",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel vectra 2004 1 8 л 122 л с бензин механика передний 338 000 км только на дроме 115 000 без оценки челя",
+        "price": 115000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:551747172",
+      "sent_at": "2026-12-10T05:49:13.900248+00:00",
+      "unavailable_checks": 0
+    },
+    "570024826.html": {
+      "message_id": 1189,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/570024826.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2012 1.4 л (89 л.с.) , бензин , механика , передний , 186 975 км 195 000 ₽ отличная цена Сатурн, автомобили",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2012 1 4 л 89 л с бензин механика передний 186 975 км 195 000 отличная цена сатурн автомобили",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:570024826",
+      "sent_at": "2026-12-10T05:49:16.076121+00:00",
       "unavailable_checks": 0
     }
   }
