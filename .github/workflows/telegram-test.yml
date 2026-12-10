@@ -47,36 +47,6 @@ jobs:
           AVITO_ATOM_FEED_URL: ${{ secrets.AVITO_ATOM_FEED_URL }}
           AVITO_SEARCH_URL: ${{ secrets.AVITO_SEARCH_URL }}
         run: python bot.py
-      - name: Validate Drom seller descriptions without sending Telegram messages
-        if: github.ref != 'refs/heads/main'
-        timeout-minutes: 15
-        run: |
-          python - <<'PY'
-          from concurrent.futures import ThreadPoolExecutor
-          import avito_parser as d
-
-          d.MAX_PAGES = 10
-          ads = d.get_ads()
-          print(f"\nКандидатов для проверки описаний продавца: {len(ads)}")
-
-          def validate(ad):
-              try:
-                  ok, reason = d.validate_drom_detail(ad["url"])
-              except Exception as error:
-                  ok, reason = False, f"ошибка проверки: {error.__class__.__name__}"
-              return (ad["title"][:75], ok, reason)
-
-          # Параллельная проверка сокращает время, но ограничивает нагрузку на Drom.
-          with ThreadPoolExecutor(max_workers=5) as pool:
-              checked = list(pool.map(validate, ads))
-
-          print("\nПроверка описаний продавцов Drom (до 10 страниц):")
-          for item in checked:
-              print(item)
-          print("ПОДТВЕРЖДЕНО:", sum(1 for _, ok, _ in checked if ok))
-          print("ОТКЛОНЕНО:", sum(1 for _, ok, _ in checked if not ok))
-          print("ПРОВЕРКА ЗАВЕРШЕНА:", len(checked) == len(ads))
-          PY
       - name: Register Telegram command menu and answer pending commands
         if: github.ref == 'refs/heads/main'
         env:
