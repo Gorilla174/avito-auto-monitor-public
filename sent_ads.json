@@ -707,7 +707,11 @@
     "100k|listing:drom:866225394",
     "100k|listing:drom:875359853",
     "100k|listing:drom:913665230",
-    "100k|listing:drom:927091502"
+    "100k|listing:drom:927091502",
+    "200k|429474489.html",
+    "200k|listing:drom:429474489",
+    "200k|listing:telegram:atvochelyabinsk:39111",
+    "200k|tg:AtvoChelyabinsk/39111"
   ],
   "messages": {
     "avito:8497548831": {
@@ -6855,10 +6859,46 @@
       "mode": "100k",
       "sent_at": "2026-12-10T18:53:18.528997+00:00",
       "unavailable_checks": 0
+    },
+    "200k|429474489.html": {
+      "message_id": 1584,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/429474489.html",
+      "source": "Drom",
+      "title": "Лада 2104, 2004 1.6 MT 21041 1.6 л (74 л.с.) , бензин , механика , задний , 24 000 км 135 000 ₽ нормальная цена Челябинс",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 2004 1 6 mt 21041 1 6 л 74 л с бензин механика задний 24 000 км 135 000 нормальная цена челябинс",
+        "price": 135000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:429474489",
+      "mode": "200k",
+      "sent_at": "2026-12-10T18:57:28.562528+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39111": {
+      "message_id": 1585,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39111",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ CHERY FORA 🗗️ ⚙️ ХАРАКТЕРИСТИКИ: • Двигатель 2.0 • Коробка: механика • Установлен газ ✅ СОС",
+      "price": 79000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продам chery fora характеристики двигатель 2 0 коробка механика установлен газ сос",
+        "price": 79000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39111",
+      "mode": "200k",
+      "sent_at": "2026-12-10T18:57:29.889208+00:00",
+      "unavailable_checks": 0
     }
   },
   "settings": {
-    "active_search_mode": "100k",
-    "telegram_update_offset": 115558387
+    "active_search_mode": "200k",
+    "telegram_update_offset": 115558388
   }
 }
