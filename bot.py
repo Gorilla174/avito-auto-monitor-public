@@ -298,9 +298,19 @@ def save_sent(sent, messages=None):
     if messages is None:
         messages = load_state()[1]
 
+    # Preserve the selected Telegram search mode when the listing history is saved.
+    settings = {}
+    try:
+        with open(SENT_FILE, "r", encoding="utf-8") as file:
+            current_state = json.load(file)
+        if isinstance(current_state, dict) and isinstance(current_state.get("settings"), dict):
+            settings = current_state["settings"]
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
     with open(SENT_FILE, "w", encoding="utf-8") as file:
         json.dump(
-            {"ids": sorted(sent), "messages": messages},
+            {"ids": sorted(sent), "messages": messages, "settings": settings},
             file,
             ensure_ascii=False,
             indent=2
