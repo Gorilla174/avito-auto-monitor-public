@@ -3,12 +3,25 @@ name: Avito Auto Monitor
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'bot.py'
+      - 'avito_parser.py'
+      - 'avito_search_parser.py'
+      - 'test_avito_filters.py'
+      - 'test_telegram_commands.py'
+      - 'telegram_commands.py'
+      - 'test_pages.py'
+      - 'requirements.txt'
+      - '.github/workflows/telegram-test.yml'
   push:
     paths:
       - 'bot.py'
       - 'avito_parser.py'
       - 'avito_search_parser.py'
       - 'test_avito_filters.py'
+      - 'test_telegram_commands.py'
+      - 'telegram_commands.py'
       - 'test_pages.py'
       - 'requirements.txt'
       - '.github/workflows/telegram-test.yml'
@@ -34,9 +47,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Check syntax
-        run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py
+        run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py telegram_commands.py test_telegram_commands.py
       - name: Run regression tests
-        run: python -m unittest -v test_avito_filters
+        run: python -m unittest -v test_avito_filters test_telegram_commands
       - name: Validate Drom seller descriptions without sending Telegram messages
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 15
@@ -47,7 +60,7 @@ jobs:
 
           d.MAX_PAGES = 10
           ads = d.get_ads()
-          print(f"\\nКандидатов для проверки описаний продавца: {len(ads)}")
+          print(f"\nКандидатов для проверки описаний продавца: {len(ads)}")
 
           def validate(ad):
               try:
@@ -60,13 +73,19 @@ jobs:
           with ThreadPoolExecutor(max_workers=5) as pool:
               checked = list(pool.map(validate, ads))
 
-          print("\\nПроверка описаний продавцов Drom (до 10 страниц):")
+          print("\nПроверка описаний продавцов Drom (до 10 страниц):")
           for item in checked:
               print(item)
           print("ПОДТВЕРЖДЕНО:", sum(1 for _, ok, _ in checked if ok))
           print("ОТКЛОНЕНО:", sum(1 for _, ok, _ in checked if not ok))
           print("ПРОВЕРКА ЗАВЕРШЕНА:", len(checked) == len(ads))
           PY
+      - name: Process Telegram menu commands
+        if: github.ref == 'refs/heads/main'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_commands.py
       - name: Run bot
         if: github.ref == 'refs/heads/main'
         env:
@@ -82,6 +101,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             cp sent_ads.json /tmp/sent_ads_local.json
+            cp telegram_updates_offset.json /tmp/telegram_updates_offset_local.json
 
             # Другой запуск мог сохранить состояние после нашего checkout.
             # Каждый повтор заново берёт main и объединяет обе версии базы.
@@ -113,22 +133,39 @@ jobs:
               json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
+
+          offset_path = Path("telegram_updates_offset.json")
+          local_offset_path = Path("/tmp/telegram_updates_offset_local.json")
+          try:
+              remote_offset = int(json.loads(offset_path.read_text(encoding="utf-8")).get("offset", 0))
+          except (OSError, ValueError, TypeError):
+              remote_offset = 0
+          try:
+              local_offset = int(json.loads(local_offset_path.read_text(encoding="utf-8")).get("offset", 0))
+          except (OSError, ValueError, TypeError):
+              local_offset = 0
+          offset_path.write_text(
+              json.dumps({"offset": max(remote_offset, local_offset)}, indent=2) + "\n",
+              encoding="utf-8",
+          )
           PY
 
-              git add -f sent_ads.json
+              git add -f sent_ads.json telegram_updates_offset.json
               if git diff --cached --quiet; then
                 echo "Состояние уже сохранено другим запуском; изменений нет."
                 exit 0
               fi
 
-              git commit -m "Update sent ads state"
+              git commit -m "Update bot state"
               if git push origin HEAD:main; then
-                echo "База отправленных объявлений сохранена."
+                echo "База объявлений и смещение команд Telegram сохранены."
                 exit 0
               fi
               echo "Конфликт сохранения (попытка $attempt/5), повторно объединяем с main."
             done
 
-            echo "Не удалось сохранить sent_ads.json после 5 попыток."
+            echo "Не удалось сохранить состояние после 5 попыток."
             exit 1
           fi
+
+# Trigger regression validation for the corrected Telegram command tests.
