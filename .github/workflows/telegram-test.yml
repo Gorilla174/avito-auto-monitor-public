@@ -81,9 +81,54 @@ jobs:
           if [ -f sent_ads.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -f sent_ads.json
-            if ! git diff --cached --quiet; then
+            cp sent_ads.json /tmp/sent_ads_local.json
+
+            # Другой запуск мог сохранить состояние после нашего checkout.
+            # Каждый повтор заново берёт main и объединяет обе версии базы.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git reset --hard FETCH_HEAD
+
+              python - <<'PY'
+              import json
+              from pathlib import Path
+
+              remote_path = Path("sent_ads.json")
+              local_path = Path("/tmp/sent_ads_local.json")
+              remote = json.loads(remote_path.read_text(encoding="utf-8"))
+              local = json.loads(local_path.read_text(encoding="utf-8"))
+
+              # Сохраняем все ID; существующие записи из main приоритетнее,
+              # чтобы не затирать более свежие статусы из другого запуска.
+              for key, value in local.items():
+                  if key not in remote:
+                      remote[key] = value
+                  elif key == "ids" and isinstance(value, list) and isinstance(remote[key], list):
+                      remote[key] = list(dict.fromkeys(remote[key] + value))
+                  elif isinstance(value, dict) and isinstance(remote[key], dict):
+                      for item_key, item_value in value.items():
+                          remote[key].setdefault(item_key, item_value)
+
+              remote_path.write_text(
+                  json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+              PY
+
+              git add -f sent_ads.json
+              if git diff --cached --quiet; then
+                echo "Состояние уже сохранено другим запуском; изменений нет."
+                exit 0
+              fi
+
               git commit -m "Update sent ads state"
-              git push
-            fi
+              if git push origin HEAD:main; then
+                echo "База отправленных объявлений сохранена."
+                exit 0
+              fi
+              echo "Конфликт сохранения (попытка $attempt/5), повторно объединяем с main."
+            done
+
+            echo "Не удалось сохранить sent_ads.json после 5 попыток."
+            exit 1
           fi
