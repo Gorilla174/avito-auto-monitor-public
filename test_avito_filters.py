@@ -138,6 +138,39 @@ class AvitoFilterTests(unittest.TestCase):
             self.assertIsNotNone(drom_damage_reason(text), text)
 
 
+
+    def test_all_sources_reject_explicitly_unsafe_brake_failures(self):
+        from bot import damage_reason
+        from avito_search_parser import get_damage_reason as avito_damage_reason
+        from avito_parser import get_damage_reason as drom_damage_reason
+
+        unsafe_texts = (
+            "Надо поменять колодки, ибо тормозов практически нет",
+            "Нет тормозов, машина не останавливается",
+            "Тормоза не работают",
+            "Тормозная система неисправна",
+            "Практически нет рабочих тормозов",
+        )
+        for text in unsafe_texts:
+            self.assertIsNotNone(damage_reason(text), text)
+            self.assertIsNotNone(avito_damage_reason(text), text)
+            self.assertIsNotNone(drom_damage_reason(text), text)
+
+    def test_all_sources_allow_explicitly_working_brakes(self):
+        from bot import damage_reason
+        from avito_search_parser import get_damage_reason as avito_damage_reason
+        from avito_parser import get_damage_reason as drom_damage_reason
+
+        safe_texts = (
+            "Тормоза работают исправно",
+            "Тормозная система полностью исправна",
+            "Проблем с тормозами нет, колодки новые",
+        )
+        for text in safe_texts:
+            self.assertIsNone(damage_reason(text), text)
+            self.assertIsNone(avito_damage_reason(text), text)
+            self.assertIsNone(drom_damage_reason(text), text)
+
     def test_drom_visible_card_fallback_extracts_listing(self):
         from avito_parser import extract_drom_card_offers
         html = """
