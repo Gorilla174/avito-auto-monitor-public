@@ -22,7 +22,7 @@ class TelegramCommandTests(unittest.TestCase):
 
     def test_help_command_lists_available_commands(self):
         reply = command_reply("/help")
-        for command in ("/start", "/status", "/sources", "/help", "/search200", "/search100"):
+        for command in ("/start", "/status", "/sources", "/help"):
             self.assertIn(command, reply)
 
     def test_command_with_bot_suffix_is_supported(self):
@@ -103,9 +103,9 @@ class TelegramCommandTests(unittest.TestCase):
             self.assertEqual(saved["settings"]["active_search_mode"], "100k")
             self.assertTrue(saved["settings"]["keep"])
 
-    def test_search_command_replies_confirm_selected_limit(self):
-        self.assertIn("200 000 ₽", command_reply("/search200"))
-        self.assertIn("100 000 ₽", command_reply("/search100"))
+    def test_budget_switch_commands_are_not_exposed_in_telegram(self):
+        self.assertIsNone(command_reply("/search200"))
+        self.assertIsNone(command_reply("/search100"))
 
 
 if __name__ == "__main__":
