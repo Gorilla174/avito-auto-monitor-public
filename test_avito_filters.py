@@ -270,6 +270,19 @@ class DualPriceSearchTests(unittest.TestCase):
         self.assertEqual(filter_ads_by_price([ad], 200000), [])
         self.assertEqual(filter_ads_by_price([ad], 100000), [])
 
+    def test_active_search_mode_defaults_to_200k_and_reads_selection(self):
+        import json
+        import os
+        import tempfile
+        from bot import get_active_search_mode
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            self.assertEqual(get_active_search_mode(path), "200k")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"ids": [], "messages": {}, "settings": {"active_search_mode": "100k"}}, file)
+            self.assertEqual(get_active_search_mode(path), "100k")
+
 
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
