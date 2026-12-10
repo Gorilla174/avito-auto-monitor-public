@@ -613,7 +613,9 @@
     "524866312.html",
     "listing:drom:524866312",
     "175027851.html",
-    "listing:drom:175027851"
+    "listing:drom:175027851",
+    "519723157.html",
+    "listing:drom:519723157"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5920,6 +5922,23 @@
       },
       "canonical_key": "listing:drom:175027851",
       "sent_at": "2026-12-10T16:13:09.831985+00:00",
+      "unavailable_checks": 0
+    },
+    "519723157.html": {
+      "message_id": 1525,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/519723157.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2006 1.6 л (89 л.с.) , бензин , механика , передний , 240 000 км 60 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2006 1 6 л 89 л с бензин механика передний 240 000 км 60 000 без оценки челябинск 4 минуты назад",
+        "price": 60000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:519723157",
+      "sent_at": "2026-12-10T16:57:32.320296+00:00",
       "unavailable_checks": 0
     }
   }
