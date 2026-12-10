@@ -898,7 +898,7 @@ def fingerprint_vehicle_details(title):
     """Extract year and mileage so similar model titles cannot merge different cars."""
     value = normalize_text(str(title or ""))
     year_match = re.search(r"\b((?:19|20)\d{2})\b", value)
-    mileage_match = re.search(r"\b(\d[\d ]{2,})\s*км\b", value)
+    mileage_match = re.search(r"\b(\d{1,3}(?: \d{3})+|\d{5,6})\s*км\b", value)
     year = int(year_match.group(1)) if year_match else None
     mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
     return year, mileage
