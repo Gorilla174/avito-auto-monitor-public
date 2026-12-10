@@ -715,7 +715,11 @@
     "200k|375221746.html",
     "200k|listing:drom:375221746",
     "200k|274592534.html",
-    "200k|listing:drom:274592534"
+    "200k|listing:drom:274592534",
+    "200k|145509018.html",
+    "200k|659136328.html",
+    "200k|listing:drom:145509018",
+    "200k|listing:drom:659136328"
   ],
   "messages": {
     "avito:8497548831": {
@@ -6934,6 +6938,42 @@
       "canonical_key": "listing:drom:274592534",
       "mode": "200k",
       "sent_at": "2026-12-10T19:47:31.514083+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|659136328.html": {
+      "message_id": 1588,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/subaru/outback/659136328.html",
+      "source": "Drom",
+      "title": "Subaru Outback, 2001 2.5 MT 2.5 л (150 л.с.) , бензин , механика , 4WD , 200 000 км 80 000 ₽ без оценки Челябинск 3 мину",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "subaru outback 2001 2 5 mt 2 5 л 150 л с бензин механика 4wd 200 000 км 80 000 без оценки челябинск 3 мину",
+        "price": 80000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:659136328",
+      "mode": "200k",
+      "sent_at": "2026-12-10T20:13:02.797669+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|145509018.html": {
+      "message_id": 1589,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/145509018.html",
+      "source": "Drom",
+      "title": "Лада 2109, 1998 1.5 MT Люкс 1.5 л (70 л.с.) , бензин , механика , передний , 150 000 км 70 000 ₽ без оценки Челябинск 4 ",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 1998 1 5 mt люкс 1 5 л 70 л с бензин механика передний 150 000 км 70 000 без оценки челябинск 4",
+        "price": 70000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:145509018",
+      "mode": "200k",
+      "sent_at": "2026-12-10T20:13:05.193031+00:00",
       "unavailable_checks": 0
     }
   },
