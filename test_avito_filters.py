@@ -311,6 +311,25 @@ class AvitoBoilerplateDamageTests(unittest.TestCase):
 
 
 class SourceHealthTests(unittest.TestCase):
+    def test_telegram_channel_health_reports_partial_outages(self):
+        from bot import format_telegram_channel_health
+
+        report = format_telegram_channel_health(
+            8, 10, [("channel_a", "HTTP 403"), ("channel_b", "Timeout")]
+        )
+
+        self.assertIn("Доступных Telegram-каналов: 8 из 10", report)
+        self.assertIn("Проблемных Telegram-каналов: 2 из 10", report)
+        self.assertIn("channel_a: HTTP 403", report)
+        self.assertIn("channel_b: Timeout", report)
+
+    def test_telegram_channel_health_reports_no_failures(self):
+        from bot import format_telegram_channel_health
+
+        report = format_telegram_channel_health(10, 10, [])
+
+        self.assertIn("Проблемных Telegram-каналов: 0 из 10", report)
+
     def test_collect_source_records_success_and_adds_ads(self):
         from bot import collect_source
 
