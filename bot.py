@@ -21,6 +21,11 @@ from avito_search_parser import get_ads as get_avito_ads
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
+
+def dry_run_enabled():
+    """True when source search must not send Telegram messages or mutate state."""
+    return os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes", "on")
+
 SENT_FILE = "sent_ads.json"
 
 MAX_SEND_PER_RUN = 20
@@ -1013,6 +1018,19 @@ def process_ads(ads):
                 f"🔗 {ad['url']}"
             )
 
+        if dry_run_enabled():
+            print(
+                "[DRY RUN] Подходящее новое объявление:",
+                ad.get("title", ad_id), "|", ad.get("source", "Drom"),
+                "|", price, "руб.", "|", ad.get("url", "")
+            )
+            if canonical_key:
+                known_keys.add(canonical_key)
+            if fingerprint:
+                known_fingerprints.append(fingerprint)
+            new_count += 1
+            continue
+
         message_id = send_message(message)
 
         if message_id:
@@ -1085,13 +1103,18 @@ if __name__ == "__main__":
     print("Возраст Telegram-публикаций:", MAX_AGE_DAYS, "дней")
     print("Telegram-каналов:", len(CHANNELS))
 
-    if not BOT_TOKEN or not CHAT_ID:
+    if dry_run_enabled():
+        print("DRY_RUN включён: отправка сообщений и изменение sent_ads.json запрещены.")
+    elif not BOT_TOKEN or not CHAT_ID:
         raise RuntimeError(
             "Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID"
         )
 
-    print("\nПРОВЕРКА РАНЕЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ")
-    check_and_delete_removed_messages()
+    if not dry_run_enabled():
+        print("\nПРОВЕРКА РАНЕЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ")
+        check_and_delete_removed_messages()
+    else:
+        print("\nDRY_RUN: проверка снятия и удаление сообщений пропущены.")
 
     all_ads = []
     source_failures = []
