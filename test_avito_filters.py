@@ -372,6 +372,33 @@ class SourceHealthTests(unittest.TestCase):
         self.assertEqual(failures[0][0], "Telegram")
         self.assertIsInstance(failures[0][1], TimeoutError)
 
+    def test_dry_run_does_not_send_messages_or_save_state(self):
+        import os
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        from bot import process_ads
+
+        ad = {
+            "id": "avito:dry-run-test",
+            "url": "https://www.avito.ru/example",
+            "title": "Lada Priora",
+            "price": 150000,
+            "location": "Челябинск",
+            "age_days": 1,
+            "source": "Avito",
+        }
+        output = StringIO()
+        with patch.dict(os.environ, {"DRY_RUN": "1"}):
+            with patch("bot.load_state", return_value=(set(), {})):
+                with patch("bot.send_message", side_effect=AssertionError("send_message must not run")):
+                    with patch("bot.save_sent", side_effect=AssertionError("save_sent must not run")):
+                        with redirect_stdout(output):
+                            process_ads([ad])
+
+        self.assertIn("[DRY RUN] Подходящее новое объявление", output.getvalue())
+        self.assertIn("Новых объявлений отправлено: 1", output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
