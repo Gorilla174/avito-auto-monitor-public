@@ -671,6 +671,17 @@ def check_post(post, channel):
 # ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ
 # ==================================================
 
+def format_telegram_channel_health(accessible_channels, total_channels, failures):
+    """Build a compact report without treating partial channel outages as total source failure."""
+    lines = [
+        f"Доступных Telegram-каналов: {accessible_channels} из {total_channels}",
+        f"Проблемных Telegram-каналов: {len(failures)} из {total_channels}",
+    ]
+    for channel, reason in failures:
+        lines.append(f"  - {channel}: {reason}")
+    return "\n".join(lines)
+
+
 def get_telegram_ads():
     print("\n" + "=" * 60)
     print("ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ")
@@ -681,6 +692,7 @@ def get_telegram_ads():
 
     total_found = 0
     accessible_channels = 0
+    failed_channels = []
 
     for channel in CHANNELS:
         print("\n" + "-" * 50)
@@ -690,6 +702,7 @@ def get_telegram_ads():
         found = 0
         duplicates = 0
         channel_accessible = False
+        failure_reason = None
 
         for page in range(PAGES_PER_CHANNEL):
             url = f"https://t.me/s/{channel}"
@@ -705,10 +718,8 @@ def get_telegram_ads():
                 )
 
                 if response.status_code != 200:
-                    print(
-                        "Ошибка загрузки:",
-                        response.status_code
-                    )
+                    failure_reason = f"HTTP {response.status_code}"
+                    print("Ошибка загрузки:", failure_reason)
                     break
 
                 soup = BeautifulSoup(
@@ -721,6 +732,7 @@ def get_telegram_ads():
                 )
 
                 if not posts:
+                    failure_reason = "публикации не распознаны (пустая страница или изменилась разметка)"
                     print("Публикации не найдены")
                     break
 
@@ -786,9 +798,8 @@ def get_telegram_ads():
                     print("ССЫЛКА:", ad["url"])
 
                 if not ids:
-                    print(
-                        "Не удалось определить номера публикаций"
-                    )
+                    failure_reason = "не удалось распознать номера публикаций"
+                    print("Не удалось определить номера публикаций")
                     break
 
                 oldest = min(ids)
@@ -806,15 +817,22 @@ def get_telegram_ads():
                 time.sleep(0.5)
 
             except Exception as error:
+                failure_reason = f"{error.__class__.__name__}: {error}"
                 print("Ошибка канала:", error)
                 break
+
+        if failure_reason:
+            failed_channels.append((channel, failure_reason))
+        elif not channel_accessible:
+            failed_channels.append((channel, "канал не вернул распознаваемые публикации"))
 
         print("Найдено:", found)
         print("Повторов пропущено:", duplicates)
 
-    print(
-        f"Доступных Telegram-каналов: {accessible_channels} из {len(CHANNELS)}"
-    )
+    print("\nСВОДКА ДОСТУПНОСТИ TELEGRAM-КАНАЛОВ")
+    print(format_telegram_channel_health(
+        accessible_channels, len(CHANNELS), failed_channels
+    ))
     print("\nВсего уникальных объявлений Telegram:", total_found)
 
     if accessible_channels == 0:
