@@ -617,7 +617,9 @@
     "519723157.html",
     "listing:drom:519723157",
     "839287769.html",
-    "listing:drom:839287769"
+    "listing:drom:839287769",
+    "410449141.html",
+    "listing:drom:410449141"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5958,6 +5960,23 @@
       },
       "canonical_key": "listing:drom:839287769",
       "sent_at": "2026-12-10T17:12:42.642739+00:00",
+      "unavailable_checks": 0
+    },
+    "410449141.html": {
+      "message_id": 1527,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/astra/410449141.html",
+      "source": "Drom",
+      "title": "Opel Astra, 2008 1.4 Easytronic Astra 1.4 л (90 л.с.) , бензин , робот , передний , 250 000 км 170 000 ₽ без оценки Челя",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel astra 2008 1 4 easytronic astra 1 4 л 90 л с бензин робот передний 250 000 км 170 000 без оценки челя",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:410449141",
+      "sent_at": "2026-12-10T17:37:38.775655+00:00",
       "unavailable_checks": 0
     }
   }
