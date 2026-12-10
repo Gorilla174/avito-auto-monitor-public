@@ -274,14 +274,14 @@ def _is_negated_damage_match(value, match):
     conditional_dtp_reference = (
         match.group(0) == "дтп"
         and (
-            re.search(r"\bпри наличии(?:\\s+[а-яё-]+){0,2}\\s*$", before)
-            or re.search(r"\bмогла?\\s+включать(?:\\s+[а-яё-]+){0,2}\\s*$", before)
+            re.search(r"\bпри наличии(?:\s+[а-яё-]+){0,2}\s*$", before)
+            or re.search(r"\bмогла?\s+включать(?:\s+[а-яё-]+){0,2}\s*$", before)
         )
     )
 
     # "ДТП не было" is a negative statement about the event.
     event_not_happened = bool(
-        re.search(r"\bдтп\\s+не\\s+(?:был[оаи]?|произошло|случилось)\b", value)
+        re.search(r"\bдтп\s+не\s+(?:был[оаи]?|произошло|случилось)\b", value)
     )
     return bool(
         prefix_negation or suffix_negation or event_not_happened
