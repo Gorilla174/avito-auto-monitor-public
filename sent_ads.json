@@ -609,7 +609,9 @@
     "803300755.html",
     "830373164.html",
     "listing:drom:803300755",
-    "listing:drom:830373164"
+    "listing:drom:830373164",
+    "524866312.html",
+    "listing:drom:524866312"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5882,6 +5884,23 @@
       },
       "canonical_key": "listing:drom:803300755",
       "sent_at": "2026-12-10T15:37:32.460753+00:00",
+      "unavailable_checks": 0
+    },
+    "524866312.html": {
+      "message_id": 1523,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/sens/524866312.html",
+      "source": "Drom",
+      "title": "ЗАЗ Сенс, 2007 1.3 л (70 л.с.) , бензин , механика , передний , 115 403 км 90 000 ₽ без оценки Челябинск 2 минуты назад",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз сенс 2007 1 3 л 70 л с бензин механика передний 115 403 км 90 000 без оценки челябинск 2 минуты назад",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:524866312",
+      "sent_at": "2026-12-10T15:57:39.477342+00:00",
       "unavailable_checks": 0
     }
   }
