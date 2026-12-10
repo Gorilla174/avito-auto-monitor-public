@@ -721,7 +721,11 @@
     "200k|listing:drom:145509018",
     "200k|listing:drom:659136328",
     "200k|225359397.html",
-    "200k|listing:drom:225359397"
+    "200k|listing:drom:225359397",
+    "200k|105331361.html",
+    "200k|139321108.html",
+    "200k|listing:drom:105331361",
+    "200k|listing:drom:139321108"
   ],
   "messages": {
     "avito:8497548831": {
@@ -6994,6 +6998,42 @@
       "canonical_key": "listing:drom:225359397",
       "mode": "200k",
       "sent_at": "2026-12-10T21:07:38.815846+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|139321108.html": {
+      "message_id": 1591,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/139321108.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2004 1.6 л (100 л.с.) , бензин , механика , передний , 260 000 км 195 000 ₽ хорошая цена Челябинск 2 минуты ",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2004 1 6 л 100 л с бензин механика передний 260 000 км 195 000 хорошая цена челябинск 2 минуты",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:139321108",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:17:42.090670+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|105331361.html": {
+      "message_id": 1592,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/105331361.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2010 1.6 MT 21144-22-010 1.6 л (80 л.с.) , бензин , механика , передний , 377 000 км 85 000 ₽ без оцен",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2010 1 6 mt 21144 22 010 1 6 л 80 л с бензин механика передний 377 000 км 85 000 без оцен",
+        "price": 85000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:105331361",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:17:44.552080+00:00",
       "unavailable_checks": 0
     }
   },
