@@ -597,7 +597,15 @@
     "239701819.html",
     "listing:drom:239701819",
     "518370438.html",
-    "listing:drom:518370438"
+    "listing:drom:518370438",
+    "463610211.html",
+    "695962298.html",
+    "avito:8509954087",
+    "listing:avito:8509954087",
+    "listing:drom:463610211",
+    "listing:drom:695962298",
+    "listing:telegram:atvochelyabinsk:39049",
+    "tg:AtvoChelyabinsk/39049"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5768,6 +5776,74 @@
       },
       "canonical_key": "listing:drom:518370438",
       "sent_at": "2026-12-10T15:22:43.180660+00:00",
+      "unavailable_checks": 0
+    },
+    "463610211.html": {
+      "message_id": 1517,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/463610211.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 330 000 км только на Дроме 110 000 ₽ норм",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 5i mt 21102 1 5 л 78 л с бензин механика передний 330 000 км только на дроме 110 000 норм",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:463610211",
+      "sent_at": "2026-12-10T15:30:17.605756+00:00",
+      "unavailable_checks": 0
+    },
+    "695962298.html": {
+      "message_id": 1518,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/chance/695962298.html",
+      "source": "Drom",
+      "title": "ЗАЗ Шанс, 2011 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 60 000 км только на Дроме 185 000 ₽ хорошая це",
+      "price": 185000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз шанс 2011 1 5 mt sx 1 5 л 86 л с бензин механика передний 60 000 км только на дроме 185 000 хорошая це",
+        "price": 185000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:695962298",
+      "sent_at": "2026-12-10T15:30:20.349759+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8509954087": {
+      "message_id": 1519,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2110_1.5_mt_2000_266_000_km_8509954087",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2000, 266 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2000 266 000 км",
+        "price": 80000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8509954087",
+      "sent_at": "2026-12-10T15:30:21.814908+00:00",
+      "unavailable_checks": 0
+    },
+    "tg:AtvoChelyabinsk/39049": {
+      "message_id": 1520,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39049",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: #Lifan smily (320) 📏 Пробег: 170.000 📆 Год: 2013 📝 КПП: #Механическая ⚙️ Описание:",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель lifan smily 320 пробег 170 000 год 2013 кпп механическая описание",
+        "price": 135000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39049",
+      "sent_at": "2026-12-10T15:30:23.307202+00:00",
       "unavailable_checks": 0
     }
   }
