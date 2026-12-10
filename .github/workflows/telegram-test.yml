@@ -3,6 +3,17 @@ name: Avito Auto Monitor
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'bot.py'
+      - 'avito_parser.py'
+      - 'avito_search_parser.py'
+      - 'test_avito_filters.py'
+      - 'test_telegram_commands.py'
+      - 'telegram_commands.py'
+      - 'test_pages.py'
+      - 'requirements.txt'
+      - '.github/workflows/telegram-test.yml'
   push:
     paths:
       - 'bot.py'
