@@ -49,7 +49,7 @@ jobs:
 
           d.MAX_PAGES = 10
           ads = d.get_ads()
-          print(f"\\nКандидатов для проверки описаний продавца: {len(ads)}")
+          print(f"\nКандидатов для проверки описаний продавца: {len(ads)}")
 
           def validate(ad):
               try:
@@ -62,7 +62,7 @@ jobs:
           with ThreadPoolExecutor(max_workers=5) as pool:
               checked = list(pool.map(validate, ads))
 
-          print("\\nПроверка описаний продавцов Drom (до 10 страниц):")
+          print("\nПроверка описаний продавцов Drom (до 10 страниц):")
           for item in checked:
               print(item)
           print("ПОДТВЕРЖДЕНО:", sum(1 for _, ok, _ in checked if ok))
@@ -118,7 +118,7 @@ jobs:
                       remote[key].setdefault(item_key, item_value)
 
           remote_path.write_text(
-              json.dumps(remote, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(remote, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
           PY
