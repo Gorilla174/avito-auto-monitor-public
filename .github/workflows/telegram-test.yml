@@ -39,6 +39,14 @@ jobs:
         run: python -m py_compile bot.py avito_parser.py avito_search_parser.py test_pages.py test_avito_filters.py telegram_commands.py test_telegram_commands.py
       - name: Run regression tests
         run: python -m unittest -v test_avito_filters test_telegram_commands
+      - name: Run all live sources in safe DRY_RUN mode
+        if: github.ref != 'refs/heads/main'
+        timeout-minutes: 12
+        env:
+          DRY_RUN: "1"
+          AVITO_ATOM_FEED_URL: ${{ secrets.AVITO_ATOM_FEED_URL }}
+          AVITO_SEARCH_URL: ${{ secrets.AVITO_SEARCH_URL }}
+        run: python bot.py
       - name: Validate Drom seller descriptions without sending Telegram messages
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 15
