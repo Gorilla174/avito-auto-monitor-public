@@ -3,6 +3,7 @@
 The GitHub Actions monitor is intentionally short-lived, so this script performs
 one non-blocking getUpdates poll on every scheduled run.
 """
+import json
 import os
 import re
 import sys
@@ -10,23 +11,66 @@ import sys
 import requests
 
 
+STATE_FILE = "sent_ads.json"
 API_TIMEOUT = 12
 COMMANDS = [
     {"command": "start", "description": "Запустить бота"},
     {"command": "status", "description": "Состояние и расписание поиска"},
     {"command": "sources", "description": "Источники объявлений"},
     {"command": "help", "description": "Список команд"},
+    {"command": "search200", "description": "Переключить поиск до 200 000 ₽"},
+    {"command": "search100", "description": "Переключить поиск до 100 000 ₽"},
 ]
+
+
+def requested_search_mode(text):
+    """Return the requested price mode for a valid selection command."""
+    match = re.match(r"^/(search200|search100)(?:@\w+)?(?:\s|$)", (text or "").strip(), re.I)
+    if not match:
+        return None
+    return "200k" if match.group(1).lower() == "search200" else "100k"
+
+
+def set_search_mode(mode, state_path=STATE_FILE):
+    """Persist the selected search mode without changing sent listing history."""
+    if mode not in ("100k", "200k"):
+        raise ValueError("Неизвестный режим поиска")
+
+    try:
+        with open(state_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        data = {"ids": [], "messages": {}}
+
+    if isinstance(data, list):
+        data = {"ids": [str(item) for item in data], "messages": {}}
+    if not isinstance(data, dict):
+        raise ValueError("Файл истории объявлений имеет неподдерживаемый формат")
+
+    settings = data.get("settings")
+    if not isinstance(settings, dict):
+        settings = {}
+    settings["active_search_mode"] = mode
+    data["settings"] = settings
+
+    temporary_path = state_path + ".tmp"
+    with open(temporary_path, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+    os.replace(temporary_path, state_path)
 
 
 def command_reply(text):
     """Return a Russian reply for a supported Telegram command."""
     value = (text or "").strip()
-    match = re.match(r"^/(start|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
+    match = re.match(r"^/(start|status|sources|help|search200|search100)(?:@\w+)?(?:\s|$)", value, re.I)
     if not match:
         return None
 
     command = match.group(1).lower()
+    if command == "search200":
+        return "Выбран поиск до 200 000 ₽. Новый режим начнёт действовать при следующем запуске поиска (не позднее 5 минут)."
+    if command == "search100":
+        return "Выбран поиск до 100 000 ₽. Новый режим начнёт действовать при следующем запуске поиска (не позднее 5 минут)."
     if command == "sources":
         return (
             "Источники поиска:\n"
@@ -42,15 +86,17 @@ def command_reply(text):
         )
     if command == "start":
         return (
-            "Привет! Я ищу подходящие автомобили до 200 000 ₽. "
+            "Привет! Я ищу автомобили в выбранном ценовом режиме. "
             "Используй /status для состояния, /sources для списка источников "
             "и /help для подсказки."
         )
     return (
         "Доступные команды:\n"
-        "/start — приветствие\n"
+        "/search200 — поиск до 200 000 ₽\n"
+        "/search100 — поиск до 100 000 ₽\n"
         "/status — состояние и расписание поиска\n"
         "/sources — источники объявлений\n"
+        "/start — приветствие\n"
         "/help — эта подсказка"
     )
 
@@ -111,6 +157,11 @@ def main():
             update_id = update.get("update_id")
             reply = reply_for_update(update, chat_id)
             if reply:
+                message = update.get("message") or update.get("edited_message") or {}
+                selected_mode = requested_search_mode(message.get("text", ""))
+                if selected_mode:
+                    set_search_mode(selected_mode)
+                    print(f"Выбран режим поиска: {selected_mode}.")
                 target, text = reply
                 try:
                     telegram_call(

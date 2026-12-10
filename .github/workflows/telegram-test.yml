@@ -92,6 +92,10 @@ jobs:
                   remote[key] = value
               elif key == "ids" and isinstance(value, list) and isinstance(remote[key], list):
                   remote[key] = list(dict.fromkeys(remote[key] + value))
+              elif key == "settings" and isinstance(value, dict) and isinstance(remote[key], dict):
+                  # Выбор режима, сделанный командой Telegram в этом запуске,
+                  # должен обновить настройку в общей базе, а не уступить старому значению main.
+                  remote[key].update(value)
               elif isinstance(value, dict) and isinstance(remote[key], dict):
                   for item_key, item_value in value.items():
                       remote[key].setdefault(item_key, item_value)

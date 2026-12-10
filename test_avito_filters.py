@@ -251,6 +251,57 @@ class AvitoFilterTests(unittest.TestCase):
         self.assertEqual(save.call_count, 1)
         self.assertEqual(sum(1 for r in messages.values() if r.get("last_status_check")), 8)
 
+class DualPriceSearchTests(unittest.TestCase):
+    def test_listing_under_100k_is_in_both_searches(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-80k", "price": 80000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [ad])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [ad])
+
+    def test_listing_between_100k_and_200k_is_only_in_main_search(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-150k", "price": 150000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [ad])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [])
+
+    def test_listing_above_200k_is_in_neither_search(self):
+        from bot import filter_ads_by_price
+        ad = {"id": "car-220k", "price": 220000}
+        self.assertEqual(filter_ads_by_price([ad], 200000), [])
+        self.assertEqual(filter_ads_by_price([ad], 100000), [])
+
+    def test_active_search_mode_defaults_to_200k_and_reads_selection(self):
+        import json
+        import os
+        import tempfile
+        from bot import get_active_search_mode
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            self.assertEqual(get_active_search_mode(path), "200k")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"ids": [], "messages": {}, "settings": {"active_search_mode": "100k"}}, file)
+            self.assertEqual(get_active_search_mode(path), "100k")
+
+    def test_saving_listing_history_preserves_selected_search_mode(self):
+        import json
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from bot import save_sent
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"ids": [], "messages": {}, "settings": {"active_search_mode": "100k"}}, file)
+            with patch("bot.SENT_FILE", path):
+                save_sent({"100k|listing-1"}, {})
+            with open(path, "r", encoding="utf-8") as file:
+                saved = json.load(file)
+            self.assertEqual(saved["settings"]["active_search_mode"], "100k")
+            self.assertIn("100k|listing-1", saved["ids"])
+
+
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
         left = ad_fingerprint({
@@ -451,8 +502,8 @@ class SourceHealthTests(unittest.TestCase):
                         with redirect_stdout(output):
                             process_ads([ad])
 
-        self.assertIn("[DRY RUN] Подходящее новое объявление", output.getvalue())
-        self.assertIn("Новых объявлений отправлено: 1", output.getvalue())
+        self.assertIn("[DRY RUN] до 200 000 ₽: подходящее новое объявление", output.getvalue())
+        self.assertIn("Новых объявлений отправлено (до 200 000 ₽): 1", output.getvalue())
 
 
 if __name__ == "__main__":

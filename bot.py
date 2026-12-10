@@ -278,6 +278,18 @@ def load_state():
     return set(), {}
 
 
+def get_active_search_mode(state_path=SENT_FILE):
+    """Read the selected price mode; legacy state defaults to the 200k search."""
+    try:
+        with open(state_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+        settings = data.get("settings", {}) if isinstance(data, dict) else {}
+        mode = settings.get("active_search_mode") if isinstance(settings, dict) else None
+        return mode if mode in ("100k", "200k") else "200k"
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return "200k"
+
+
 def load_sent():
     return load_state()[0]
 
@@ -286,9 +298,19 @@ def save_sent(sent, messages=None):
     if messages is None:
         messages = load_state()[1]
 
+    # Preserve the selected Telegram search mode when the listing history is saved.
+    settings = {}
+    try:
+        with open(SENT_FILE, "r", encoding="utf-8") as file:
+            current_state = json.load(file)
+        if isinstance(current_state, dict) and isinstance(current_state.get("settings"), dict):
+            settings = current_state["settings"]
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
     with open(SENT_FILE, "w", encoding="utf-8") as file:
         json.dump(
-            {"ids": sorted(sent), "messages": messages},
+            {"ids": sorted(sent), "messages": messages, "settings": settings},
             file,
             ensure_ascii=False,
             indent=2
@@ -942,14 +964,28 @@ def fingerprints_match(left, right):
 # ОБЪЕДИНЕНИЕ И ОТПРАВКА
 # ==================================================
 
-def process_ads(ads):
+def filter_ads_by_price(ads, max_price):
+    """Return ads within one inclusive price ceiling."""
+    return [ad for ad in ads if int(ad.get("price", 0)) <= max_price]
+
+
+def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
+    """Send matching ads into an independent price-mode history."""
     sent, message_records = load_state()
     new_count = 0
+    mode_label = "до 200 000 ₽" if mode_key == "200k" else "до 100 000 ₽"
 
-    known_keys = set(sent)
+    # Старые записи без поля mode считаются историей основного поиска до 200 тыс.
+    mode_records = {
+        key: record for key, record in message_records.items()
+        if record.get("mode", "200k") == mode_key
+    }
+    known_keys = {value for value in sent if value.startswith(mode_key + "|")}
+    if mode_key == "200k":
+        known_keys.update(value for value in sent if "|" not in value)
     known_fingerprints = []
 
-    for record in message_records.values():
+    for record in mode_records.values():
         record_url = record.get("url", "")
         if record_url:
             key = canonical_listing_key({
@@ -985,7 +1021,12 @@ def process_ads(ads):
         canonical_key = canonical_listing_key(ad)
         fingerprint = ad_fingerprint(ad)
 
-        if ad_id in sent or (canonical_key and canonical_key in known_keys):
+        if int(ad.get("price", 0)) > max_price:
+            continue
+
+        mode_ad_id = f"{mode_key}|{ad_id}"
+        mode_canonical_key = f"{mode_key}|{canonical_key}" if canonical_key else ""
+        if mode_ad_id in sent or (mode_key == "200k" and ad_id in sent) or (mode_canonical_key and mode_canonical_key in known_keys) or (mode_key == "200k" and canonical_key and canonical_key in sent):
             print("Повтор пропущен по ID/ссылке:", ad.get("title", ad_id))
             continue
 
@@ -1039,14 +1080,16 @@ def process_ads(ads):
                 f"🔗 {ad['url']}"
             )
 
+        message = f"🔎 Поиск {mode_label}\\n" + message
+
         if dry_run_enabled():
             print(
-                "[DRY RUN] Подходящее новое объявление:",
+                f"[DRY RUN] {mode_label}: подходящее новое объявление:",
                 ad.get("title", ad_id), "|", ad.get("source", "Drom"),
                 "|", price, "руб.", "|", ad.get("url", "")
             )
-            if canonical_key:
-                known_keys.add(canonical_key)
+            if mode_canonical_key:
+                known_keys.add(mode_canonical_key)
             if fingerprint:
                 known_fingerprints.append(fingerprint)
             new_count += 1
@@ -1055,11 +1098,11 @@ def process_ads(ads):
         message_id = send_message(message)
 
         if message_id:
-            sent.add(ad_id)
-            if canonical_key:
-                sent.add(canonical_key)
+            sent.add(mode_ad_id)
+            if mode_canonical_key:
+                sent.add(mode_canonical_key)
 
-            message_records[ad_id] = {
+            message_records[mode_ad_id] = {
                 "message_id": int(message_id),
                 "chat_id": CHAT_ID,
                 "url": ad["url"],
@@ -1069,14 +1112,15 @@ def process_ads(ads):
                 "location": ad.get("location", ""),
                 "fingerprint": fingerprint,
                 "canonical_key": canonical_key,
+                "mode": mode_key,
                 "sent_at": datetime.now(timezone.utc).isoformat(),
                 "unavailable_checks": 0
             }
 
             # Save immediately after each successful Telegram send.
             save_sent(sent, message_records)
-            if canonical_key:
-                known_keys.add(canonical_key)
+            if mode_canonical_key:
+                known_keys.add(mode_canonical_key)
             if fingerprint:
                 known_fingerprints.append(fingerprint)
 
@@ -1087,7 +1131,7 @@ def process_ads(ads):
             print("Ошибка отправки:", ad["title"])
             break
 
-    print("\\nНовых объявлений отправлено:", new_count)
+    print(f"\\nНовых объявлений отправлено ({mode_label}):", new_count)
 
 
 def collect_source(source_name, fetch, all_ads, source_failures):
@@ -1176,7 +1220,13 @@ if __name__ == "__main__":
 
     print("Всего найдено:", len(all_ads))
 
-    process_ads(all_ads)
+    active_mode = get_active_search_mode()
+    active_max_price = 100000 if active_mode == "100k" else 200000
+    print(
+        "Активный режим поиска:",
+        "до 100 000 ₽" if active_mode == "100k" else "до 200 000 ₽"
+    )
+    process_ads(all_ads, mode_key=active_mode, max_price=active_max_price)
 
     if source_failures:
         failed_names = ", ".join(name for name, _ in source_failures)
