@@ -21,6 +21,11 @@ from avito_search_parser import get_ads as get_avito_ads
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
+
+def dry_run_enabled():
+    """True when source search must not send Telegram messages or mutate state."""
+    return os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes", "on")
+
 SENT_FILE = "sent_ads.json"
 
 MAX_SEND_PER_RUN = 20
@@ -671,6 +676,17 @@ def check_post(post, channel):
 # ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ
 # ==================================================
 
+def format_telegram_channel_health(accessible_channels, total_channels, failures):
+    """Build a compact report without treating partial channel outages as total source failure."""
+    lines = [
+        f"Доступных Telegram-каналов: {accessible_channels} из {total_channels}",
+        f"Проблемных Telegram-каналов: {len(failures)} из {total_channels}",
+    ]
+    for channel, reason in failures:
+        lines.append(f"  - {channel}: {reason}")
+    return "\n".join(lines)
+
+
 def get_telegram_ads():
     print("\n" + "=" * 60)
     print("ПОИСК ОБЪЯВЛЕНИЙ В TELEGRAM-КАНАЛАХ")
@@ -680,6 +696,8 @@ def get_telegram_ads():
     seen_posts = set()
 
     total_found = 0
+    accessible_channels = 0
+    failed_channels = []
 
     for channel in CHANNELS:
         print("\n" + "-" * 50)
@@ -688,6 +706,8 @@ def get_telegram_ads():
         before = None
         found = 0
         duplicates = 0
+        channel_accessible = False
+        failure_reason = None
 
         for page in range(PAGES_PER_CHANNEL):
             url = f"https://t.me/s/{channel}"
@@ -703,10 +723,8 @@ def get_telegram_ads():
                 )
 
                 if response.status_code != 200:
-                    print(
-                        "Ошибка загрузки:",
-                        response.status_code
-                    )
+                    failure_reason = f"HTTP {response.status_code}"
+                    print("Ошибка загрузки:", failure_reason)
                     break
 
                 soup = BeautifulSoup(
@@ -719,6 +737,7 @@ def get_telegram_ads():
                 )
 
                 if not posts:
+                    failure_reason = "публикации не распознаны (пустая страница или изменилась разметка)"
                     print("Публикации не найдены")
                     break
 
@@ -780,10 +799,13 @@ def get_telegram_ads():
                     print("ССЫЛКА:", ad["url"])
 
                 if not ids:
-                    print(
-                        "Не удалось определить номера публикаций"
-                    )
+                    failure_reason = "не удалось распознать номера публикаций"
+                    print("Не удалось определить номера публикаций")
                     break
+
+                if not channel_accessible:
+                    accessible_channels += 1
+                    channel_accessible = True
 
                 oldest = min(ids)
 
@@ -800,13 +822,29 @@ def get_telegram_ads():
                 time.sleep(0.5)
 
             except Exception as error:
+                failure_reason = f"{error.__class__.__name__}: {error}"
                 print("Ошибка канала:", error)
                 break
+
+        if failure_reason:
+            failed_channels.append((channel, failure_reason))
+        elif not channel_accessible:
+            failed_channels.append((channel, "канал не вернул распознаваемые публикации"))
 
         print("Найдено:", found)
         print("Повторов пропущено:", duplicates)
 
+    print("\nСВОДКА ДОСТУПНОСТИ TELEGRAM-КАНАЛОВ")
+    print(format_telegram_channel_health(
+        accessible_channels, len(CHANNELS), failed_channels
+    ))
     print("\nВсего уникальных объявлений Telegram:", total_found)
+
+    if accessible_channels == 0:
+        raise RuntimeError(
+            "Telegram: ни один канал не вернул распознаваемые публикации; "
+            "возможны блокировка или изменение разметки."
+        )
 
     return unique_ads
 
@@ -856,6 +894,16 @@ def ad_fingerprint(ad):
     return {"title": title, "price": price, "location": location}
 
 
+def fingerprint_vehicle_details(title):
+    """Extract year and mileage so similar model titles cannot merge different cars."""
+    value = normalize_text(str(title or ""))
+    year_match = re.search(r"\b((?:19|20)\d{2})\b", value)
+    mileage_match = re.search(r"\b(\d{1,3}(?: \d{3})+|\d{5,6})\s*км\b", value)
+    year = int(year_match.group(1)) if year_match else None
+    mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
+    return year, mileage
+
+
 def fingerprints_match(left, right):
     if not left or not right:
         return False
@@ -867,8 +915,19 @@ def fingerprints_match(left, right):
     t1, t2 = left.get("title", ""), right.get("title", "")
     if min(len(t1), len(t2)) < 10:
         return False
-    # Чуть мягче порог: один и тот же автомобиль часто публикуют
-    # в разных источниках с сокращённым/изменённым заголовком.
+
+    # Fuzzy matching is allowed only when both titles identify the same
+    # production year and nearly identical mileage. Otherwise two cars of
+    # the same model and price could be mistaken for one another.
+    year1, mileage1 = fingerprint_vehicle_details(t1)
+    year2, mileage2 = fingerprint_vehicle_details(t2)
+    if year1 is None or year2 is None or mileage1 is None or mileage2 is None:
+        return False
+    if year1 != year2:
+        return False
+    if abs(mileage1 - mileage2) / max(mileage1, mileage2, 1) > 0.02:
+        return False
+
     if SequenceMatcher(None, t1, t2).ratio() < 0.90:
         return False
 
@@ -980,6 +1039,19 @@ def process_ads(ads):
                 f"🔗 {ad['url']}"
             )
 
+        if dry_run_enabled():
+            print(
+                "[DRY RUN] Подходящее новое объявление:",
+                ad.get("title", ad_id), "|", ad.get("source", "Drom"),
+                "|", price, "руб.", "|", ad.get("url", "")
+            )
+            if canonical_key:
+                known_keys.add(canonical_key)
+            if fingerprint:
+                known_fingerprints.append(fingerprint)
+            new_count += 1
+            continue
+
         message_id = send_message(message)
 
         if message_id:
@@ -1018,6 +1090,24 @@ def process_ads(ads):
     print("\\nНовых объявлений отправлено:", new_count)
 
 
+def collect_source(source_name, fetch, all_ads, source_failures):
+    """Run one source independently and retain failures for the final health report."""
+    try:
+        found = fetch()
+        if found is None:
+            raise RuntimeError("источник вернул None вместо списка объявлений")
+        all_ads.extend(found)
+        print(f"Источник {source_name}: успешно, найдено {len(found)} объявлений.")
+        return True
+    except Exception as error:
+        source_failures.append((source_name, error))
+        print(
+            f"ОШИБКА ИСТОЧНИКА {source_name}: "
+            f"{error.__class__.__name__}: {error}"
+        )
+        return False
+
+
 # ЗАПУСК
 # ==================================================
 
@@ -1034,68 +1124,51 @@ if __name__ == "__main__":
     print("Возраст Telegram-публикаций:", MAX_AGE_DAYS, "дней")
     print("Telegram-каналов:", len(CHANNELS))
 
-    if not BOT_TOKEN or not CHAT_ID:
+    if dry_run_enabled():
+        print("DRY_RUN включён: отправка сообщений и изменение sent_ads.json запрещены.")
+    elif not BOT_TOKEN or not CHAT_ID:
         raise RuntimeError(
             "Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID"
         )
 
-    print("\nПРОВЕРКА РАНЕЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ")
-    check_and_delete_removed_messages()
+    if not dry_run_enabled():
+        print("\nПРОВЕРКА РАНЕЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ")
+        check_and_delete_removed_messages()
+    else:
+        print("\nDRY_RUN: проверка снятия и удаление сообщений пропущены.")
 
     all_ads = []
+    source_failures = []
 
-    # ЭТАП 1. DROM
-
+    # Каждый источник запускается независимо: ошибка одного не мешает остальным.
     print("\n" + "=" * 60)
     print("ЭТАП 1. ПОИСК НА DROM")
     print("=" * 60)
 
-    try:
-        drom_ads = get_ads()
-
-        print("Подходящих объявлений Drom:", len(drom_ads))
-
-        for ad in drom_ads:
+    def fetch_drom():
+        ads = get_ads()
+        for ad in ads:
             ad["source"] = "Drom"
+        return ads
 
-        all_ads.extend(drom_ads)
-
-    except Exception as error:
-        print("Ошибка поиска Drom:", error)
-
-    # ЭТАП 2. AVITO
+    collect_source("Drom", fetch_drom, all_ads, source_failures)
 
     print("\n" + "=" * 60)
     print("ЭТАП 2. ПОИСК НА AVITO")
     print("=" * 60)
-
-    try:
-        avito_ads = get_avito_ads()
-        print("Подходящих объявлений Avito:", len(avito_ads))
-        all_ads.extend(avito_ads)
-    except Exception as error:
-        print("Ошибка поиска Avito:", error)
-
-    # ЭТАП 3. TELEGRAM
+    collect_source("Avito", get_avito_ads, all_ads, source_failures)
 
     print("\n" + "=" * 60)
     print("ЭТАП 3. ПОИСК В TELEGRAM")
     print("=" * 60)
+    collect_source("Telegram", get_telegram_ads, all_ads, source_failures)
 
-    try:
-        telegram_ads = get_telegram_ads()
+    print("\nСВОДКА ДОСТУПНОСТИ ИСТОЧНИКОВ")
+    print(f"Успешно: {3 - len(source_failures)} из 3")
+    for source_name, error in source_failures:
+        print(f"НЕДОСТУПЕН {source_name}: {error.__class__.__name__}: {error}")
 
-        print(
-            "Подходящих объявлений Telegram:",
-            len(telegram_ads)
-        )
-
-        all_ads.extend(telegram_ads)
-
-    except Exception as error:
-        print("Ошибка поиска Telegram:", error)
-
-    # ЭТАП 3. ОТПРАВКА
+    # ЭТАП 4. ОТПРАВКА
 
     print("\n" + "=" * 60)
     print("ЭТАП 4. ОТПРАВКА ОБЪЯВЛЕНИЙ")
@@ -1105,4 +1178,10 @@ if __name__ == "__main__":
 
     process_ads(all_ads)
 
-    print("\nПроверка завершена.")
+    if source_failures:
+        failed_names = ", ".join(name for name, _ in source_failures)
+        raise RuntimeError(
+            "Поиск завершён с недоступными источниками: " + failed_names
+        )
+
+    print("\nПроверка завершена. Все три источника отработали.")

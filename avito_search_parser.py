@@ -493,7 +493,7 @@ def get_ads_from_atom(session):
     print("\\n========== AVITO: ATOM-ЛЕНТА ==========")
     if not ATOM_FEED_URL:
         print("Atom-лента не настроена: секрет AVITO_ATOM_FEED_URL отсутствует.")
-        return []
+        return None
     try:
         response = session.get(ATOM_FEED_URL, timeout=30)
         response.raise_for_status()
@@ -502,7 +502,7 @@ def get_ads_from_atom(session):
         return parsed
     except (requests.RequestException, ET.ParseError) as error:
         print("Atom-лента недоступна или некорректна:", error)
-        return []
+        return None
 
 
 def get_ads():
@@ -512,22 +512,27 @@ def get_ads():
 
     try:
         atom_ads = get_ads_from_atom(session)
-        for ad in atom_ads:
+        atom_available = atom_ads is not None
+        for ad in atom_ads or []:
             ads[ad["id"]] = ad
         if atom_ads:
             print("Avito: используем объявления из Atom-ленты; прямой запрос к сайту не нужен.")
             return list(ads.values())
 
+        direct_pages_read = 0
         for page in range(1, MAX_PAGES + 1):
             url = page_url(page)
             print(f"\n========== AVITO: СТРАНИЦА {page} ==========")
             response = session.get(url, timeout=30)
 
             if response.status_code in (403, 429):
-                print(
+                message = (
                     f"Avito ограничил автоматический запрос: HTTP "
-                    f"{response.status_code}. Источник пропущен."
+                    f"{response.status_code}."
                 )
+                print(message)
+                if direct_pages_read == 0 and not atom_available:
+                    raise RuntimeError(message)
                 break
 
             response.raise_for_status()
@@ -537,14 +542,18 @@ def get_ads():
             if not page_cards:
                 body_text = soup.get_text(" ", strip=True).lower()
                 if any(word in body_text for word in ("капча", "captcha", "робот")):
-                    print("Avito показал проверку/капчу. Источник пропущен.")
+                    message = "Avito показал проверку/капчу."
                 else:
-                    print(
+                    message = (
                         "Карточки объявлений не найдены: возможно, Avito "
                         "изменил разметку или отдал пустую страницу."
                     )
+                print(message)
+                if page == 1 and not atom_available:
+                    raise RuntimeError(message)
                 break
 
+            direct_pages_read += 1
             page_count = 0
             for card in page_cards:
                 ad = parse_card(card)
@@ -563,6 +572,10 @@ def get_ads():
 
     except requests.RequestException as error:
         print("Ошибка запроса Avito:", error)
+        if not atom_available and direct_pages_read == 0:
+            raise RuntimeError(
+                f"Atom-лента и прямой поиск Avito недоступны: {error}"
+            ) from error
     finally:
         session.close()
 
