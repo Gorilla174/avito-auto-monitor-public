@@ -605,7 +605,11 @@
     "listing:drom:463610211",
     "listing:drom:695962298",
     "listing:telegram:atvochelyabinsk:39049",
-    "tg:AtvoChelyabinsk/39049"
+    "tg:AtvoChelyabinsk/39049",
+    "803300755.html",
+    "830373164.html",
+    "listing:drom:803300755",
+    "listing:drom:830373164"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5844,6 +5848,40 @@
       },
       "canonical_key": "listing:telegram:atvochelyabinsk:39049",
       "sent_at": "2026-12-10T15:30:23.307202+00:00",
+      "unavailable_checks": 0
+    },
+    "830373164.html": {
+      "message_id": 1521,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chery/bonus/830373164.html",
+      "source": "Drom",
+      "title": "Chery Bonus A13, 2011 1.5 MT BN14LX 1.5 л (109 л.с.) , бензин , механика , передний , 120 000 км только на Дроме 197 000",
+      "price": 197000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery bonus a13 2011 1 5 mt bn14lx 1 5 л 109 л с бензин механика передний 120 000 км только на дроме 197 000",
+        "price": 197000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:830373164",
+      "sent_at": "2026-12-10T15:37:30.227192+00:00",
+      "unavailable_checks": 0
+    },
+    "803300755.html": {
+      "message_id": 1522,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/geely/mk/803300755.html",
+      "source": "Drom",
+      "title": "Geely MK, 2011 1.5 MT MK Base 1.5 л (94 л.с.) , бензин , механика , передний , 200 000 км 89 000 ₽ без оценки Челябинск ",
+      "price": 89000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "geely mk 2011 1 5 mt mk base 1 5 л 94 л с бензин механика передний 200 000 км 89 000 без оценки челябинск",
+        "price": 89000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:803300755",
+      "sent_at": "2026-12-10T15:37:32.460753+00:00",
       "unavailable_checks": 0
     }
   }
