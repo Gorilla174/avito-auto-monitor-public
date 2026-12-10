@@ -222,6 +222,19 @@ class AvitoFilterTests(unittest.TestCase):
         self.assertIn("не удалось проверить", reason)
 
 
+    def test_removed_listing_checks_are_bounded_and_rotated(self):
+        from bot import check_and_delete_removed_messages
+        from datetime import timedelta
+        now = datetime.now(timezone.utc)
+        messages = {f"listing-{i}": {"sent_at": (now - timedelta(minutes=10)).isoformat(), "chat_id": "chat", "message_id": i} for i in range(12)}
+        with patch("bot.load_state", return_value=(set(), messages)) as load:
+            with patch("bot.check_listing_status", return_value="active") as status_check:
+                with patch("bot.save_sent") as save:
+                    check_and_delete_removed_messages()
+        self.assertEqual(status_check.call_count, 8)
+        self.assertEqual(save.call_count, 1)
+        self.assertEqual(sum(1 for r in messages.values() if r.get("last_status_check")), 8)
+
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
         left = ad_fingerprint({
