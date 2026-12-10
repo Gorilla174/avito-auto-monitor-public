@@ -761,7 +761,33 @@
     "200k|listing:drom:600000839",
     "200k|listing:drom:614486761",
     "200k|listing:drom:621644070",
-    "200k|listing:drom:627122523"
+    "200k|listing:drom:627122523",
+    "200k|696966027.html",
+    "200k|730152265.html",
+    "200k|730325072.html",
+    "200k|738550090.html",
+    "200k|743525683.html",
+    "200k|793402356.html",
+    "200k|811623156.html",
+    "200k|817787446.html",
+    "200k|861189399.html",
+    "200k|893777775.html",
+    "200k|906370448.html",
+    "200k|928800668.html",
+    "200k|940249594.html",
+    "200k|listing:drom:696966027",
+    "200k|listing:drom:730152265",
+    "200k|listing:drom:730325072",
+    "200k|listing:drom:738550090",
+    "200k|listing:drom:743525683",
+    "200k|listing:drom:793402356",
+    "200k|listing:drom:811623156",
+    "200k|listing:drom:817787446",
+    "200k|listing:drom:861189399",
+    "200k|listing:drom:893777775",
+    "200k|listing:drom:906370448",
+    "200k|listing:drom:928800668",
+    "200k|listing:drom:940249594"
   ],
   "messages": {
     "avito:8497548831": {
@@ -7394,6 +7420,240 @@
       "canonical_key": "listing:drom:459906677",
       "mode": "200k",
       "sent_at": "2026-12-10T21:27:49.946157+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|940249594.html": {
+      "message_id": 1611,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/passat/940249594.html",
+      "source": "Drom",
+      "title": "Volkswagen Passat, 2000 1.8T AT Comfortline 1.8 л (150 л.с.) , бензин , АКПП , передний , 180 000 км от собственника 175",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen passat 2000 1 8t at comfortline 1 8 л 150 л с бензин акпп передний 180 000 км от собственника 175",
+        "price": 175000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:940249594",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:07.544905+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|928800668.html": {
+      "message_id": 1612,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/928800668.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2005 0.8 л (51 л.с.) , бензин , АКПП , передний , 200 000 км 150 000 ₽ без оценки Челябинск 3 минуты назад",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2005 0 8 л 51 л с бензин акпп передний 200 000 км 150 000 без оценки челябинск 3 минуты назад",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:928800668",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:09.744962+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|906370448.html": {
+      "message_id": 1613,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/906370448.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2008 1.6 л (81 л.с.) , бензин , механика , передний , 243 000 км только на Дроме 84 900 ₽ без оценки Ч",
+      "price": 84900,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2008 1 6 л 81 л с бензин механика передний 243 000 км только на дроме 84 900 без оценки ч",
+        "price": 84900,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:906370448",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:12.073052+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|893777775.html": {
+      "message_id": 1614,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/893777775.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2006 1.6 MT 11183-30-046 Норма 1.6 л (81 л.с.) , бензин , механика , передний , 139 000 км 179 000 ₽ нормал",
+      "price": 179000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2006 1 6 mt 11183 30 046 норма 1 6 л 81 л с бензин механика передний 139 000 км 179 000 нормал",
+        "price": 179000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:893777775",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:14.344297+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|861189399.html": {
+      "message_id": 1615,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/golf/861189399.html",
+      "source": "Drom",
+      "title": "Volkswagen Golf, 1983 1.5 л (70 л.с.) , бензин , механика , передний , 185 000 км 200 000 ₽ без оценки Челябинск 4 минут",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen golf 1983 1 5 л 70 л с бензин механика передний 185 000 км 200 000 без оценки челябинск 4 минут",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:861189399",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:16.548385+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|817787446.html": {
+      "message_id": 1616,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/817787446.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2011 1.6 л (109 л.с.) , бензин , механика , передний , 295 148 км от собственника 175 000 ₽ нормальная цен",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2011 1 6 л 109 л с бензин механика передний 295 148 км от собственника 175 000 нормальная цен",
+        "price": 175000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:817787446",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:19.016452+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|811623156.html": {
+      "message_id": 1617,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/811623156.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2002 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 188 983 км только на Дроме 90",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2002 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 188 983 км только на дроме 90",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:811623156",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:21.519723+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|793402356.html": {
+      "message_id": 1618,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/793402356.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2003 1.5 MT SOHC GLE 1.5 л (75 л.с.) , бензин , механика , передний , 280 000 км 85 000 ₽ нормальная цена ",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2003 1 5 mt sohc gle 1 5 л 75 л с бензин механика передний 280 000 км 85 000 нормальная цена",
+        "price": 85000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:793402356",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:23.849524+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|743525683.html": {
+      "message_id": 1619,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/743525683.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2004 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 190 000 км только на Дроме 50 00",
+      "price": 50000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2004 1 5i mt базовая 1 5 л 76 л с бензин механика передний 190 000 км только на дроме 50 00",
+        "price": 50000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:743525683",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:26.153128+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|738550090.html": {
+      "message_id": 1620,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/738550090.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2002 0.8 MT M 19 0.8 л (51 л.с.) , бензин , механика , передний , 298 528 км только на Дроме 87 000 ₽ хоро",
+      "price": 87000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2002 0 8 mt m 19 0 8 л 51 л с бензин механика передний 298 528 км только на дроме 87 000 хоро",
+        "price": 87000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:738550090",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:28.203395+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|730152265.html": {
+      "message_id": 1621,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/honda/torneo/730152265.html",
+      "source": "Drom",
+      "title": "Honda Torneo, 1997 1.8 VTS 1.8 л (140 л.с.) , бензин , АКПП , передний , 180 000 км от собственника только на Дроме 150 ",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda torneo 1997 1 8 vts 1 8 л 140 л с бензин акпп передний 180 000 км от собственника только на дроме 150",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:730152265",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:30.308953+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|730325072.html": {
+      "message_id": 1622,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/730325072.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2012 0.8 MT MX delux M 30 Exl 0.8 л (51 л.с.) , бензин , механика , передний , 155 582 км от собственника ",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2012 0 8 mt mx delux m 30 exl 0 8 л 51 л с бензин механика передний 155 582 км от собственника",
+        "price": 145000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:730325072",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:32.611529+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|696966027.html": {
+      "message_id": 1623,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/696966027.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2007 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 197 460 км только на Дроме 180 000 ₽ высо",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2007 1 6i mt 21101 1 6 л 80 л с бензин механика передний 197 460 км только на дроме 180 000 высо",
+        "price": 180000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:696966027",
+      "mode": "200k",
+      "sent_at": "2026-12-10T21:33:34.644718+00:00",
       "unavailable_checks": 0
     }
   },
