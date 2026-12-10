@@ -591,7 +591,9 @@
     "201294661.html",
     "624507216.html",
     "listing:drom:201294661",
-    "listing:drom:624507216"
+    "listing:drom:624507216",
+    "388714396.html",
+    "listing:drom:388714396"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5711,6 +5713,23 @@
       },
       "canonical_key": "listing:drom:624507216",
       "sent_at": "2026-12-10T13:22:56.121490+00:00",
+      "unavailable_checks": 0
+    },
+    "388714396.html": {
+      "message_id": 1509,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/wingroad/388714396.html",
+      "source": "Drom",
+      "title": "Nissan Wingroad, 2003 1.5 л (106 л.с.) , бензин , АКПП , передний , 111 111 км 170 000 ₽ без оценки Челябинск 7 минут на",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan wingroad 2003 1 5 л 106 л с бензин акпп передний 111 111 км 170 000 без оценки челябинск 7 минут на",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:388714396",
+      "sent_at": "2026-12-10T13:32:55.578578+00:00",
       "unavailable_checks": 0
     }
   }
