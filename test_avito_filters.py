@@ -472,7 +472,7 @@ class SourceHealthTests(unittest.TestCase):
                             process_ads([ad])
 
         self.assertIn("[DRY RUN] до 200 000 ₽: подходящее новое объявление", output.getvalue())
-        self.assertIn("Новых объявлений отправлено: 1", output.getvalue())
+        self.assertIn("Новых объявлений отправлено (до 200 000 ₽): 1", output.getvalue())
 
 
 if __name__ == "__main__":
