@@ -37,7 +37,9 @@ class TelegramCommandTests(unittest.TestCase):
     def test_only_configured_chat_receives_command_reply(self, api):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "offset.json"
-            with (patch.object(commands, "OFFSET_FILE", path),\n                  patch.object(commands, "BOT_TOKEN", "test-token"),\n                  patch.object(commands, "CHAT_ID", "123")):
+            with (patch.object(commands, "OFFSET_FILE", path),
+                  patch.object(commands, "BOT_TOKEN", "test-token"),
+                  patch.object(commands, "CHAT_ID", "123")):
                 api.side_effect = [
                     None,
                     [
