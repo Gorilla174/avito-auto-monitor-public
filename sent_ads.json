@@ -183,6 +183,7 @@
     "894845353.html",
     "896669810.html",
     "900015636.html",
+    "901768193.html",
     "905082674.html",
     "908150029.html",
     "909018043.html",
@@ -554,6 +555,7 @@
     "listing:drom:894845353",
     "listing:drom:896669810",
     "listing:drom:900015636",
+    "listing:drom:901768193",
     "listing:drom:905082674",
     "listing:drom:908150029",
     "listing:drom:909018043",
@@ -1891,7 +1893,8 @@
       },
       "canonical_key": "listing:avito:8566326534",
       "sent_at": "2026-12-09T20:42:57.901244+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8567237224": {
       "message_id": 1140,
@@ -1908,7 +1911,8 @@
       },
       "canonical_key": "listing:avito:8567237224",
       "sent_at": "2026-12-09T20:42:59.199193+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8515961044": {
       "message_id": 1141,
@@ -1925,7 +1929,8 @@
       },
       "canonical_key": "listing:avito:8515961044",
       "sent_at": "2026-12-09T22:43:26.541997+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8494360649": {
       "message_id": 1142,
@@ -1942,7 +1947,8 @@
       },
       "canonical_key": "listing:avito:8494360649",
       "sent_at": "2026-12-09T22:43:28.026656+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8639810800": {
       "message_id": 1143,
@@ -1959,7 +1965,8 @@
       },
       "canonical_key": "listing:avito:8639810800",
       "sent_at": "2026-12-10T00:42:54.528542+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8497312471": {
       "message_id": 1144,
@@ -1976,7 +1983,8 @@
       },
       "canonical_key": "listing:avito:8497312471",
       "sent_at": "2026-12-10T00:42:55.825993+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8639825871": {
       "message_id": 1147,
@@ -1993,7 +2001,8 @@
       },
       "canonical_key": "listing:avito:8639825871",
       "sent_at": "2026-12-10T04:43:29.675190+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8610404373": {
       "message_id": 1148,
@@ -2010,7 +2019,8 @@
       },
       "canonical_key": "listing:avito:8610404373",
       "sent_at": "2026-12-10T04:43:31.179533+00:00",
-      "unavailable_checks": 0
+      "unavailable_checks": 0,
+      "last_status_check": "2026-12-10T11:45:37.696739+00:00"
     },
     "avito:8533614768": {
       "message_id": 1149,
@@ -5546,6 +5556,23 @@
       },
       "canonical_key": "listing:avito:8559151133",
       "sent_at": "2026-12-10T11:36:44.594733+00:00",
+      "unavailable_checks": 0
+    },
+    "901768193.html": {
+      "message_id": 1486,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/geely/ck/901768193.html",
+      "source": "Drom",
+      "title": "Geely CK Otaka, 2008 1.5 л (94 л.с.) , бензин , механика , передний , 100 000 км 53 000 ₽ без оценки Челябинск 5 минут н",
+      "price": 53000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "geely ck otaka 2008 1 5 л 94 л с бензин механика передний 100 000 км 53 000 без оценки челябинск 5 минут н",
+        "price": 53000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:901768193",
+      "sent_at": "2026-12-10T11:47:31.727737+00:00",
       "unavailable_checks": 0
     }
   }
