@@ -736,10 +736,6 @@ def get_telegram_ads():
                     print("Публикации не найдены")
                     break
 
-                if not channel_accessible:
-                    accessible_channels += 1
-                    channel_accessible = True
-
                 ids = []
 
                 for post in posts:
@@ -801,6 +797,10 @@ def get_telegram_ads():
                     failure_reason = "не удалось распознать номера публикаций"
                     print("Не удалось определить номера публикаций")
                     break
+
+                if not channel_accessible:
+                    accessible_channels += 1
+                    channel_accessible = True
 
                 oldest = min(ids)
 
