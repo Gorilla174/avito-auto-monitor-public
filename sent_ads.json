@@ -593,7 +593,9 @@
     "listing:drom:201294661",
     "listing:drom:624507216",
     "388714396.html",
-    "listing:drom:388714396"
+    "listing:drom:388714396",
+    "239701819.html",
+    "listing:drom:239701819"
   ],
   "messages": {
     "avito:8497548831": {
@@ -5730,6 +5732,23 @@
       },
       "canonical_key": "listing:drom:388714396",
       "sent_at": "2026-12-10T13:32:55.578578+00:00",
+      "unavailable_checks": 0
+    },
+    "239701819.html": {
+      "message_id": 1515,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/239701819.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2008 0.8 MT DLX 0.8 л (52 л.с.) , бензин , механика , передний , 172 600 км 115 000 ₽ без оценки Челябинск",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2008 0 8 mt dlx 0 8 л 52 л с бензин механика передний 172 600 км 115 000 без оценки челябинск",
+        "price": 115000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:239701819",
+      "sent_at": "2026-12-10T14:12:40.558710+00:00",
       "unavailable_checks": 0
     }
   }
