@@ -25,7 +25,7 @@ COMMANDS = [
 
 def requested_search_mode(text):
     """Return the requested price mode for a valid selection command."""
-    match = re.match(r"^/(search200|search100)(?:@\\w+)?(?:\\s|$)", (text or "").strip(), re.I)
+    match = re.match(r"^/(search200|search100)(?:@\w+)?(?:\s|$)", (text or "").strip(), re.I)
     if not match:
         return None
     return "200k" if match.group(1).lower() == "search200" else "100k"
@@ -86,15 +86,17 @@ def command_reply(text):
         )
     if command == "start":
         return (
-            "Привет! Я ищу подходящие автомобили до 200 000 ₽. "
+            "Привет! Я ищу автомобили в выбранном ценовом режиме. "
             "Используй /status для состояния, /sources для списка источников "
             "и /help для подсказки."
         )
     return (
         "Доступные команды:\n"
-        "/start — приветствие\n"
+        "/search200 — поиск до 200 000 ₽\n"
+        "/search100 — поиск до 100 000 ₽\n"
         "/status — состояние и расписание поиска\n"
         "/sources — источники объявлений\n"
+        "/start — приветствие\n"
         "/help — эта подсказка"
     )
 
