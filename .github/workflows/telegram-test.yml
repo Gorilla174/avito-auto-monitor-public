@@ -167,3 +167,5 @@ jobs:
             echo "Не удалось сохранить состояние после 5 попыток."
             exit 1
           fi
+
+# Trigger regression validation for the corrected Telegram command tests.
