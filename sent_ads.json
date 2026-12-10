@@ -713,7 +713,9 @@
     "200k|listing:telegram:atvochelyabinsk:39111",
     "200k|tg:AtvoChelyabinsk/39111",
     "200k|375221746.html",
-    "200k|listing:drom:375221746"
+    "200k|listing:drom:375221746",
+    "200k|274592534.html",
+    "200k|listing:drom:274592534"
   ],
   "messages": {
     "avito:8497548831": {
@@ -6914,6 +6916,24 @@
       "canonical_key": "listing:drom:375221746",
       "mode": "200k",
       "sent_at": "2026-12-10T19:32:42.971876+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|274592534.html": {
+      "message_id": 1587,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/sunny/274592534.html",
+      "source": "Drom",
+      "title": "Nissan Sunny, 2001 1.5 EX saloon 1.5 л (105 л.с.) , бензин , механика , передний , 400 000 км только на Дроме 185 000 ₽ ",
+      "price": 185000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan sunny 2001 1 5 ex saloon 1 5 л 105 л с бензин механика передний 400 000 км только на дроме 185 000",
+        "price": 185000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:274592534",
+      "mode": "200k",
+      "sent_at": "2026-12-10T19:47:31.514083+00:00",
       "unavailable_checks": 0
     }
   },
