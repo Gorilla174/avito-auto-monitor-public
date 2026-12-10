@@ -25,6 +25,7 @@
     "avito:8494632999",
     "avito:8496620338",
     "avito:8497070071",
+    "avito:8497312471",
     "avito:8497548831",
     "avito:8506027142",
     "avito:8510132531",
@@ -68,6 +69,7 @@
     "avito:8616860403",
     "avito:8617251946",
     "avito:8617753674",
+    "avito:8639810800",
     "avito:8653699352",
     "avito:8673218910",
     "avito:8673570586",
@@ -97,6 +99,7 @@
     "listing:avito:8494632999",
     "listing:avito:8496620338",
     "listing:avito:8497070071",
+    "listing:avito:8497312471",
     "listing:avito:8497548831",
     "listing:avito:8506027142",
     "listing:avito:8510132531",
@@ -140,6 +143,7 @@
     "listing:avito:8616860403",
     "listing:avito:8617251946",
     "listing:avito:8617753674",
+    "listing:avito:8639810800",
     "listing:avito:8653699352",
     "listing:avito:8673218910",
     "listing:avito:8673570586",
@@ -1444,6 +1448,40 @@
       },
       "canonical_key": "listing:avito:8494360649",
       "sent_at": "2026-12-09T22:43:28.026656+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8639810800": {
+      "message_id": 1143,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_krasnogorskiy/avtomobili/daewoo_matiz_0.8_mt_2009_147_000_km_8639810800",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2009, 147 000 км",
+      "price": 200000,
+      "location": "Красногорский",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2009 147 000 км",
+        "price": 200000,
+        "location": "красногорский"
+      },
+      "canonical_key": "listing:avito:8639810800",
+      "sent_at": "2026-12-10T00:42:54.528542+00:00",
+      "unavailable_checks": 0
+    },
+    "avito:8497312471": {
+      "message_id": 1144,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/gaz_31029_volga_2.4_mt_1995_100_000_km_8497312471",
+      "source": "Avito",
+      "title": "ГАЗ 31029 Волга 2.4 MT, 1995, 100 000 км",
+      "price": 75000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "газ 31029 волга 2 4 mt 1995 100 000 км",
+        "price": 75000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8497312471",
+      "sent_at": "2026-12-10T00:42:55.825993+00:00",
       "unavailable_checks": 0
     }
   }
