@@ -278,6 +278,18 @@ def load_state():
     return set(), {}
 
 
+def get_active_search_mode(state_path=SENT_FILE):
+    """Read the selected price mode; legacy state defaults to the 200k search."""
+    try:
+        with open(state_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+        settings = data.get("settings", {}) if isinstance(data, dict) else {}
+        mode = settings.get("active_search_mode") if isinstance(settings, dict) else None
+        return mode if mode in ("100k", "200k") else "200k"
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return "200k"
+
+
 def load_sent():
     return load_state()[0]
 
@@ -1198,8 +1210,13 @@ if __name__ == "__main__":
 
     print("Всего найдено:", len(all_ads))
 
-    process_ads(all_ads, mode_key="200k", max_price=200000)
-    process_ads(all_ads, mode_key="100k", max_price=100000)
+    active_mode = get_active_search_mode()
+    active_max_price = 100000 if active_mode == "100k" else 200000
+    print(
+        "Активный режим поиска:",
+        "до 100 000 ₽" if active_mode == "100k" else "до 200 000 ₽"
+    )
+    process_ads(all_ads, mode_key=active_mode, max_price=active_max_price)
 
     if source_failures:
         failed_names = ", ".join(name for name, _ in source_failures)
