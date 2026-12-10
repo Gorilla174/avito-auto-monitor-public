@@ -238,12 +238,12 @@ class AvitoFilterTests(unittest.TestCase):
 class DuplicateProtectionTests(unittest.TestCase):
     def test_identical_cross_source_fingerprints_match(self):
         left = ad_fingerprint({
-            "title": "ВАЗ 2114 2008 года",
+            "title": "ВАЗ 2114 2008 года 150000 км",
             "price": 150000,
             "location": "Челябинск",
         })
         right = ad_fingerprint({
-            "title": "ВАЗ 2114 2008 года",
+            "title": "ВАЗ 2114 2008 года 151000 км",
             "price": 150000,
             "location": "Челябинск",
         })
@@ -251,13 +251,52 @@ class DuplicateProtectionTests(unittest.TestCase):
 
     def test_different_prices_do_not_match(self):
         left = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года 150000 км",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года 150000 км",
+            "price": 190000,
+            "location": "Челябинск",
+        })
+        self.assertFalse(fingerprints_match(left, right))
+
+    def test_same_model_and_price_but_different_year_is_not_duplicate(self):
+        left = ad_fingerprint({
+            "title": "Лада 2110 2002 215000 км",
+            "price": 110000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "Лада 2110 2003 330000 км",
+            "price": 110000,
+            "location": "Челябинск",
+        })
+        self.assertFalse(fingerprints_match(left, right))
+
+    def test_same_model_and_price_but_different_mileage_is_not_duplicate(self):
+        left = ad_fingerprint({
+            "title": "Lifan Smily 2013 180000 км",
+            "price": 135000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "Lifan Smily 2013 170000 км",
+            "price": 135000,
+            "location": "Челябинск",
+        })
+        self.assertFalse(fingerprints_match(left, right))
+
+    def test_fuzzy_match_requires_year_and_mileage(self):
+        left = ad_fingerprint({
             "title": "ВАЗ 2114 2008 года",
             "price": 150000,
             "location": "Челябинск",
         })
         right = ad_fingerprint({
             "title": "ВАЗ 2114 2008 года",
-            "price": 190000,
+            "price": 150000,
             "location": "Челябинск",
         })
         self.assertFalse(fingerprints_match(left, right))
