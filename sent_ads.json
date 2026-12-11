@@ -867,7 +867,11 @@
     "200k|listing:avito:8595364098",
     "200k|listing:avito:8640794174",
     "200k|listing:telegram:atvochelyabinsk:39124",
-    "200k|tg:AtvoChelyabinsk/39124"
+    "200k|tg:AtvoChelyabinsk/39124",
+    "200k|avito:8518392230",
+    "200k|avito:8518620836",
+    "200k|listing:avito:8518392230",
+    "200k|listing:avito:8518620836"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8454,6 +8458,42 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39124",
       "mode": "200k",
       "sent_at": "2026-12-11T06:43:04.282339+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8518392230": {
+      "message_id": 1665,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/chery_fora_a21_2.0_mt_2007_150_000_km_8518392230",
+      "source": "Avito",
+      "title": "Chery Fora (A21) 2.0 MT, 2007, 150 000 км",
+      "price": 162000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "chery fora a21 2 0 mt 2007 150 000 км",
+        "price": 162000,
+        "location": "миасс"
+      },
+      "canonical_key": "listing:avito:8518392230",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:47:44.752819+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8518620836": {
+      "message_id": 1666,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/hyundai_elantra_1.6_mt_2009_240_000_km_8518620836",
+      "source": "Avito",
+      "title": "Hyundai Elantra 1.6 MT, 2009, 240 000 км",
+      "price": 167000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "hyundai elantra 1 6 mt 2009 240 000 км",
+        "price": 167000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8518620836",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:47:46.135093+00:00",
       "unavailable_checks": 0
     }
   },
