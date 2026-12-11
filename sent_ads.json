@@ -1105,7 +1105,11 @@
     "200k|listing:drom:848060719",
     "200k|listing:drom:880429675",
     "200k|listing:drom:883666991",
-    "200k|listing:drom:895566798"
+    "200k|listing:drom:895566798",
+    "200k|avito:8535982224",
+    "200k|avito:8547945631",
+    "200k|listing:avito:8535982224",
+    "200k|listing:avito:8547945631"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10834,6 +10838,42 @@
       "canonical_key": "listing:drom:820651838",
       "mode": "200k",
       "sent_at": "2026-12-11T21:32:51.413454+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8535982224": {
+      "message_id": 1785,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2006_299_000_km_8535982224",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 299 000 км",
+      "price": 170000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 299 000 км",
+        "price": 170000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8535982224",
+      "mode": "200k",
+      "sent_at": "2026-12-11T22:47:56.455028+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8547945631": {
+      "message_id": 1786,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2005_23_058_km_8547945631",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2005, 23 058 км",
+      "price": 45000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2005 23 058 км",
+        "price": 45000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8547945631",
+      "mode": "200k",
+      "sent_at": "2026-12-11T22:47:57.955717+00:00",
       "unavailable_checks": 0
     }
   },
