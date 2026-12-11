@@ -847,7 +847,11 @@
     "200k|653641016.html",
     "200k|listing:drom:653641016",
     "200k|159712857.html",
-    "200k|listing:drom:159712857"
+    "200k|listing:drom:159712857",
+    "200k|102348488.html",
+    "200k|777245666.html",
+    "200k|listing:drom:102348488",
+    "200k|listing:drom:777245666"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8254,6 +8258,42 @@
       "canonical_key": "listing:drom:159712857",
       "mode": "200k",
       "sent_at": "2026-12-11T06:03:00.213388+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|102348488.html": {
+      "message_id": 1655,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/102348488.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2012 1.6 MT Стандарт 21154-30 1.6 л (81 л.с.) , бензин , механика , передний , 222 500 км 195 000 ₽ но",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2012 1 6 mt стандарт 21154 30 1 6 л 81 л с бензин механика передний 222 500 км 195 000 но",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:102348488",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:07:39.721687+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|777245666.html": {
+      "message_id": 1656,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chery/tiggo/777245666.html",
+      "source": "Drom",
+      "title": "Chery Tiggo T11, 2010 1.8 л (132 л.с.) , бензин , механика , передний , 116 352 км только на Дроме 140 000 ₽ без оценки ",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery tiggo t11 2010 1 8 л 132 л с бензин механика передний 116 352 км только на дроме 140 000 без оценки",
+        "price": 140000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:777245666",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:07:42.503328+00:00",
       "unavailable_checks": 0
     }
   },
