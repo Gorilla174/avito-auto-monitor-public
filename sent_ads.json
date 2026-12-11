@@ -1045,7 +1045,15 @@
     "200k|listing:drom:276281455",
     "200k|listing:drom:534092329",
     "200k|675564567.html",
-    "200k|listing:drom:675564567"
+    "200k|listing:drom:675564567",
+    "200k|avito:8456202371",
+    "200k|avito:8466486759",
+    "200k|avito:8510523843",
+    "200k|avito:8586556773",
+    "200k|listing:avito:8456202371",
+    "200k|listing:avito:8466486759",
+    "200k|listing:avito:8510523843",
+    "200k|listing:avito:8586556773"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10234,6 +10242,78 @@
       "canonical_key": "listing:drom:675564567",
       "mode": "200k",
       "sent_at": "2026-12-11T20:27:48.162544+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8456202371": {
+      "message_id": 1755,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2007_360_000_km_8456202371",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 360 000 км",
+      "price": 135000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 360 000 км",
+        "price": 135000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8456202371",
+      "mode": "200k",
+      "sent_at": "2026-12-11T20:48:04.793393+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8466486759": {
+      "message_id": 1756,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.6_mt_2010_250_000_km_8466486759",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2010, 250 000 км",
+      "price": 65000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2010 250 000 км",
+        "price": 65000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8466486759",
+      "mode": "200k",
+      "sent_at": "2026-12-11T20:48:06.274740+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586556773": {
+      "message_id": 1757,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/zlatoust/avtomobili/daewoo_matiz_0.8_mt_2010_102_000_km_8586556773",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2010, 102 000 км",
+      "price": 179000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2010 102 000 км",
+        "price": 179000,
+        "location": "златоуст"
+      },
+      "canonical_key": "listing:avito:8586556773",
+      "mode": "200k",
+      "sent_at": "2026-12-11T20:48:07.829007+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8510523843": {
+      "message_id": 1758,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_cube_1.3_at_2001_450_000_km_8510523843",
+      "source": "Avito",
+      "title": "Nissan Cube 1.3 AT, 2001, 450 000 км",
+      "price": 100000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan cube 1 3 at 2001 450 000 км",
+        "price": 100000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8510523843",
+      "mode": "200k",
+      "sent_at": "2026-12-11T20:48:09.476092+00:00",
       "unavailable_checks": 0
     }
   },
