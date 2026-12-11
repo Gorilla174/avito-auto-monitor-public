@@ -855,7 +855,9 @@
     "200k|372617145.html",
     "200k|653098638.html",
     "200k|listing:drom:372617145",
-    "200k|listing:drom:653098638"
+    "200k|listing:drom:653098638",
+    "200k|344797594.html",
+    "200k|listing:drom:344797594"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8334,6 +8336,24 @@
       "canonical_key": "listing:drom:653098638",
       "mode": "200k",
       "sent_at": "2026-12-11T06:12:43.649490+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|344797594.html": {
+      "message_id": 1659,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/carina/344797594.html",
+      "source": "Drom",
+      "title": "Toyota Carina, 1993 1.5 SX 1.5 л (105 л.с.) , бензин , АКПП , передний , 404 000 км 123 000 ₽ Челябинск 4 минуты назад",
+      "price": 123000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota carina 1993 1 5 sx 1 5 л 105 л с бензин акпп передний 404 000 км 123 000 челябинск 4 минуты назад",
+        "price": 123000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:344797594",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:27:27.801738+00:00",
       "unavailable_checks": 0
     }
   },
