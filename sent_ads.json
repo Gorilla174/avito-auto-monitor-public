@@ -1037,7 +1037,9 @@
     "200k|listing:avito:8466390171",
     "200k|listing:avito:8466603925",
     "200k|listing:avito:8586654271",
-    "200k|listing:avito:8611275837"
+    "200k|listing:avito:8611275837",
+    "200k|listing:telegram:atvochelyabinsk:39199",
+    "200k|tg:AtvoChelyabinsk/39199"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10154,6 +10156,24 @@
       "canonical_key": "listing:avito:8466390171",
       "mode": "200k",
       "sent_at": "2026-12-11T18:47:41.720763+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39199": {
+      "message_id": 1751,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39199",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2115, 2009 г. 🚗 📍 Город: Челябинск ✅ СОСТОЯНИЕ: • Полный ход • Мотор работает хорошо • ",
+      "price": 52000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продам ваз 2115 2009 г город челябинск состояние полный ход мотор работает хорошо",
+        "price": 52000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39199",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:57:32.899312+00:00",
       "unavailable_checks": 0
     }
   },
