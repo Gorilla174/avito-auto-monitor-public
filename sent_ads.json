@@ -873,7 +873,11 @@
     "200k|listing:avito:8518392230",
     "200k|listing:avito:8518620836",
     "200k|686855245.html",
-    "200k|listing:drom:686855245"
+    "200k|listing:drom:686855245",
+    "200k|209930506.html",
+    "200k|397135876.html",
+    "200k|listing:drom:209930506",
+    "200k|listing:drom:397135876"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8514,6 +8518,42 @@
       "canonical_key": "listing:drom:686855245",
       "mode": "200k",
       "sent_at": "2026-12-11T06:57:33.168639+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|209930506.html": {
+      "message_id": 1669,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/209930506.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2001 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 250 000 км от собственника 72 00",
+      "price": 72000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2001 1 5i mt базовая 1 5 л 76 л с бензин механика передний 250 000 км от собственника 72 00",
+        "price": 72000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:209930506",
+      "mode": "200k",
+      "sent_at": "2026-12-11T07:22:40.014269+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|397135876.html": {
+      "message_id": 1670,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/397135876.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 5-дв. 1.6 л (81 л.с.) , бензин , механика , передний , 150 000 км 125 000 ₽ без оценки Че",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 5 дв 1 6 л 81 л с бензин механика передний 150 000 км 125 000 без оценки че",
+        "price": 125000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:397135876",
+      "mode": "200k",
+      "sent_at": "2026-12-11T07:22:42.945246+00:00",
       "unavailable_checks": 0
     }
   },
