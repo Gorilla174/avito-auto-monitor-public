@@ -1027,7 +1027,17 @@
     "200k|listing:avito:8617527238",
     "200k|listing:avito:8627428227",
     "200k|avito:8536677800",
-    "200k|listing:avito:8536677800"
+    "200k|listing:avito:8536677800",
+    "200k|avito:8455996389",
+    "200k|avito:8466390171",
+    "200k|avito:8466603925",
+    "200k|avito:8586654271",
+    "200k|avito:8611275837",
+    "200k|listing:avito:8455996389",
+    "200k|listing:avito:8466390171",
+    "200k|listing:avito:8466603925",
+    "200k|listing:avito:8586654271",
+    "200k|listing:avito:8611275837"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10054,6 +10064,96 @@
       "canonical_key": "listing:avito:8536677800",
       "mode": "200k",
       "sent_at": "2026-12-11T16:47:32.008757+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586654271": {
+      "message_id": 1746,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.6_mt_2008_197_423_km_8586654271",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2008, 197 423 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2008 197 423 км",
+        "price": 200000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8586654271",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:47:36.398419+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8611275837": {
+      "message_id": 1747,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/gaz_gazel_3302_2.5_mt_2008_130_000_km_8611275837",
+      "source": "Avito",
+      "title": "ГАЗ ГАЗель 3302 2.5 MT, 2008, 130 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "газ газель 3302 2 5 mt 2008 130 000 км",
+        "price": 150000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8611275837",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:47:37.725696+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8466603925": {
+      "message_id": 1748,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kasli/avtomobili/zaz_chance_1.3_mt_2010_98_000_km_8466603925",
+      "source": "Avito",
+      "title": "ЗАЗ Chance 1.3 MT, 2010, 98 000 км",
+      "price": 100000,
+      "location": "Касли",
+      "fingerprint": {
+        "title": "заз chance 1 3 mt 2010 98 000 км",
+        "price": 100000,
+        "location": "касли"
+      },
+      "canonical_key": "listing:avito:8466603925",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:47:39.062052+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8455996389": {
+      "message_id": 1749,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2003_108_000_km_8455996389",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2003, 108 000 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2003 108 000 км",
+        "price": 150000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8455996389",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:47:40.380097+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8466390171": {
+      "message_id": 1750,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/nissan_avenir_1.6_mt_1997_241_000_km_8466390171",
+      "source": "Avito",
+      "title": "Nissan Avenir 1.6 MT, 1997, 241 000 км",
+      "price": 140000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "nissan avenir 1 6 mt 1997 241 000 км",
+        "price": 140000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8466390171",
+      "mode": "200k",
+      "sent_at": "2026-12-11T18:47:41.720763+00:00",
       "unavailable_checks": 0
     }
   },
