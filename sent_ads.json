@@ -1053,7 +1053,15 @@
     "200k|listing:avito:8456202371",
     "200k|listing:avito:8466486759",
     "200k|listing:avito:8510523843",
-    "200k|listing:avito:8586556773"
+    "200k|listing:avito:8586556773",
+    "200k|107641181.html",
+    "200k|118677128.html",
+    "200k|143530470.html",
+    "200k|209648154.html",
+    "200k|listing:drom:107641181",
+    "200k|listing:drom:118677128",
+    "200k|listing:drom:143530470",
+    "200k|listing:drom:209648154"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10314,6 +10322,78 @@
       "canonical_key": "listing:avito:8510523843",
       "mode": "200k",
       "sent_at": "2026-12-11T20:48:09.476092+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|209648154.html": {
+      "message_id": 1759,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/406/209648154.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX 1.5 л (90 л.с.) , бензин , вариатор , передний , 320 000 км только на Дроме 177 000",
+      "price": 177000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx 1 5 л 90 л с бензин вариатор передний 320 000 км только на дроме 177 000",
+        "price": 177000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:209648154",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:17:46.272650+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|143530470.html": {
+      "message_id": 1760,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/scenic/143530470.html",
+      "source": "Drom",
+      "title": "Renault Scenic, 1997 1.6i MT RN 1.6 л (75 л.с.) , бензин , механика , передний , 250 000 км 115 000 ₽ без оценки Челябин",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault scenic 1997 1 6i mt rn 1 6 л 75 л с бензин механика передний 250 000 км 115 000 без оценки челябин",
+        "price": 115000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:143530470",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:17:49.116614+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|118677128.html": {
+      "message_id": 1761,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/118677128.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2012 1.6i MT Люкс 1.6 л (89 л.с.) , бензин , механика , передний , 185 000 км 165 000 ₽ нормальная цена Челяб",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2012 1 6i mt люкс 1 6 л 89 л с бензин механика передний 185 000 км 165 000 нормальная цена челяб",
+        "price": 165000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:118677128",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:17:51.137680+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|107641181.html": {
+      "message_id": 1762,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/sunny/107641181.html",
+      "source": "Drom",
+      "title": "Nissan Sunny, 1998 1.3 FE 1.3 л (85 л.с.) , бензин , АКПП , передний , 400 000 км 115 000 ₽ без оценки Челябинск 3 минут",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan sunny 1998 1 3 fe 1 3 л 85 л с бензин акпп передний 400 000 км 115 000 без оценки челябинск 3 минут",
+        "price": 115000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:107641181",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:17:53.535298+00:00",
       "unavailable_checks": 0
     }
   },
