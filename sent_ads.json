@@ -967,7 +967,9 @@
     "200k|678839793.html",
     "200k|listing:drom:678839793",
     "200k|614011012.html",
-    "200k|listing:drom:614011012"
+    "200k|listing:drom:614011012",
+    "200k|522823782.html",
+    "200k|listing:drom:522823782"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9454,6 +9456,24 @@
       "canonical_key": "listing:drom:614011012",
       "mode": "200k",
       "sent_at": "2026-12-11T13:13:06.531073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|522823782.html": {
+      "message_id": 1716,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/honda/accord/522823782.html",
+      "source": "Drom",
+      "title": "Honda Accord, 1997 2.2 wagon Vi 2.2 л (145 л.с.) , бензин , АКПП , передний , 270 000 км 55 000 ₽ без оценки Челябинск 3",
+      "price": 55000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda accord 1997 2 2 wagon vi 2 2 л 145 л с бензин акпп передний 270 000 км 55 000 без оценки челябинск 3",
+        "price": 55000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:522823782",
+      "mode": "200k",
+      "sent_at": "2026-12-11T13:17:57.609171+00:00",
       "unavailable_checks": 0
     }
   },
