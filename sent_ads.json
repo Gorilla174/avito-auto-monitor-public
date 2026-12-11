@@ -857,7 +857,17 @@
     "200k|listing:drom:372617145",
     "200k|listing:drom:653098638",
     "200k|344797594.html",
-    "200k|listing:drom:344797594"
+    "200k|listing:drom:344797594",
+    "200k|avito:8496893302",
+    "200k|avito:8559060264",
+    "200k|avito:8595364098",
+    "200k|avito:8640794174",
+    "200k|listing:avito:8496893302",
+    "200k|listing:avito:8559060264",
+    "200k|listing:avito:8595364098",
+    "200k|listing:avito:8640794174",
+    "200k|listing:telegram:atvochelyabinsk:39124",
+    "200k|tg:AtvoChelyabinsk/39124"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8354,6 +8364,96 @@
       "canonical_key": "listing:drom:344797594",
       "mode": "200k",
       "sent_at": "2026-12-11T06:27:27.801738+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8640794174": {
+      "message_id": 1660,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_rvr_2.0_at_1993_360_000_km_8640794174",
+      "source": "Avito",
+      "title": "Mitsubishi RVR 2.0 AT, 1993, 360 000 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi rvr 2 0 at 1993 360 000 км",
+        "price": 195000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8640794174",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:42:58.068910+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8595364098": {
+      "message_id": 1661,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_220_000_km_8595364098",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 220 000 км",
+      "price": 119000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 220 000 км",
+        "price": 119000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8595364098",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:42:59.649749+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8496893302": {
+      "message_id": 1662,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/schuche/avtomobili/datsun_on-do_1.6_mt_2018_196_000_km_8496893302",
+      "source": "Avito",
+      "title": "Datsun on-DO 1.6 MT, 2018, 196 000 км",
+      "price": 149000,
+      "location": "Щучье",
+      "fingerprint": {
+        "title": "datsun on do 1 6 mt 2018 196 000 км",
+        "price": 149000,
+        "location": "щучье"
+      },
+      "canonical_key": "listing:avito:8496893302",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:43:01.201380+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8559060264": {
+      "message_id": 1663,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.6_mt_2005_190_000_km_8559060264",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2005, 190 000 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2005 190 000 км",
+        "price": 165000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8559060264",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:43:02.685730+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39124": {
+      "message_id": 1664,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39124",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2107, 2006 г. 🚗 📍 Город: Копейск 📌 Торг на месте, обмен ✅ СОСТОЯНИЕ: • Мотор инжектор р",
+      "price": 135000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "продам ваз 2107 2006 г город копейск торг на месте обмен состояние мотор инжектор р",
+        "price": 135000,
+        "location": "копейск"
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39124",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:43:04.282339+00:00",
       "unavailable_checks": 0
     }
   },
