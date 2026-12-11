@@ -1007,7 +1007,9 @@
     "200k|listing:avito:8627341208",
     "200k|listing:avito:8640587000",
     "200k|252879705.html",
-    "200k|listing:drom:252879705"
+    "200k|listing:drom:252879705",
+    "200k|250111295.html",
+    "200k|listing:drom:250111295"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9854,6 +9856,24 @@
       "canonical_key": "listing:drom:252879705",
       "mode": "200k",
       "sent_at": "2026-12-11T15:03:16.077387+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|250111295.html": {
+      "message_id": 1736,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/3110_volga/250111295.html",
+      "source": "Drom",
+      "title": "ГАЗ 3110 Волга, 1998 2.4 MT 2.4 л (100 л.с.) , бензин , механика , задний , 135 000 км 115 000 ₽ нормальная цена Челябин",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 3110 волга 1998 2 4 mt 2 4 л 100 л с бензин механика задний 135 000 км 115 000 нормальная цена челябин",
+        "price": 115000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:250111295",
+      "mode": "200k",
+      "sent_at": "2026-12-11T15:07:46.878568+00:00",
       "unavailable_checks": 0
     }
   },
