@@ -871,7 +871,9 @@
     "200k|avito:8518392230",
     "200k|avito:8518620836",
     "200k|listing:avito:8518392230",
-    "200k|listing:avito:8518620836"
+    "200k|listing:avito:8518620836",
+    "200k|686855245.html",
+    "200k|listing:drom:686855245"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8494,6 +8496,24 @@
       "canonical_key": "listing:avito:8518620836",
       "mode": "200k",
       "sent_at": "2026-12-11T06:47:46.135093+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|686855245.html": {
+      "message_id": 1667,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/686855245.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2013 1.6 MT Норма 21703-21-041 1.6 л (98 л.с.) , бензин , механика , передний , 169 000 км 195 000 ₽ без оц",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2013 1 6 mt норма 21703 21 041 1 6 л 98 л с бензин механика передний 169 000 км 195 000 без оц",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:686855245",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:57:33.168639+00:00",
       "unavailable_checks": 0
     }
   },
