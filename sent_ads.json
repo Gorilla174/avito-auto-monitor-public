@@ -1043,7 +1043,9 @@
     "200k|276281455.html",
     "200k|534092329.html",
     "200k|listing:drom:276281455",
-    "200k|listing:drom:534092329"
+    "200k|listing:drom:534092329",
+    "200k|675564567.html",
+    "200k|listing:drom:675564567"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10214,6 +10216,24 @@
       "canonical_key": "listing:drom:276281455",
       "mode": "200k",
       "sent_at": "2026-12-11T19:18:11.441641+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|675564567.html": {
+      "message_id": 1754,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/675564567.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2005 1.5 л (71 л.с.) , бензин , механика , задний , 23 058 км только на Дроме 45 000 ₽ без оценки Сатурн, авт",
+      "price": 45000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2005 1 5 л 71 л с бензин механика задний 23 058 км только на дроме 45 000 без оценки сатурн авт",
+        "price": 45000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:675564567",
+      "mode": "200k",
+      "sent_at": "2026-12-11T20:27:48.162544+00:00",
       "unavailable_checks": 0
     }
   },
