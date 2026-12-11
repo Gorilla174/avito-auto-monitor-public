@@ -1009,7 +1009,23 @@
     "200k|252879705.html",
     "200k|listing:drom:252879705",
     "200k|250111295.html",
-    "200k|listing:drom:250111295"
+    "200k|listing:drom:250111295",
+    "200k|avito:8455990391",
+    "200k|avito:8468421125",
+    "200k|avito:8475580892",
+    "200k|avito:8566410616",
+    "200k|avito:8569290734",
+    "200k|avito:8586610931",
+    "200k|avito:8617527238",
+    "200k|avito:8627428227",
+    "200k|listing:avito:8455990391",
+    "200k|listing:avito:8468421125",
+    "200k|listing:avito:8475580892",
+    "200k|listing:avito:8566410616",
+    "200k|listing:avito:8569290734",
+    "200k|listing:avito:8586610931",
+    "200k|listing:avito:8617527238",
+    "200k|listing:avito:8627428227"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9874,6 +9890,150 @@
       "canonical_key": "listing:drom:250111295",
       "mode": "200k",
       "sent_at": "2026-12-11T15:07:46.878568+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586610931": {
+      "message_id": 1737,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/yuzhnouralsk/avtomobili/daewoo_matiz_0.8_mt_2013_180_000_km_8586610931",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2013, 180 000 км",
+      "price": 160000,
+      "location": "Южноуральск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2013 180 000 км",
+        "price": 160000,
+        "location": "южноуральск"
+      },
+      "canonical_key": "listing:avito:8586610931",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:05.751861+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475580892": {
+      "message_id": 1738,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2004_220_000_km_8475580892",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2004, 220 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2004 220 000 км",
+        "price": 120000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8475580892",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:07.373662+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8455990391": {
+      "message_id": 1739,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/renault_symbol_1.4_mt_2004_330_000_km_8455990391",
+      "source": "Avito",
+      "title": "Renault Symbol 1.4 MT, 2004, 330 000 км",
+      "price": 160000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "renault symbol 1 4 mt 2004 330 000 км",
+        "price": 160000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8455990391",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:09.039801+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627428227": {
+      "message_id": 1740,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_200_000_km_8627428227",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 200 000 км",
+      "price": 158000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 200 000 км",
+        "price": 158000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8627428227",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:10.570074+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569290734": {
+      "message_id": 1741,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/mercedes-benz_c-klass_2.0_mt_1995_200_000_km_8569290734",
+      "source": "Avito",
+      "title": "Mercedes-Benz C-класс 2.0 MT, 1995, 200 000 км",
+      "price": 70000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "mercedes benz c класс 2 0 mt 1995 200 000 км",
+        "price": 70000,
+        "location": "миасс"
+      },
+      "canonical_key": "listing:avito:8569290734",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:12.056371+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8468421125": {
+      "message_id": 1742,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2108_1.5_mt_1993_200_000_km_8468421125",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2108 1.5 MT, 1993, 200 000 км",
+      "price": 45000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2108 1 5 mt 1993 200 000 км",
+        "price": 45000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8468421125",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:13.541011+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617527238": {
+      "message_id": 1743,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2003_92_000_km_8617527238",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2003, 92 000 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2003 92 000 км",
+        "price": 150000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8617527238",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:15.104270+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8566410616": {
+      "message_id": 1744,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2012_165_166_km_8566410616",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2012, 165 166 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2012 165 166 км",
+        "price": 120000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8566410616",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:43:16.666133+00:00",
       "unavailable_checks": 0
     }
   },
