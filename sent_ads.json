@@ -1025,7 +1025,9 @@
     "200k|listing:avito:8569290734",
     "200k|listing:avito:8586610931",
     "200k|listing:avito:8617527238",
-    "200k|listing:avito:8627428227"
+    "200k|listing:avito:8627428227",
+    "200k|avito:8536677800",
+    "200k|listing:avito:8536677800"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10034,6 +10036,24 @@
       "canonical_key": "listing:avito:8566410616",
       "mode": "200k",
       "sent_at": "2026-12-11T16:43:16.666133+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8536677800": {
+      "message_id": 1745,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_demio_1.3_at_2002_435_000_km_8536677800",
+      "source": "Avito",
+      "title": "Mazda Demio 1.3 AT, 2002, 435 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda demio 1 3 at 2002 435 000 км",
+        "price": 120000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8536677800",
+      "mode": "200k",
+      "sent_at": "2026-12-11T16:47:32.008757+00:00",
       "unavailable_checks": 0
     }
   },
