@@ -901,7 +901,11 @@
     "200k|listing:avito:8587019804",
     "200k|listing:avito:8599735990",
     "200k|listing:avito:8627323058",
-    "200k|listing:avito:8653183592"
+    "200k|listing:avito:8653183592",
+    "200k|412262113.html",
+    "200k|663553192.html",
+    "200k|listing:drom:412262113",
+    "200k|listing:drom:663553192"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8794,6 +8798,42 @@
       "canonical_key": "listing:avito:8627323058",
       "mode": "200k",
       "sent_at": "2026-12-11T08:43:13.314680+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|412262113.html": {
+      "message_id": 1683,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/aveo/412262113.html",
+      "source": "Drom",
+      "title": "Chevrolet Aveo, 2008 1.4 MT LT 1.4 л (101 л.с.) , бензин , механика , передний , 205 000 км 175 000 ₽ без оценки Челябин",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet aveo 2008 1 4 mt lt 1 4 л 101 л с бензин механика передний 205 000 км 175 000 без оценки челябин",
+        "price": 175000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:412262113",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:57:53.992308+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|663553192.html": {
+      "message_id": 1684,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/663553192.html",
+      "source": "Drom",
+      "title": "Лада 2106, 2002 1.6 MT5 2106 1.6 л (75 л.с.) , бензин , механика , задний , 77 777 км 111 000 ₽ нормальная цена Челябинс",
+      "price": 111000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 2002 1 6 mt5 2106 1 6 л 75 л с бензин механика задний 77 777 км 111 000 нормальная цена челябинс",
+        "price": 111000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:663553192",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:57:56.726402+00:00",
       "unavailable_checks": 0
     }
   },
