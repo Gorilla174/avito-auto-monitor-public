@@ -885,7 +885,9 @@
     "200k|885933081.html",
     "200k|listing:drom:885933081",
     "200k|162391154.html",
-    "200k|listing:drom:162391154"
+    "200k|listing:drom:162391154",
+    "200k|497254350.html",
+    "200k|listing:drom:497254350"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8634,6 +8636,24 @@
       "canonical_key": "listing:drom:162391154",
       "mode": "200k",
       "sent_at": "2026-12-11T08:17:36.296953+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|497254350.html": {
+      "message_id": 1675,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/haval/jolion/497254350.html",
+      "source": "Drom",
+      "title": "Haval Jolion, 2026 1.5 л (143 л.с.) , бензин , механика , передний , 2 850 км 189 000 ₽ нормальная цена Регинас Профи на",
+      "price": 189000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "haval jolion 2026 1 5 л 143 л с бензин механика передний 2 850 км 189 000 нормальная цена регинас профи на",
+        "price": 189000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:497254350",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:37:28.747137+00:00",
       "unavailable_checks": 0
     }
   },
