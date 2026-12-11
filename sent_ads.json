@@ -887,7 +887,21 @@
     "200k|162391154.html",
     "200k|listing:drom:162391154",
     "200k|497254350.html",
-    "200k|listing:drom:497254350"
+    "200k|listing:drom:497254350",
+    "200k|avito:8515922925",
+    "200k|avito:8516664569",
+    "200k|avito:8518684359",
+    "200k|avito:8587019804",
+    "200k|avito:8599735990",
+    "200k|avito:8627323058",
+    "200k|avito:8653183592",
+    "200k|listing:avito:8515922925",
+    "200k|listing:avito:8516664569",
+    "200k|listing:avito:8518684359",
+    "200k|listing:avito:8587019804",
+    "200k|listing:avito:8599735990",
+    "200k|listing:avito:8627323058",
+    "200k|listing:avito:8653183592"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8654,6 +8668,132 @@
       "canonical_key": "listing:drom:497254350",
       "mode": "200k",
       "sent_at": "2026-12-11T08:37:28.747137+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8518684359": {
+      "message_id": 1676,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2110_1.6_mt_2006_370_251_km_8518684359",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2006, 370 251 км",
+      "price": 190000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2006 370 251 км",
+        "price": 190000,
+        "location": "златоуст"
+      },
+      "canonical_key": "listing:avito:8518684359",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:04.012302+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599735990": {
+      "message_id": 1677,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_kalina_1.6_mt_2007_151_000_km_8599735990",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 151 000 км",
+      "price": 199000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 151 000 км",
+        "price": 199000,
+        "location": "златоуст"
+      },
+      "canonical_key": "listing:avito:8599735990",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:05.559122+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8653183592": {
+      "message_id": 1678,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2001_333_333_km_8653183592",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2001, 333 333 км",
+      "price": 95000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2001 333 333 км",
+        "price": 95000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8653183592",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:07.070946+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8587019804": {
+      "message_id": 1679,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/zlatoust/avtomobili/gaz_sobol_2217_2.3_mt_2003_150_000_km_8587019804",
+      "source": "Avito",
+      "title": "ГАЗ Соболь 2217 2.3 MT, 2003, 150 000 км",
+      "price": 160000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "газ соболь 2217 2 3 mt 2003 150 000 км",
+        "price": 160000,
+        "location": "златоуст"
+      },
+      "canonical_key": "listing:avito:8587019804",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:08.574849+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8515922925": {
+      "message_id": 1680,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_largus_1.6_mt_2013_667_000_km_8515922925",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Largus 1.6 MT, 2013, 667 000 км",
+      "price": 199000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada largus 1 6 mt 2013 667 000 км",
+        "price": 199000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8515922925",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:10.194312+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8516664569": {
+      "message_id": 1681,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_presea_1.8_at_1999_250_000_km_8516664569",
+      "source": "Avito",
+      "title": "Nissan Presea 1.8 AT, 1999, 250 000 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan presea 1 8 at 1999 250 000 км",
+        "price": 185000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8516664569",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:11.761384+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627323058": {
+      "message_id": 1682,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/daewoo_nexia_1.5_mt_2001_250_000_km_8627323058",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2001, 250 000 км",
+      "price": 75000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2001 250 000 км",
+        "price": 75000,
+        "location": "миасс"
+      },
+      "canonical_key": "listing:avito:8627323058",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:43:13.314680+00:00",
       "unavailable_checks": 0
     }
   },
