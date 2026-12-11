@@ -883,7 +883,9 @@
     "200k|450771205.html",
     "200k|listing:drom:450771205",
     "200k|885933081.html",
-    "200k|listing:drom:885933081"
+    "200k|listing:drom:885933081",
+    "200k|162391154.html",
+    "200k|listing:drom:162391154"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8614,6 +8616,24 @@
       "canonical_key": "listing:drom:885933081",
       "mode": "200k",
       "sent_at": "2026-12-11T08:12:38.044016+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|162391154.html": {
+      "message_id": 1674,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer/162391154.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer, 2007 1.5 AT Intense 1.5 л (109 л.с.) , бензин , АКПП , передний , 290 000 км только на Дроме 195 000 ",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer 2007 1 5 at intense 1 5 л 109 л с бензин акпп передний 290 000 км только на дроме 195 000",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:162391154",
+      "mode": "200k",
+      "sent_at": "2026-12-11T08:17:36.296953+00:00",
       "unavailable_checks": 0
     }
   },
