@@ -833,7 +833,9 @@
     "200k|avito:8594948407",
     "200k|listing:avito:8533142002",
     "200k|listing:avito:8586914522",
-    "200k|listing:avito:8594948407"
+    "200k|listing:avito:8594948407",
+    "200k|817547041.html",
+    "200k|listing:drom:817547041"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8114,6 +8116,24 @@
       "canonical_key": "listing:avito:8594948407",
       "mode": "200k",
       "sent_at": "2026-12-11T00:47:38.427439+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|817547041.html": {
+      "message_id": 1647,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/817547041.html",
+      "source": "Drom",
+      "title": "Лада 2104, 2011 1.6 MT 21041 1.6 л (74 л.с.) , бензин , механика , задний , 161 000 км 150 000 ₽ отличная цена Челябинск",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 2011 1 6 mt 21041 1 6 л 74 л с бензин механика задний 161 000 км 150 000 отличная цена челябинск",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:817547041",
+      "mode": "200k",
+      "sent_at": "2026-12-11T03:18:00.922426+00:00",
       "unavailable_checks": 0
     }
   },
