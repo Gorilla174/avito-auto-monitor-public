@@ -845,7 +845,9 @@
     "200k|662411382.html",
     "200k|listing:drom:662411382",
     "200k|653641016.html",
-    "200k|listing:drom:653641016"
+    "200k|listing:drom:653641016",
+    "200k|159712857.html",
+    "200k|listing:drom:159712857"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8234,6 +8236,24 @@
       "canonical_key": "listing:drom:653641016",
       "mode": "200k",
       "sent_at": "2026-12-11T05:37:56.144593+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|159712857.html": {
+      "message_id": 1654,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/407/159712857.html",
+      "source": "Drom",
+      "title": "Peugeot 407, 2006 2.0 MT Sport 2.0 л (140 л.с.) , бензин , механика , передний , 232 104 км только на Дроме 200 000 ₽ от",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 407 2006 2 0 mt sport 2 0 л 140 л с бензин механика передний 232 104 км только на дроме 200 000 от",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:159712857",
+      "mode": "200k",
+      "sent_at": "2026-12-11T06:03:00.213388+00:00",
       "unavailable_checks": 0
     }
   },
