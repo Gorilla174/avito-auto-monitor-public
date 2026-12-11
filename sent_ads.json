@@ -979,7 +979,11 @@
     "200k|104886297.html",
     "200k|listing:drom:104886297",
     "200k|280154609.html",
-    "200k|listing:drom:280154609"
+    "200k|listing:drom:280154609",
+    "200k|476099037.html",
+    "200k|703280020.html",
+    "200k|listing:drom:476099037",
+    "200k|listing:drom:703280020"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9574,6 +9578,42 @@
       "canonical_key": "listing:drom:280154609",
       "mode": "200k",
       "sent_at": "2026-12-11T14:07:56.160388+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|703280020.html": {
+      "message_id": 1722,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/mark_ii/703280020.html",
+      "source": "Drom",
+      "title": "Toyota Mark II, 2000 2.0 Tourer 2.0 л (160 л.с.) , бензин , АКПП , задний , 333 333 км 200 000 ₽ без оценки Челябинск 10",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota mark ii 2000 2 0 tourer 2 0 л 160 л с бензин акпп задний 333 333 км 200 000 без оценки челябинск 10",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:703280020",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:18:03.370559+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|476099037.html": {
+      "message_id": 1723,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/476099037.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.4 л (81 л.с.) , бензин , механика , передний , 206 624 км 200 000 ₽ нормальная цена Челябинск 11 мин",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 4 л 81 л с бензин механика передний 206 624 км 200 000 нормальная цена челябинск 11 мин",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:476099037",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:18:05.782924+00:00",
       "unavailable_checks": 0
     }
   },
