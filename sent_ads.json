@@ -1039,7 +1039,11 @@
     "200k|listing:avito:8586654271",
     "200k|listing:avito:8611275837",
     "200k|listing:telegram:atvochelyabinsk:39199",
-    "200k|tg:AtvoChelyabinsk/39199"
+    "200k|tg:AtvoChelyabinsk/39199",
+    "200k|276281455.html",
+    "200k|534092329.html",
+    "200k|listing:drom:276281455",
+    "200k|listing:drom:534092329"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10174,6 +10178,42 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39199",
       "mode": "200k",
       "sent_at": "2026-12-11T18:57:32.899312+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|534092329.html": {
+      "message_id": 1752,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/534092329.html",
+      "source": "Drom",
+      "title": "Лада 21099, 2001 1.5 л (70 л.с.) , бензин , механика , передний , 200 000 км 55 000 ₽ Челябинск 2 минуты назад",
+      "price": 55000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 2001 1 5 л 70 л с бензин механика передний 200 000 км 55 000 челябинск 2 минуты назад",
+        "price": 55000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:534092329",
+      "mode": "200k",
+      "sent_at": "2026-12-11T19:18:09.212738+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|276281455.html": {
+      "message_id": 1753,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/mondeo/276281455.html",
+      "source": "Drom",
+      "title": "Ford Mondeo, 2001 1.8 MT Ambiente 1.8 л (110 л.с.) , бензин , механика , передний , 400 000 км только на Дроме 145 000 ₽",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford mondeo 2001 1 8 mt ambiente 1 8 л 110 л с бензин механика передний 400 000 км только на дроме 145 000",
+        "price": 145000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:276281455",
+      "mode": "200k",
+      "sent_at": "2026-12-11T19:18:11.441641+00:00",
       "unavailable_checks": 0
     }
   },
