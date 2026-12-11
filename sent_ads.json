@@ -877,7 +877,9 @@
     "200k|209930506.html",
     "200k|397135876.html",
     "200k|listing:drom:209930506",
-    "200k|listing:drom:397135876"
+    "200k|listing:drom:397135876",
+    "200k|615014985.html",
+    "200k|listing:drom:615014985"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8554,6 +8556,24 @@
       "canonical_key": "listing:drom:397135876",
       "mode": "200k",
       "sent_at": "2026-12-11T07:22:42.945246+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|615014985.html": {
+      "message_id": 1671,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/615014985.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2012 1.5 SOHC MT HC16 1.5 л (80 л.с.) , бензин , механика , передний , 184 000 км только на Дроме 199 000 ",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2012 1 5 sohc mt hc16 1 5 л 80 л с бензин механика передний 184 000 км только на дроме 199 000",
+        "price": 199000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:615014985",
+      "mode": "200k",
+      "sent_at": "2026-12-11T07:42:36.310344+00:00",
       "unavailable_checks": 0
     }
   },
