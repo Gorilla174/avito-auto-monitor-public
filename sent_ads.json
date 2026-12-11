@@ -1061,7 +1061,15 @@
     "200k|listing:drom:107641181",
     "200k|listing:drom:118677128",
     "200k|listing:drom:143530470",
-    "200k|listing:drom:209648154"
+    "200k|listing:drom:209648154",
+    "200k|307097957.html",
+    "200k|368285895.html",
+    "200k|377925411.html",
+    "200k|429809520.html",
+    "200k|listing:drom:307097957",
+    "200k|listing:drom:368285895",
+    "200k|listing:drom:377925411",
+    "200k|listing:drom:429809520"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10394,6 +10402,78 @@
       "canonical_key": "listing:drom:107641181",
       "mode": "200k",
       "sent_at": "2026-12-11T21:17:53.535298+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|429809520.html": {
+      "message_id": 1763,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/adwagon/429809520.html",
+      "source": "Drom",
+      "title": "Nissan AD, 1999 1.3 л (87 л.с.) , бензин , АКПП , передний , 452 700 км только на Дроме 100 000 ₽ без оценки Челябинск 3",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan ad 1999 1 3 л 87 л с бензин акпп передний 452 700 км только на дроме 100 000 без оценки челябинск 3",
+        "price": 100000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:429809520",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:22:42.419672+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|377925411.html": {
+      "message_id": 1764,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/377925411.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.6 MT 11183-30-046 Норма 1.6 л (81 л.с.) , бензин , механика , передний , 225 591 км 119 000 ₽ без оц",
+      "price": 119000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 6 mt 11183 30 046 норма 1 6 л 81 л с бензин механика передний 225 591 км 119 000 без оц",
+        "price": 119000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:377925411",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:22:44.571160+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|368285895.html": {
+      "message_id": 1765,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2102/368285895.html",
+      "source": "Drom",
+      "title": "Лада 2102, 1980 1.3 л , механика , задний , 64 000 км 120 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2102 1980 1 3 л механика задний 64 000 км 120 000 без оценки челябинск 4 минуты назад",
+        "price": 120000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:368285895",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:22:46.680258+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|307097957.html": {
+      "message_id": 1766,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/caldina/307097957.html",
+      "source": "Drom",
+      "title": "Toyota Caldina, 1996 1.5 л (100 л.с.) , бензин , механика , передний , 400 000 км только на Дроме 35 000 ₽ без оценки Че",
+      "price": 35000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota caldina 1996 1 5 л 100 л с бензин механика передний 400 000 км только на дроме 35 000 без оценки че",
+        "price": 35000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:307097957",
+      "mode": "200k",
+      "sent_at": "2026-12-11T21:22:49.094119+00:00",
       "unavailable_checks": 0
     }
   },
