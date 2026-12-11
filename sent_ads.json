@@ -1005,7 +1005,9 @@
     "200k|listing:avito:8617230771",
     "200k|listing:avito:8627151542",
     "200k|listing:avito:8627341208",
-    "200k|listing:avito:8640587000"
+    "200k|listing:avito:8640587000",
+    "200k|252879705.html",
+    "200k|listing:drom:252879705"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9834,6 +9836,24 @@
       "canonical_key": "listing:avito:8460749898",
       "mode": "200k",
       "sent_at": "2026-12-11T14:48:11.557979+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|252879705.html": {
+      "message_id": 1735,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/ka/252879705.html",
+      "source": "Drom",
+      "title": "Ford Ka, 1998 1.3i MT СLX 1.3 л (60 л.с.) , бензин , механика , передний , 127 000 км только на Дроме 174 000 ₽ без оцен",
+      "price": 174000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford ka 1998 1 3i mt сlx 1 3 л 60 л с бензин механика передний 127 000 км только на дроме 174 000 без оцен",
+        "price": 174000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:252879705",
+      "mode": "200k",
+      "sent_at": "2026-12-11T15:03:16.077387+00:00",
       "unavailable_checks": 0
     }
   },
