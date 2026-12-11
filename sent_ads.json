@@ -931,7 +931,9 @@
     "200k|listing:avito:8532957514",
     "200k|listing:avito:8627217949",
     "200k|listing:avito:8640337716",
-    "200k|listing:avito:8673741682"
+    "200k|listing:avito:8673741682",
+    "200k|477060640.html",
+    "200k|listing:drom:477060640"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9094,6 +9096,24 @@
       "canonical_key": "listing:avito:8627217949",
       "mode": "200k",
       "sent_at": "2026-12-11T10:48:09.338174+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|477060640.html": {
+      "message_id": 1698,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/477060640.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2006 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 340 000 км от собственника 60 000 ₽ Челяб",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2006 1 6i mt 21101 1 6 л 80 л с бензин механика передний 340 000 км от собственника 60 000 челяб",
+        "price": 60000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:477060640",
+      "mode": "200k",
+      "sent_at": "2026-12-11T11:37:54.227774+00:00",
       "unavailable_checks": 0
     }
   },
