@@ -907,7 +907,9 @@
     "200k|listing:drom:412262113",
     "200k|listing:drom:663553192",
     "200k|916176248.html",
-    "200k|listing:drom:916176248"
+    "200k|listing:drom:916176248",
+    "200k|913584483.html",
+    "200k|listing:drom:913584483"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8854,6 +8856,24 @@
       "canonical_key": "listing:drom:916176248",
       "mode": "200k",
       "sent_at": "2026-12-11T09:22:31.586962+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|913584483.html": {
+      "message_id": 1686,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/913584483.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2006 1.6 MT 21074-30-013 Стандарт 1.6 л (74 л.с.) , бензин , механика , задний , 90 000 км 150 000 ₽ нормальн",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2006 1 6 mt 21074 30 013 стандарт 1 6 л 74 л с бензин механика задний 90 000 км 150 000 нормальн",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:913584483",
+      "mode": "200k",
+      "sent_at": "2026-12-11T10:12:36.614794+00:00",
       "unavailable_checks": 0
     }
   },
