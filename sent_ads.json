@@ -985,7 +985,27 @@
     "200k|listing:drom:476099037",
     "200k|listing:drom:703280020",
     "200k|avito:8611686089",
-    "200k|listing:avito:8611686089"
+    "200k|listing:avito:8611686089",
+    "200k|avito:8444279941",
+    "200k|avito:8460749898",
+    "200k|avito:8519060482",
+    "200k|avito:8536283282",
+    "200k|avito:8548666342",
+    "200k|avito:8613589196",
+    "200k|avito:8617230771",
+    "200k|avito:8627151542",
+    "200k|avito:8627341208",
+    "200k|avito:8640587000",
+    "200k|listing:avito:8444279941",
+    "200k|listing:avito:8460749898",
+    "200k|listing:avito:8519060482",
+    "200k|listing:avito:8536283282",
+    "200k|listing:avito:8548666342",
+    "200k|listing:avito:8613589196",
+    "200k|listing:avito:8617230771",
+    "200k|listing:avito:8627151542",
+    "200k|listing:avito:8627341208",
+    "200k|listing:avito:8640587000"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9634,6 +9654,186 @@
       "canonical_key": "listing:avito:8611686089",
       "mode": "200k",
       "sent_at": "2026-12-11T14:42:37.906438+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627341208": {
+      "message_id": 1725,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/kia_shuma_1.6_mt_2003_260_000_km_8627341208",
+      "source": "Avito",
+      "title": "Kia Shuma 1.6 MT, 2003, 260 000 км",
+      "price": 110000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "kia shuma 1 6 mt 2003 260 000 км",
+        "price": 110000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8627341208",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:47:55.283858+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617230771": {
+      "message_id": 1726,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_at_2007_147_000_km_8617230771",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 AT, 2007, 147 000 км",
+      "price": 177000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 at 2007 147 000 км",
+        "price": 177000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8617230771",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:47:56.811160+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548666342": {
+      "message_id": 1727,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/korkino/avtomobili/faw_v5_1.5_mt_2013_158_363_km_8548666342",
+      "source": "Avito",
+      "title": "FAW V5 1.5 MT, 2013, 158 363 км",
+      "price": 147000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "faw v5 1 5 mt 2013 158 363 км",
+        "price": 147000,
+        "location": "коркино"
+      },
+      "canonical_key": "listing:avito:8548666342",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:47:58.328723+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8640587000": {
+      "message_id": 1728,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/schuche/avtomobili/vaz_lada_2107_1.5_mt_2008_123_456_km_8640587000",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2008, 123 456 км",
+      "price": 163000,
+      "location": "Щучье",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2008 123 456 км",
+        "price": 163000,
+        "location": "щучье"
+      },
+      "canonical_key": "listing:avito:8640587000",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:47:59.852700+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8536283282": {
+      "message_id": 1729,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2013_203_000_km_8536283282",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2013, 203 000 км",
+      "price": 127000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2013 203 000 км",
+        "price": 127000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8536283282",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:01.555756+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8519060482": {
+      "message_id": 1730,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/shabry/avtomobili/chevrolet_lanos_1.5_mt_2007_220_000_km_8519060482",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 220 000 км",
+      "price": 105000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 220 000 км",
+        "price": 105000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8519060482",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:03.062706+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627151542": {
+      "message_id": 1731,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/daewoo_nexia_1.5_mt_2007_110_000_km_8627151542",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2007, 110 000 км",
+      "price": 60000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2007 110 000 км",
+        "price": 60000,
+        "location": "троицк"
+      },
+      "canonical_key": "listing:avito:8627151542",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:04.570173+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613589196": {
+      "message_id": 1732,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.5_mt_2004_300_000_km_8613589196",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.5 MT, 2004, 300 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 5 mt 2004 300 000 км",
+        "price": 80000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8613589196",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:06.069514+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8444279941": {
+      "message_id": 1733,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/argayash/avtomobili/vaz_lada_2110_1.6_mt_2006_198_700_km_8444279941",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2006, 198 700 км",
+      "price": 110000,
+      "location": "Аргаяш",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2006 198 700 км",
+        "price": 110000,
+        "location": "аргаяш"
+      },
+      "canonical_key": "listing:avito:8444279941",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:07.628947+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8460749898": {
+      "message_id": 1734,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_204_473_km_8460749898",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 204 473 км",
+      "price": 135000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 204 473 км",
+        "price": 135000,
+        "location": "миасс"
+      },
+      "canonical_key": "listing:avito:8460749898",
+      "mode": "200k",
+      "sent_at": "2026-12-11T14:48:11.557979+00:00",
       "unavailable_checks": 0
     }
   },
