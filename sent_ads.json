@@ -827,7 +827,13 @@
     "200k|listing:avito:8671187771",
     "200k|listing:avito:8671217376",
     "200k|listing:avito:8673584413",
-    "200k|listing:drom:554257468"
+    "200k|listing:drom:554257468",
+    "200k|avito:8533142002",
+    "200k|avito:8586914522",
+    "200k|avito:8594948407",
+    "200k|listing:avito:8533142002",
+    "200k|listing:avito:8586914522",
+    "200k|listing:avito:8594948407"
   ],
   "messages": {
     "avito:8497548831": {
@@ -8054,6 +8060,60 @@
       "canonical_key": "listing:avito:8613417401",
       "mode": "200k",
       "sent_at": "2026-12-11T00:43:42.700631+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586914522": {
+      "message_id": 1644,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/audi_100_2.0_mt_1991_395_309_km_8586914522",
+      "source": "Avito",
+      "title": "Audi 100 2.0 MT, 1991, 395 309 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "audi 100 2 0 mt 1991 395 309 км",
+        "price": 195000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8586914522",
+      "mode": "200k",
+      "sent_at": "2026-12-11T00:47:35.800971+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8533142002": {
+      "message_id": 1645,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kasli/avtomobili/gaz_3110_volga_2.4_mt_1998_123_000_km_8533142002",
+      "source": "Avito",
+      "title": "ГАЗ 3110 Волга 2.4 MT, 1998, 123 000 км",
+      "price": 100000,
+      "location": "Касли",
+      "fingerprint": {
+        "title": "газ 3110 волга 2 4 mt 1998 123 000 км",
+        "price": 100000,
+        "location": "касли"
+      },
+      "canonical_key": "listing:avito:8533142002",
+      "mode": "200k",
+      "sent_at": "2026-12-11T00:47:37.115783+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8594948407": {
+      "message_id": 1646,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1997_300_000_km_8594948407",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1997, 300 000 км",
+      "price": 55000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1997 300 000 км",
+        "price": 55000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8594948407",
+      "mode": "200k",
+      "sent_at": "2026-12-11T00:47:38.427439+00:00",
       "unavailable_checks": 0
     }
   },
