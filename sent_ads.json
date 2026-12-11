@@ -923,7 +923,15 @@
     "200k|listing:avito:8516052544",
     "200k|listing:avito:8519109866",
     "200k|listing:avito:8610744018",
-    "200k|listing:avito:8673320420"
+    "200k|listing:avito:8673320420",
+    "200k|avito:8532957514",
+    "200k|avito:8627217949",
+    "200k|avito:8640337716",
+    "200k|avito:8673741682",
+    "200k|listing:avito:8532957514",
+    "200k|listing:avito:8627217949",
+    "200k|listing:avito:8640337716",
+    "200k|listing:avito:8673741682"
   ],
   "messages": {
     "avito:8497548831": {
@@ -9014,6 +9022,78 @@
       "canonical_key": "listing:avito:8475623110",
       "mode": "200k",
       "sent_at": "2026-12-11T10:42:41.898569+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8640337716": {
+      "message_id": 1694,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_317_700_km_8640337716",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 317 700 км",
+      "price": 140000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 317 700 км",
+        "price": 140000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8640337716",
+      "mode": "200k",
+      "sent_at": "2026-12-11T10:48:04.479086+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8673741682": {
+      "message_id": 1695,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_191_000_km_8673741682",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 191 000 км",
+      "price": 165000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2004 191 000 км",
+        "price": 165000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8673741682",
+      "mode": "200k",
+      "sent_at": "2026-12-11T10:48:06.147896+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8532957514": {
+      "message_id": 1696,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_matiz_0.8_mt_2012_222_000_km_8532957514",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2012, 222 000 км",
+      "price": 100000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2012 222 000 км",
+        "price": 100000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8532957514",
+      "mode": "200k",
+      "sent_at": "2026-12-11T10:48:07.786990+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627217949": {
+      "message_id": 1697,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/gaz_sobol_2217_2.3_mt_2003_434_007_km_8627217949",
+      "source": "Avito",
+      "title": "ГАЗ Соболь 2217 2.3 MT, 2003, 434 007 км",
+      "price": 80000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "газ соболь 2217 2 3 mt 2003 434 007 км",
+        "price": 80000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8627217949",
+      "mode": "200k",
+      "sent_at": "2026-12-11T10:48:09.338174+00:00",
       "unavailable_checks": 0
     }
   },
