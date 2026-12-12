@@ -1201,7 +1201,9 @@
     "200k|106459092.html",
     "200k|listing:drom:106459092",
     "200k|768609371.html",
-    "200k|listing:drom:768609371"
+    "200k|listing:drom:768609371",
+    "200k|935158386.html",
+    "200k|listing:drom:935158386"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11794,6 +11796,24 @@
       "canonical_key": "listing:drom:768609371",
       "mode": "200k",
       "sent_at": "2026-12-12T19:27:35.905525+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|935158386.html": {
+      "message_id": 1835,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/935158386.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2001",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2001",
+        "price": 165000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:935158386",
+      "mode": "200k",
+      "sent_at": "2026-12-12T19:47:58.775739+00:00",
       "unavailable_checks": 0
     }
   },
