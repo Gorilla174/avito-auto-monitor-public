@@ -1187,7 +1187,9 @@
     "200k|686313361.html",
     "200k|listing:drom:686313361",
     "200k|927221685.html",
-    "200k|listing:drom:927221685"
+    "200k|listing:drom:927221685",
+    "200k|587062380.html",
+    "200k|listing:drom:587062380"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11654,6 +11656,24 @@
       "canonical_key": "listing:drom:927221685",
       "mode": "200k",
       "sent_at": "2026-12-12T15:32:45.806453+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|587062380.html": {
+      "message_id": 1828,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/corsa/587062380.html",
+      "source": "Drom",
+      "title": "Opel Corsa, 2008 1.2 Easytronic Catch me now 5dr. 1.2 л (80 л.с.) , бензин , робот , передний , 181 000 км 194 000 ₽ без",
+      "price": 194000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel corsa 2008 1 2 easytronic catch me now 5dr 1 2 л 80 л с бензин робот передний 181 000 км 194 000 без",
+        "price": 194000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:587062380",
+      "mode": "200k",
+      "sent_at": "2026-12-12T16:18:10.646376+00:00",
       "unavailable_checks": 0
     }
   },
