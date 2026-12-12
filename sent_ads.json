@@ -1185,7 +1185,9 @@
     "200k|339644448.html",
     "200k|listing:drom:339644448",
     "200k|686313361.html",
-    "200k|listing:drom:686313361"
+    "200k|listing:drom:686313361",
+    "200k|927221685.html",
+    "200k|listing:drom:927221685"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11634,6 +11636,24 @@
       "canonical_key": "listing:drom:686313361",
       "mode": "200k",
       "sent_at": "2026-12-12T15:17:39.317983+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|927221685.html": {
+      "message_id": 1827,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/927221685.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2006 1.5 MT MT6 1.5 л (90 л.с.) , бензин , механика , передний , 255 000 км 158 000 ₽ без оценки Челябин",
+      "price": 158000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2006 1 5 mt mt6 1 5 л 90 л с бензин механика передний 255 000 км 158 000 без оценки челябин",
+        "price": 158000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:927221685",
+      "mode": "200k",
+      "sent_at": "2026-12-12T15:32:45.806453+00:00",
       "unavailable_checks": 0
     }
   },
