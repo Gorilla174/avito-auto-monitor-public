@@ -1117,7 +1117,15 @@
     "200k|130110204.html",
     "200k|407499004.html",
     "200k|listing:drom:130110204",
-    "200k|listing:drom:407499004"
+    "200k|listing:drom:407499004",
+    "200k|avito:8468008123",
+    "200k|avito:8509903811",
+    "200k|avito:8509932792",
+    "200k|avito:8558879478",
+    "200k|listing:avito:8468008123",
+    "200k|listing:avito:8509903811",
+    "200k|listing:avito:8509932792",
+    "200k|listing:avito:8558879478"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10954,6 +10962,78 @@
       "canonical_key": "listing:drom:407499004",
       "mode": "200k",
       "sent_at": "2026-12-12T06:08:00.109838+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8468008123": {
+      "message_id": 1792,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2011_319_500_km_8468008123",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2011, 319 500 км",
+      "price": 125000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2011 319 500 км",
+        "price": 125000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8468008123",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:43:07.049003+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8509932792": {
+      "message_id": 1793,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2007_282_000_km_8509932792",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 282 000 км",
+      "price": 118000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 282 000 км",
+        "price": 118000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8509932792",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:43:08.572682+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8558879478": {
+      "message_id": 1794,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_301_200_km_8558879478",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 301 200 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 301 200 км",
+        "price": 185000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8558879478",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:43:10.103419+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8509903811": {
+      "message_id": 1795,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2006_222_235_km_8509903811",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2006, 222 235 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2006 222 235 км",
+        "price": 120000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8509903811",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:43:11.630750+00:00",
       "unavailable_checks": 0
     }
   },
