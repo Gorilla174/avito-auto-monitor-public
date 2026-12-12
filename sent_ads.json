@@ -1205,7 +1205,9 @@
     "200k|935158386.html",
     "200k|listing:drom:935158386",
     "200k|787921274.html",
-    "200k|listing:drom:787921274"
+    "200k|listing:drom:787921274",
+    "200k|812366705.html",
+    "200k|listing:drom:812366705"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11834,6 +11836,24 @@
       "canonical_key": "listing:drom:787921274",
       "mode": "200k",
       "sent_at": "2026-12-12T19:52:54.111411+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|812366705.html": {
+      "message_id": 1837,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/812366705.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.4 MT Норма 11194-40-034 1.4 л (89 л.с.) , бензин , механика , передний , 250 000 км 200 000 ₽ нормал",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 4 mt норма 11194 40 034 1 4 л 89 л с бензин механика передний 250 000 км 200 000 нормал",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:812366705",
+      "mode": "200k",
+      "sent_at": "2026-12-12T20:22:29.507273+00:00",
       "unavailable_checks": 0
     }
   },
