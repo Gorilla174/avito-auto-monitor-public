@@ -1135,7 +1135,9 @@
     "200k|408020058.html",
     "200k|listing:drom:408020058",
     "200k|476502076.html",
-    "200k|listing:drom:476502076"
+    "200k|listing:drom:476502076",
+    "200k|217416759.html",
+    "200k|listing:drom:217416759"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11134,6 +11136,24 @@
       "canonical_key": "listing:drom:476502076",
       "mode": "200k",
       "sent_at": "2026-12-12T07:47:35.494730+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|217416759.html": {
+      "message_id": 1801,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/aveo/217416759.html",
+      "source": "Drom",
+      "title": "Chevrolet Aveo, 2005 1.4 MT SE H4XB 55J 1.4 л (94 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 117 ",
+      "price": 117000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet aveo 2005 1 4 mt se h4xb 55j 1 4 л 94 л с бензин механика передний 200 000 км только на дроме 117",
+        "price": 117000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:217416759",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:03:05.695224+00:00",
       "unavailable_checks": 0
     }
   },
