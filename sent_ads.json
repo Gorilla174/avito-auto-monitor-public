@@ -1141,7 +1141,9 @@
     "200k|349673865.html",
     "200k|870931932.html",
     "200k|listing:drom:349673865",
-    "200k|listing:drom:870931932"
+    "200k|listing:drom:870931932",
+    "200k|816029552.html",
+    "200k|listing:drom:816029552"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11194,6 +11196,24 @@
       "canonical_key": "listing:drom:349673865",
       "mode": "200k",
       "sent_at": "2026-12-12T08:23:13.348820+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|816029552.html": {
+      "message_id": 1804,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/816029552.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2008 1.5 MT SE 1.5 л (86 л.с.) , бензин , механика , передний , 100 000 км только на Дроме 135 000 ₽ от",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2008 1 5 mt se 1 5 л 86 л с бензин механика передний 100 000 км только на дроме 135 000 от",
+        "price": 135000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:816029552",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:33:19.235699+00:00",
       "unavailable_checks": 0
     }
   },
