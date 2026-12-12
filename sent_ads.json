@@ -1207,7 +1207,13 @@
     "200k|787921274.html",
     "200k|listing:drom:787921274",
     "200k|812366705.html",
-    "200k|listing:drom:812366705"
+    "200k|listing:drom:812366705",
+    "200k|100478539.html",
+    "200k|106751259.html",
+    "200k|277575440.html",
+    "200k|listing:drom:100478539",
+    "200k|listing:drom:106751259",
+    "200k|listing:drom:277575440"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11854,6 +11860,60 @@
       "canonical_key": "listing:drom:812366705",
       "mode": "200k",
       "sent_at": "2026-12-12T20:22:29.507273+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|277575440.html": {
+      "message_id": 1838,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/suzuki/escudo/277575440.html",
+      "source": "Drom",
+      "title": "Suzuki Escudo, 1996 1.6 л (100 л.с.) , бензин , АКПП , 4WD , 99 999 км 199 999 ₽ без оценки Челябинск минуту назад Лада ",
+      "price": 199999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "suzuki escudo 1996 1 6 л 100 л с бензин акпп 4wd 99 999 км 199 999 без оценки челябинск минуту назад лада",
+        "price": 199999,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:277575440",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:17:31.424787+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|106751259.html": {
+      "message_id": 1839,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/106751259.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2006 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 110 00",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2006 1 5 mt базовая 1 5 л 77 л с бензин механика передний 200 000 км только на дроме 110 00",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:106751259",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:17:33.956895+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|100478539.html": {
+      "message_id": 1840,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/100478539.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.8 MT Люкс 5-дв. 1.8 л (98 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 60 000 ₽ б",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 8 mt люкс 5 дв 1 8 л 98 л с бензин механика передний 200 000 км только на дроме 60 000 б",
+        "price": 60000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:100478539",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:17:36.525370+00:00",
       "unavailable_checks": 0
     }
   },
