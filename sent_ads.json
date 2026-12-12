@@ -1203,7 +1203,9 @@
     "200k|768609371.html",
     "200k|listing:drom:768609371",
     "200k|935158386.html",
-    "200k|listing:drom:935158386"
+    "200k|listing:drom:935158386",
+    "200k|787921274.html",
+    "200k|listing:drom:787921274"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11814,6 +11816,24 @@
       "canonical_key": "listing:drom:935158386",
       "mode": "200k",
       "sent_at": "2026-12-12T19:47:58.775739+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|787921274.html": {
+      "message_id": 1836,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/clio/787921274.html",
+      "source": "Drom",
+      "title": "Renault Clio, 2001 1.4 MT 1.4 л (75 л.с.) , бензин , механика , передний , 324 000 км 100 000 ₽ без оценки Челябинск 2 м",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault clio 2001 1 4 mt 1 4 л 75 л с бензин механика передний 324 000 км 100 000 без оценки челябинск 2 м",
+        "price": 100000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:787921274",
+      "mode": "200k",
+      "sent_at": "2026-12-12T19:52:54.111411+00:00",
       "unavailable_checks": 0
     }
   },
