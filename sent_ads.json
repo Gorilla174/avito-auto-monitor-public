@@ -1113,7 +1113,11 @@
     "200k|632292590.html",
     "200k|listing:drom:632292590",
     "200k|596344354.html",
-    "200k|listing:drom:596344354"
+    "200k|listing:drom:596344354",
+    "200k|130110204.html",
+    "200k|407499004.html",
+    "200k|listing:drom:130110204",
+    "200k|listing:drom:407499004"
   ],
   "messages": {
     "avito:8497548831": {
@@ -10914,6 +10918,42 @@
       "canonical_key": "listing:drom:596344354",
       "mode": "200k",
       "sent_at": "2026-12-12T05:12:34.677207+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|130110204.html": {
+      "message_id": 1790,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/130110204.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2008 1.5 л (71 л.с.) , бензин , механика , задний , 123 456 км 163 000 ₽ нормальная цена Челябинск 3 минуты н",
+      "price": 163000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2008 1 5 л 71 л с бензин механика задний 123 456 км 163 000 нормальная цена челябинск 3 минуты н",
+        "price": 163000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:130110204",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:07:57.919071+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|407499004.html": {
+      "message_id": 1791,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/407499004.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2012 1.6 MT 211440-24 1.6 л (89 л.с.) , бензин , механика , передний , 160 000 км только на Дроме 140 ",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2012 1 6 mt 211440 24 1 6 л 89 л с бензин механика передний 160 000 км только на дроме 140",
+        "price": 140000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:407499004",
+      "mode": "200k",
+      "sent_at": "2026-12-12T06:08:00.109838+00:00",
       "unavailable_checks": 0
     }
   },
