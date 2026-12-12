@@ -1133,7 +1133,9 @@
     "200k|827176732.html",
     "200k|listing:drom:827176732",
     "200k|408020058.html",
-    "200k|listing:drom:408020058"
+    "200k|listing:drom:408020058",
+    "200k|476502076.html",
+    "200k|listing:drom:476502076"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11114,6 +11116,24 @@
       "canonical_key": "listing:drom:408020058",
       "mode": "200k",
       "sent_at": "2026-12-12T07:27:43.438483+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|476502076.html": {
+      "message_id": 1800,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/fiat/albea/476502076.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 200 000 км 135 000 ₽ без оценки Челябинск 3 минуты наз",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2007 1 4 л 77 л с бензин механика передний 200 000 км 135 000 без оценки челябинск 3 минуты наз",
+        "price": 135000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:476502076",
+      "mode": "200k",
+      "sent_at": "2026-12-12T07:47:35.494730+00:00",
       "unavailable_checks": 0
     }
   },
