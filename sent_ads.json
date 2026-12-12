@@ -1237,7 +1237,19 @@
     "200k|615895555.html",
     "200k|654035844.html",
     "200k|listing:drom:615895555",
-    "200k|listing:drom:654035844"
+    "200k|listing:drom:654035844",
+    "200k|783625507.html",
+    "200k|785775089.html",
+    "200k|792749798.html",
+    "200k|843827139.html",
+    "200k|870490714.html",
+    "200k|877814486.html",
+    "200k|listing:drom:783625507",
+    "200k|listing:drom:785775089",
+    "200k|listing:drom:792749798",
+    "200k|listing:drom:843827139",
+    "200k|listing:drom:870490714",
+    "200k|listing:drom:877814486"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12154,6 +12166,114 @@
       "canonical_key": "listing:drom:615895555",
       "mode": "200k",
       "sent_at": "2026-12-12T21:27:37.005597+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|877814486.html": {
+      "message_id": 1853,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/oka/877814486.html",
+      "source": "Drom",
+      "title": "Лада 1111 Ока, 2004 0.6 MT 11113 0.7 л (33 л.с.) , бензин , механика , передний , 85 745 км только на Дроме 60 000 ₽ без",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 1111 ока 2004 0 6 mt 11113 0 7 л 33 л с бензин механика передний 85 745 км только на дроме 60 000 без",
+        "price": 60000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:877814486",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:39.457463+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|870490714.html": {
+      "message_id": 1854,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/870490714.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2008 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 145 000 км от собственника только на Др",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2008 1 5 mt sx 1 5 л 86 л с бензин механика передний 145 000 км от собственника только на др",
+        "price": 135000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:870490714",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:41.521664+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|843827139.html": {
+      "message_id": 1855,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/843827139.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2003 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 210 000 км только на Дроме 80",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2003 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 210 000 км только на дроме 80",
+        "price": 80000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:843827139",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:43.540179+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|792749798.html": {
+      "message_id": 1856,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lifan/smily/792749798.html",
+      "source": "Drom",
+      "title": "Lifan Smily, 2011 1.3 л (89 л.с.) , бензин , механика , передний , 140 000 км 160 000 ₽ хорошая цена Челябинск 4 минуты ",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "lifan smily 2011 1 3 л 89 л с бензин механика передний 140 000 км 160 000 хорошая цена челябинск 4 минуты",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:792749798",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:45.502779+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|785775089.html": {
+      "message_id": 1857,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/delica/785775089.html",
+      "source": "Drom",
+      "title": "Mitsubishi Delica, 1996 2.8 nest exceed high roof diesel turbo 2.8 л (125 л.с.) , дизель , АКПП , 4WD , 150 000 км тольк",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi delica 1996 2 8 nest exceed high roof diesel turbo 2 8 л 125 л с дизель акпп 4wd 150 000 км тольк",
+        "price": 100000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:785775089",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:47.515893+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|783625507.html": {
+      "message_id": 1858,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/783625507.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2004 1.5 MT 2110 1.5 л (73 л.с.) , бензин , механика , передний , 272 000 км только на Дроме 95 000 ₽ хорошая",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2004 1 5 mt 2110 1 5 л 73 л с бензин механика передний 272 000 км только на дроме 95 000 хорошая",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:783625507",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:32:49.516991+00:00",
       "unavailable_checks": 0
     }
   },
