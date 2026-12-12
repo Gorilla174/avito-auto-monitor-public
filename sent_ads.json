@@ -1155,7 +1155,9 @@
     "200k|listing:avito:8587789830",
     "200k|listing:avito:8640499597",
     "200k|417819832.html",
-    "200k|listing:drom:417819832"
+    "200k|listing:drom:417819832",
+    "200k|857602959.html",
+    "200k|listing:drom:857602959"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11334,6 +11336,24 @@
       "canonical_key": "listing:drom:417819832",
       "mode": "200k",
       "sent_at": "2026-12-12T09:47:42.584681+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|857602959.html": {
+      "message_id": 1811,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/857602959.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007 1.6 л (81 л.с.) , бензин , механика , передний , 251 000 км 90 000 ₽ без оценки Челябинск 21 минуту на",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007 1 6 л 81 л с бензин механика передний 251 000 км 90 000 без оценки челябинск 21 минуту на",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:857602959",
+      "mode": "200k",
+      "sent_at": "2026-12-12T10:07:53.734235+00:00",
       "unavailable_checks": 0
     }
   },
