@@ -1183,7 +1183,9 @@
     "200k|165007207.html",
     "200k|listing:drom:165007207",
     "200k|339644448.html",
-    "200k|listing:drom:339644448"
+    "200k|listing:drom:339644448",
+    "200k|686313361.html",
+    "200k|listing:drom:686313361"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11614,6 +11616,24 @@
       "canonical_key": "listing:drom:339644448",
       "mode": "200k",
       "sent_at": "2026-12-12T15:12:45.204392+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|686313361.html": {
+      "message_id": 1826,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2102/686313361.html",
+      "source": "Drom",
+      "title": "Лада 2102, 1975 1.2 л , бензин , механика , задний , 250 000 км 90 000 ₽ без оценки Челябинск 5 минут назад",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2102 1975 1 2 л бензин механика задний 250 000 км 90 000 без оценки челябинск 5 минут назад",
+        "price": 90000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:686313361",
+      "mode": "200k",
+      "sent_at": "2026-12-12T15:17:39.317983+00:00",
       "unavailable_checks": 0
     }
   },
