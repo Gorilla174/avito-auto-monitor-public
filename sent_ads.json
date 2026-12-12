@@ -1179,7 +1179,9 @@
     "200k|425956834.html",
     "200k|listing:drom:425956834",
     "200k|160964729.html",
-    "200k|listing:drom:160964729"
+    "200k|listing:drom:160964729",
+    "200k|165007207.html",
+    "200k|listing:drom:165007207"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11574,6 +11576,24 @@
       "canonical_key": "listing:drom:160964729",
       "mode": "200k",
       "sent_at": "2026-12-12T14:02:56.184839+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|165007207.html": {
+      "message_id": 1824,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/165007207.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1999 1.5 MT4 21061 1.5 л (72 л.с.) , бензин , механика , задний , 37 000 км 80 000 ₽ без оценки Челябинск 3 м",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1999 1 5 mt4 21061 1 5 л 72 л с бензин механика задний 37 000 км 80 000 без оценки челябинск 3 м",
+        "price": 80000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:165007207",
+      "mode": "200k",
+      "sent_at": "2026-12-12T14:37:27.852213+00:00",
       "unavailable_checks": 0
     }
   },
