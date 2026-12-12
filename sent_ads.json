@@ -1193,7 +1193,9 @@
     "200k|866084150.html",
     "200k|listing:drom:866084150",
     "200k|352817863.html",
-    "200k|listing:drom:352817863"
+    "200k|listing:drom:352817863",
+    "200k|906749707.html",
+    "200k|listing:drom:906749707"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11714,6 +11716,24 @@
       "canonical_key": "listing:drom:352817863",
       "mode": "200k",
       "sent_at": "2026-12-12T17:02:54.411781+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|906749707.html": {
+      "message_id": 1831,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/906749707.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2011 1.6 л (109 л.с.) , бензин , механика , передний , 82 000 км 190 000 ₽ Челябинск 3 минуты назад",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2011 1 6 л 109 л с бензин механика передний 82 000 км 190 000 челябинск 3 минуты назад",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:906749707",
+      "mode": "200k",
+      "sent_at": "2026-12-12T18:17:39.371437+00:00",
       "unavailable_checks": 0
     }
   },
