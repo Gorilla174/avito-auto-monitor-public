@@ -1189,7 +1189,9 @@
     "200k|927221685.html",
     "200k|listing:drom:927221685",
     "200k|587062380.html",
-    "200k|listing:drom:587062380"
+    "200k|listing:drom:587062380",
+    "200k|866084150.html",
+    "200k|listing:drom:866084150"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11674,6 +11676,24 @@
       "canonical_key": "listing:drom:587062380",
       "mode": "200k",
       "sent_at": "2026-12-12T16:18:10.646376+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|866084150.html": {
+      "message_id": 1829,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/datsun/on-do/866084150.html",
+      "source": "Drom",
+      "title": "Datsun on-DO, 2019 1.6 л (87 л.с.) , бензин , механика , передний , 258 365 км 200 000 ₽ без оценки Челябинск 5 минут на",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "datsun on do 2019 1 6 л 87 л с бензин механика передний 258 365 км 200 000 без оценки челябинск 5 минут на",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:866084150",
+      "mode": "200k",
+      "sent_at": "2026-12-12T16:52:43.857465+00:00",
       "unavailable_checks": 0
     }
   },
