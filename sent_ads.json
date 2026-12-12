@@ -1163,7 +1163,9 @@
     "200k|743539950.html",
     "200k|listing:drom:743539950",
     "200k|911404064.html",
-    "200k|listing:drom:911404064"
+    "200k|listing:drom:911404064",
+    "200k|304856961.html",
+    "200k|listing:drom:304856961"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11414,6 +11416,24 @@
       "canonical_key": "listing:drom:911404064",
       "mode": "200k",
       "sent_at": "2026-12-12T11:52:44.645609+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|304856961.html": {
+      "message_id": 1816,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/304856961.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.6 л (98 л.с.) , механика , передний , 105 000 км только на Дроме 110 000 ₽ отличная цена Челябинск 3 м",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 6 л 98 л с механика передний 105 000 км только на дроме 110 000 отличная цена челябинск 3 м",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:304856961",
+      "mode": "200k",
+      "sent_at": "2026-12-12T12:13:09.174037+00:00",
       "unavailable_checks": 0
     }
   },
