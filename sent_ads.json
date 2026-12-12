@@ -1233,7 +1233,11 @@
     "200k|listing:drom:408975900",
     "200k|listing:drom:442509570",
     "200k|listing:drom:503793996",
-    "200k|listing:drom:537449700"
+    "200k|listing:drom:537449700",
+    "200k|615895555.html",
+    "200k|654035844.html",
+    "200k|listing:drom:615895555",
+    "200k|listing:drom:654035844"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12114,6 +12118,42 @@
       "canonical_key": "listing:drom:301841805",
       "mode": "200k",
       "sent_at": "2026-12-12T21:23:21.337458+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|654035844.html": {
+      "message_id": 1851,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/654035844.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2010 1.6 л (81 л.с.) , бензин , механика , передний , 172 488 км от собственника 190 000 ₽ нормальная ",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2010 1 6 л 81 л с бензин механика передний 172 488 км от собственника 190 000 нормальная",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:654035844",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:27:34.267174+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|615895555.html": {
+      "message_id": 1852,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/logan/615895555.html",
+      "source": "Drom",
+      "title": "Renault Logan, 2010 1.6 MT Arctic 1.6 л (84 л.с.) , бензин , механика , передний , 380 000 км 175 000 ₽ без оценки Челяб",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault logan 2010 1 6 mt arctic 1 6 л 84 л с бензин механика передний 380 000 км 175 000 без оценки челяб",
+        "price": 175000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:615895555",
+      "mode": "200k",
+      "sent_at": "2026-12-12T21:27:37.005597+00:00",
       "unavailable_checks": 0
     }
   },
