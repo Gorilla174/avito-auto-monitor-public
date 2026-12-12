@@ -1157,7 +1157,9 @@
     "200k|417819832.html",
     "200k|listing:drom:417819832",
     "200k|857602959.html",
-    "200k|listing:drom:857602959"
+    "200k|listing:drom:857602959",
+    "200k|484261741.html",
+    "200k|listing:drom:484261741"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11354,6 +11356,24 @@
       "canonical_key": "listing:drom:857602959",
       "mode": "200k",
       "sent_at": "2026-12-12T10:07:53.734235+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|484261741.html": {
+      "message_id": 1813,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/484261741.html",
+      "source": "Drom",
+      "title": "Лада 2104, 1996 1.5 л (71 л.с.) , бензин , механика , задний , 69 768 км 70 000 ₽ без оценки Челябинск 6 минут назад",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 1996 1 5 л 71 л с бензин механика задний 69 768 км 70 000 без оценки челябинск 6 минут назад",
+        "price": 70000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:484261741",
+      "mode": "200k",
+      "sent_at": "2026-12-12T10:32:50.943427+00:00",
       "unavailable_checks": 0
     }
   },
