@@ -1281,7 +1281,11 @@
     "200k|listing:avito:8626992453",
     "200k|listing:avito:8671051218",
     "200k|listing:avito:8671571350",
-    "200k|listing:avito:8685313684"
+    "200k|listing:avito:8685313684",
+    "200k|696899067.html",
+    "200k|792462034.html",
+    "200k|listing:drom:696899067",
+    "200k|listing:drom:792462034"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12594,6 +12598,42 @@
       "canonical_key": "listing:avito:8496252080",
       "mode": "200k",
       "sent_at": "2026-12-12T22:48:25.211763+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|696899067.html": {
+      "message_id": 1875,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/696899067.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2006 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 187 000 км 149 000 ₽ нормаль",
+      "price": 149000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2006 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 187 000 км 149 000 нормаль",
+        "price": 149000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:696899067",
+      "mode": "200k",
+      "sent_at": "2026-12-12T23:03:15.213109+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|792462034.html": {
+      "message_id": 1876,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/792462034.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2007 1.6 MT 21144-20-010 1.6 л (81 л.с.) , бензин , механика , передний , 187 000 км 78 000 ₽ без оцен",
+      "price": 78000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2007 1 6 mt 21144 20 010 1 6 л 81 л с бензин механика передний 187 000 км 78 000 без оцен",
+        "price": 78000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:792462034",
+      "mode": "200k",
+      "sent_at": "2026-12-12T23:03:17.594527+00:00",
       "unavailable_checks": 0
     }
   },
