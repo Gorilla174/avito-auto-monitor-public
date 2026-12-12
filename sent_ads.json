@@ -1137,7 +1137,11 @@
     "200k|476502076.html",
     "200k|listing:drom:476502076",
     "200k|217416759.html",
-    "200k|listing:drom:217416759"
+    "200k|listing:drom:217416759",
+    "200k|349673865.html",
+    "200k|870931932.html",
+    "200k|listing:drom:349673865",
+    "200k|listing:drom:870931932"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11154,6 +11158,42 @@
       "canonical_key": "listing:drom:217416759",
       "mode": "200k",
       "sent_at": "2026-12-12T08:03:05.695224+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|870931932.html": {
+      "message_id": 1802,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/870931932.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1997 1.5i MT 210992-21 Норма 1.5 л (78 л.с.) , бензин , механика , передний , 200 000 км 80 000 ₽ без оценки",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1997 1 5i mt 210992 21 норма 1 5 л 78 л с бензин механика передний 200 000 км 80 000 без оценки",
+        "price": 80000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:870931932",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:23:11.162579+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|349673865.html": {
+      "message_id": 1803,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/sunny/349673865.html",
+      "source": "Drom",
+      "title": "Nissan Sunny, 2000 1.5 л (105 л.с.) , бензин , АКПП , передний , 350 000 км 130 000 ₽ без оценки Челябинск 13 минут наза",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan sunny 2000 1 5 л 105 л с бензин акпп передний 350 000 км 130 000 без оценки челябинск 13 минут наза",
+        "price": 130000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:349673865",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:23:13.348820+00:00",
       "unavailable_checks": 0
     }
   },
