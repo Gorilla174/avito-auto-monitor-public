@@ -1143,7 +1143,17 @@
     "200k|listing:drom:349673865",
     "200k|listing:drom:870931932",
     "200k|816029552.html",
-    "200k|listing:drom:816029552"
+    "200k|listing:drom:816029552",
+    "200k|avito:8497579631",
+    "200k|avito:8547952348",
+    "200k|avito:8587111402",
+    "200k|avito:8587789830",
+    "200k|avito:8640499597",
+    "200k|listing:avito:8497579631",
+    "200k|listing:avito:8547952348",
+    "200k|listing:avito:8587111402",
+    "200k|listing:avito:8587789830",
+    "200k|listing:avito:8640499597"
   ],
   "messages": {
     "avito:8497548831": {
@@ -11214,6 +11224,96 @@
       "canonical_key": "listing:drom:816029552",
       "mode": "200k",
       "sent_at": "2026-12-12T08:33:19.235699+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8547952348": {
+      "message_id": 1805,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/hyundai_elantra_1.6_mt_2004_252_000_km_8547952348",
+      "source": "Avito",
+      "title": "Hyundai Elantra 1.6 MT, 2004, 252 000 км",
+      "price": 169000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "hyundai elantra 1 6 mt 2004 252 000 км",
+        "price": 169000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8547952348",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:47:43.274849+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8640499597": {
+      "message_id": 1806,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/renault_logan_1.4_mt_2006_300_000_km_8640499597",
+      "source": "Avito",
+      "title": "Renault Logan 1.4 MT, 2006, 300 000 км",
+      "price": 121300,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "renault logan 1 4 mt 2006 300 000 км",
+        "price": 121300,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8640499597",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:47:44.677049+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8497579631": {
+      "message_id": 1807,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1997_200_000_km_8497579631",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1997, 200 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1997 200 000 км",
+        "price": 80000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8497579631",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:47:46.111028+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8587789830": {
+      "message_id": 1808,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_kalina_1.6_mt_2005_68_000_km_8587789830",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2005, 68 000 км",
+      "price": 180000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2005 68 000 км",
+        "price": 180000,
+        "location": "кыштым"
+      },
+      "canonical_key": "listing:avito:8587789830",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:47:47.527069+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8587111402": {
+      "message_id": 1809,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2106_1.3_mt_1997_14_000_km_8587111402",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.3 MT, 1997, 14 000 км",
+      "price": 75000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 3 mt 1997 14 000 км",
+        "price": 75000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8587111402",
+      "mode": "200k",
+      "sent_at": "2026-12-12T08:47:48.938478+00:00",
       "unavailable_checks": 0
     }
   },
