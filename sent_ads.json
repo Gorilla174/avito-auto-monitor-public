@@ -1285,7 +1285,9 @@
     "200k|696899067.html",
     "200k|792462034.html",
     "200k|listing:drom:696899067",
-    "200k|listing:drom:792462034"
+    "200k|listing:drom:792462034",
+    "200k|avito:8568994350",
+    "200k|listing:avito:8568994350"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12634,6 +12636,24 @@
       "canonical_key": "listing:drom:792462034",
       "mode": "200k",
       "sent_at": "2026-12-12T23:03:17.594527+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568994350": {
+      "message_id": 1877,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2011_270_000_km_8568994350",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2011, 270 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2011 270 000 км",
+        "price": 70000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8568994350",
+      "mode": "200k",
+      "sent_at": "2026-12-13T00:47:48.107069+00:00",
       "unavailable_checks": 0
     }
   },
