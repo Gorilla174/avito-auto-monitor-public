@@ -1295,7 +1295,9 @@
     "200k|avito:8474934895",
     "200k|avito:8611700207",
     "200k|listing:avito:8474934895",
-    "200k|listing:avito:8611700207"
+    "200k|listing:avito:8611700207",
+    "200k|400401550.html",
+    "200k|listing:drom:400401550"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12734,6 +12736,24 @@
       "canonical_key": "listing:avito:8611700207",
       "mode": "200k",
       "sent_at": "2026-12-13T02:47:55.468014+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|400401550.html": {
+      "message_id": 1882,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/400401550.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 3-дв. 21123 1.6 л (89 л.с.) , бензин , механика , передний , 298 000 км только на Дроме 1",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 3 дв 21123 1 6 л 89 л с бензин механика передний 298 000 км только на дроме 1",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:400401550",
+      "mode": "200k",
+      "sent_at": "2026-12-13T05:32:52.318908+00:00",
       "unavailable_checks": 0
     }
   },
