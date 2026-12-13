@@ -1329,7 +1329,11 @@
     "200k|897868162.html",
     "200k|listing:drom:897868162",
     "200k|589314481.html",
-    "200k|listing:drom:589314481"
+    "200k|listing:drom:589314481",
+    "200k|724679789.html",
+    "200k|795329121.html",
+    "200k|listing:drom:724679789",
+    "200k|listing:drom:795329121"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13074,6 +13078,42 @@
       "canonical_key": "listing:drom:589314481",
       "mode": "200k",
       "sent_at": "2026-12-13T10:37:56.978768+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|724679789.html": {
+      "message_id": 1900,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/724679789.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX-E 1.5 л (90 л.с.) , бензин , вариатор , передний , 300 000 км 185 000 ₽ Челябинск м",
+      "price": 185000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx e 1 5 л 90 л с бензин вариатор передний 300 000 км 185 000 челябинск м",
+        "price": 185000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:724679789",
+      "mode": "200k",
+      "sent_at": "2026-12-13T10:43:09.849747+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|795329121.html": {
+      "message_id": 1901,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/795329121.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2010 1.6 л (72 л.с.) , бензин , механика , задний , 50 000 км 150 000 ₽ хорошая цена Челябинск 2 минуты назад",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2010 1 6 л 72 л с бензин механика задний 50 000 км 150 000 хорошая цена челябинск 2 минуты назад",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:795329121",
+      "mode": "200k",
+      "sent_at": "2026-12-13T10:43:12.429754+00:00",
       "unavailable_checks": 0
     }
   },
