@@ -1359,7 +1359,9 @@
     "200k|326944610.html",
     "200k|740715085.html",
     "200k|listing:drom:326944610",
-    "200k|listing:drom:740715085"
+    "200k|listing:drom:740715085",
+    "200k|561741140.html",
+    "200k|listing:drom:561741140"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13374,6 +13376,24 @@
       "canonical_key": "listing:drom:740715085",
       "mode": "200k",
       "sent_at": "2026-12-13T15:37:59.517300+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|561741140.html": {
+      "message_id": 1916,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/561741140.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2011 1.6 MT Стандарт 21702-00-010 1.6 л (80 л.с.) , бензин , механика , передний , 169 000 км 160 000 ₽ без",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2011 1 6 mt стандарт 21702 00 010 1 6 л 80 л с бензин механика передний 169 000 км 160 000 без",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:561741140",
+      "mode": "200k",
+      "sent_at": "2026-12-13T16:08:15.128724+00:00",
       "unavailable_checks": 0
     }
   },
