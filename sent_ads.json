@@ -1335,7 +1335,9 @@
     "200k|listing:drom:724679789",
     "200k|listing:drom:795329121",
     "200k|701701481.html",
-    "200k|listing:drom:701701481"
+    "200k|listing:drom:701701481",
+    "200k|110282854.html",
+    "200k|listing:drom:110282854"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13134,6 +13136,24 @@
       "canonical_key": "listing:drom:701701481",
       "mode": "200k",
       "sent_at": "2026-12-13T10:52:53.327180+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|110282854.html": {
+      "message_id": 1903,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/logan/110282854.html",
+      "source": "Drom",
+      "title": "Renault Logan, 2006 1.4 MT Expression 1.4 л (75 л.с.) , бензин , механика , передний , 340 000 км только на Дроме 180 00",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault logan 2006 1 4 mt expression 1 4 л 75 л с бензин механика передний 340 000 км только на дроме 180 00",
+        "price": 180000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:110282854",
+      "mode": "200k",
+      "sent_at": "2026-12-13T11:03:05.041486+00:00",
       "unavailable_checks": 0
     }
   },
