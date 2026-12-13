@@ -1319,7 +1319,9 @@
     "200k|listing:avito:8613775490",
     "200k|listing:avito:8616903804",
     "200k|836552767.html",
-    "200k|listing:drom:836552767"
+    "200k|listing:drom:836552767",
+    "200k|487613113.html",
+    "200k|listing:drom:487613113"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12974,6 +12976,24 @@
       "canonical_key": "listing:drom:836552767",
       "mode": "200k",
       "sent_at": "2026-12-13T07:52:42.687542+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|487613113.html": {
+      "message_id": 1894,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/487613113.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2001 1.8 Touring super package 1.8 л (130 л.с.) , бензин , вариатор , 4WD , 487 600 км 180 000 ",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2001 1 8 touring super package 1 8 л 130 л с бензин вариатор 4wd 487 600 км 180 000",
+        "price": 180000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:487613113",
+      "mode": "200k",
+      "sent_at": "2026-12-13T08:42:38.149804+00:00",
       "unavailable_checks": 0
     }
   },
