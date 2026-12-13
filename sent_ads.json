@@ -1289,7 +1289,9 @@
     "200k|avito:8568994350",
     "200k|listing:avito:8568994350",
     "200k|271977958.html",
-    "200k|listing:drom:271977958"
+    "200k|listing:drom:271977958",
+    "200k|786883676.html",
+    "200k|listing:drom:786883676"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12674,6 +12676,24 @@
       "canonical_key": "listing:drom:271977958",
       "mode": "200k",
       "sent_at": "2026-12-13T01:43:03.653230+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|786883676.html": {
+      "message_id": 1879,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/vitz/786883676.html",
+      "source": "Drom",
+      "title": "Toyota Vitz, 2000 1.0 B business package 1.0 л (70 л.с.) , бензин , АКПП , передний , 108 000 км 95 000 ₽ без оценки Чел",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota vitz 2000 1 0 b business package 1 0 л 70 л с бензин акпп передний 108 000 км 95 000 без оценки чел",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:786883676",
+      "mode": "200k",
+      "sent_at": "2026-12-13T02:27:29.165472+00:00",
       "unavailable_checks": 0
     }
   },
