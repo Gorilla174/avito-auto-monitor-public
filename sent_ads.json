@@ -1451,7 +1451,17 @@
     "200k|listing:drom:649205216",
     "200k|listing:drom:674170044",
     "200k|listing:drom:708841733",
-    "200k|listing:drom:784607357"
+    "200k|listing:drom:784607357",
+    "200k|718083759.html",
+    "200k|743359901.html",
+    "200k|758955373.html",
+    "200k|851681639.html",
+    "200k|888766647.html",
+    "200k|listing:drom:718083759",
+    "200k|listing:drom:743359901",
+    "200k|listing:drom:758955373",
+    "200k|listing:drom:851681639",
+    "200k|listing:drom:888766647"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14294,6 +14304,96 @@
       "canonical_key": "listing:drom:491923982",
       "mode": "200k",
       "sent_at": "2026-12-13T21:27:49.947617+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|888766647.html": {
+      "message_id": 1962,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/888766647.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2012 1.6 л (81 л.с.) , бензин , механика , передний , 170 000 км только на Дроме 170 000 ₽ отличная це",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2012 1 6 л 81 л с бензин механика передний 170 000 км только на дроме 170 000 отличная це",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:888766647",
+      "mode": "200k",
+      "sent_at": "2026-12-13T21:32:51.563610+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|851681639.html": {
+      "message_id": 1963,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/851681639.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 л (86 л.с.) , бензин , механика , передний , 184 000 км 110 000 ₽ отличная цена Челябинск 4 ми",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 л 86 л с бензин механика передний 184 000 км 110 000 отличная цена челябинск 4 ми",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:851681639",
+      "mode": "200k",
+      "sent_at": "2026-12-13T21:32:54.346927+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|758955373.html": {
+      "message_id": 1964,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/758955373.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2008 1.6 MT 21154-20-010 1.6 л (81 л.с.) , бензин , механика , передний , 280 000 км только на Дроме 1",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2008 1 6 mt 21154 20 010 1 6 л 81 л с бензин механика передний 280 000 км только на дроме 1",
+        "price": 120000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:758955373",
+      "mode": "200k",
+      "sent_at": "2026-12-13T21:32:56.782974+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|743359901.html": {
+      "message_id": 1965,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/fiat/brava/743359901.html",
+      "source": "Drom",
+      "title": "Fiat Brava, 1999 1.6 16V MT 2WD ELX 182.766.1 1.6 л (103 л.с.) , бензин , механика , передний , 267 000 км 102 000 ₽ без",
+      "price": 102000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat brava 1999 1 6 16v mt 2wd elx 182 766 1 1 6 л 103 л с бензин механика передний 267 000 км 102 000 без",
+        "price": 102000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:743359901",
+      "mode": "200k",
+      "sent_at": "2026-12-13T21:32:59.170417+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|718083759.html": {
+      "message_id": 1966,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/cefiro/718083759.html",
+      "source": "Drom",
+      "title": "Nissan Cefiro, 1995 2.0 л (155 л.с.) , бензин , АКПП , передний , 300 000 км 160 000 ₽ отличная цена Челябинск 7 минут н",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan cefiro 1995 2 0 л 155 л с бензин акпп передний 300 000 км 160 000 отличная цена челябинск 7 минут н",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:718083759",
+      "mode": "200k",
+      "sent_at": "2026-12-13T21:33:01.453576+00:00",
       "unavailable_checks": 0
     }
   },
