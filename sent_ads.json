@@ -1379,7 +1379,9 @@
     "200k|listing:drom:261277715",
     "200k|listing:drom:738552212",
     "200k|652937401.html",
-    "200k|listing:drom:652937401"
+    "200k|listing:drom:652937401",
+    "200k|372590647.html",
+    "200k|listing:drom:372590647"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13574,6 +13576,24 @@
       "canonical_key": "listing:drom:652937401",
       "mode": "200k",
       "sent_at": "2026-12-13T19:43:00.650296+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|372590647.html": {
+      "message_id": 1926,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/372590647.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2000 1.5 л (91 л.с.) , бензин , механика , передний , 99 999 км 70 000 ₽ без оценки Челябинск 3 минуты назад",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2000 1 5 л 91 л с бензин механика передний 99 999 км 70 000 без оценки челябинск 3 минуты назад",
+        "price": 70000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:372590647",
+      "mode": "200k",
+      "sent_at": "2026-12-13T20:07:37.535500+00:00",
       "unavailable_checks": 0
     }
   },
