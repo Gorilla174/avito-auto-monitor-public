@@ -1353,7 +1353,9 @@
     "200k|575258393.html",
     "200k|listing:drom:575258393",
     "200k|492031141.html",
-    "200k|listing:drom:492031141"
+    "200k|listing:drom:492031141",
+    "200k|863346060.html",
+    "200k|listing:drom:863346060"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13314,6 +13316,24 @@
       "canonical_key": "listing:drom:492031141",
       "mode": "200k",
       "sent_at": "2026-12-13T15:03:11.299385+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|863346060.html": {
+      "message_id": 1913,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/laurel/863346060.html",
+      "source": "Drom",
+      "title": "Nissan Laurel, 1996 2.0 л (125 л.с.) , бензин , АКПП , задний , 348 052 км 148 000 ₽ без оценки Челябинск 3 минуты назад",
+      "price": 148000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan laurel 1996 2 0 л 125 л с бензин акпп задний 348 052 км 148 000 без оценки челябинск 3 минуты назад",
+        "price": 148000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:863346060",
+      "mode": "200k",
+      "sent_at": "2026-12-13T15:27:38.286420+00:00",
       "unavailable_checks": 0
     }
   },
