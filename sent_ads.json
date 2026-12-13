@@ -1311,7 +1311,13 @@
     "200k|669241006.html",
     "200k|listing:drom:373497744",
     "200k|listing:drom:479209017",
-    "200k|listing:drom:669241006"
+    "200k|listing:drom:669241006",
+    "200k|avito:8613344832",
+    "200k|avito:8613775490",
+    "200k|avito:8616903804",
+    "200k|listing:avito:8613344832",
+    "200k|listing:avito:8613775490",
+    "200k|listing:avito:8616903804"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12894,6 +12900,60 @@
       "canonical_key": "listing:drom:669241006",
       "mode": "200k",
       "sent_at": "2026-12-13T06:42:55.619151+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8616903804": {
+      "message_id": 1890,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.6_mt_2005_300_000_km_8616903804",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2005, 300 000 км",
+      "price": 135000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2005 300 000 км",
+        "price": 135000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8616903804",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:47:48.917985+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613344832": {
+      "message_id": 1891,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_matiz_1.0_mt_2010_180_000_km_8613344832",
+      "source": "Avito",
+      "title": "Daewoo Matiz 1.0 MT, 2010, 180 000 км",
+      "price": 168500,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo matiz 1 0 mt 2010 180 000 км",
+        "price": 168500,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8613344832",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:47:50.285268+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613775490": {
+      "message_id": 1892,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/plast/avtomobili/vaz_lada_2107_1.6_mt_2004_39_140_km_8613775490",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2004, 39 140 км",
+      "price": 95000,
+      "location": "Пласт",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2004 39 140 км",
+        "price": 95000,
+        "location": "пласт"
+      },
+      "canonical_key": "listing:avito:8613775490",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:47:51.666527+00:00",
       "unavailable_checks": 0
     }
   },
