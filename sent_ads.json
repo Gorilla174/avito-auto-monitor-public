@@ -1325,7 +1325,9 @@
     "200k|176275973.html",
     "200k|listing:drom:176275973",
     "200k|287488065.html",
-    "200k|listing:drom:287488065"
+    "200k|listing:drom:287488065",
+    "200k|897868162.html",
+    "200k|listing:drom:897868162"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13034,6 +13036,24 @@
       "canonical_key": "listing:drom:287488065",
       "mode": "200k",
       "sent_at": "2026-12-13T10:12:54.912761+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|897868162.html": {
+      "message_id": 1898,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/wingroad/897868162.html",
+      "source": "Drom",
+      "title": "Nissan Wingroad, 2002 1.5 G aero 1.5 л (106 л.с.) , бензин , АКПП , передний , 333 333 км 137 000 ₽ без оценки Челябинск",
+      "price": 137000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan wingroad 2002 1 5 g aero 1 5 л 106 л с бензин акпп передний 333 333 км 137 000 без оценки челябинск",
+        "price": 137000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:897868162",
+      "mode": "200k",
+      "sent_at": "2026-12-13T10:27:50.613545+00:00",
       "unavailable_checks": 0
     }
   },
