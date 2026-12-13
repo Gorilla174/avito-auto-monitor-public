@@ -1305,7 +1305,13 @@
     "200k|listing:drom:192126984",
     "200k|listing:drom:322598289",
     "200k|350276242.html",
-    "200k|listing:drom:350276242"
+    "200k|listing:drom:350276242",
+    "200k|373497744.html",
+    "200k|479209017.html",
+    "200k|669241006.html",
+    "200k|listing:drom:373497744",
+    "200k|listing:drom:479209017",
+    "200k|listing:drom:669241006"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12834,6 +12840,60 @@
       "canonical_key": "listing:drom:350276242",
       "mode": "200k",
       "sent_at": "2026-12-13T06:32:42.874547+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|373497744.html": {
+      "message_id": 1887,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/bmw/5-series/373497744.html",
+      "source": "Drom",
+      "title": "BMW 5-Series, 1998 2.5 л (170 л.с.) , бензин , механика , задний , 347 000 км 135 000 ₽ без оценки Челябинск 2 минуты на",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "bmw 5 series 1998 2 5 л 170 л с бензин механика задний 347 000 км 135 000 без оценки челябинск 2 минуты на",
+        "price": 135000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:373497744",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:42:50.651560+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|479209017.html": {
+      "message_id": 1888,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/479209017.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1990 1.5 MT4 21061 1.5 л (72 л.с.) , бензин , механика , задний , 7 000 км от собственника 73 000 ₽ без оценк",
+      "price": 73000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1990 1 5 mt4 21061 1 5 л 72 л с бензин механика задний 7 000 км от собственника 73 000 без оценк",
+        "price": 73000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:479209017",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:42:53.299491+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|669241006.html": {
+      "message_id": 1889,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/669241006.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2002 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 208 000 км 95 000 ₽ хорошая цена",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2002 1 5i mt базовая 1 5 л 76 л с бензин механика передний 208 000 км 95 000 хорошая цена",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:669241006",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:42:55.619151+00:00",
       "unavailable_checks": 0
     }
   },
