@@ -1355,7 +1355,11 @@
     "200k|492031141.html",
     "200k|listing:drom:492031141",
     "200k|863346060.html",
-    "200k|listing:drom:863346060"
+    "200k|listing:drom:863346060",
+    "200k|326944610.html",
+    "200k|740715085.html",
+    "200k|listing:drom:326944610",
+    "200k|listing:drom:740715085"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13334,6 +13338,42 @@
       "canonical_key": "listing:drom:863346060",
       "mode": "200k",
       "sent_at": "2026-12-13T15:27:38.286420+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|326944610.html": {
+      "message_id": 1914,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/sprinter/326944610.html",
+      "source": "Drom",
+      "title": "Toyota Sprinter, 1992 1.5 XE 1.5 л (105 л.с.) , бензин , АКПП , передний , 250 000 км только на Дроме 190 000 ₽ нормальн",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota sprinter 1992 1 5 xe 1 5 л 105 л с бензин акпп передний 250 000 км только на дроме 190 000 нормальн",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:326944610",
+      "mode": "200k",
+      "sent_at": "2026-12-13T15:37:57.120489+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|740715085.html": {
+      "message_id": 1915,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/740715085.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2005 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 290 000 км 160 000 ₽ высокая цен",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2005 1 5i mt базовая 1 5 л 76 л с бензин механика передний 290 000 км 160 000 высокая цен",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:740715085",
+      "mode": "200k",
+      "sent_at": "2026-12-13T15:37:59.517300+00:00",
       "unavailable_checks": 0
     }
   },
