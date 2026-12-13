@@ -1299,7 +1299,11 @@
     "200k|400401550.html",
     "200k|listing:drom:400401550",
     "200k|874379254.html",
-    "200k|listing:drom:874379254"
+    "200k|listing:drom:874379254",
+    "200k|192126984.html",
+    "200k|322598289.html",
+    "200k|listing:drom:192126984",
+    "200k|listing:drom:322598289"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12774,6 +12778,42 @@
       "canonical_key": "listing:drom:874379254",
       "mode": "200k",
       "sent_at": "2026-12-13T05:48:04.366117+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|192126984.html": {
+      "message_id": 1884,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/rezzo/192126984.html",
+      "source": "Drom",
+      "title": "Chevrolet Rezzo, 2005 1.6 MT SX 1.6 л (105 л.с.) , бензин , механика , передний , 223 000 км только на Дроме 199 000 ₽ х",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet rezzo 2005 1 6 mt sx 1 6 л 105 л с бензин механика передний 223 000 км только на дроме 199 000 х",
+        "price": 199000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:192126984",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:02:52.890315+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|322598289.html": {
+      "message_id": 1885,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/322598289.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2000 2.0 л (130 л.с.) , бензин , АКПП , передний , 234 000 км 199 000 ₽ нормальная цена Челябинск 6 минут на",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2000 2 0 л 130 л с бензин акпп передний 234 000 км 199 000 нормальная цена челябинск 6 минут на",
+        "price": 199000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:322598289",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:02:54.913332+00:00",
       "unavailable_checks": 0
     }
   },
