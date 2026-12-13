@@ -1367,7 +1367,9 @@
     "200k|928517521.html",
     "200k|listing:drom:928517521",
     "200k|732643111.html",
-    "200k|listing:drom:732643111"
+    "200k|listing:drom:732643111",
+    "200k|883644636.html",
+    "200k|listing:drom:883644636"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13454,6 +13456,24 @@
       "canonical_key": "listing:drom:732643111",
       "mode": "200k",
       "sent_at": "2026-12-13T17:47:49.245865+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|883644636.html": {
+      "message_id": 1920,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/883644636.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1994 1.6 л (81 л.с.) , бензин , механика , передний , 155 555 км только на Дроме 49 800 ₽ без оценки Челябин",
+      "price": 49800,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1994 1 6 л 81 л с бензин механика передний 155 555 км только на дроме 49 800 без оценки челябин",
+        "price": 49800,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:883644636",
+      "mode": "200k",
+      "sent_at": "2026-12-13T18:18:36.748365+00:00",
       "unavailable_checks": 0
     }
   },
