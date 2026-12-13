@@ -1381,7 +1381,9 @@
     "200k|652937401.html",
     "200k|listing:drom:652937401",
     "200k|372590647.html",
-    "200k|listing:drom:372590647"
+    "200k|listing:drom:372590647",
+    "200k|337670281.html",
+    "200k|listing:drom:337670281"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13594,6 +13596,24 @@
       "canonical_key": "listing:drom:372590647",
       "mode": "200k",
       "sent_at": "2026-12-13T20:07:37.535500+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|337670281.html": {
+      "message_id": 1927,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/337670281.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1997 1.5 MT 21099-02 Люкс 1.5 л (70 л.с.) , бензин , механика , передний , 268 485 км только на Дроме 95 000",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1997 1 5 mt 21099 02 люкс 1 5 л 70 л с бензин механика передний 268 485 км только на дроме 95 000",
+        "price": 95000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:337670281",
+      "mode": "200k",
+      "sent_at": "2026-12-13T20:32:48.269268+00:00",
       "unavailable_checks": 0
     }
   },
