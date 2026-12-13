@@ -1351,7 +1351,9 @@
     "200k|343846664.html",
     "200k|listing:drom:343846664",
     "200k|575258393.html",
-    "200k|listing:drom:575258393"
+    "200k|listing:drom:575258393",
+    "200k|492031141.html",
+    "200k|listing:drom:492031141"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13294,6 +13296,24 @@
       "canonical_key": "listing:drom:575258393",
       "mode": "200k",
       "sent_at": "2026-12-13T14:57:45.620925+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|492031141.html": {
+      "message_id": 1912,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/492031141.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.4 л (89 л.с.) , бензин , механика , передний , 165 374 км 160 000 ₽ отличная цена Челябинск 6 минут ",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 4 л 89 л с бензин механика передний 165 374 км 160 000 отличная цена челябинск 6 минут",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:492031141",
+      "mode": "200k",
+      "sent_at": "2026-12-13T15:03:11.299385+00:00",
       "unavailable_checks": 0
     }
   },
