@@ -1303,7 +1303,9 @@
     "200k|192126984.html",
     "200k|322598289.html",
     "200k|listing:drom:192126984",
-    "200k|listing:drom:322598289"
+    "200k|listing:drom:322598289",
+    "200k|350276242.html",
+    "200k|listing:drom:350276242"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12814,6 +12816,24 @@
       "canonical_key": "listing:drom:322598289",
       "mode": "200k",
       "sent_at": "2026-12-13T06:02:54.913332+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|350276242.html": {
+      "message_id": 1886,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/jetta/350276242.html",
+      "source": "Drom",
+      "title": "Volkswagen Jetta, 1984 1.6 л (75 л.с.) , бензин , механика , передний , 100 000 км только на Дроме 60 000 ₽ без оценки Ч",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen jetta 1984 1 6 л 75 л с бензин механика передний 100 000 км только на дроме 60 000 без оценки ч",
+        "price": 60000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:350276242",
+      "mode": "200k",
+      "sent_at": "2026-12-13T06:32:42.874547+00:00",
       "unavailable_checks": 0
     }
   },
