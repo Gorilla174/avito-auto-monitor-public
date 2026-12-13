@@ -1349,7 +1349,9 @@
     "200k|314696091.html",
     "200k|listing:drom:314696091",
     "200k|343846664.html",
-    "200k|listing:drom:343846664"
+    "200k|listing:drom:343846664",
+    "200k|575258393.html",
+    "200k|listing:drom:575258393"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13274,6 +13276,24 @@
       "canonical_key": "listing:drom:343846664",
       "mode": "200k",
       "sent_at": "2026-12-13T14:53:21.095548+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|575258393.html": {
+      "message_id": 1911,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/575258393.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2008 1.5 л (102 л.с.) , бензин , механика , передний , 280 000 км от собственника 125 000 ₽ без оценки Ч",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2008 1 5 л 102 л с бензин механика передний 280 000 км от собственника 125 000 без оценки ч",
+        "price": 125000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:575258393",
+      "mode": "200k",
+      "sent_at": "2026-12-13T14:57:45.620925+00:00",
       "unavailable_checks": 0
     }
   },
