@@ -1363,7 +1363,9 @@
     "200k|561741140.html",
     "200k|listing:drom:561741140",
     "200k|764190782.html",
-    "200k|listing:drom:764190782"
+    "200k|listing:drom:764190782",
+    "200k|928517521.html",
+    "200k|listing:drom:928517521"
   ],
   "messages": {
     "avito:8497548831": {
@@ -13414,6 +13416,24 @@
       "canonical_key": "listing:drom:764190782",
       "mode": "200k",
       "sent_at": "2026-12-13T16:33:04.598315+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|928517521.html": {
+      "message_id": 1918,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/307/928517521.html",
+      "source": "Drom",
+      "title": "Peugeot 307, 2004 1.6 AT Base 1.6 л (109 л.с.) , бензин , АКПП , передний , 250 000 км 155 000 ₽ без оценки Челябинск 2 ",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 307 2004 1 6 at base 1 6 л 109 л с бензин акпп передний 250 000 км 155 000 без оценки челябинск 2",
+        "price": 155000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:928517521",
+      "mode": "200k",
+      "sent_at": "2026-12-13T17:07:55.954333+00:00",
       "unavailable_checks": 0
     }
   },
