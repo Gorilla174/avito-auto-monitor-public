@@ -1291,7 +1291,11 @@
     "200k|271977958.html",
     "200k|listing:drom:271977958",
     "200k|786883676.html",
-    "200k|listing:drom:786883676"
+    "200k|listing:drom:786883676",
+    "200k|avito:8474934895",
+    "200k|avito:8611700207",
+    "200k|listing:avito:8474934895",
+    "200k|listing:avito:8611700207"
   ],
   "messages": {
     "avito:8497548831": {
@@ -12694,6 +12698,42 @@
       "canonical_key": "listing:drom:786883676",
       "mode": "200k",
       "sent_at": "2026-12-13T02:27:29.165472+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474934895": {
+      "message_id": 1880,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/toyota_vista_2.0_at_1991_370_000_km_8474934895",
+      "source": "Avito",
+      "title": "Toyota Vista 2.0 AT, 1991, 370 000 км",
+      "price": 135000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "toyota vista 2 0 at 1991 370 000 км",
+        "price": 135000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8474934895",
+      "mode": "200k",
+      "sent_at": "2026-12-13T02:47:53.994479+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8611700207": {
+      "message_id": 1881,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_1996_70_000_km_8611700207",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 1996, 70 000 км",
+      "price": 75000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 1996 70 000 км",
+        "price": 75000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8611700207",
+      "mode": "200k",
+      "sent_at": "2026-12-13T02:47:55.468014+00:00",
       "unavailable_checks": 0
     }
   },
