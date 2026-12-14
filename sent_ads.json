@@ -1515,7 +1515,9 @@
     "200k|598934945.html",
     "200k|listing:drom:598934945",
     "200k|309548295.html",
-    "200k|listing:drom:309548295"
+    "200k|listing:drom:309548295",
+    "200k|881423312.html",
+    "200k|listing:drom:881423312"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14934,6 +14936,24 @@
       "canonical_key": "listing:drom:309548295",
       "mode": "200k",
       "sent_at": "2026-12-14T10:23:10.705028+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|881423312.html": {
+      "message_id": 1997,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/galant/881423312.html",
+      "source": "Drom",
+      "title": "Mitsubishi Galant, 2001 2.0 л (145 л.с.) , бензин , АКПП , передний , 153 000 км 190 000 ₽ без оценки Челябинск 4 минуты",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi galant 2001 2 0 л 145 л с бензин акпп передний 153 000 км 190 000 без оценки челябинск 4 минуты",
+        "price": 190000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:881423312",
+      "mode": "200k",
+      "sent_at": "2026-12-14T10:42:52.043439+00:00",
       "unavailable_checks": 0
     }
   },
