@@ -1569,7 +1569,9 @@
     "200k|listing:avito:8673735673",
     "200k|listing:avito:8685306279",
     "200k|790696158.html",
-    "200k|listing:drom:790696158"
+    "200k|listing:drom:790696158",
+    "200k|155156345.html",
+    "200k|listing:drom:155156345"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15474,6 +15476,24 @@
       "canonical_key": "listing:drom:790696158",
       "mode": "200k",
       "sent_at": "2026-12-14T13:33:02.940017+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|155156345.html": {
+      "message_id": 2024,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2131_4x4_niva/155156345.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2131 Нива, 2010 1.7 MT Стандарт 1.7 л (80 л.с.) , бензин , механика , 4WD , 250 000 км 160 000 ₽ без оценки Чел",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2131 нива 2010 1 7 mt стандарт 1 7 л 80 л с бензин механика 4wd 250 000 км 160 000 без оценки чел",
+        "price": 160000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:155156345",
+      "mode": "200k",
+      "sent_at": "2026-12-14T13:48:32.649242+00:00",
       "unavailable_checks": 0
     }
   },
