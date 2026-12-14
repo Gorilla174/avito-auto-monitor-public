@@ -1499,7 +1499,9 @@
     "200k|383783914.html",
     "200k|listing:drom:383783914",
     "200k|752158296.html",
-    "200k|listing:drom:752158296"
+    "200k|listing:drom:752158296",
+    "200k|282032078.html",
+    "200k|listing:drom:282032078"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14774,6 +14776,24 @@
       "canonical_key": "listing:drom:752158296",
       "mode": "200k",
       "sent_at": "2026-12-14T07:38:06.142760+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|282032078.html": {
+      "message_id": 1987,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/granta/282032078.html",
+      "source": "Drom",
+      "title": "Лада Гранта, 2014 1.6 MT Стандарт 1.6 л (82 л.с.) , бензин , механика , передний , 210 000 км 165 000 ₽ без оценки Челяб",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада гранта 2014 1 6 mt стандарт 1 6 л 82 л с бензин механика передний 210 000 км 165 000 без оценки челяб",
+        "price": 165000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:282032078",
+      "mode": "200k",
+      "sent_at": "2026-12-14T07:48:05.395055+00:00",
       "unavailable_checks": 0
     }
   },
