@@ -1571,7 +1571,9 @@
     "200k|790696158.html",
     "200k|listing:drom:790696158",
     "200k|155156345.html",
-    "200k|listing:drom:155156345"
+    "200k|listing:drom:155156345",
+    "200k|317089015.html",
+    "200k|listing:drom:317089015"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15494,6 +15496,26 @@
       "canonical_key": "listing:drom:155156345",
       "mode": "200k",
       "sent_at": "2026-12-14T13:48:32.649242+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|317089015.html": {
+      "message_id": 2025,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/golf/317089015.html",
+      "source": "Drom",
+      "title": "Volkswagen Golf, 2002 1.4 л (75 л.с.) , бензин , механика , передний , 31 629 км только на Дроме 200 000 ₽ отличная цена",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen golf 2002 1 4 л 75 л с бензин механика передний 31 629 км только на дроме 200 000 отличная цена",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 31629
+      },
+      "canonical_key": "listing:drom:317089015",
+      "mode": "200k",
+      "sent_at": "2026-12-14T14:19:01.608156+00:00",
       "unavailable_checks": 0
     }
   },
