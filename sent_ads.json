@@ -1691,7 +1691,17 @@
     "200k|listing:drom:867826770",
     "200k|listing:drom:897285632",
     "200k|510351789.html",
-    "200k|listing:drom:510351789"
+    "200k|listing:drom:510351789",
+    "200k|avito:8468495701",
+    "200k|avito:8510580424",
+    "200k|avito:8538274115",
+    "200k|avito:8559162195",
+    "200k|avito:8559481058",
+    "200k|listing:avito:8468495701",
+    "200k|listing:avito:8510580424",
+    "200k|listing:avito:8538274115",
+    "200k|listing:avito:8559162195",
+    "200k|listing:avito:8559481058"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16814,6 +16824,106 @@
       "canonical_key": "listing:drom:510351789",
       "mode": "200k",
       "sent_at": "2026-12-14T22:27:30.006173+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8468495701": {
+      "message_id": 2085,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2101_1.3_mt_1986_150_000_km_8468495701",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.3 MT, 1986, 150 000 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 3 mt 1986 150 000 км",
+        "price": 165000,
+        "location": "екатеринбург",
+        "year": 1986,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8468495701",
+      "mode": "200k",
+      "sent_at": "2026-12-14T22:47:27.820836+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8559162195": {
+      "message_id": 2086,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_230_000_km_8559162195",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 230 000 км",
+      "price": 180000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 230 000 км",
+        "price": 180000,
+        "location": "копейск",
+        "year": 2005,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8559162195",
+      "mode": "200k",
+      "sent_at": "2026-12-14T22:47:29.209441+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8510580424": {
+      "message_id": 2087,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.6_mt_2012_101_000_km_8510580424",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2012, 101 000 км",
+      "price": 163000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2012 101 000 км",
+        "price": 163000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 101000
+      },
+      "canonical_key": "listing:avito:8510580424",
+      "mode": "200k",
+      "sent_at": "2026-12-14T22:47:30.503107+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8559481058": {
+      "message_id": 2088,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/renault_clio_1.4_mt_2001_324_000_km_8559481058",
+      "source": "Avito",
+      "title": "Renault Clio 1.4 MT, 2001, 324 000 км",
+      "price": 77000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "renault clio 1 4 mt 2001 324 000 км",
+        "price": 77000,
+        "location": "челябинск",
+        "year": 2001,
+        "mileage": 324000
+      },
+      "canonical_key": "listing:avito:8559481058",
+      "mode": "200k",
+      "sent_at": "2026-12-14T22:47:31.826417+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538274115": {
+      "message_id": 2089,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daihatsu_pyzar_1.5_mt_1997_351_417_km_8538274115",
+      "source": "Avito",
+      "title": "Daihatsu Pyzar 1.5 MT, 1997, 351 417 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daihatsu pyzar 1 5 mt 1997 351 417 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 1997,
+        "mileage": 351417
+      },
+      "canonical_key": "listing:avito:8538274115",
+      "mode": "200k",
+      "sent_at": "2026-12-14T22:47:33.206178+00:00",
       "unavailable_checks": 0
     }
   },
