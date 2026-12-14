@@ -1495,7 +1495,9 @@
     "200k|714562116.html",
     "200k|listing:drom:714562116",
     "200k|784333473.html",
-    "200k|listing:drom:784333473"
+    "200k|listing:drom:784333473",
+    "200k|383783914.html",
+    "200k|listing:drom:383783914"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14734,6 +14736,24 @@
       "canonical_key": "listing:drom:784333473",
       "mode": "200k",
       "sent_at": "2026-12-14T06:52:50.789436+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|383783914.html": {
+      "message_id": 1985,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2108/383783914.html",
+      "source": "Drom",
+      "title": "Лада 2108, 2002 1.5i MT 21083-22 Люкс 1.5 л (79 л.с.) , бензин , механика , передний , 151 000 км 76 000 ₽ без оценки Че",
+      "price": 76000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2108 2002 1 5i mt 21083 22 люкс 1 5 л 79 л с бензин механика передний 151 000 км 76 000 без оценки че",
+        "price": 76000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:383783914",
+      "mode": "200k",
+      "sent_at": "2026-12-14T07:18:02.893454+00:00",
       "unavailable_checks": 0
     }
   },
