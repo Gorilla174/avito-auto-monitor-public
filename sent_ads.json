@@ -1511,7 +1511,9 @@
     "200k|200536751.html",
     "200k|listing:drom:200536751",
     "200k|493054603.html",
-    "200k|listing:drom:493054603"
+    "200k|listing:drom:493054603",
+    "200k|598934945.html",
+    "200k|listing:drom:598934945"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14894,6 +14896,24 @@
       "canonical_key": "listing:drom:493054603",
       "mode": "200k",
       "sent_at": "2026-12-14T08:27:36.206835+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|598934945.html": {
+      "message_id": 1995,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/598934945.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008",
+        "price": 150000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:598934945",
+      "mode": "200k",
+      "sent_at": "2026-12-14T08:47:42.988222+00:00",
       "unavailable_checks": 0
     }
   },
