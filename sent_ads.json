@@ -1483,7 +1483,9 @@
     "200k|avito:8498272135",
     "200k|avito:8536345460",
     "200k|listing:avito:8498272135",
-    "200k|listing:avito:8536345460"
+    "200k|listing:avito:8536345460",
+    "200k|456654449.html",
+    "200k|listing:drom:456654449"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14614,6 +14616,24 @@
       "canonical_key": "listing:avito:8536345460",
       "mode": "200k",
       "sent_at": "2026-12-14T04:47:57.453452+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|456654449.html": {
+      "message_id": 1979,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/march/456654449.html",
+      "source": "Drom",
+      "title": "Nissan March, 1999 1.0 л (58 л.с.) , бензин , автомат , передний , 150 000 км только на Дроме 165 000 ₽ высокая цена Чел",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan march 1999 1 0 л 58 л с бензин автомат передний 150 000 км только на дроме 165 000 высокая цена чел",
+        "price": 165000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:456654449",
+      "mode": "200k",
+      "sent_at": "2026-12-14T05:17:58.095914+00:00",
       "unavailable_checks": 0
     }
   },
