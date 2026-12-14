@@ -1573,7 +1573,15 @@
     "200k|155156345.html",
     "200k|listing:drom:155156345",
     "200k|317089015.html",
-    "200k|listing:drom:317089015"
+    "200k|listing:drom:317089015",
+    "200k|avito:8475515023",
+    "200k|avito:8498312399",
+    "200k|avito:8533030324",
+    "200k|avito:8671594239",
+    "200k|listing:avito:8475515023",
+    "200k|listing:avito:8498312399",
+    "200k|listing:avito:8533030324",
+    "200k|listing:avito:8671594239"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15516,6 +15524,86 @@
       "canonical_key": "listing:drom:317089015",
       "mode": "200k",
       "sent_at": "2026-12-14T14:19:01.608156+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8533030324": {
+      "message_id": 2026,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1994_170_000_km_8533030324",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1994, 170 000 км",
+      "price": 145000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 1994 170 000 км",
+        "price": 145000,
+        "location": "челябинск",
+        "year": 1994,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8533030324",
+      "mode": "200k",
+      "sent_at": "2026-12-14T14:48:11.272593+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475515023": {
+      "message_id": 2027,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2012_208_617_km_8475515023",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2012, 208 617 км",
+      "price": 125000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2012 208 617 км",
+        "price": 125000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 208617
+      },
+      "canonical_key": "listing:avito:8475515023",
+      "mode": "200k",
+      "sent_at": "2026-12-14T14:48:12.681371+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8671594239": {
+      "message_id": 2028,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2123_1.7_mt_2001_300_000_km_8671594239",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2123 1.7 MT, 2001, 300 000 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2123 1 7 mt 2001 300 000 км",
+        "price": 195000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8671594239",
+      "mode": "200k",
+      "sent_at": "2026-12-14T14:48:14.131808+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498312399": {
+      "message_id": 2029,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/daewoo_nexia_1.5_mt_2007_188_000_km_8498312399",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2007, 188 000 км",
+      "price": 180000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2007 188 000 км",
+        "price": 180000,
+        "location": "миасс",
+        "year": 2007,
+        "mileage": 188000
+      },
+      "canonical_key": "listing:avito:8498312399",
+      "mode": "200k",
+      "sent_at": "2026-12-14T14:48:15.562394+00:00",
       "unavailable_checks": 0
     }
   },
