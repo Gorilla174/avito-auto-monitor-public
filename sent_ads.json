@@ -1473,7 +1473,9 @@
     "200k|listing:avito:8671726737",
     "200k|listing:avito:8673358312",
     "200k|668347203.html",
-    "200k|listing:drom:668347203"
+    "200k|listing:drom:668347203",
+    "200k|avito:8518057742",
+    "200k|listing:avito:8518057742"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14514,6 +14516,24 @@
       "canonical_key": "listing:drom:668347203",
       "mode": "200k",
       "sent_at": "2026-12-14T02:27:33.850700+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8518057742": {
+      "message_id": 1973,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2002_200_000_km_8518057742",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2002, 200 000 км",
+      "price": 75000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2002 200 000 км",
+        "price": 75000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8518057742",
+      "mode": "200k",
+      "sent_at": "2026-12-14T02:48:04.851348+00:00",
       "unavailable_checks": 0
     }
   },
