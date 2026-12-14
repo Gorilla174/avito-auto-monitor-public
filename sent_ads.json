@@ -1487,7 +1487,9 @@
     "200k|456654449.html",
     "200k|listing:drom:456654449",
     "200k|228183628.html",
-    "200k|listing:drom:228183628"
+    "200k|listing:drom:228183628",
+    "200k|638431811.html",
+    "200k|listing:drom:638431811"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14654,6 +14656,24 @@
       "canonical_key": "listing:drom:228183628",
       "mode": "200k",
       "sent_at": "2026-12-14T05:23:10.791274+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|638431811.html": {
+      "message_id": 1981,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2113/638431811.html",
+      "source": "Drom",
+      "title": "Лада 2113 Самара, 2011 1.6 л (81 л.с.) , бензин , механика , передний , 305 000 км 130 000 ₽ отличная цена Челябинск 2 м",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2113 самара 2011 1 6 л 81 л с бензин механика передний 305 000 км 130 000 отличная цена челябинск 2 м",
+        "price": 130000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:638431811",
+      "mode": "200k",
+      "sent_at": "2026-12-14T05:27:35.982110+00:00",
       "unavailable_checks": 0
     }
   },
