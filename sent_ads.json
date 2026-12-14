@@ -1485,7 +1485,9 @@
     "200k|listing:avito:8498272135",
     "200k|listing:avito:8536345460",
     "200k|456654449.html",
-    "200k|listing:drom:456654449"
+    "200k|listing:drom:456654449",
+    "200k|228183628.html",
+    "200k|listing:drom:228183628"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14634,6 +14636,24 @@
       "canonical_key": "listing:drom:456654449",
       "mode": "200k",
       "sent_at": "2026-12-14T05:17:58.095914+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|228183628.html": {
+      "message_id": 1980,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/demio/228183628.html",
+      "source": "Drom",
+      "title": "Mazda Demio, 2003 1.3 Casual 1.3 л (91 л.с.) , бензин , АКПП , передний , 283 000 км 75 000 ₽ без оценки Челябинск 5 мин",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda demio 2003 1 3 casual 1 3 л 91 л с бензин акпп передний 283 000 км 75 000 без оценки челябинск 5 мин",
+        "price": 75000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:228183628",
+      "mode": "200k",
+      "sent_at": "2026-12-14T05:23:10.791274+00:00",
       "unavailable_checks": 0
     }
   },
