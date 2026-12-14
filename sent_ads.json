@@ -1585,7 +1585,9 @@
     "200k|listing:telegram:atvochelyabinsk:39406",
     "200k|tg:AtvoChelyabinsk/39406",
     "200k|193247540.html",
-    "200k|listing:drom:193247540"
+    "200k|listing:drom:193247540",
+    "200k|777189805.html",
+    "200k|listing:drom:777189805"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15648,6 +15650,26 @@
       "canonical_key": "listing:drom:193247540",
       "mode": "200k",
       "sent_at": "2026-12-14T15:28:43.953195+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|777189805.html": {
+      "message_id": 2032,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/777189805.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2007 1.6 MT Норма 21703-01-010 1.6 л (98 л.с.) , бензин , механика , передний , 288 573 км 199 500 ₽ нормал",
+      "price": 199500,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2007 1 6 mt норма 21703 01 010 1 6 л 98 л с бензин механика передний 288 573 км 199 500 нормал",
+        "price": 199500,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 288573
+      },
+      "canonical_key": "listing:drom:777189805",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:18:11.740585+00:00",
       "unavailable_checks": 0
     }
   },
