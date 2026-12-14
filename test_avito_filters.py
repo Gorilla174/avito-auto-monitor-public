@@ -355,6 +355,38 @@ class DuplicateProtectionTests(unittest.TestCase):
         })
         self.assertFalse(fingerprints_match(left, right))
 
+    def test_fingerprint_reads_mileage_from_description(self):
+        left = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "text": "Пробег 150000 км, документы в порядке",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "ВАЗ 2114 2008 года",
+            "text": "Пробег 151000 км, один владелец",
+            "price": 150000,
+            "location": "Челябинск",
+        })
+        self.assertEqual(left["year"], 2008)
+        self.assertEqual(left["mileage"], 150000)
+        self.assertTrue(fingerprints_match(left, right))
+
+    def test_fingerprint_still_rejects_different_mileage_in_description(self):
+        left = ad_fingerprint({
+            "title": "Lifan Smily 2013",
+            "text": "Пробег 180000 км",
+            "price": 135000,
+            "location": "Челябинск",
+        })
+        right = ad_fingerprint({
+            "title": "Lifan Smily 2013",
+            "text": "Пробег 170000 км",
+            "price": 135000,
+            "location": "Челябинск",
+        })
+        self.assertFalse(fingerprints_match(left, right))
+
     def test_fuzzy_match_requires_year_and_mileage(self):
         left = ad_fingerprint({
             "title": "ВАЗ 2114 2008 года",
