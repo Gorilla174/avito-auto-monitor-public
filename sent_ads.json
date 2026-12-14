@@ -1683,7 +1683,13 @@
     "200k|listing:drom:800608470",
     "200k|listing:drom:816193901",
     "200k|listing:drom:824934597",
-    "200k|listing:drom:948178754"
+    "200k|listing:drom:948178754",
+    "200k|835605940.html",
+    "200k|867826770.html",
+    "200k|897285632.html",
+    "200k|listing:drom:835605940",
+    "200k|listing:drom:867826770",
+    "200k|listing:drom:897285632"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16726,6 +16732,66 @@
       "canonical_key": "listing:drom:513307091",
       "mode": "200k",
       "sent_at": "2026-12-14T21:28:18.736985+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|897285632.html": {
+      "message_id": 2081,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/897285632.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2005 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 230 000 км только на Дроме 180 000 ₽ высо",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2005 1 6i mt 21101 1 6 л 80 л с бензин механика передний 230 000 км только на дроме 180 000 высо",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:897285632",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:32:44.346953+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|867826770.html": {
+      "message_id": 2082,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/867826770.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2011 1.6 л (81 л.с.) , бензин , механика , передний , 215 000 км 150 000 ₽ хорошая цена Челябинск 6 ми",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2011 1 6 л 81 л с бензин механика передний 215 000 км 150 000 хорошая цена челябинск 6 ми",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 215000
+      },
+      "canonical_key": "listing:drom:867826770",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:32:46.627640+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|835605940.html": {
+      "message_id": 2083,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/luaz/luaz-969/835605940.html",
+      "source": "Drom",
+      "title": "ЛуАЗ 969, 1992 1.2 MT 4WD ЛуАЗ-969М 1.2 л (42 л.с.) , бензин , механика , 4WD , 22 500 км только на Дроме 100 000 ₽ без ",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "луаз 969 1992 1 2 mt 4wd луаз 969м 1 2 л 42 л с бензин механика 4wd 22 500 км только на дроме 100 000 без",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 1992,
+        "mileage": 22500
+      },
+      "canonical_key": "listing:drom:835605940",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:32:49.414943+00:00",
       "unavailable_checks": 0
     }
   },
