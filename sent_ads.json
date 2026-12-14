@@ -1589,7 +1589,25 @@
     "200k|777189805.html",
     "200k|listing:drom:777189805",
     "200k|230897041.html",
-    "200k|listing:drom:230897041"
+    "200k|listing:drom:230897041",
+    "200k|avito:8456633301",
+    "200k|avito:8494260518",
+    "200k|avito:8494270172",
+    "200k|avito:8497448238",
+    "200k|avito:8537964915",
+    "200k|avito:8538082456",
+    "200k|avito:8538613503",
+    "200k|avito:8586141555",
+    "200k|avito:8611569284",
+    "200k|listing:avito:8456633301",
+    "200k|listing:avito:8494260518",
+    "200k|listing:avito:8494270172",
+    "200k|listing:avito:8497448238",
+    "200k|listing:avito:8537964915",
+    "200k|listing:avito:8538082456",
+    "200k|listing:avito:8538613503",
+    "200k|listing:avito:8586141555",
+    "200k|listing:avito:8611569284"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15692,6 +15710,186 @@
       "canonical_key": "listing:drom:230897041",
       "mode": "200k",
       "sent_at": "2026-12-14T16:33:51.398895+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586141555": {
+      "message_id": 2034,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kopeysk/avtomobili/nissan_bluebird_1.8_at_1998_340_863_km_8586141555",
+      "source": "Avito",
+      "title": "Nissan Bluebird 1.8 AT, 1998, 340 863 км",
+      "price": 185000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "nissan bluebird 1 8 at 1998 340 863 км",
+        "price": 185000,
+        "location": "копейск",
+        "year": 1998,
+        "mileage": 340863
+      },
+      "canonical_key": "listing:avito:8586141555",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:04.933710+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8611569284": {
+      "message_id": 2035,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2008_50_000_km_8611569284",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2008, 50 000 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2008 50 000 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 50000
+      },
+      "canonical_key": "listing:avito:8611569284",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:06.311073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8497448238": {
+      "message_id": 2036,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/argayash/avtomobili/vaz_lada_2111_1.6_mt_2005_200_000_km_8497448238",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2005, 200 000 км",
+      "price": 85000,
+      "location": "Аргаяш",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2005 200 000 км",
+        "price": 85000,
+        "location": "аргаяш",
+        "year": 2005,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8497448238",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:07.666855+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538613503": {
+      "message_id": 2037,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2012_100_000_km_8538613503",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2012, 100 000 км",
+      "price": 95000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2012 100 000 км",
+        "price": 95000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8538613503",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:09.031168+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538082456": {
+      "message_id": 2038,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_chariot_2.0_at_1995_399_000_km_8538082456",
+      "source": "Avito",
+      "title": "Mitsubishi Chariot 2.0 AT, 1995, 399 000 км",
+      "price": 55000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi chariot 2 0 at 1995 399 000 км",
+        "price": 55000,
+        "location": "екатеринбург",
+        "year": 1995,
+        "mileage": 399000
+      },
+      "canonical_key": "listing:avito:8538082456",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:10.402398+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8494270172": {
+      "message_id": 2039,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lacetti_1.6_mt_2007_484_000_km_8494270172",
+      "source": "Avito",
+      "title": "Chevrolet Lacetti 1.6 MT, 2007, 484 000 км",
+      "price": 180000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lacetti 1 6 mt 2007 484 000 км",
+        "price": 180000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 484000
+      },
+      "canonical_key": "listing:avito:8494270172",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:11.754706+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8456633301": {
+      "message_id": 2040,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2004_120_000_km_8456633301",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2004, 120 000 км",
+      "price": 185000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2004 120 000 км",
+        "price": 185000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8456633301",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:13.116059+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8537964915": {
+      "message_id": 2041,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kyshtym/avtomobili/nissan_prairie_2.0_at_1999_284_976_km_8537964915",
+      "source": "Avito",
+      "title": "Nissan Prairie 2.0 AT, 1999, 284 976 км",
+      "price": 195000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "nissan prairie 2 0 at 1999 284 976 км",
+        "price": 195000,
+        "location": "кыштым",
+        "year": 1999,
+        "mileage": 284976
+      },
+      "canonical_key": "listing:avito:8537964915",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:14.485015+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8494260518": {
+      "message_id": 2042,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chery_fora_a21_2.0_mt_2007_170_000_km_8494260518",
+      "source": "Avito",
+      "title": "Chery Fora (A21) 2.0 MT, 2007, 170 000 км",
+      "price": 50000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chery fora a21 2 0 mt 2007 170 000 км",
+        "price": 50000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8494260518",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:48:15.861288+00:00",
       "unavailable_checks": 0
     }
   },
