@@ -1583,7 +1583,9 @@
     "200k|listing:avito:8533030324",
     "200k|listing:avito:8671594239",
     "200k|listing:telegram:atvochelyabinsk:39406",
-    "200k|tg:AtvoChelyabinsk/39406"
+    "200k|tg:AtvoChelyabinsk/39406",
+    "200k|193247540.html",
+    "200k|listing:drom:193247540"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15626,6 +15628,26 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39406",
       "mode": "200k",
       "sent_at": "2026-12-14T14:53:26.867216+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|193247540.html": {
+      "message_id": 2031,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/193247540.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2007 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 120 000 км 179 000 ₽ нормальная цена Челя",
+      "price": 179000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2007 1 6i mt 21101 1 6 л 80 л с бензин механика передний 120 000 км 179 000 нормальная цена челя",
+        "price": 179000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:drom:193247540",
+      "mode": "200k",
+      "sent_at": "2026-12-14T15:28:43.953195+00:00",
       "unavailable_checks": 0
     }
   },
