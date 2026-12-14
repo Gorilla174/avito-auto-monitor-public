@@ -902,8 +902,9 @@ def canonical_listing_key(ad):
 
 
 def ad_fingerprint(ad):
-    """Conservative text/price/location fingerprint for cross-source duplicates."""
+    """Conservative cross-source fingerprint; vehicle details may be in description."""
     title = normalize_text(str(ad.get("title", "")))
+    details_text = normalize_text(str(ad.get("text", "")))
     location = normalize_text(str(ad.get("location", "")))
     try:
         price = int(ad.get("price", 0))
@@ -913,7 +914,17 @@ def ad_fingerprint(ad):
     if len(title) < 8 or price <= 0:
         return None
 
-    return {"title": title, "price": price, "location": location}
+    # Avito Atom often puts mileage in the description, not the title.
+    # Keep title similarity as the identity check, but extract year/mileage
+    # from both fields so equivalent listings can still be compared safely.
+    year, mileage = fingerprint_vehicle_details(title + " " + details_text)
+    return {
+        "title": title,
+        "price": price,
+        "location": location,
+        "year": year,
+        "mileage": mileage,
+    }
 
 
 def fingerprint_vehicle_details(title):
@@ -941,8 +952,21 @@ def fingerprints_match(left, right):
     # Fuzzy matching is allowed only when both titles identify the same
     # production year and nearly identical mileage. Otherwise two cars of
     # the same model and price could be mistaken for one another.
-    year1, mileage1 = fingerprint_vehicle_details(t1)
-    year2, mileage2 = fingerprint_vehicle_details(t2)
+    year1 = left.get("year")
+    mileage1 = left.get("mileage")
+    year2 = right.get("year")
+    mileage2 = right.get("mileage")
+
+    # Backward compatibility with fingerprints stored before year/mileage
+    # were saved as explicit fields.
+    if year1 is None or mileage1 is None:
+        parsed_year, parsed_mileage = fingerprint_vehicle_details(t1)
+        year1 = year1 if year1 is not None else parsed_year
+        mileage1 = mileage1 if mileage1 is not None else parsed_mileage
+    if year2 is None or mileage2 is None:
+        parsed_year, parsed_mileage = fingerprint_vehicle_details(t2)
+        year2 = year2 if year2 is not None else parsed_year
+        mileage2 = mileage2 if mileage2 is not None else parsed_mileage
     if year1 is None or year2 is None or mileage1 is None or mileage2 is None:
         return False
     if year1 != year2:
