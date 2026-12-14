@@ -1631,7 +1631,17 @@
     "200k|listing:avito:8627450162",
     "200k|listing:avito:8685774082",
     "200k|412004146.html",
-    "200k|listing:drom:412004146"
+    "200k|listing:drom:412004146",
+    "200k|avito:8533180701",
+    "200k|avito:8573180311",
+    "200k|avito:8585916454",
+    "200k|avito:8611097321",
+    "200k|avito:8617257157",
+    "200k|listing:avito:8533180701",
+    "200k|listing:avito:8573180311",
+    "200k|listing:avito:8585916454",
+    "200k|listing:avito:8611097321",
+    "200k|listing:avito:8617257157"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16154,6 +16164,106 @@
       "canonical_key": "listing:drom:412004146",
       "mode": "200k",
       "sent_at": "2026-12-14T19:47:41.109164+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617257157": {
+      "message_id": 2055,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/satka/avtomobili/vaz_lada_2111_1.6_mt_2006_310_000_km_8617257157",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2006, 310 000 км",
+      "price": 110000,
+      "location": "Сатка",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2006 310 000 км",
+        "price": 110000,
+        "location": "сатка",
+        "year": 2006,
+        "mileage": 310000
+      },
+      "canonical_key": "listing:avito:8617257157",
+      "mode": "200k",
+      "sent_at": "2026-12-14T20:47:54.372296+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8585916454": {
+      "message_id": 2056,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_116_245_km_8585916454",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 116 245 км",
+      "price": 155000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 116 245 км",
+        "price": 155000,
+        "location": "снежинск",
+        "year": 2006,
+        "mileage": 116245
+      },
+      "canonical_key": "listing:avito:8585916454",
+      "mode": "200k",
+      "sent_at": "2026-12-14T20:47:55.872815+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573180311": {
+      "message_id": 2057,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2111_1.5_mt_2000_120_000_km_8573180311",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.5 MT, 2000, 120 000 км",
+      "price": 88000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 5 mt 2000 120 000 км",
+        "price": 88000,
+        "location": "екатеринбург",
+        "year": 2000,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8573180311",
+      "mode": "200k",
+      "sent_at": "2026-12-14T20:47:57.413172+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8533180701": {
+      "message_id": 2058,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2013_160_000_km_8533180701",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2013, 160 000 км",
+      "price": 100000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2013 160 000 км",
+        "price": 100000,
+        "location": "челябинск",
+        "year": 2013,
+        "mileage": 160000
+      },
+      "canonical_key": "listing:avito:8533180701",
+      "mode": "200k",
+      "sent_at": "2026-12-14T20:47:58.956919+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8611097321": {
+      "message_id": 2059,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_220_000_km_8611097321",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 220 000 км",
+      "price": 65000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 220 000 км",
+        "price": 65000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8611097321",
+      "mode": "200k",
+      "sent_at": "2026-12-14T20:48:00.537512+00:00",
       "unavailable_checks": 0
     }
   },
