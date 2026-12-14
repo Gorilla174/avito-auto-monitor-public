@@ -1461,7 +1461,17 @@
     "200k|listing:drom:743359901",
     "200k|listing:drom:758955373",
     "200k|listing:drom:851681639",
-    "200k|listing:drom:888766647"
+    "200k|listing:drom:888766647",
+    "200k|avito:8444214233",
+    "200k|avito:8497853902",
+    "200k|avito:8639897059",
+    "200k|avito:8671726737",
+    "200k|avito:8673358312",
+    "200k|listing:avito:8444214233",
+    "200k|listing:avito:8497853902",
+    "200k|listing:avito:8639897059",
+    "200k|listing:avito:8671726737",
+    "200k|listing:avito:8673358312"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14394,6 +14404,96 @@
       "canonical_key": "listing:drom:718083759",
       "mode": "200k",
       "sent_at": "2026-12-13T21:33:01.453576+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8673358312": {
+      "message_id": 1967,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2010_200_000_km_8673358312",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2010, 200 000 км",
+      "price": 130000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2010 200 000 км",
+        "price": 130000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8673358312",
+      "mode": "200k",
+      "sent_at": "2026-12-14T00:47:28.282401+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8639897059": {
+      "message_id": 1968,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/haima_3_1.8_mt_2011_325_000_km_8639897059",
+      "source": "Avito",
+      "title": "Haima 3 1.8 MT, 2011, 325 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "haima 3 1 8 mt 2011 325 000 км",
+        "price": 120000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8639897059",
+      "mode": "200k",
+      "sent_at": "2026-12-14T00:47:29.603919+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8671726737": {
+      "message_id": 1969,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_290_000_km_8671726737",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 290 000 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2005 290 000 км",
+        "price": 160000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8671726737",
+      "mode": "200k",
+      "sent_at": "2026-12-14T00:47:30.921364+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8497853902": {
+      "message_id": 1970,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2107_1.6_mt_2002_168_000_km_8497853902",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2002, 168 000 км",
+      "price": 100000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2002 168 000 км",
+        "price": 100000,
+        "location": "снежинск"
+      },
+      "canonical_key": "listing:avito:8497853902",
+      "mode": "200k",
+      "sent_at": "2026-12-14T00:47:32.233521+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8444214233": {
+      "message_id": 1971,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_laurel_2.0_at_1995_349_000_km_8444214233",
+      "source": "Avito",
+      "title": "Nissan Laurel 2.0 AT, 1995, 349 000 км",
+      "price": 148000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan laurel 2 0 at 1995 349 000 км",
+        "price": 148000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8444214233",
+      "mode": "200k",
+      "sent_at": "2026-12-14T00:47:33.546062+00:00",
       "unavailable_checks": 0
     }
   },
