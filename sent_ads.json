@@ -1549,7 +1549,9 @@
     "200k|listing:avito:8627597844",
     "200k|listing:avito:8627606454",
     "200k|listing:avito:8670992508",
-    "200k|listing:avito:8671677701"
+    "200k|listing:avito:8671677701",
+    "200k|759730799.html",
+    "200k|listing:drom:759730799"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15274,6 +15276,24 @@
       "canonical_key": "listing:avito:8627606454",
       "mode": "200k",
       "sent_at": "2026-12-14T10:48:21.568685+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|759730799.html": {
+      "message_id": 2014,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/759730799.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2006 0.8 л (51 л.с.) , бензин , механика , передний , 237 000 км 120 000 ₽ нормальная цена Челябинск 6 мин",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2006 0 8 л 51 л с бензин механика передний 237 000 км 120 000 нормальная цена челябинск 6 мин",
+        "price": 120000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:759730799",
+      "mode": "200k",
+      "sent_at": "2026-12-14T11:52:51.216270+00:00",
       "unavailable_checks": 0
     }
   },
