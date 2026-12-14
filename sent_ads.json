@@ -1477,7 +1477,9 @@
     "200k|avito:8518057742",
     "200k|listing:avito:8518057742",
     "200k|727976012.html",
-    "200k|listing:drom:727976012"
+    "200k|listing:drom:727976012",
+    "200k|571905451.html",
+    "200k|listing:drom:571905451"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14554,6 +14556,24 @@
       "canonical_key": "listing:drom:727976012",
       "mode": "200k",
       "sent_at": "2026-12-14T04:03:02.359632+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|571905451.html": {
+      "message_id": 1975,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/571905451.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2010 1.4 MT 11184-33-016 Люкс 1.4 л (89 л.с.) , бензин , механика , передний , 190 000 км только на Дроме 1",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2010 1 4 mt 11184 33 016 люкс 1 4 л 89 л с бензин механика передний 190 000 км только на дроме 1",
+        "price": 195000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:571905451",
+      "mode": "200k",
+      "sent_at": "2026-12-14T04:27:56.837244+00:00",
       "unavailable_checks": 0
     }
   },
