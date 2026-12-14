@@ -1491,7 +1491,9 @@
     "200k|638431811.html",
     "200k|listing:drom:638431811",
     "200k|478245473.html",
-    "200k|listing:drom:478245473"
+    "200k|listing:drom:478245473",
+    "200k|714562116.html",
+    "200k|listing:drom:714562116"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14694,6 +14696,24 @@
       "canonical_key": "listing:drom:478245473",
       "mode": "200k",
       "sent_at": "2026-12-14T05:47:44.434414+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|714562116.html": {
+      "message_id": 1983,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/fiat/albea/714562116.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2010 1.4 л (77 л.с.) , бензин , механика , передний , 244 680 км 200 000 ₽ хорошая цена Сатурн, автомобили с",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2010 1 4 л 77 л с бензин механика передний 244 680 км 200 000 хорошая цена сатурн автомобили с",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:714562116",
+      "mode": "200k",
+      "sent_at": "2026-12-14T06:18:20.149587+00:00",
       "unavailable_checks": 0
     }
   },
