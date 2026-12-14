@@ -1489,7 +1489,9 @@
     "200k|228183628.html",
     "200k|listing:drom:228183628",
     "200k|638431811.html",
-    "200k|listing:drom:638431811"
+    "200k|listing:drom:638431811",
+    "200k|478245473.html",
+    "200k|listing:drom:478245473"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14674,6 +14676,24 @@
       "canonical_key": "listing:drom:638431811",
       "mode": "200k",
       "sent_at": "2026-12-14T05:27:35.982110+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|478245473.html": {
+      "message_id": 1982,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/aveo/478245473.html",
+      "source": "Drom",
+      "title": "Chevrolet Aveo, 2007",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet aveo 2007",
+        "price": 175000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:478245473",
+      "mode": "200k",
+      "sent_at": "2026-12-14T05:47:44.434414+00:00",
       "unavailable_checks": 0
     }
   },
