@@ -1613,7 +1613,9 @@
     "200k|329144821.html",
     "200k|listing:drom:329144821",
     "200k|570212420.html",
-    "200k|listing:drom:570212420"
+    "200k|listing:drom:570212420",
+    "200k|477699321.html",
+    "200k|listing:drom:477699321"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15956,6 +15958,26 @@
       "canonical_key": "listing:drom:570212420",
       "mode": "200k",
       "sent_at": "2026-12-14T17:57:51.362088+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|477699321.html": {
+      "message_id": 2046,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/477699321.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 123 321 км 100 000 ₽ без оценки Ч",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2005 1 5 mt базовая 1 5 л 77 л с бензин механика передний 123 321 км 100 000 без оценки ч",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 123321
+      },
+      "canonical_key": "listing:drom:477699321",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:33:27.852597+00:00",
       "unavailable_checks": 0
     }
   },
