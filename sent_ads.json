@@ -1645,7 +1645,17 @@
     "200k|140614176.html",
     "200k|183102265.html",
     "200k|listing:drom:140614176",
-    "200k|listing:drom:183102265"
+    "200k|listing:drom:183102265",
+    "200k|321164438.html",
+    "200k|344237801.html",
+    "200k|425703744.html",
+    "200k|464033801.html",
+    "200k|490360784.html",
+    "200k|listing:drom:321164438",
+    "200k|listing:drom:344237801",
+    "200k|listing:drom:425703744",
+    "200k|listing:drom:464033801",
+    "200k|listing:drom:490360784"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16308,6 +16318,106 @@
       "canonical_key": "listing:drom:140614176",
       "mode": "200k",
       "sent_at": "2026-12-14T21:18:10.595225+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|490360784.html": {
+      "message_id": 2062,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/vista/490360784.html",
+      "source": "Drom",
+      "title": "Toyota Vista, 1997 1.8 л (125 л.с.) , бензин , АКПП , передний , 360 000 км 160 000 ₽ отличная цена Челябинск 2 минуты н",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota vista 1997 1 8 л 125 л с бензин акпп передний 360 000 км 160 000 отличная цена челябинск 2 минуты н",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 360000
+      },
+      "canonical_key": "listing:drom:490360784",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:22:59.495098+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|464033801.html": {
+      "message_id": 2063,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/464033801.html",
+      "source": "Drom",
+      "title": "Лада 2104, 1988 1.3 MT 2104 1.3 л (64 л.с.) , бензин , механика , задний , 100 000 км только на Дроме 80 000 ₽ отличная ",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 1988 1 3 mt 2104 1 3 л 64 л с бензин механика задний 100 000 км только на дроме 80 000 отличная",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1988,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:464033801",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:23:02.431707+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|425703744.html": {
+      "message_id": 2064,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/425703744.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2012 1.6 MT 21144-40-022 1.6 л (81 л.с.) , бензин , механика , передний , 100 000 км 180 000 ₽ нормаль",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2012 1 6 mt 21144 40 022 1 6 л 81 л с бензин механика передний 100 000 км 180 000 нормаль",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:425703744",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:23:04.858880+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|344237801.html": {
+      "message_id": 2065,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/344237801.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 MT Люкс 21703-02-018 1.6 л (98 л.с.) , бензин , механика , передний , 267 362 км только на Дроме 1",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 mt люкс 21703 02 018 1 6 л 98 л с бензин механика передний 267 362 км только на дроме 1",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 267362
+      },
+      "canonical_key": "listing:drom:344237801",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:23:07.303723+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|321164438.html": {
+      "message_id": 2066,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/321164438.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2006 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 120 000 км только на Дроме 90 000",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2006 1 5 mt базовая 1 5 л 77 л с бензин механика передний 120 000 км только на дроме 90 000",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:drom:321164438",
+      "mode": "200k",
+      "sent_at": "2026-12-14T21:23:09.379830+00:00",
       "unavailable_checks": 0
     }
   },
