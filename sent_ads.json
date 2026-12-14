@@ -1509,7 +1509,9 @@
     "200k|listing:drom:653169788",
     "200k|listing:drom:727519716",
     "200k|200536751.html",
-    "200k|listing:drom:200536751"
+    "200k|listing:drom:200536751",
+    "200k|493054603.html",
+    "200k|listing:drom:493054603"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14874,6 +14876,24 @@
       "canonical_key": "listing:drom:200536751",
       "mode": "200k",
       "sent_at": "2026-12-14T08:22:42.558960+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|493054603.html": {
+      "message_id": 1994,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/493054603.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.6 л (84 л.с.) , бензин , механика , передний , 221 561 км 170 000 ₽ хорошая цена Сатурн, автомобили ",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 6 л 84 л с бензин механика передний 221 561 км 170 000 хорошая цена сатурн автомобили",
+        "price": 170000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:493054603",
+      "mode": "200k",
+      "sent_at": "2026-12-14T08:27:36.206835+00:00",
       "unavailable_checks": 0
     }
   },
