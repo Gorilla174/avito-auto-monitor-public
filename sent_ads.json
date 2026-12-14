@@ -1615,7 +1615,21 @@
     "200k|570212420.html",
     "200k|listing:drom:570212420",
     "200k|477699321.html",
-    "200k|listing:drom:477699321"
+    "200k|listing:drom:477699321",
+    "200k|avito:8494044245",
+    "200k|avito:8540908117",
+    "200k|avito:8559197337",
+    "200k|avito:8617095782",
+    "200k|avito:8627435881",
+    "200k|avito:8627450162",
+    "200k|avito:8685774082",
+    "200k|listing:avito:8494044245",
+    "200k|listing:avito:8540908117",
+    "200k|listing:avito:8559197337",
+    "200k|listing:avito:8617095782",
+    "200k|listing:avito:8627435881",
+    "200k|listing:avito:8627450162",
+    "200k|listing:avito:8685774082"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15978,6 +15992,146 @@
       "canonical_key": "listing:drom:477699321",
       "mode": "200k",
       "sent_at": "2026-12-14T18:33:27.852597+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627450162": {
+      "message_id": 2047,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_300_000_km_8627450162",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 300 000 км",
+      "price": 60000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2007 300 000 км",
+        "price": 60000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8627450162",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:13.394457+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8559197337": {
+      "message_id": 2048,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.5_mt_2005_320_000_km_8559197337",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2109 1.5 MT, 2005, 320 000 км",
+      "price": 90000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2109 1 5 mt 2005 320 000 км",
+        "price": 90000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 320000
+      },
+      "canonical_key": "listing:avito:8559197337",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:14.785569+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8540908117": {
+      "message_id": 2049,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/miass/avtomobili/volkswagen_passat_1.6_mt_1996_384_706_km_8540908117",
+      "source": "Avito",
+      "title": "Volkswagen Passat 1.6 MT, 1996, 384 706 км",
+      "price": 65000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "volkswagen passat 1 6 mt 1996 384 706 км",
+        "price": 65000,
+        "location": "миасс",
+        "year": 1996,
+        "mileage": 384706
+      },
+      "canonical_key": "listing:avito:8540908117",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:16.198037+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617095782": {
+      "message_id": 2050,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2010_89_072_km_8617095782",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2010, 89 072 км",
+      "price": 196899,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2010 89 072 км",
+        "price": 196899,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 89072
+      },
+      "canonical_key": "listing:avito:8617095782",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:17.570334+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685774082": {
+      "message_id": 2051,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2007_100_000_km_8685774082",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2007, 100 000 км",
+      "price": 88000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2007 100 000 км",
+        "price": 88000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8685774082",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:18.940361+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8494044245": {
+      "message_id": 2052,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2011_204_761_km_8494044245",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2011, 204 761 км",
+      "price": 60000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2011 204 761 км",
+        "price": 60000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 204761
+      },
+      "canonical_key": "listing:avito:8494044245",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:20.327485+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627435881": {
+      "message_id": 2053,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.2_mt_1986_150_000_km_8627435881",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.2 MT, 1986, 150 000 км",
+      "price": 157000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 2 mt 1986 150 000 км",
+        "price": 157000,
+        "location": "челябинск",
+        "year": 1986,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8627435881",
+      "mode": "200k",
+      "sent_at": "2026-12-14T18:48:21.733990+00:00",
       "unavailable_checks": 0
     }
   },
