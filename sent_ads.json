@@ -1471,7 +1471,9 @@
     "200k|listing:avito:8497853902",
     "200k|listing:avito:8639897059",
     "200k|listing:avito:8671726737",
-    "200k|listing:avito:8673358312"
+    "200k|listing:avito:8673358312",
+    "200k|668347203.html",
+    "200k|listing:drom:668347203"
   ],
   "messages": {
     "avito:8497548831": {
@@ -14494,6 +14496,24 @@
       "canonical_key": "listing:avito:8444214233",
       "mode": "200k",
       "sent_at": "2026-12-14T00:47:33.546062+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|668347203.html": {
+      "message_id": 1972,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/668347203.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 1995 1.7 л (79 л.с.) , бензин , механика , 4WD , 1 000 км только на Дроме 200 000 ₽ без оценки Челяб",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 1995 1 7 л 79 л с бензин механика 4wd 1 000 км только на дроме 200 000 без оценки челяб",
+        "price": 200000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:668347203",
+      "mode": "200k",
+      "sent_at": "2026-12-14T02:27:33.850700+00:00",
       "unavailable_checks": 0
     }
   },
