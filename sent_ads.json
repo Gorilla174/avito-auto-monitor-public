@@ -1551,7 +1551,23 @@
     "200k|listing:avito:8670992508",
     "200k|listing:avito:8671677701",
     "200k|759730799.html",
-    "200k|listing:drom:759730799"
+    "200k|listing:drom:759730799",
+    "200k|avito:8494238469",
+    "200k|avito:8510273614",
+    "200k|avito:8540836416",
+    "200k|avito:8586414506",
+    "200k|avito:8599013078",
+    "200k|avito:8613321742",
+    "200k|avito:8673735673",
+    "200k|avito:8685306279",
+    "200k|listing:avito:8494238469",
+    "200k|listing:avito:8510273614",
+    "200k|listing:avito:8540836416",
+    "200k|listing:avito:8586414506",
+    "200k|listing:avito:8599013078",
+    "200k|listing:avito:8613321742",
+    "200k|listing:avito:8673735673",
+    "200k|listing:avito:8685306279"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15294,6 +15310,150 @@
       "canonical_key": "listing:drom:759730799",
       "mode": "200k",
       "sent_at": "2026-12-14T11:52:51.216270+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8510273614": {
+      "message_id": 2015,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2007_100_000_km_8510273614",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2007, 100 000 км",
+      "price": 130000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2007 100 000 км",
+        "price": 130000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8510273614",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:47:58.738039+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8494238469": {
+      "message_id": 2016,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/lifan_smily_320_1.3_mt_2013_103_000_km_8494238469",
+      "source": "Avito",
+      "title": "LIFAN Smily (320) 1.3 MT, 2013, 103 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "lifan smily 320 1 3 mt 2013 103 000 км",
+        "price": 200000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8494238469",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:00.107956+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8540836416": {
+      "message_id": 2017,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2008_260_000_km_8540836416",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2008, 260 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2008 260 000 км",
+        "price": 150000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8540836416",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:01.471786+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685306279": {
+      "message_id": 2018,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2110_1.5_mt_2003_234_000_km_8685306279",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2003, 234 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2003 234 000 км",
+        "price": 135000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8685306279",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:02.842972+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8673735673": {
+      "message_id": 2019,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2009_244_000_km_8673735673",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2009, 244 000 км",
+      "price": 130000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2009 244 000 км",
+        "price": 130000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8673735673",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:04.219261+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586414506": {
+      "message_id": 2020,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2009_228_000_km_8586414506",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2009, 228 000 км",
+      "price": 140000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2009 228 000 км",
+        "price": 140000,
+        "location": "екатеринбург"
+      },
+      "canonical_key": "listing:avito:8586414506",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:05.603135+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613321742": {
+      "message_id": 2021,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2011_160_205_km_8613321742",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2011, 160 205 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2011 160 205 км",
+        "price": 195000,
+        "location": "челябинск"
+      },
+      "canonical_key": "listing:avito:8613321742",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:06.976689+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599013078": {
+      "message_id": 2022,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/etkul/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_200_000_km_8599013078",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 200 000 км",
+      "price": 60000,
+      "location": "Еткуль",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 200 000 км",
+        "price": 60000,
+        "location": "еткуль"
+      },
+      "canonical_key": "listing:avito:8599013078",
+      "mode": "200k",
+      "sent_at": "2026-12-14T12:48:08.324742+00:00",
       "unavailable_checks": 0
     }
   },
