@@ -1587,7 +1587,9 @@
     "200k|193247540.html",
     "200k|listing:drom:193247540",
     "200k|777189805.html",
-    "200k|listing:drom:777189805"
+    "200k|listing:drom:777189805",
+    "200k|230897041.html",
+    "200k|listing:drom:230897041"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15670,6 +15672,26 @@
       "canonical_key": "listing:drom:777189805",
       "mode": "200k",
       "sent_at": "2026-12-14T16:18:11.740585+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|230897041.html": {
+      "message_id": 2033,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2113/230897041.html",
+      "source": "Drom",
+      "title": "Лада 2113 Самара, 2008 1.6 MT 21134-20-010 1.6 л (80 л.с.) , бензин , механика , передний , 150 000 км 100 000 ₽ без оце",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2113 самара 2008 1 6 mt 21134 20 010 1 6 л 80 л с бензин механика передний 150 000 км 100 000 без оце",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:230897041",
+      "mode": "200k",
+      "sent_at": "2026-12-14T16:33:51.398895+00:00",
       "unavailable_checks": 0
     }
   },
