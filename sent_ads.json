@@ -1567,7 +1567,9 @@
     "200k|listing:avito:8599013078",
     "200k|listing:avito:8613321742",
     "200k|listing:avito:8673735673",
-    "200k|listing:avito:8685306279"
+    "200k|listing:avito:8685306279",
+    "200k|790696158.html",
+    "200k|listing:drom:790696158"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15454,6 +15456,24 @@
       "canonical_key": "listing:avito:8599013078",
       "mode": "200k",
       "sent_at": "2026-12-14T12:48:08.324742+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|790696158.html": {
+      "message_id": 2023,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/790696158.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2003 1.5 MT5 2107 1.5 л (71 л.с.) , бензин , механика , задний , 65 000 км 110 000 ₽ нормальная цена Челябинс",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2003 1 5 mt5 2107 1 5 л 71 л с бензин механика задний 65 000 км 110 000 нормальная цена челябинс",
+        "price": 110000,
+        "location": "chelyabinsk"
+      },
+      "canonical_key": "listing:drom:790696158",
+      "mode": "200k",
+      "sent_at": "2026-12-14T13:33:02.940017+00:00",
       "unavailable_checks": 0
     }
   },
