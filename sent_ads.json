@@ -1609,7 +1609,9 @@
     "200k|listing:avito:8586141555",
     "200k|listing:avito:8611569284",
     "200k|773124126.html",
-    "200k|listing:drom:773124126"
+    "200k|listing:drom:773124126",
+    "200k|329144821.html",
+    "200k|listing:drom:329144821"
   ],
   "messages": {
     "avito:8497548831": {
@@ -15912,6 +15914,26 @@
       "canonical_key": "listing:drom:773124126",
       "mode": "200k",
       "sent_at": "2026-12-14T17:33:38.563026+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|329144821.html": {
+      "message_id": 2044,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/329144821.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2005 1.5 л (102 л.с.) , бензин , механика , передний , 320 000 км 175 000 ₽ без оценки Челябинск 3 минут",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2005 1 5 л 102 л с бензин механика передний 320 000 км 175 000 без оценки челябинск 3 минут",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 320000
+      },
+      "canonical_key": "listing:drom:329144821",
+      "mode": "200k",
+      "sent_at": "2026-12-14T17:43:18.794588+00:00",
       "unavailable_checks": 0
     }
   },
