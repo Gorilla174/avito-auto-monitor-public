@@ -1839,7 +1839,21 @@
     "200k|579901424.html",
     "200k|773315270.html",
     "200k|listing:drom:579901424",
-    "200k|listing:drom:773315270"
+    "200k|listing:drom:773315270",
+    "200k|avito:8474848732",
+    "200k|avito:8475733533",
+    "200k|avito:8493886390",
+    "200k|avito:8498484379",
+    "200k|avito:8587416318",
+    "200k|avito:8613452050",
+    "200k|avito:8702798232",
+    "200k|listing:avito:8474848732",
+    "200k|listing:avito:8475733533",
+    "200k|listing:avito:8493886390",
+    "200k|listing:avito:8498484379",
+    "200k|listing:avito:8587416318",
+    "200k|listing:avito:8613452050",
+    "200k|listing:avito:8702798232"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18442,6 +18456,146 @@
       "canonical_key": "listing:drom:773315270",
       "mode": "200k",
       "sent_at": "2026-12-15T16:34:31.021892+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498484379": {
+      "message_id": 2162,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2007_176_721_km_8498484379",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 176 721 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 176 721 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 176721
+      },
+      "canonical_key": "listing:avito:8498484379",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:02.609043+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8587416318": {
+      "message_id": 2163,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2115_samara_1.5_mt_2002_170_000_km_8587416318",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2002, 170 000 км",
+      "price": 100000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2002 170 000 км",
+        "price": 100000,
+        "location": "копейск",
+        "year": 2002,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8587416318",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:04.096938+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474848732": {
+      "message_id": 2164,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/plast/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_235_000_km_8474848732",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 235 000 км",
+      "price": 60000,
+      "location": "Пласт",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2005 235 000 км",
+        "price": 60000,
+        "location": "пласт",
+        "year": 2005,
+        "mileage": 235000
+      },
+      "canonical_key": "listing:avito:8474848732",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:05.556373+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8702798232": {
+      "message_id": 2165,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2006_161_500_km_8702798232",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2006, 161 500 км",
+      "price": 169000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2006 161 500 км",
+        "price": 169000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 161500
+      },
+      "canonical_key": "listing:avito:8702798232",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:07.048943+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8493886390": {
+      "message_id": 2166,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2004_200_435_km_8493886390",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2004, 200 435 км",
+      "price": 99000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2004 200 435 км",
+        "price": 99000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 200435
+      },
+      "canonical_key": "listing:avito:8493886390",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:08.566055+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475733533": {
+      "message_id": 2167,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2002_200_000_km_8475733533",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2002, 200 000 км",
+      "price": 90000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2002 200 000 км",
+        "price": 90000,
+        "location": "екатеринбург",
+        "year": 2002,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8475733533",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:10.139895+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613452050": {
+      "message_id": 2168,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_180_000_km_8613452050",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 180 000 км",
+      "price": 105000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 180 000 км",
+        "price": 105000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8613452050",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:49:11.619739+00:00",
       "unavailable_checks": 0
     }
   },
