@@ -1787,7 +1787,9 @@
     "200k|listing:avito:8598957116",
     "200k|listing:avito:8613264860",
     "200k|listing:avito:8640052395",
-    "200k|listing:avito:8703503462"
+    "200k|listing:avito:8703503462",
+    "200k|254048544.html",
+    "200k|listing:drom:254048544"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17870,6 +17872,26 @@
       "canonical_key": "listing:avito:8597871555",
       "mode": "200k",
       "sent_at": "2026-12-15T10:48:35.262496+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|254048544.html": {
+      "message_id": 2134,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/254048544.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2005 1.6 MT 1.6 л (100 л.с.) , бензин , механика , передний , 200 000 км 200 000 ₽ отличная цена Челябинск 1",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2005 1 6 mt 1 6 л 100 л с бензин механика передний 200 000 км 200 000 отличная цена челябинск 1",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:254048544",
+      "mode": "200k",
+      "sent_at": "2026-12-15T11:04:02.858117+00:00",
       "unavailable_checks": 0
     }
   },
