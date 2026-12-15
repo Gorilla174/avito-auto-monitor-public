@@ -1705,7 +1705,11 @@
     "200k|avito:8456144066",
     "200k|listing:avito:8456144066",
     "200k|474889463.html",
-    "200k|listing:drom:474889463"
+    "200k|listing:drom:474889463",
+    "200k|106153281.html",
+    "200k|158675554.html",
+    "200k|listing:drom:106153281",
+    "200k|listing:drom:158675554"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16968,6 +16972,46 @@
       "canonical_key": "listing:drom:474889463",
       "mode": "200k",
       "sent_at": "2026-12-15T04:38:04.295855+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|158675554.html": {
+      "message_id": 2093,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/158675554.html",
+      "source": "Drom",
+      "title": "Лада 2109, 2005",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 2005",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:158675554",
+      "mode": "200k",
+      "sent_at": "2026-12-15T05:18:19.399010+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|106153281.html": {
+      "message_id": 2094,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/106153281.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2013",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2013",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2013,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:106153281",
+      "mode": "200k",
+      "sent_at": "2026-12-15T05:18:21.846216+00:00",
       "unavailable_checks": 0
     }
   },
