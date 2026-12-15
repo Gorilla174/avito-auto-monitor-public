@@ -1759,7 +1759,9 @@
     "200k|493560727.html",
     "200k|listing:drom:493560727",
     "200k|239731243.html",
-    "200k|listing:drom:239731243"
+    "200k|listing:drom:239731243",
+    "200k|141926125.html",
+    "200k|listing:drom:141926125"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17562,6 +17564,26 @@
       "canonical_key": "listing:drom:239731243",
       "mode": "200k",
       "sent_at": "2026-12-15T10:18:30.755301+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|141926125.html": {
+      "message_id": 2120,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/cube/141926125.html",
+      "source": "Drom",
+      "title": "Nissan Cube, 2001 1.3 л (85 л.с.) , бензин , АКПП , передний , 150 000 км 190 000 ₽ высокая цена Челябинск 3 минуты наза",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan cube 2001 1 3 л 85 л с бензин акпп передний 150 000 км 190 000 высокая цена челябинск 3 минуты наза",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:141926125",
+      "mode": "200k",
+      "sent_at": "2026-12-15T10:23:50.132762+00:00",
       "unavailable_checks": 0
     }
   },
