@@ -1799,7 +1799,13 @@
     "200k|listing:drom:520545526",
     "200k|listing:drom:750789751",
     "200k|244043690.html",
-    "200k|listing:drom:244043690"
+    "200k|listing:drom:244043690",
+    "200k|avito:8586371625",
+    "200k|avito:8598703419",
+    "200k|avito:8626962681",
+    "200k|listing:avito:8586371625",
+    "200k|listing:avito:8598703419",
+    "200k|listing:avito:8626962681"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18002,6 +18008,66 @@
       "canonical_key": "listing:drom:244043690",
       "mode": "200k",
       "sent_at": "2026-12-15T12:28:42.023585+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8626962681": {
+      "message_id": 2141,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2010_250_000_km_8626962681",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2010, 250 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2010 250 000 км",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8626962681",
+      "mode": "200k",
+      "sent_at": "2026-12-15T12:48:22.422987+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8586371625": {
+      "message_id": 2142,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_4x4_niva_1.7_mt_2005_201_000_km_8586371625",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 2005, 201 000 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 2005 201 000 км",
+        "price": 195000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 201000
+      },
+      "canonical_key": "listing:avito:8586371625",
+      "mode": "200k",
+      "sent_at": "2026-12-15T12:48:23.823981+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598703419": {
+      "message_id": 2143,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_200_000_km_8598703419",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 200 000 км",
+      "price": 158000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 200 000 км",
+        "price": 158000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8598703419",
+      "mode": "200k",
+      "sent_at": "2026-12-15T12:48:25.370148+00:00",
       "unavailable_checks": 0
     }
   },
