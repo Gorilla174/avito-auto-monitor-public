@@ -1823,7 +1823,9 @@
     "200k|listing:avito:8568996282",
     "200k|listing:avito:8597961821",
     "200k|listing:avito:8613040652",
-    "200k|listing:avito:8627554982"
+    "200k|listing:avito:8627554982",
+    "200k|553222174.html",
+    "200k|listing:drom:553222174"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18266,6 +18268,26 @@
       "canonical_key": "listing:avito:8627554982",
       "mode": "200k",
       "sent_at": "2026-12-15T14:48:58.721509+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|553222174.html": {
+      "message_id": 2153,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/mirage/553222174.html",
+      "source": "Drom",
+      "title": "Mitsubishi Mirage, 1998 1.3 J 1.3 л (88 л.с.) , бензин , АКПП , передний , 380 000 км 175 000 ₽ отличная цена Челябинск ",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi mirage 1998 1 3 j 1 3 л 88 л с бензин акпп передний 380 000 км 175 000 отличная цена челябинск",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 380000
+      },
+      "canonical_key": "listing:drom:553222174",
+      "mode": "200k",
+      "sent_at": "2026-12-15T14:53:23.397357+00:00",
       "unavailable_checks": 0
     }
   },
