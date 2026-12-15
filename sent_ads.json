@@ -1835,7 +1835,11 @@
     "200k|255103163.html",
     "200k|listing:drom:255103163",
     "200k|643843263.html",
-    "200k|listing:drom:643843263"
+    "200k|listing:drom:643843263",
+    "200k|579901424.html",
+    "200k|773315270.html",
+    "200k|listing:drom:579901424",
+    "200k|listing:drom:773315270"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18398,6 +18402,46 @@
       "canonical_key": "listing:drom:643843263",
       "mode": "200k",
       "sent_at": "2026-12-15T16:24:17.820117+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|579901424.html": {
+      "message_id": 2160,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/579901424.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2006 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 305 000 км 87 000 ₽ без оценки Челябинск ",
+      "price": 87000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2006 1 6i mt 21101 1 6 л 80 л с бензин механика передний 305 000 км 87 000 без оценки челябинск",
+        "price": 87000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 305000
+      },
+      "canonical_key": "listing:drom:579901424",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:34:28.304316+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|773315270.html": {
+      "message_id": 2161,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/773315270.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 1997 1.7 MT 1.7 л (79 л.с.) , бензин , механика , 4WD , 100 000 км только на Дроме 90 000 ₽ без оцен",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 1997 1 7 mt 1 7 л 79 л с бензин механика 4wd 100 000 км только на дроме 90 000 без оцен",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:773315270",
+      "mode": "200k",
+      "sent_at": "2026-12-15T16:34:31.021892+00:00",
       "unavailable_checks": 0
     }
   },
