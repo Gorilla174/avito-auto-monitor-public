@@ -1755,7 +1755,9 @@
     "200k|217935598.html",
     "200k|listing:drom:217935598",
     "200k|669017218.html",
-    "200k|listing:drom:669017218"
+    "200k|listing:drom:669017218",
+    "200k|493560727.html",
+    "200k|listing:drom:493560727"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17518,6 +17520,26 @@
       "canonical_key": "listing:drom:669017218",
       "mode": "200k",
       "sent_at": "2026-12-15T10:03:34.114210+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|493560727.html": {
+      "message_id": 2118,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/megane/493560727.html",
+      "source": "Drom",
+      "title": "Renault Megane, 2000",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault megane 2000",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:493560727",
+      "mode": "200k",
+      "sent_at": "2026-12-15T10:13:19.572882+00:00",
       "unavailable_checks": 0
     }
   },
