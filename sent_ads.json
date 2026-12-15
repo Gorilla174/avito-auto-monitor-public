@@ -1805,7 +1805,9 @@
     "200k|avito:8626962681",
     "200k|listing:avito:8586371625",
     "200k|listing:avito:8598703419",
-    "200k|listing:avito:8626962681"
+    "200k|listing:avito:8626962681",
+    "200k|113330696.html",
+    "200k|listing:drom:113330696"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18068,6 +18070,26 @@
       "canonical_key": "listing:avito:8598703419",
       "mode": "200k",
       "sent_at": "2026-12-15T12:48:25.370148+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|113330696.html": {
+      "message_id": 2144,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/primera/113330696.html",
+      "source": "Drom",
+      "title": "Nissan Primera, 2004 1.6 MT Elegance 1.6 л (109 л.с.) , бензин , механика , передний , 366 000 км 200 000 ₽ без оценки Ч",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan primera 2004 1 6 mt elegance 1 6 л 109 л с бензин механика передний 366 000 км 200 000 без оценки ч",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 366000
+      },
+      "canonical_key": "listing:drom:113330696",
+      "mode": "200k",
+      "sent_at": "2026-12-15T13:13:44.596638+00:00",
       "unavailable_checks": 0
     }
   },
