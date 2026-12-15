@@ -1793,7 +1793,11 @@
     "200k|591687135.html",
     "200k|803936579.html",
     "200k|listing:drom:591687135",
-    "200k|listing:drom:803936579"
+    "200k|listing:drom:803936579",
+    "200k|520545526.html",
+    "200k|750789751.html",
+    "200k|listing:drom:520545526",
+    "200k|listing:drom:750789751"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17936,6 +17940,46 @@
       "canonical_key": "listing:drom:803936579",
       "mode": "200k",
       "sent_at": "2026-12-15T11:48:28.300882+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|520545526.html": {
+      "message_id": 2138,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/520545526.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2002 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 99 999 км только на Дроме 43 000",
+      "price": 43000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2002 1 5i mt базовая 1 5 л 76 л с бензин механика передний 99 999 км только на дроме 43 000",
+        "price": 43000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:520545526",
+      "mode": "200k",
+      "sent_at": "2026-12-15T12:04:05.115770+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|750789751.html": {
+      "message_id": 2139,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/750789751.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1994 1.5 л (70 л.с.) , бензин , механика , передний , 99 999 км только на Дроме 42 000 ₽ без оценки Челябинс",
+      "price": 42000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1994 1 5 л 70 л с бензин механика передний 99 999 км только на дроме 42 000 без оценки челябинс",
+        "price": 42000,
+        "location": "chelyabinsk",
+        "year": 1994,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:750789751",
+      "mode": "200k",
+      "sent_at": "2026-12-15T12:04:07.715130+00:00",
       "unavailable_checks": 0
     }
   },
