@@ -1825,7 +1825,9 @@
     "200k|listing:avito:8613040652",
     "200k|listing:avito:8627554982",
     "200k|553222174.html",
-    "200k|listing:drom:553222174"
+    "200k|listing:drom:553222174",
+    "200k|143575891.html",
+    "200k|listing:drom:143575891"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18288,6 +18290,26 @@
       "canonical_key": "listing:drom:553222174",
       "mode": "200k",
       "sent_at": "2026-12-15T14:53:23.397357+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|143575891.html": {
+      "message_id": 2154,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/143575891.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2011 1.6 MT 21144-20-010 1.6 л (80 л.с.) , бензин , механика , передний , 177 000 км только на Дроме 1",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2011 1 6 mt 21144 20 010 1 6 л 80 л с бензин механика передний 177 000 км только на дроме 1",
+        "price": 145000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 177000
+      },
+      "canonical_key": "listing:drom:143575891",
+      "mode": "200k",
+      "sent_at": "2026-12-15T15:04:20.351880+00:00",
       "unavailable_checks": 0
     }
   },
