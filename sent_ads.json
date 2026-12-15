@@ -1885,7 +1885,13 @@
     "200k|listing:avito:8494444711",
     "200k|listing:avito:8573139719",
     "200k|listing:avito:8613588360",
-    "200k|listing:avito:8684825231"
+    "200k|listing:avito:8684825231",
+    "200k|106094138.html",
+    "200k|123693830.html",
+    "200k|156931158.html",
+    "200k|listing:drom:106094138",
+    "200k|listing:drom:123693830",
+    "200k|listing:drom:156931158"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18948,6 +18954,66 @@
       "canonical_key": "listing:avito:8684825231",
       "mode": "200k",
       "sent_at": "2026-12-15T20:47:44.702284+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|156931158.html": {
+      "message_id": 2185,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/citroen/xsara_picasso/156931158.html",
+      "source": "Drom",
+      "title": "Citroen Xsara Picasso, 2006 1.6i MT SX 1.6 л (110 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 75 0",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "citroen xsara picasso 2006 1 6i mt sx 1 6 л 110 л с бензин механика передний 250 000 км только на дроме 75 0",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:156931158",
+      "mode": "200k",
+      "sent_at": "2026-12-15T21:17:57.350681+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|123693830.html": {
+      "message_id": 2186,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/mazda3/123693830.html",
+      "source": "Drom",
+      "title": "Mazda Mazda3, 2007 1.6 л (105 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 150 000 ₽ без оценки Чел",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda mazda3 2007 1 6 л 105 л с бензин механика передний 250 000 км только на дроме 150 000 без оценки чел",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:123693830",
+      "mode": "200k",
+      "sent_at": "2026-12-15T21:17:59.812859+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|106094138.html": {
+      "message_id": 2187,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/vista/106094138.html",
+      "source": "Drom",
+      "title": "Toyota Vista, 1993 2.0 VX 2.0 л (135 л.с.) , бензин , АКПП , 4WD , 325 000 км только на Дроме 140 000 ₽ без оценки Челяб",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota vista 1993 2 0 vx 2 0 л 135 л с бензин акпп 4wd 325 000 км только на дроме 140 000 без оценки челяб",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 325000
+      },
+      "canonical_key": "listing:drom:106094138",
+      "mode": "200k",
+      "sent_at": "2026-12-15T21:18:02.624567+00:00",
       "unavailable_checks": 0
     }
   },
