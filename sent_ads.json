@@ -1739,7 +1739,13 @@
     "200k|listing:avito:8611183221",
     "200k|listing:avito:8671610401",
     "200k|listing:avito:8685434266",
-    "200k|listing:drom:205728167"
+    "200k|listing:drom:205728167",
+    "200k|784174299.html",
+    "200k|avito:8476824792",
+    "200k|avito:8559147822",
+    "200k|listing:avito:8476824792",
+    "200k|listing:avito:8559147822",
+    "200k|listing:drom:784174299"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17342,6 +17348,66 @@
       "canonical_key": "listing:avito:8671610401",
       "mode": "200k",
       "sent_at": "2026-12-15T08:43:38.201445+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|784174299.html": {
+      "message_id": 2110,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/784174299.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2004 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 170 000 км 115 000 ₽ хорошая ",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2004 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 170 000 км 115 000 хорошая",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:drom:784174299",
+      "mode": "200k",
+      "sent_at": "2026-12-15T08:48:18.277048+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476824792": {
+      "message_id": 2111,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/toyota_corolla_1.3_at_1999_310_000_km_8476824792",
+      "source": "Avito",
+      "title": "Toyota Corolla 1.3 AT, 1999, 310 000 км",
+      "price": 98000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "toyota corolla 1 3 at 1999 310 000 км",
+        "price": 98000,
+        "location": "челябинск",
+        "year": 1999,
+        "mileage": 310000
+      },
+      "canonical_key": "listing:avito:8476824792",
+      "mode": "200k",
+      "sent_at": "2026-12-15T08:48:19.899657+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8559147822": {
+      "message_id": 2112,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.6_mt_2011_200_000_km_8559147822",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2011, 200 000 км",
+      "price": 97000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2011 200 000 км",
+        "price": 97000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8559147822",
+      "mode": "200k",
+      "sent_at": "2026-12-15T08:48:21.455201+00:00",
       "unavailable_checks": 0
     }
   },
