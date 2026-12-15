@@ -1829,7 +1829,9 @@
     "200k|143575891.html",
     "200k|listing:drom:143575891",
     "200k|341896431.html",
-    "200k|listing:drom:341896431"
+    "200k|listing:drom:341896431",
+    "200k|842383830.html",
+    "200k|listing:drom:842383830"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18332,6 +18334,26 @@
       "canonical_key": "listing:drom:341896431",
       "mode": "200k",
       "sent_at": "2026-12-15T15:23:39.038491+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|842383830.html": {
+      "message_id": 2156,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/842383830.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2005 1.5D MT 21055 Такси 1.5 л (50 л.с.) , дизель , механика , задний , 1 км 69 990 ₽ без оценки Челябинск 8 ",
+      "price": 69990,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2005 1 5d mt 21055 такси 1 5 л 50 л с дизель механика задний 1 км 69 990 без оценки челябинск 8",
+        "price": 69990,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:842383830",
+      "mode": "200k",
+      "sent_at": "2026-12-15T15:58:13.519660+00:00",
       "unavailable_checks": 0
     }
   },
