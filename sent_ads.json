@@ -1701,7 +1701,9 @@
     "200k|listing:avito:8510580424",
     "200k|listing:avito:8538274115",
     "200k|listing:avito:8559162195",
-    "200k|listing:avito:8559481058"
+    "200k|listing:avito:8559481058",
+    "200k|avito:8456144066",
+    "200k|listing:avito:8456144066"
   ],
   "messages": {
     "avito:8497548831": {
@@ -16924,6 +16926,26 @@
       "canonical_key": "listing:avito:8538274115",
       "mode": "200k",
       "sent_at": "2026-12-14T22:47:33.206178+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8456144066": {
+      "message_id": 2090,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_2113_samara_1.6_mt_2008_213_000_km_8456144066",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2008, 213 000 км",
+      "price": 170000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2008 213 000 км",
+        "price": 170000,
+        "location": "кыштым",
+        "year": 2008,
+        "mileage": 213000
+      },
+      "canonical_key": "listing:avito:8456144066",
+      "mode": "200k",
+      "sent_at": "2026-12-15T02:48:05.028106+00:00",
       "unavailable_checks": 0
     }
   },
