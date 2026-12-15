@@ -1711,7 +1711,9 @@
     "200k|listing:drom:106153281",
     "200k|listing:drom:158675554",
     "200k|846329591.html",
-    "200k|listing:drom:846329591"
+    "200k|listing:drom:846329591",
+    "200k|317848688.html",
+    "200k|listing:drom:317848688"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17034,6 +17036,26 @@
       "canonical_key": "listing:drom:846329591",
       "mode": "200k",
       "sent_at": "2026-12-15T05:27:41.912228+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|317848688.html": {
+      "message_id": 2096,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/317848688.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2010 1.6 MT 21054-30 1.6 л (72 л.с.) , бензин , механика , задний , 85 000 км только на Дроме 69 000 ₽ Челяби",
+      "price": 69000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2010 1 6 mt 21054 30 1 6 л 72 л с бензин механика задний 85 000 км только на дроме 69 000 челяби",
+        "price": 69000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 85000
+      },
+      "canonical_key": "listing:drom:317848688",
+      "mode": "200k",
+      "sent_at": "2026-12-15T05:33:03.461630+00:00",
       "unavailable_checks": 0
     }
   },
