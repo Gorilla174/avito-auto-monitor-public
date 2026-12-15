@@ -1807,7 +1807,11 @@
     "200k|listing:avito:8598703419",
     "200k|listing:avito:8626962681",
     "200k|113330696.html",
-    "200k|listing:drom:113330696"
+    "200k|listing:drom:113330696",
+    "200k|378477458.html",
+    "200k|436592093.html",
+    "200k|listing:drom:378477458",
+    "200k|listing:drom:436592093"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18090,6 +18094,46 @@
       "canonical_key": "listing:drom:113330696",
       "mode": "200k",
       "sent_at": "2026-12-15T13:13:44.596638+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|436592093.html": {
+      "message_id": 2145,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/436592093.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2001 1.8 Exceed select package 1.8 л (130 л.с.) , бензин , вариатор , передний , 250 000 км 160",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2001 1 8 exceed select package 1 8 л 130 л с бензин вариатор передний 250 000 км 160",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:436592093",
+      "mode": "200k",
+      "sent_at": "2026-12-15T13:48:56.182721+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|378477458.html": {
+      "message_id": 2146,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/378477458.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.6 MT Норма 11193-30-046 1.6 л (80 л.с.) , бензин , механика , передний , 230 000 км 125 000 ₽ без оц",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 6 mt норма 11193 30 046 1 6 л 80 л с бензин механика передний 230 000 км 125 000 без оц",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:378477458",
+      "mode": "200k",
+      "sent_at": "2026-12-15T13:48:59.648077+00:00",
       "unavailable_checks": 0
     }
   },
