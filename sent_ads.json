@@ -1713,7 +1713,9 @@
     "200k|846329591.html",
     "200k|listing:drom:846329591",
     "200k|317848688.html",
-    "200k|listing:drom:317848688"
+    "200k|listing:drom:317848688",
+    "200k|855935925.html",
+    "200k|listing:drom:855935925"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17056,6 +17058,26 @@
       "canonical_key": "listing:drom:317848688",
       "mode": "200k",
       "sent_at": "2026-12-15T05:33:03.461630+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|855935925.html": {
+      "message_id": 2097,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/855935925.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2007 1.5 л (102 л.с.) , бензин , механика , передний , 418 593 км 150 000 ₽ без оценки 142 500 ₽ цена со",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2007 1 5 л 102 л с бензин механика передний 418 593 км 150 000 без оценки 142 500 цена со",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 418593
+      },
+      "canonical_key": "listing:drom:855935925",
+      "mode": "200k",
+      "sent_at": "2026-12-15T06:13:05.213659+00:00",
       "unavailable_checks": 0
     }
   },
