@@ -1875,7 +1875,9 @@
     "200k|listing:avito:8627461418",
     "200k|listing:avito:8639894815",
     "200k|listing:avito:8685517098",
-    "200k|listing:avito:8705033803"
+    "200k|listing:avito:8705033803",
+    "200k|637373549.html",
+    "200k|listing:drom:637373549"
   ],
   "messages": {
     "avito:8497548831": {
@@ -18838,6 +18840,26 @@
       "canonical_key": "listing:avito:8587533274",
       "mode": "200k",
       "sent_at": "2026-12-15T18:49:15.707950+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|637373549.html": {
+      "message_id": 2180,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/637373549.html",
+      "source": "Drom",
+      "title": "Лада 2104, 1998 1.5 л (71 л.с.) , бензин , механика , задний , 666 км 137 870 ₽ высокая цена Челябинск 4 минуты назад",
+      "price": 137870,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 1998 1 5 л 71 л с бензин механика задний 666 км 137 870 высокая цена челябинск 4 минуты назад",
+        "price": 137870,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:637373549",
+      "mode": "200k",
+      "sent_at": "2026-12-15T18:59:01.442553+00:00",
       "unavailable_checks": 0
     }
   },
