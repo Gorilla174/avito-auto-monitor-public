@@ -1761,7 +1761,9 @@
     "200k|239731243.html",
     "200k|listing:drom:239731243",
     "200k|141926125.html",
-    "200k|listing:drom:141926125"
+    "200k|listing:drom:141926125",
+    "200k|205391749.html",
+    "200k|listing:drom:205391749"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17584,6 +17586,26 @@
       "canonical_key": "listing:drom:141926125",
       "mode": "200k",
       "sent_at": "2026-12-15T10:23:50.132762+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|205391749.html": {
+      "message_id": 2121,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/polo/205391749.html",
+      "source": "Drom",
+      "title": "Volkswagen Polo, 1996",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen polo 1996",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:205391749",
+      "mode": "200k",
+      "sent_at": "2026-12-15T10:33:24.525906+00:00",
       "unavailable_checks": 0
     }
   },
