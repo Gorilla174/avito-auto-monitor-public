@@ -1751,7 +1751,9 @@
     "200k|126780012.html",
     "200k|845895990.html",
     "200k|listing:drom:126780012",
-    "200k|listing:drom:845895990"
+    "200k|listing:drom:845895990",
+    "200k|217935598.html",
+    "200k|listing:drom:217935598"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17474,6 +17476,26 @@
       "canonical_key": "listing:drom:126780012",
       "mode": "200k",
       "sent_at": "2026-12-15T09:38:27.335273+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|217935598.html": {
+      "message_id": 2116,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/subaru/outback/217935598.html",
+      "source": "Drom",
+      "title": "Subaru Outback, 2001 2.5 л (156 л.с.) , бензин , автомат , 4WD , 100 000 км только на Дроме 100 000 ₽ без оценки Челябин",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "subaru outback 2001 2 5 л 156 л с бензин автомат 4wd 100 000 км только на дроме 100 000 без оценки челябин",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:217935598",
+      "mode": "200k",
+      "sent_at": "2026-12-15T09:43:04.210527+00:00",
       "unavailable_checks": 0
     }
   },
