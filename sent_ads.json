@@ -1789,7 +1789,11 @@
     "200k|listing:avito:8640052395",
     "200k|listing:avito:8703503462",
     "200k|254048544.html",
-    "200k|listing:drom:254048544"
+    "200k|listing:drom:254048544",
+    "200k|591687135.html",
+    "200k|803936579.html",
+    "200k|listing:drom:591687135",
+    "200k|listing:drom:803936579"
   ],
   "messages": {
     "avito:8497548831": {
@@ -17892,6 +17896,46 @@
       "canonical_key": "listing:drom:254048544",
       "mode": "200k",
       "sent_at": "2026-12-15T11:04:02.858117+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|591687135.html": {
+      "message_id": 2136,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/626/591687135.html",
+      "source": "Drom",
+      "title": "Mazda 626, 1993 2.0 MT GLX 2.0 л (115 л.с.) , бензин , механика , передний , 300 000 км 170 000 ₽ высокая цена Челябинск",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda 626 1993 2 0 mt glx 2 0 л 115 л с бензин механика передний 300 000 км 170 000 высокая цена челябинск",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:591687135",
+      "mode": "200k",
+      "sent_at": "2026-12-15T11:48:25.957988+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|803936579.html": {
+      "message_id": 2137,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/803936579.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 88 000 ₽ отлич",
+      "price": 88000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 5i mt 21102 1 5 л 78 л с бензин механика передний 200 000 км только на дроме 88 000 отлич",
+        "price": 88000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:803936579",
+      "mode": "200k",
+      "sent_at": "2026-12-15T11:48:28.300882+00:00",
       "unavailable_checks": 0
     }
   },
