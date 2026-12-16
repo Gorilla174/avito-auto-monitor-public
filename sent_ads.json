@@ -2031,7 +2031,9 @@
     "200k|266140208.html",
     "200k|listing:drom:266140208",
     "200k|708135703.html",
-    "200k|listing:drom:708135703"
+    "200k|listing:drom:708135703",
+    "200k|915315692.html",
+    "200k|listing:drom:915315692"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20554,6 +20556,26 @@
       "canonical_key": "listing:drom:708135703",
       "mode": "200k",
       "sent_at": "2026-12-16T13:08:50.625240+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|915315692.html": {
+      "message_id": 2262,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/chariot/915315692.html",
+      "source": "Drom",
+      "title": "Mitsubishi Chariot, 1985 2.0 л (122 л.с.) , бензин , механика , передний , 245 326 км 120 000 ₽ без оценки Челябинск 5 м",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi chariot 1985 2 0 л 122 л с бензин механика передний 245 326 км 120 000 без оценки челябинск 5 м",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 1985,
+        "mileage": 245326
+      },
+      "canonical_key": "listing:drom:915315692",
+      "mode": "200k",
+      "sent_at": "2026-12-16T13:53:17.864684+00:00",
       "unavailable_checks": 0
     }
   },
