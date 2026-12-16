@@ -2021,7 +2021,9 @@
     "200k|158415547.html",
     "200k|listing:drom:158415547",
     "200k|867883647.html",
-    "200k|listing:drom:867883647"
+    "200k|listing:drom:867883647",
+    "200k|627429031.html",
+    "200k|listing:drom:627429031"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20444,6 +20446,26 @@
       "canonical_key": "listing:drom:867883647",
       "mode": "200k",
       "sent_at": "2026-12-16T11:04:07.266896+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|627429031.html": {
+      "message_id": 2256,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/627429031.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:627429031",
+      "mode": "200k",
+      "sent_at": "2026-12-16T11:43:13.893805+00:00",
       "unavailable_checks": 0
     }
   },
