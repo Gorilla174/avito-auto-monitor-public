@@ -2007,7 +2007,9 @@
     "200k|309532361.html",
     "200k|listing:drom:309532361",
     "200k|126725841.html",
-    "200k|listing:drom:126725841"
+    "200k|listing:drom:126725841",
+    "200k|362415263.html",
+    "200k|listing:drom:362415263"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20290,6 +20292,26 @@
       "canonical_key": "listing:drom:126725841",
       "mode": "200k",
       "sent_at": "2026-12-16T09:27:58.673875+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|362415263.html": {
+      "message_id": 2248,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/suzuki/wagon_r_solio/362415263.html",
+      "source": "Drom",
+      "title": "Suzuki Wagon R Solio, 2002 1.3 WELL S 1.3 л (88 л.с.) , бензин , АКПП , передний , 230 000 км 128 000 ₽ Челябинск 3 мину",
+      "price": 128000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "suzuki wagon r solio 2002 1 3 well s 1 3 л 88 л с бензин акпп передний 230 000 км 128 000 челябинск 3 мину",
+        "price": 128000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:362415263",
+      "mode": "200k",
+      "sent_at": "2026-12-16T09:33:33.842712+00:00",
       "unavailable_checks": 0
     }
   },
