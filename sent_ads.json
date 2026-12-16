@@ -1975,7 +1975,9 @@
     "200k|315031729.html",
     "200k|listing:drom:315031729",
     "200k|235985641.html",
-    "200k|listing:drom:235985641"
+    "200k|listing:drom:235985641",
+    "200k|842445282.html",
+    "200k|listing:drom:842445282"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19938,6 +19940,26 @@
       "canonical_key": "listing:drom:235985641",
       "mode": "200k",
       "sent_at": "2026-12-16T08:03:50.824079+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|842445282.html": {
+      "message_id": 2232,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/842445282.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 106 000 км 165 000 ₽ нормальная цена Че",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 mt sx 1 5 л 86 л с бензин механика передний 106 000 км 165 000 нормальная цена че",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 106000
+      },
+      "canonical_key": "listing:drom:842445282",
+      "mode": "200k",
+      "sent_at": "2026-12-16T08:07:59.325392+00:00",
       "unavailable_checks": 0
     }
   },
