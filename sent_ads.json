@@ -1961,7 +1961,11 @@
     "200k|avito:8704972545",
     "200k|listing:avito:8672386027",
     "200k|listing:avito:8704972545",
-    "200k|listing:drom:243251033"
+    "200k|listing:drom:243251033",
+    "200k|136844895.html",
+    "200k|499749110.html",
+    "200k|listing:drom:136844895",
+    "200k|listing:drom:499749110"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19784,6 +19788,46 @@
       "canonical_key": "listing:avito:8672386027",
       "mode": "200k",
       "sent_at": "2026-12-16T06:48:17.503985+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|499749110.html": {
+      "message_id": 2224,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/presage/499749110.html",
+      "source": "Drom",
+      "title": "Nissan Presage, 1999 2.4 CI 2.4 л (150 л.с.) , бензин , АКПП , передний , 99 999 км только на Дроме 95 000 ₽ без оценки ",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan presage 1999 2 4 ci 2 4 л 150 л с бензин акпп передний 99 999 км только на дроме 95 000 без оценки",
+        "price": 95000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:499749110",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:52:46.388482+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|136844895.html": {
+      "message_id": 2225,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/liberty/136844895.html",
+      "source": "Drom",
+      "title": "Nissan Liberty, 2002 2.0 Coleman version II 2.0 л (147 л.с.) , бензин , вариатор , передний , 99 999 км только на Дроме ",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan liberty 2002 2 0 coleman version ii 2 0 л 147 л с бензин вариатор передний 99 999 км только на дроме",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:136844895",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:52:48.198098+00:00",
       "unavailable_checks": 0
     }
   },
