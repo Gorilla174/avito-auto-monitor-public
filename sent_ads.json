@@ -2001,7 +2001,9 @@
     "200k|listing:avito:8611601967",
     "200k|listing:avito:8685140947",
     "200k|listing:avito:8685266543",
-    "200k|listing:avito:8705025072"
+    "200k|listing:avito:8705025072",
+    "200k|946517849.html",
+    "200k|listing:drom:946517849"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20224,6 +20226,26 @@
       "canonical_key": "listing:avito:8568822373",
       "mode": "200k",
       "sent_at": "2026-12-16T08:48:41.130315+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|946517849.html": {
+      "message_id": 2245,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/946517849.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1996 1.5 л (72 л.с.) , бензин , механика , задний , 250 000 км 65 000 ₽ отличная цена Челябинск 2 минуты наза",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1996 1 5 л 72 л с бензин механика задний 250 000 км 65 000 отличная цена челябинск 2 минуты наза",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:946517849",
+      "mode": "200k",
+      "sent_at": "2026-12-16T09:03:48.822886+00:00",
       "unavailable_checks": 0
     }
   },
