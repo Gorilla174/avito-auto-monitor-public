@@ -2027,7 +2027,9 @@
     "200k|427417884.html",
     "200k|listing:drom:427417884",
     "200k|498083962.html",
-    "200k|listing:drom:498083962"
+    "200k|listing:drom:498083962",
+    "200k|266140208.html",
+    "200k|listing:drom:266140208"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20510,6 +20512,26 @@
       "canonical_key": "listing:drom:498083962",
       "mode": "200k",
       "sent_at": "2026-12-16T12:13:43.512453+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|266140208.html": {
+      "message_id": 2259,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/266140208.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2007 1.6i MT Люкс 1.6 л (82 л.с.) , бензин , механика , передний , 187 400 км 88 000 ₽ без оценки Челябинск 5",
+      "price": 88000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2007 1 6i mt люкс 1 6 л 82 л с бензин механика передний 187 400 км 88 000 без оценки челябинск 5",
+        "price": 88000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 187400
+      },
+      "canonical_key": "listing:drom:266140208",
+      "mode": "200k",
+      "sent_at": "2026-12-16T12:43:25.797592+00:00",
       "unavailable_checks": 0
     }
   },
