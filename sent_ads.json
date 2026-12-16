@@ -2023,7 +2023,9 @@
     "200k|867883647.html",
     "200k|listing:drom:867883647",
     "200k|627429031.html",
-    "200k|listing:drom:627429031"
+    "200k|listing:drom:627429031",
+    "200k|427417884.html",
+    "200k|listing:drom:427417884"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20466,6 +20468,26 @@
       "canonical_key": "listing:drom:627429031",
       "mode": "200k",
       "sent_at": "2026-12-16T11:43:13.893805+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|427417884.html": {
+      "message_id": 2257,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/427417884.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2007 1.6 л (74 л.с.) , бензин , механика , задний , 46 037 км 180 000 ₽ нормальная цена Челябинск 13 минут на",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2007 1 6 л 74 л с бензин механика задний 46 037 км 180 000 нормальная цена челябинск 13 минут на",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 46037
+      },
+      "canonical_key": "listing:drom:427417884",
+      "mode": "200k",
+      "sent_at": "2026-12-16T11:53:28.627277+00:00",
       "unavailable_checks": 0
     }
   },
