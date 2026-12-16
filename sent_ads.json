@@ -2029,7 +2029,9 @@
     "200k|498083962.html",
     "200k|listing:drom:498083962",
     "200k|266140208.html",
-    "200k|listing:drom:266140208"
+    "200k|listing:drom:266140208",
+    "200k|708135703.html",
+    "200k|listing:drom:708135703"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20532,6 +20534,26 @@
       "canonical_key": "listing:drom:266140208",
       "mode": "200k",
       "sent_at": "2026-12-16T12:43:25.797592+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|708135703.html": {
+      "message_id": 2260,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/323/708135703.html",
+      "source": "Drom",
+      "title": "Mazda 323, 2003 1.6i AT 1.6 л (95 л.с.) , бензин , АКПП , передний , 300 000 км 190 000 ₽ хорошая цена Челябинск 23 мину",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda 323 2003 1 6i at 1 6 л 95 л с бензин акпп передний 300 000 км 190 000 хорошая цена челябинск 23 мину",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:708135703",
+      "mode": "200k",
+      "sent_at": "2026-12-16T13:08:50.625240+00:00",
       "unavailable_checks": 0
     }
   },
