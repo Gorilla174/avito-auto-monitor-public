@@ -1967,7 +1967,11 @@
     "200k|listing:drom:136844895",
     "200k|listing:drom:499749110",
     "200k|557547888.html",
-    "200k|listing:drom:557547888"
+    "200k|listing:drom:557547888",
+    "200k|262982879.html",
+    "200k|342708094.html",
+    "200k|listing:drom:262982879",
+    "200k|listing:drom:342708094"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19850,6 +19854,46 @@
       "canonical_key": "listing:drom:557547888",
       "mode": "200k",
       "sent_at": "2026-12-16T07:13:26.896281+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|342708094.html": {
+      "message_id": 2228,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/342708094.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2010 1.6 л (98 л.с.) , бензин , механика , передний , 220 700 км только на Дроме 200 000 ₽ отличная цена Че",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2010 1 6 л 98 л с бензин механика передний 220 700 км только на дроме 200 000 отличная цена че",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 220700
+      },
+      "canonical_key": "listing:drom:342708094",
+      "mode": "200k",
+      "sent_at": "2026-12-16T07:33:16.161821+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|262982879.html": {
+      "message_id": 2229,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/vortex/estina/262982879.html",
+      "source": "Drom",
+      "title": "Vortex Estina, 2009 1.6 MT Comfort (MT2) 1.6 л (109 л.с.) , бензин , механика , передний , 223 000 км только на Дроме 14",
+      "price": 149990,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "vortex estina 2009 1 6 mt comfort mt2 1 6 л 109 л с бензин механика передний 223 000 км только на дроме 14",
+        "price": 149990,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 223000
+      },
+      "canonical_key": "listing:drom:262982879",
+      "mode": "200k",
+      "sent_at": "2026-12-16T07:33:19.327229+00:00",
       "unavailable_checks": 0
     }
   },
