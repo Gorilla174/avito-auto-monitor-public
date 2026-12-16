@@ -1965,7 +1965,9 @@
     "200k|136844895.html",
     "200k|499749110.html",
     "200k|listing:drom:136844895",
-    "200k|listing:drom:499749110"
+    "200k|listing:drom:499749110",
+    "200k|557547888.html",
+    "200k|listing:drom:557547888"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19828,6 +19830,26 @@
       "canonical_key": "listing:drom:136844895",
       "mode": "200k",
       "sent_at": "2026-12-16T06:52:48.198098+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|557547888.html": {
+      "message_id": 2227,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/rvr/557547888.html",
+      "source": "Drom",
+      "title": "Mitsubishi RVR, 1995 2.0DT Sports gear 2.0 л (94 л.с.) , дизель , АКПП , 4WD , 100 000 км 80 000 ₽ без оценки Челябинск ",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi rvr 1995 2 0dt sports gear 2 0 л 94 л с дизель акпп 4wd 100 000 км 80 000 без оценки челябинск",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1995,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:557547888",
+      "mode": "200k",
+      "sent_at": "2026-12-16T07:13:26.896281+00:00",
       "unavailable_checks": 0
     }
   },
