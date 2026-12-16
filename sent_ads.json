@@ -1935,7 +1935,9 @@
     "200k|listing:drom:903773658",
     "200k|listing:drom:911614099",
     "200k|listing:drom:946649349",
-    "200k|listing:drom:948115302"
+    "200k|listing:drom:948115302",
+    "200k|avito:8548131790",
+    "200k|listing:avito:8548131790"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19498,6 +19500,26 @@
       "canonical_key": "listing:drom:810304648",
       "mode": "200k",
       "sent_at": "2026-12-15T21:33:25.982015+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548131790": {
+      "message_id": 2210,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_niva_1.7_mt_2005_175_000_km_8548131790",
+      "source": "Avito",
+      "title": "Chevrolet Niva 1.7 MT, 2005, 175 000 км",
+      "price": 169000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet niva 1 7 mt 2005 175 000 км",
+        "price": 169000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 175000
+      },
+      "canonical_key": "listing:avito:8548131790",
+      "mode": "200k",
+      "sent_at": "2026-12-16T00:47:40.286269+00:00",
       "unavailable_checks": 0
     }
   },
