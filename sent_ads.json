@@ -2015,7 +2015,9 @@
     "200k|283914461.html",
     "200k|listing:drom:283914461",
     "200k|647904386.html",
-    "200k|listing:drom:647904386"
+    "200k|listing:drom:647904386",
+    "200k|224625790.html",
+    "200k|listing:drom:224625790"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20378,6 +20380,26 @@
       "canonical_key": "listing:drom:647904386",
       "mode": "200k",
       "sent_at": "2026-12-16T10:03:26.586535+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|224625790.html": {
+      "message_id": 2252,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/224625790.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2006",
+      "price": 72000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2006",
+        "price": 72000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:224625790",
+      "mode": "200k",
+      "sent_at": "2026-12-16T10:13:24.872065+00:00",
       "unavailable_checks": 0
     }
   },
