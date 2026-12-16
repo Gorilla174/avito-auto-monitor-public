@@ -1953,7 +1953,9 @@
     "200k|258555454.html",
     "200k|listing:drom:258555454",
     "200k|838326289.html",
-    "200k|listing:drom:838326289"
+    "200k|listing:drom:838326289",
+    "200k|listing:telegram:atvochelyabinsk:39533",
+    "200k|tg:AtvoChelyabinsk/39533"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19696,6 +19698,26 @@
       "canonical_key": "listing:drom:838326289",
       "mode": "200k",
       "sent_at": "2026-12-16T05:47:43.226237+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39533": {
+      "message_id": 2220,
+      "chat_id": "855965031",
+      "url": "https://t.me/AtvoChelyabinsk/39533",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2110, 2005 г. 🚗 📍 Город: Троицк 📌 Торг ✅ СОСТОЯНИЕ: • Отличное техническое состояние • ",
+      "price": 175000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "продам ваз 2110 2005 г город троицк торг состояние отличное техническое состояние",
+        "price": 175000,
+        "location": "троицк",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39533",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:37:40.106803+00:00",
       "unavailable_checks": 0
     }
   },
