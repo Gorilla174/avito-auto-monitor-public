@@ -2089,7 +2089,29 @@
     "200k|listing:drom:668427808",
     "200k|listing:drom:679734896",
     "200k|listing:drom:701619481",
-    "200k|listing:drom:730200326"
+    "200k|listing:drom:730200326",
+    "200k|748691053.html",
+    "200k|755433828.html",
+    "200k|782557842.html",
+    "200k|793509021.html",
+    "200k|806448801.html",
+    "200k|833301251.html",
+    "200k|881263015.html",
+    "200k|891963979.html",
+    "200k|909188448.html",
+    "200k|936771449.html",
+    "200k|938787218.html",
+    "200k|listing:drom:748691053",
+    "200k|listing:drom:755433828",
+    "200k|listing:drom:782557842",
+    "200k|listing:drom:793509021",
+    "200k|listing:drom:806448801",
+    "200k|listing:drom:833301251",
+    "200k|listing:drom:881263015",
+    "200k|listing:drom:891963979",
+    "200k|listing:drom:909188448",
+    "200k|listing:drom:936771449",
+    "200k|listing:drom:938787218"
   ],
   "messages": {
     "avito:8497548831": {
@@ -21192,6 +21214,226 @@
       "canonical_key": "listing:drom:414631334",
       "mode": "200k",
       "sent_at": "2026-12-16T21:28:24.066556+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|938787218.html": {
+      "message_id": 2303,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/938787218.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 200 000 км 190 000 ₽ высокая цена",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2005 1 5 mt базовая 1 5 л 77 л с бензин механика передний 200 000 км 190 000 высокая цена",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:938787218",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:08.448275+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|936771449.html": {
+      "message_id": 2304,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/936771449.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2008 1.6 л (81 л.с.) , бензин , механика , передний , 154 096 км только на Дроме 150 000 ₽ нормальная ",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2008 1 6 л 81 л с бензин механика передний 154 096 км только на дроме 150 000 нормальная",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 154096
+      },
+      "canonical_key": "listing:drom:936771449",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:11.791093+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|909188448.html": {
+      "message_id": 2305,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/909188448.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.4 MT Норма 11194-40-034 1.4 л (89 л.с.) , бензин , механика , передний , 179 636 км от собственника ",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 4 mt норма 11194 40 034 1 4 л 89 л с бензин механика передний 179 636 км от собственника",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 179636
+      },
+      "canonical_key": "listing:drom:909188448",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:14.625037+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|891963979.html": {
+      "message_id": 2306,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/891963979.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2003 1.5 л (71 л.с.) , бензин , механика , задний , 150 000 км только на Дроме 150 000 ₽ высокая цена Челябин",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2003 1 5 л 71 л с бензин механика задний 150 000 км только на дроме 150 000 высокая цена челябин",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:891963979",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:16.964449+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|881263015.html": {
+      "message_id": 2307,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/206/881263015.html",
+      "source": "Drom",
+      "title": "Peugeot 206, 2002 1.4 л (75 л.с.) , бензин , механика , передний , 319 000 км 130 000 ₽ хорошая цена Челябинск 3 минуты ",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 206 2002 1 4 л 75 л с бензин механика передний 319 000 км 130 000 хорошая цена челябинск 3 минуты",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 319000
+      },
+      "canonical_key": "listing:drom:881263015",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:19.600216+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|833301251.html": {
+      "message_id": 2308,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/833301251.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2008 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 156 566 км только на Дроме 1",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2008 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 156 566 км только на дроме 1",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 156566
+      },
+      "canonical_key": "listing:drom:833301251",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:22.890329+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|806448801.html": {
+      "message_id": 2309,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/honda/civic/806448801.html",
+      "source": "Drom",
+      "title": "Honda Civic, 1996 1.5 л (130 л.с.) , бензин , вариатор , передний , 300 000 км только на Дроме 165 000 ₽ без оценки Челя",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda civic 1996 1 5 л 130 л с бензин вариатор передний 300 000 км только на дроме 165 000 без оценки челя",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:806448801",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:25.174276+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|793509021.html": {
+      "message_id": 2310,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/capella/793509021.html",
+      "source": "Drom",
+      "title": "Mazda Capella, 1998 1.8 л (125 л.с.) , бензин , АКПП , передний , 200 000 км только на Дроме 90 000 ₽ хорошая цена Челяб",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda capella 1998 1 8 л 125 л с бензин акпп передний 200 000 км только на дроме 90 000 хорошая цена челяб",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:793509021",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:27.652525+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|782557842.html": {
+      "message_id": 2311,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/782557842.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.6 MT Стандарт 11193-41-070 1.6 л (82 л.с.) , бензин , механика , передний , 180 000 км 99 000 ₽ без ",
+      "price": 99000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 6 mt стандарт 11193 41 070 1 6 л 82 л с бензин механика передний 180 000 км 99 000 без",
+        "price": 99000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:782557842",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:30.073850+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|755433828.html": {
+      "message_id": 2312,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/755433828.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2005 1.6 MT 21074-30-015 Стандарт 1.6 л (74 л.с.) , бензин , механика , задний , 160 000 км только на Дроме 9",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2005 1 6 mt 21074 30 015 стандарт 1 6 л 74 л с бензин механика задний 160 000 км только на дроме 9",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 160000
+      },
+      "canonical_key": "listing:drom:755433828",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:32.424656+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|748691053.html": {
+      "message_id": 2313,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/liberty/748691053.html",
+      "source": "Drom",
+      "title": "Nissan Liberty, 2003 2.0 л (147 л.с.) , бензин , вариатор , передний , 250 000 км только на Дроме 120 000 ₽ без оценки Ч",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan liberty 2003 2 0 л 147 л с бензин вариатор передний 250 000 км только на дроме 120 000 без оценки ч",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:748691053",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:34:35.211321+00:00",
       "unavailable_checks": 0
     }
   },
