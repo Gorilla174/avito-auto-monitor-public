@@ -1937,7 +1937,9 @@
     "200k|listing:drom:946649349",
     "200k|listing:drom:948115302",
     "200k|avito:8548131790",
-    "200k|listing:avito:8548131790"
+    "200k|listing:avito:8548131790",
+    "200k|717069064.html",
+    "200k|listing:drom:717069064"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19520,6 +19522,26 @@
       "canonical_key": "listing:avito:8548131790",
       "mode": "200k",
       "sent_at": "2026-12-16T00:47:40.286269+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|717069064.html": {
+      "message_id": 2211,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/717069064.html",
+      "source": "Drom",
+      "title": "Лада 2104, 2003 1.5 л (71 л.с.) , бензин , механика , задний , 80 000 км 65 000 ₽ без оценки Челябинск 2 минуты назад",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 2003 1 5 л 71 л с бензин механика задний 80 000 км 65 000 без оценки челябинск 2 минуты назад",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 80000
+      },
+      "canonical_key": "listing:drom:717069064",
+      "mode": "200k",
+      "sent_at": "2026-12-16T04:18:05.910681+00:00",
       "unavailable_checks": 0
     }
   },
