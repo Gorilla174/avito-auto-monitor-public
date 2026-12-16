@@ -1955,7 +1955,13 @@
     "200k|838326289.html",
     "200k|listing:drom:838326289",
     "200k|listing:telegram:atvochelyabinsk:39533",
-    "200k|tg:AtvoChelyabinsk/39533"
+    "200k|tg:AtvoChelyabinsk/39533",
+    "200k|243251033.html",
+    "200k|avito:8672386027",
+    "200k|avito:8704972545",
+    "200k|listing:avito:8672386027",
+    "200k|listing:avito:8704972545",
+    "200k|listing:drom:243251033"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19718,6 +19724,66 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39533",
       "mode": "200k",
       "sent_at": "2026-12-16T06:37:40.106803+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|243251033.html": {
+      "message_id": 2221,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/jaguar/x-type/243251033.html",
+      "source": "Drom",
+      "title": "Jaguar X-Type, 2008 2.2 TD AT Executive 2.2 л (145 л.с.) , дизель , АКПП , передний , 99 999 км только на Дроме 70 000 ₽",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "jaguar x type 2008 2 2 td at executive 2 2 л 145 л с дизель акпп передний 99 999 км только на дроме 70 000",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:243251033",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:48:14.474728+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704972545": {
+      "message_id": 2222,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/yuzhnouralsk/avtomobili/vaz_lada_2110_1.5_mt_2002_300_000_km_8704972545",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2002, 300 000 км",
+      "price": 110000,
+      "location": "Южноуральск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2002 300 000 км",
+        "price": 110000,
+        "location": "южноуральск",
+        "year": 2002,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8704972545",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:48:16.025211+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672386027": {
+      "message_id": 2223,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.5_mt_2005_80_200_km_8672386027",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 2005, 80 200 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 2005 80 200 км",
+        "price": 120000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 80200
+      },
+      "canonical_key": "listing:avito:8672386027",
+      "mode": "200k",
+      "sent_at": "2026-12-16T06:48:17.503985+00:00",
       "unavailable_checks": 0
     }
   },
