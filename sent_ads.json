@@ -2011,7 +2011,9 @@
     "200k|362415263.html",
     "200k|listing:drom:362415263",
     "200k|751191958.html",
-    "200k|listing:drom:751191958"
+    "200k|listing:drom:751191958",
+    "200k|283914461.html",
+    "200k|listing:drom:283914461"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20334,6 +20336,26 @@
       "canonical_key": "listing:drom:751191958",
       "mode": "200k",
       "sent_at": "2026-12-16T09:43:35.478736+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|283914461.html": {
+      "message_id": 2250,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/283914461.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2004 1.6i MT Норма 1.6 л (82 л.с.) , бензин , механика , передний , 280 000 км только на Дроме 120 000 ₽ хоро",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2004 1 6i mt норма 1 6 л 82 л с бензин механика передний 280 000 км только на дроме 120 000 хоро",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:drom:283914461",
+      "mode": "200k",
+      "sent_at": "2026-12-16T09:52:57.880080+00:00",
       "unavailable_checks": 0
     }
   },
