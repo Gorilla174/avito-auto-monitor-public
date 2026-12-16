@@ -2047,7 +2047,21 @@
     "200k|listing:drom:729581056",
     "200k|listing:drom:752819107",
     "200k|146234897.html",
-    "200k|listing:drom:146234897"
+    "200k|listing:drom:146234897",
+    "200k|136554023.html",
+    "200k|137855816.html",
+    "200k|142894553.html",
+    "200k|265944156.html",
+    "200k|285232539.html",
+    "200k|290903596.html",
+    "200k|370707682.html",
+    "200k|listing:drom:136554023",
+    "200k|listing:drom:137855816",
+    "200k|listing:drom:142894553",
+    "200k|listing:drom:265944156",
+    "200k|listing:drom:285232539",
+    "200k|listing:drom:290903596",
+    "200k|listing:drom:370707682"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20730,6 +20744,146 @@
       "canonical_key": "listing:drom:146234897",
       "mode": "200k",
       "sent_at": "2026-12-16T19:47:59.747873+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|370707682.html": {
+      "message_id": 2282,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/370707682.html",
+      "source": "Drom",
+      "title": "Лада 2110, 1998 1.5 MT 2110 1.5 л (73 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 70 000 ₽ отлична",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 1998 1 5 mt 2110 1 5 л 73 л с бензин механика передний 200 000 км только на дроме 70 000 отлична",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:370707682",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:22:59.621970+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|290903596.html": {
+      "message_id": 2283,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/290903596.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1997 1.5 л (102 л.с.) , бензин , механика , передний , 66 504 км 95 000 ₽ без оценки АвтоДепо Челябинск 3 ми",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1997 1 5 л 102 л с бензин механика передний 66 504 км 95 000 без оценки автодепо челябинск 3 ми",
+        "price": 95000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 66504
+      },
+      "canonical_key": "listing:drom:290903596",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:02.198832+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|285232539.html": {
+      "message_id": 2284,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/285232539.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км только на Дроме 6",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 260 000 км только на дроме 6",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:drom:285232539",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:04.568476+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|265944156.html": {
+      "message_id": 2285,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/265944156.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2012 1.6 л (84 л.с.) , бензин , механика , передний , 179 000 км только на Дроме 199 000 ₽ хорошая цена Чел",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2012 1 6 л 84 л с бензин механика передний 179 000 км только на дроме 199 000 хорошая цена чел",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 179000
+      },
+      "canonical_key": "listing:drom:265944156",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:07.295526+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|142894553.html": {
+      "message_id": 2286,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/legnum/142894553.html",
+      "source": "Drom",
+      "title": "Mitsubishi Legnum, 1997 1.8 л (150 л.с.) , бензин , АКПП , передний , 440 000 км только на Дроме 135 000 ₽ без оценки Че",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi legnum 1997 1 8 л 150 л с бензин акпп передний 440 000 км только на дроме 135 000 без оценки че",
+        "price": 135000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 440000
+      },
+      "canonical_key": "listing:drom:142894553",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:09.784999+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|137855816.html": {
+      "message_id": 2287,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/corsa/137855816.html",
+      "source": "Drom",
+      "title": "Opel Corsa, 2007 1.2 Easytronic Sport 3dr. 1.2 л (80 л.с.) , бензин , робот , передний , 250 000 км 125 000 ₽ без оценки",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel corsa 2007 1 2 easytronic sport 3dr 1 2 л 80 л с бензин робот передний 250 000 км 125 000 без оценки",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:137855816",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:12.426005+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|136554023.html": {
+      "message_id": 2288,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/passat/136554023.html",
+      "source": "Drom",
+      "title": "Volkswagen Passat, 1988 1.8 л (90 л.с.) , бензин , механика , передний , 150 895 км только на Дроме 35 000 ₽ без оценки ",
+      "price": 35000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen passat 1988 1 8 л 90 л с бензин механика передний 150 895 км только на дроме 35 000 без оценки",
+        "price": 35000,
+        "location": "chelyabinsk",
+        "year": 1988,
+        "mileage": 150895
+      },
+      "canonical_key": "listing:drom:136554023",
+      "mode": "200k",
+      "sent_at": "2026-12-16T21:23:15.173338+00:00",
       "unavailable_checks": 0
     }
   },
