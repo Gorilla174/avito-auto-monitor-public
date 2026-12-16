@@ -2035,7 +2035,11 @@
     "200k|915315692.html",
     "200k|listing:drom:915315692",
     "200k|419727163.html",
-    "200k|listing:drom:419727163"
+    "200k|listing:drom:419727163",
+    "200k|100286023.html",
+    "200k|524816942.html",
+    "200k|listing:drom:100286023",
+    "200k|listing:drom:524816942"
   ],
   "messages": {
     "avito:8497548831": {
@@ -20599,10 +20603,50 @@
       "mode": "200k",
       "sent_at": "2026-12-16T13:58:29.506517+00:00",
       "unavailable_checks": 0
+    },
+    "200k|100286023.html": {
+      "message_id": 2266,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/100286023.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2007 1.6 MT 21144-22-010 1.6 л (81 л.с.) , бензин , механика , передний , 235 000 км 165 000 ₽ нормаль",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2007 1 6 mt 21144 22 010 1 6 л 81 л с бензин механика передний 235 000 км 165 000 нормаль",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 235000
+      },
+      "canonical_key": "listing:drom:100286023",
+      "mode": "200k",
+      "sent_at": "2026-12-16T17:39:05.705713+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|524816942.html": {
+      "message_id": 2267,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/524816942.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2003 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 120 000 км 80 000 ₽ без оценк",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2003 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 120 000 км 80 000 без оценк",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:drom:524816942",
+      "mode": "200k",
+      "sent_at": "2026-12-16T17:39:08.338338+00:00",
+      "unavailable_checks": 0
     }
   },
   "settings": {
     "active_search_mode": "200k",
-    "telegram_update_offset": 115558389
+    "telegram_update_offset": 115558390
   }
 }
