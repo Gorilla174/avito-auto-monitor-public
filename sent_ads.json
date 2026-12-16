@@ -1951,7 +1951,9 @@
     "200k|listing:avito:8598250213",
     "200k|listing:avito:8627766345",
     "200k|258555454.html",
-    "200k|listing:drom:258555454"
+    "200k|listing:drom:258555454",
+    "200k|838326289.html",
+    "200k|listing:drom:838326289"
   ],
   "messages": {
     "avito:8497548831": {
@@ -19674,6 +19676,26 @@
       "canonical_key": "listing:drom:258555454",
       "mode": "200k",
       "sent_at": "2026-12-16T05:37:38.244286+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|838326289.html": {
+      "message_id": 2219,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/opel/vectra/838326289.html",
+      "source": "Drom",
+      "title": "Opel Vectra, 2005 2.2 л (155 л.с.) , бензин , АКПП , передний , 360 000 км 190 000 ₽ без оценки Челябинск минуту назад T",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel vectra 2005 2 2 л 155 л с бензин акпп передний 360 000 км 190 000 без оценки челябинск минуту назад t",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 360000
+      },
+      "canonical_key": "listing:drom:838326289",
+      "mode": "200k",
+      "sent_at": "2026-12-16T05:47:43.226237+00:00",
       "unavailable_checks": 0
     }
   },
