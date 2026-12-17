@@ -2307,7 +2307,11 @@
     "200k|listing:drom:595936114",
     "200k|listing:drom:717285143",
     "200k|472371730.html",
-    "200k|listing:drom:472371730"
+    "200k|listing:drom:472371730",
+    "200k|avito:8456756031",
+    "200k|avito:8500217795",
+    "200k|listing:avito:8456756031",
+    "200k|listing:avito:8500217795"
   ],
   "messages": {
     "avito:8497548831": {
@@ -23590,6 +23594,46 @@
       "canonical_key": "listing:drom:472371730",
       "mode": "200k",
       "sent_at": "2026-12-17T19:52:53.725473+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8456756031": {
+      "message_id": 2441,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2007_125_116_km_8456756031",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 125 116 км",
+      "price": 155000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 125 116 км",
+        "price": 155000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 125116
+      },
+      "canonical_key": "listing:avito:8456756031",
+      "mode": "200k",
+      "sent_at": "2026-12-17T20:47:48.053947+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500217795": {
+      "message_id": 2442,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/kia_spectra_1.6_mt_2008_204_780_km_8500217795",
+      "source": "Avito",
+      "title": "Kia Spectra 1.6 MT, 2008, 204 780 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "kia spectra 1 6 mt 2008 204 780 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 204780
+      },
+      "canonical_key": "listing:avito:8500217795",
+      "mode": "200k",
+      "sent_at": "2026-12-17T20:47:49.486597+00:00",
       "unavailable_checks": 0
     }
   },
