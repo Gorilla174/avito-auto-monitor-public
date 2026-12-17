@@ -2191,7 +2191,25 @@
     "200k|listing:drom:219281818",
     "200k|listing:drom:946574898",
     "200k|781398905.html",
-    "200k|listing:drom:781398905"
+    "200k|listing:drom:781398905",
+    "200k|452503995.html",
+    "200k|avito:8474857657",
+    "200k|avito:8474890697",
+    "200k|avito:8528382586",
+    "200k|avito:8528430862",
+    "200k|avito:8537888316",
+    "200k|avito:8568921307",
+    "200k|avito:8572912887",
+    "200k|avito:8617772733",
+    "200k|listing:avito:8474857657",
+    "200k|listing:avito:8474890697",
+    "200k|listing:avito:8528382586",
+    "200k|listing:avito:8528430862",
+    "200k|listing:avito:8537888316",
+    "200k|listing:avito:8568921307",
+    "200k|listing:avito:8572912887",
+    "200k|listing:avito:8617772733",
+    "200k|listing:drom:452503995"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22314,6 +22332,186 @@
       "canonical_key": "listing:drom:781398905",
       "mode": "200k",
       "sent_at": "2026-12-17T08:08:16.687389+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|452503995.html": {
+      "message_id": 2355,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/452503995.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2009 1.6 MT Люкс 21703-03-018/019 1.6 л (98 л.с.) , бензин , механика , передний , 245 860 км 200 000 ₽ хор",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2009 1 6 mt люкс 21703 03 018 019 1 6 л 98 л с бензин механика передний 245 860 км 200 000 хор",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 245860
+      },
+      "canonical_key": "listing:drom:452503995",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:15.687182+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617772733": {
+      "message_id": 2356,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_bluebird_sylphy_2.0_cvt_2000_210_752_km_8617772733",
+      "source": "Avito",
+      "title": "Nissan Bluebird Sylphy 2.0 CVT, 2000, 210 752 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan bluebird sylphy 2 0 cvt 2000 210 752 км",
+        "price": 195000,
+        "location": "челябинск",
+        "year": 2000,
+        "mileage": 210752
+      },
+      "canonical_key": "listing:avito:8617772733",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:17.035558+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8572912887": {
+      "message_id": 2357,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_matiz_0.8_mt_2008_90_000_km_8572912887",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2008, 90 000 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2008 90 000 км",
+        "price": 150000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 90000
+      },
+      "canonical_key": "listing:avito:8572912887",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:18.372845+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474890697": {
+      "message_id": 2358,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/zlatoust/avtomobili/nissan_primera_2.0_cvt_2001_200_000_km_8474890697",
+      "source": "Avito",
+      "title": "Nissan Primera 2.0 CVT, 2001, 200 000 км",
+      "price": 90000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "nissan primera 2 0 cvt 2001 200 000 км",
+        "price": 90000,
+        "location": "златоуст",
+        "year": 2001,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8474890697",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:19.725438+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474857657": {
+      "message_id": 2359,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2008_200_000_km_8474857657",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 200 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 200 000 км",
+        "price": 120000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8474857657",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:21.067205+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528430862": {
+      "message_id": 2360,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2008_315_000_km_8528430862",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2008, 315 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2008 315 000 км",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 315000
+      },
+      "canonical_key": "listing:avito:8528430862",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:22.409234+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8537888316": {
+      "message_id": 2361,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/gaz_31105_volga_2.3_mt_2005_200_000_km_8537888316",
+      "source": "Avito",
+      "title": "ГАЗ 31105 Волга 2.3 MT, 2005, 200 000 км",
+      "price": 97000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "газ 31105 волга 2 3 mt 2005 200 000 км",
+        "price": 97000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8537888316",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:23.757808+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568921307": {
+      "message_id": 2362,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/geely_mk_cross_1.5_mt_2012_200_000_km_8568921307",
+      "source": "Avito",
+      "title": "Geely MK Cross 1.5 MT, 2012, 200 000 км",
+      "price": 120000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "geely mk cross 1 5 mt 2012 200 000 км",
+        "price": 120000,
+        "location": "троицк",
+        "year": 2012,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8568921307",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:25.136464+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528382586": {
+      "message_id": 2363,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kopeysk/avtomobili/renault_logan_1.4_mt_2007_256_800_km_8528382586",
+      "source": "Avito",
+      "title": "Renault Logan 1.4 MT, 2007, 256 800 км",
+      "price": 185000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "renault logan 1 4 mt 2007 256 800 км",
+        "price": 185000,
+        "location": "копейск",
+        "year": 2007,
+        "mileage": 256800
+      },
+      "canonical_key": "listing:avito:8528382586",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:48:26.502378+00:00",
       "unavailable_checks": 0
     }
   },
