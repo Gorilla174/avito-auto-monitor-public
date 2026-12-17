@@ -2163,7 +2163,9 @@
     "200k|247491374.html",
     "200k|listing:drom:247491374",
     "200k|921390643.html",
-    "200k|listing:drom:921390643"
+    "200k|listing:drom:921390643",
+    "200k|341622324.html",
+    "200k|listing:drom:341622324"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22006,6 +22008,26 @@
       "canonical_key": "listing:drom:921390643",
       "mode": "200k",
       "sent_at": "2026-12-17T06:13:11.634456+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|341622324.html": {
+      "message_id": 2341,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/espero/341622324.html",
+      "source": "Drom",
+      "title": "Daewoo Espero, 1998 2.0 MT CD 2.0 л (105 л.с.) , бензин , механика , передний , 300 000 км 75 000 ₽ без оценки Челябинск",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo espero 1998 2 0 mt cd 2 0 л 105 л с бензин механика передний 300 000 км 75 000 без оценки челябинск",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:341622324",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:18:37.144736+00:00",
       "unavailable_checks": 0
     }
   },
