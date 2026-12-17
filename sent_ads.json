@@ -2353,7 +2353,21 @@
     "200k|listing:drom:677393178",
     "200k|listing:drom:815508859",
     "200k|931338824.html",
-    "200k|listing:drom:931338824"
+    "200k|listing:drom:931338824",
+    "200k|avito:8500806316",
+    "200k|avito:8565037547",
+    "200k|avito:8569791991",
+    "200k|avito:8573667155",
+    "200k|avito:8599661384",
+    "200k|avito:8613508751",
+    "200k|avito:8627092633",
+    "200k|listing:avito:8500806316",
+    "200k|listing:avito:8565037547",
+    "200k|listing:avito:8569791991",
+    "200k|listing:avito:8573667155",
+    "200k|listing:avito:8599661384",
+    "200k|listing:avito:8613508751",
+    "200k|listing:avito:8627092633"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24096,6 +24110,146 @@
       "canonical_key": "listing:drom:931338824",
       "mode": "200k",
       "sent_at": "2026-12-17T21:33:13.637328+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613508751": {
+      "message_id": 2464,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/mazda_capella_1.8_at_2000_366_000_km_8613508751",
+      "source": "Avito",
+      "title": "Mazda Capella 1.8 AT, 2000, 366 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "mazda capella 1 8 at 2000 366 000 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 2000,
+        "mileage": 366000
+      },
+      "canonical_key": "listing:avito:8613508751",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:50.723385+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627092633": {
+      "message_id": 2465,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_dingo_1.5_cvt_2001_230_000_km_8627092633",
+      "source": "Avito",
+      "title": "Mitsubishi Dingo 1.5 CVT, 2001, 230 000 км",
+      "price": 145000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi dingo 1 5 cvt 2001 230 000 км",
+        "price": 145000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8627092633",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:52.129139+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565037547": {
+      "message_id": 2466,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_granta_1.6_mt_2013_250_000_km_8565037547",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Granta 1.6 MT, 2013, 250 000 км",
+      "price": 155000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada granta 1 6 mt 2013 250 000 км",
+        "price": 155000,
+        "location": "екатеринбург",
+        "year": 2013,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8565037547",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:53.515218+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500806316": {
+      "message_id": 2467,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2004_350_000_km_8500806316",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2004, 350 000 км",
+      "price": 80000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2004 350 000 км",
+        "price": 80000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:avito:8500806316",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:54.905170+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569791991": {
+      "message_id": 2468,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/lifan_breez_520_1.6_mt_2011_170_000_km_8569791991",
+      "source": "Avito",
+      "title": "LIFAN Breez (520) 1.6 MT, 2011, 170 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "lifan breez 520 1 6 mt 2011 170 000 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8569791991",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:56.286552+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573667155": {
+      "message_id": 2469,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2011_214_000_km_8573667155",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2011, 214 000 км",
+      "price": 87000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2011 214 000 км",
+        "price": 87000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 214000
+      },
+      "canonical_key": "listing:avito:8573667155",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:57.675557+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599661384": {
+      "message_id": 2470,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.5_mt_2003_300_000_km_8599661384",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2003, 300 000 км",
+      "price": 102000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2003 300 000 км",
+        "price": 102000,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8599661384",
+      "mode": "200k",
+      "sent_at": "2026-12-17T22:47:59.091093+00:00",
       "unavailable_checks": 0
     }
   },
