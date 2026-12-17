@@ -2219,7 +2219,9 @@
     "200k|624879331.html",
     "200k|listing:drom:624879331",
     "200k|824497300.html",
-    "200k|listing:drom:824497300"
+    "200k|listing:drom:824497300",
+    "200k|159722909.html",
+    "200k|listing:drom:159722909"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22622,6 +22624,26 @@
       "canonical_key": "listing:drom:824497300",
       "mode": "200k",
       "sent_at": "2026-12-17T10:58:56.174097+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|159722909.html": {
+      "message_id": 2370,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/159722909.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2000 1.6 MT 21074 1.6 л (75 л.с.) , бензин , механика , задний , 200 000 км только на Дроме 45 000 ₽ без оцен",
+      "price": 45000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2000 1 6 mt 21074 1 6 л 75 л с бензин механика задний 200 000 км только на дроме 45 000 без оцен",
+        "price": 45000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:159722909",
+      "mode": "200k",
+      "sent_at": "2026-12-17T11:09:18.315464+00:00",
       "unavailable_checks": 0
     }
   },
