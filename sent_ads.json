@@ -2151,7 +2151,9 @@
     "200k|listing:avito:8672224946",
     "200k|listing:avito:8672309487",
     "200k|listing:avito:8705202855",
-    "200k|listing:avito:8705785729"
+    "200k|listing:avito:8705785729",
+    "200k|avito:8547935896",
+    "200k|listing:avito:8547935896"
   ],
   "messages": {
     "avito:8497548831": {
@@ -21874,6 +21876,26 @@
       "canonical_key": "listing:avito:8497951062",
       "mode": "200k",
       "sent_at": "2026-12-17T02:48:34.926509+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8547935896": {
+      "message_id": 2334,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/opel_signum_2.2_at_2005_360_000_km_8547935896",
+      "source": "Avito",
+      "title": "Opel Signum 2.2 AT, 2005, 360 000 км",
+      "price": 190000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "opel signum 2 2 at 2005 360 000 км",
+        "price": 190000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 360000
+      },
+      "canonical_key": "listing:avito:8547935896",
+      "mode": "200k",
+      "sent_at": "2026-12-17T02:52:40.875492+00:00",
       "unavailable_checks": 0
     }
   },
