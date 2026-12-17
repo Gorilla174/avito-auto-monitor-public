@@ -2161,7 +2161,9 @@
     "200k|125056657.html",
     "200k|listing:drom:125056657",
     "200k|247491374.html",
-    "200k|listing:drom:247491374"
+    "200k|listing:drom:247491374",
+    "200k|921390643.html",
+    "200k|listing:drom:921390643"
   ],
   "messages": {
     "avito:8497548831": {
@@ -21984,6 +21986,26 @@
       "canonical_key": "listing:drom:247491374",
       "mode": "200k",
       "sent_at": "2026-12-17T06:08:12.961960+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|921390643.html": {
+      "message_id": 2340,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/chance/921390643.html",
+      "source": "Drom",
+      "title": "ЗАЗ Шанс, 2009 1.3 MT SE 1.3 л (70 л.с.) , бензин , механика , передний , 280 000 км 100 000 ₽ высокая цена Челябинск 9 ",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз шанс 2009 1 3 mt se 1 3 л 70 л с бензин механика передний 280 000 км 100 000 высокая цена челябинск 9",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:drom:921390643",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:13:11.634456+00:00",
       "unavailable_checks": 0
     }
   },
