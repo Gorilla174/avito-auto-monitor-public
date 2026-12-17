@@ -2213,7 +2213,9 @@
     "200k|359745387.html",
     "200k|listing:drom:359745387",
     "200k|581532022.html",
-    "200k|listing:drom:581532022"
+    "200k|listing:drom:581532022",
+    "200k|298783017.html",
+    "200k|listing:drom:298783017"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22556,6 +22558,26 @@
       "canonical_key": "listing:drom:581532022",
       "mode": "200k",
       "sent_at": "2026-12-17T10:03:57.589291+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|298783017.html": {
+      "message_id": 2367,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/298783017.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2001 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 974 446 км 45 000 ₽ без оценки Челябинск ",
+      "price": 45000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2001 1 5i mt 21102 1 5 л 78 л с бензин механика передний 974 446 км 45 000 без оценки челябинск",
+        "price": 45000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 974446
+      },
+      "canonical_key": "listing:drom:298783017",
+      "mode": "200k",
+      "sent_at": "2026-12-17T10:28:39.363310+00:00",
       "unavailable_checks": 0
     }
   },
