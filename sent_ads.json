@@ -2189,7 +2189,9 @@
     "200k|219281818.html",
     "200k|946574898.html",
     "200k|listing:drom:219281818",
-    "200k|listing:drom:946574898"
+    "200k|listing:drom:946574898",
+    "200k|781398905.html",
+    "200k|listing:drom:781398905"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22292,6 +22294,26 @@
       "canonical_key": "listing:drom:219281818",
       "mode": "200k",
       "sent_at": "2026-12-17T07:53:27.140405+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|781398905.html": {
+      "message_id": 2354,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/sunny/781398905.html",
+      "source": "Drom",
+      "title": "Nissan Sunny, 1994 1.4 i L 5 dr 1.4 л (88 л.с.) , бензин , механика , передний , 400 202 км только на Дроме 79 000 ₽ без",
+      "price": 79000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan sunny 1994 1 4 i l 5 dr 1 4 л 88 л с бензин механика передний 400 202 км только на дроме 79 000 без",
+        "price": 79000,
+        "location": "chelyabinsk",
+        "year": 1994,
+        "mileage": 400202
+      },
+      "canonical_key": "listing:drom:781398905",
+      "mode": "200k",
+      "sent_at": "2026-12-17T08:08:16.687389+00:00",
       "unavailable_checks": 0
     }
   },
