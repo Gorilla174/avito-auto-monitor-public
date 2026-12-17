@@ -2153,7 +2153,9 @@
     "200k|listing:avito:8705202855",
     "200k|listing:avito:8705785729",
     "200k|avito:8547935896",
-    "200k|listing:avito:8547935896"
+    "200k|listing:avito:8547935896",
+    "200k|119505222.html",
+    "200k|listing:drom:119505222"
   ],
   "messages": {
     "avito:8497548831": {
@@ -21896,6 +21898,26 @@
       "canonical_key": "listing:avito:8547935896",
       "mode": "200k",
       "sent_at": "2026-12-17T02:52:40.875492+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|119505222.html": {
+      "message_id": 2335,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/zaporozhets/119505222.html",
+      "source": "Drom",
+      "title": "ЗАЗ Запорожец, 1975 1.2 л (40 л.с.) , бензин , механика , задний , 100 000 км только на Дроме 85 000 ₽ без оценки Челяби",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз запорожец 1975 1 2 л 40 л с бензин механика задний 100 000 км только на дроме 85 000 без оценки челяби",
+        "price": 85000,
+        "location": "chelyabinsk",
+        "year": 1975,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:119505222",
+      "mode": "200k",
+      "sent_at": "2026-12-17T04:13:23.931812+00:00",
       "unavailable_checks": 0
     }
   },
