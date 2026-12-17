@@ -2225,7 +2225,11 @@
     "200k|567265172.html",
     "200k|listing:drom:567265172",
     "200k|908371737.html",
-    "200k|listing:drom:908371737"
+    "200k|listing:drom:908371737",
+    "200k|311105332.html",
+    "200k|504258224.html",
+    "200k|listing:drom:311105332",
+    "200k|listing:drom:504258224"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22688,6 +22692,46 @@
       "canonical_key": "listing:drom:908371737",
       "mode": "200k",
       "sent_at": "2026-12-17T11:23:59.116372+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|311105332.html": {
+      "message_id": 2374,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/311105332.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2007 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 320 000 км 70 000 ₽ без оценки Челябинск ",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2007 1 6i mt 21101 1 6 л 80 л с бензин механика передний 320 000 км 70 000 без оценки челябинск",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 320000
+      },
+      "canonical_key": "listing:drom:311105332",
+      "mode": "200k",
+      "sent_at": "2026-12-17T12:19:08.187238+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|504258224.html": {
+      "message_id": 2375,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/subaru/impreza/504258224.html",
+      "source": "Drom",
+      "title": "Subaru Impreza, 1998 1.8 sports wagon GB 1.8 л (115 л.с.) , бензин , АКПП , передний , 247 831 км 190 000 ₽ без оценки Ч",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "subaru impreza 1998 1 8 sports wagon gb 1 8 л 115 л с бензин акпп передний 247 831 км 190 000 без оценки ч",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 247831
+      },
+      "canonical_key": "listing:drom:504258224",
+      "mode": "200k",
+      "sent_at": "2026-12-17T12:19:11.140925+00:00",
       "unavailable_checks": 0
     }
   },
