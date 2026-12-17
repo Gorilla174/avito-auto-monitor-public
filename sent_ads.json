@@ -2223,7 +2223,9 @@
     "200k|159722909.html",
     "200k|listing:drom:159722909",
     "200k|567265172.html",
-    "200k|listing:drom:567265172"
+    "200k|listing:drom:567265172",
+    "200k|908371737.html",
+    "200k|listing:drom:908371737"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22666,6 +22668,26 @@
       "canonical_key": "listing:drom:567265172",
       "mode": "200k",
       "sent_at": "2026-12-17T11:18:58.430637+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|908371737.html": {
+      "message_id": 2373,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer/908371737.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer, 2003 1.5 л (90 л.с.) , бензин , вариатор , передний , 275 000 км только на Дроме 199 000 ₽ хорошая це",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer 2003 1 5 л 90 л с бензин вариатор передний 275 000 км только на дроме 199 000 хорошая це",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 275000
+      },
+      "canonical_key": "listing:drom:908371737",
+      "mode": "200k",
+      "sent_at": "2026-12-17T11:23:59.116372+00:00",
       "unavailable_checks": 0
     }
   },
