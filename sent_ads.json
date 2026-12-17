@@ -2263,7 +2263,11 @@
     "200k|115734804.html",
     "200k|listing:drom:115734804",
     "200k|432058875.html",
-    "200k|listing:drom:432058875"
+    "200k|listing:drom:432058875",
+    "200k|401866589.html",
+    "200k|916240454.html",
+    "200k|listing:drom:401866589",
+    "200k|listing:drom:916240454"
   ],
   "messages": {
     "avito:8497548831": {
@@ -23106,6 +23110,46 @@
       "canonical_key": "listing:drom:432058875",
       "mode": "200k",
       "sent_at": "2026-12-17T14:59:09.470219+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|401866589.html": {
+      "message_id": 2406,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/geely/ck/401866589.html",
+      "source": "Drom",
+      "title": "Geely CK Otaka, 2008 1.5 MT-1 1.5 л (94 л.с.) , бензин , механика , передний , 190 000 км 110 000 ₽ без оценки Челябинск",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "geely ck otaka 2008 1 5 mt 1 1 5 л 94 л с бензин механика передний 190 000 км 110 000 без оценки челябинск",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:drom:401866589",
+      "mode": "200k",
+      "sent_at": "2026-12-17T15:44:20.009115+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|916240454.html": {
+      "message_id": 2407,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/916240454.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2008 1.6 л (81 л.с.) , бензин , механика , передний , 111 111 км 90 000 ₽ без оценки Челябинск 30 мину",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2008 1 6 л 81 л с бензин механика передний 111 111 км 90 000 без оценки челябинск 30 мину",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 111111
+      },
+      "canonical_key": "listing:drom:916240454",
+      "mode": "200k",
+      "sent_at": "2026-12-17T15:44:22.820066+00:00",
       "unavailable_checks": 0
     }
   },
