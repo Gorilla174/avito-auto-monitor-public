@@ -2335,7 +2335,23 @@
     "200k|listing:drom:446291031",
     "200k|listing:drom:487009319",
     "200k|listing:drom:487991973",
-    "200k|listing:drom:500919511"
+    "200k|listing:drom:500919511",
+    "200k|558647247.html",
+    "200k|594846166.html",
+    "200k|603562330.html",
+    "200k|628915536.html",
+    "200k|638718631.html",
+    "200k|654928916.html",
+    "200k|677393178.html",
+    "200k|815508859.html",
+    "200k|listing:drom:558647247",
+    "200k|listing:drom:594846166",
+    "200k|listing:drom:603562330",
+    "200k|listing:drom:628915536",
+    "200k|listing:drom:638718631",
+    "200k|listing:drom:654928916",
+    "200k|listing:drom:677393178",
+    "200k|listing:drom:815508859"
   ],
   "messages": {
     "avito:8497548831": {
@@ -23898,6 +23914,166 @@
       "canonical_key": "listing:drom:250227925",
       "mode": "200k",
       "sent_at": "2026-12-17T21:23:13.945981+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|815508859.html": {
+      "message_id": 2455,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/renault/logan/815508859.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX 1.5 л (90 л.с.) , бензин , вариатор , передний , 320 км только на Дроме 170 000 ₽ б",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx 1 5 л 90 л с бензин вариатор передний 320 км только на дроме 170 000 б",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:815508859",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:33.043100+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|677393178.html": {
+      "message_id": 2456,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/677393178.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2012 1.6 MT Люкс 21703-24-041 1.6 л (98 л.с.) , бензин , механика , передний , 200 000 км 110 000 ₽ без оце",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2012 1 6 mt люкс 21703 24 041 1 6 л 98 л с бензин механика передний 200 000 км 110 000 без оце",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:677393178",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:35.209595+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|654928916.html": {
+      "message_id": 2457,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/654928916.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 1984 1.6 л (73 л.с.) , бензин , механика , 4WD , 53 000 км от собственника 200 000 ₽ нормальная цена",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 1984 1 6 л 73 л с бензин механика 4wd 53 000 км от собственника 200 000 нормальная цена",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 1984,
+        "mileage": 53000
+      },
+      "canonical_key": "listing:drom:654928916",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:37.372633+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|638718631.html": {
+      "message_id": 2458,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/638718631.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2005 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 330 000 км только на Дроме 75 000 ₽ без о",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2005 1 6i mt 21101 1 6 л 80 л с бензин механика передний 330 000 км только на дроме 75 000 без о",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 330000
+      },
+      "canonical_key": "listing:drom:638718631",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:39.563943+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|628915536.html": {
+      "message_id": 2459,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/628915536.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2010 1.6 MT 21144-20-010 1.6 л (81 л.с.) , бензин , механика , передний , 263 705 км только на Дроме 1",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2010 1 6 mt 21144 20 010 1 6 л 81 л с бензин механика передний 263 705 км только на дроме 1",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 263705
+      },
+      "canonical_key": "listing:drom:628915536",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:41.710584+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|603562330.html": {
+      "message_id": 2460,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/moskvitch/412/603562330.html",
+      "source": "Drom",
+      "title": "Москвич 412, 1974 1.5 МТ 1.5 л (75 л.с.) , бензин , механика , задний , 32 000 км только на Дроме 50 000 ₽ без оценки Че",
+      "price": 50000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "москвич 412 1974 1 5 мт 1 5 л 75 л с бензин механика задний 32 000 км только на дроме 50 000 без оценки че",
+        "price": 50000,
+        "location": "chelyabinsk",
+        "year": 1974,
+        "mileage": 32000
+      },
+      "canonical_key": "listing:drom:603562330",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:43.897881+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|594846166.html": {
+      "message_id": 2461,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer/594846166.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer, 1998 1.3 MX 1.3 л (88 л.с.) , бензин , АКПП , передний , 300 000 км только на Дроме 130 000 ₽ хорошая",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer 1998 1 3 mx 1 3 л 88 л с бензин акпп передний 300 000 км только на дроме 130 000 хорошая",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:594846166",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:46.090302+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|558647247.html": {
+      "message_id": 2462,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/558647247.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 MT Люкс 21703-02-018 1.6 л (98 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 1",
+      "price": 167000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 mt люкс 21703 02 018 1 6 л 98 л с бензин механика передний 250 000 км только на дроме 1",
+        "price": 167000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:558647247",
+      "mode": "200k",
+      "sent_at": "2026-12-17T21:28:48.254566+00:00",
       "unavailable_checks": 0
     }
   },
