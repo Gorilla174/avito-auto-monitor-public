@@ -2159,7 +2159,9 @@
     "200k|475630028.html",
     "200k|listing:drom:475630028",
     "200k|125056657.html",
-    "200k|listing:drom:125056657"
+    "200k|listing:drom:125056657",
+    "200k|247491374.html",
+    "200k|listing:drom:247491374"
   ],
   "messages": {
     "avito:8497548831": {
@@ -21962,6 +21964,26 @@
       "canonical_key": "listing:drom:125056657",
       "mode": "200k",
       "sent_at": "2026-12-17T05:43:03.538962+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|247491374.html": {
+      "message_id": 2339,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/primera_camino/247491374.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX 1.5 л (90 л.с.) , бензин , вариатор , передний , 320 км только на Дроме 170 000 ₽ б",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx 1 5 л 90 л с бензин вариатор передний 320 км только на дроме 170 000 б",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:247491374",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:08:12.961960+00:00",
       "unavailable_checks": 0
     }
   },
