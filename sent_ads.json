@@ -2211,7 +2211,9 @@
     "200k|listing:avito:8617772733",
     "200k|listing:drom:452503995",
     "200k|359745387.html",
-    "200k|listing:drom:359745387"
+    "200k|listing:drom:359745387",
+    "200k|581532022.html",
+    "200k|listing:drom:581532022"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22534,6 +22536,26 @@
       "canonical_key": "listing:drom:359745387",
       "mode": "200k",
       "sent_at": "2026-12-17T09:28:40.836343+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|581532022.html": {
+      "message_id": 2366,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/sunny_california/581532022.html",
+      "source": "Drom",
+      "title": "Nissan Sunny California, 1994 1.5 San Jose 1.5 л (94 л.с.) , бензин , АКПП , передний , 121 000 км 75 000 ₽ без оценки Ч",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan sunny california 1994 1 5 san jose 1 5 л 94 л с бензин акпп передний 121 000 км 75 000 без оценки ч",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 1994,
+        "mileage": 121000
+      },
+      "canonical_key": "listing:drom:581532022",
+      "mode": "200k",
+      "sent_at": "2026-12-17T10:03:57.589291+00:00",
       "unavailable_checks": 0
     }
   },
