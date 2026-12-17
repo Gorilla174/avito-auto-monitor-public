@@ -2165,7 +2165,13 @@
     "200k|921390643.html",
     "200k|listing:drom:921390643",
     "200k|341622324.html",
-    "200k|listing:drom:341622324"
+    "200k|listing:drom:341622324",
+    "200k|592945099.html",
+    "200k|599215028.html",
+    "200k|638200649.html",
+    "200k|listing:drom:592945099",
+    "200k|listing:drom:599215028",
+    "200k|listing:drom:638200649"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22028,6 +22034,66 @@
       "canonical_key": "listing:drom:341622324",
       "mode": "200k",
       "sent_at": "2026-12-17T06:18:37.144736+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|592945099.html": {
+      "message_id": 2342,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/march/592945099.html",
+      "source": "Drom",
+      "title": "Nissan March, 1997",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan march 1997",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:592945099",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:32:58.918077+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|599215028.html": {
+      "message_id": 2343,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/599215028.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:599215028",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:33:01.416612+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|638200649.html": {
+      "message_id": 2344,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/iran_khodro/samand/638200649.html",
+      "source": "Drom",
+      "title": "Iran Khodro Samand, 2006",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "iran khodro samand 2006",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:638200649",
+      "mode": "200k",
+      "sent_at": "2026-12-17T06:33:03.720092+00:00",
       "unavailable_checks": 0
     }
   },
