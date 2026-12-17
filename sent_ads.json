@@ -2179,7 +2179,9 @@
     "200k|listing:avito:8526665581",
     "200k|listing:avito:8550883133",
     "200k|listing:avito:8598523881",
-    "200k|listing:avito:8599113783"
+    "200k|listing:avito:8599113783",
+    "200k|794095916.html",
+    "200k|listing:drom:794095916"
   ],
   "messages": {
     "avito:8497548831": {
@@ -22182,6 +22184,26 @@
       "canonical_key": "listing:avito:8599113783",
       "mode": "200k",
       "sent_at": "2026-12-17T06:48:09.360811+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|794095916.html": {
+      "message_id": 2349,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/audi/a4/794095916.html",
+      "source": "Drom",
+      "title": "Audi A4, 2003 1.8 л (170 л.с.) , бензин , вариатор , передний , 150 000 км 180 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "audi a4 2003 1 8 л 170 л с бензин вариатор передний 150 000 км 180 000 без оценки челябинск 4 минуты назад",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:794095916",
+      "mode": "200k",
+      "sent_at": "2026-12-17T07:13:16.663791+00:00",
       "unavailable_checks": 0
     }
   },
