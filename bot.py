@@ -218,11 +218,29 @@ def get_telegram_location(text):
 # TELEGRAM BOT
 # ==================================================
 
-def send_message(message):
+def get_delivery_chat_ids():
+    """Return the owner and all users who explicitly started the bot."""
+    chat_ids = [str(CHAT_ID)] if CHAT_ID else []
+    try:
+        with open(SENT_FILE, "r", encoding="utf-8") as file:
+            state = json.load(file)
+        settings = state.get("settings", {}) if isinstance(state, dict) else {}
+        subscribers = settings.get("subscriber_chat_ids", []) if isinstance(settings, dict) else []
+        if isinstance(subscribers, list):
+            for value in subscribers:
+                chat_id = str(value).strip()
+                if chat_id and chat_id not in chat_ids:
+                    chat_ids.append(chat_id)
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        pass
+    return chat_ids
+
+
+def send_message(message, chat_id=None):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     data = {
-        "chat_id": CHAT_ID,
+        "chat_id": str(chat_id or CHAT_ID),
         "text": message,
         "disable_web_page_preview": True
     }
@@ -1119,9 +1137,19 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
             new_count += 1
             continue
 
-        message_id = send_message(message)
+        recipient_chat_ids = get_delivery_chat_ids()
+        delivered = []
+        message_id = None
+        for recipient_chat_id in recipient_chat_ids:
+            recipient_message_id = send_message(message, recipient_chat_id)
+            if recipient_message_id:
+                delivered.append(recipient_chat_id)
+                if str(recipient_chat_id) == str(CHAT_ID) or message_id is None:
+                    message_id = recipient_message_id
+            else:
+                print("Не удалось отправить объявление пользователю:", recipient_chat_id)
 
-        if message_id:
+        if message_id and delivered:
             sent.add(mode_ad_id)
             if mode_canonical_key:
                 sent.add(mode_canonical_key)
@@ -1129,6 +1157,7 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
             message_records[mode_ad_id] = {
                 "message_id": int(message_id),
                 "chat_id": CHAT_ID,
+                "delivered_chat_ids": delivered,
                 "url": ad["url"],
                 "source": ad.get("source", "Drom"),
                 "title": ad.get("title", ""),
