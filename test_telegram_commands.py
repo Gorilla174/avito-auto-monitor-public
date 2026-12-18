@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from telegram_commands import (
-    add_subscriber, command_reply, get_subscribers, get_update_offset,
+    add_subscriber, command_reply, get_latest_messages, get_subscribers, get_update_offset,
     remove_subscriber, reply_for_update, set_update_offset,
 )
 
@@ -22,9 +22,33 @@ class TelegramCommandTests(unittest.TestCase):
         for source in ("Drom", "Avito", "Telegram"):
             self.assertIn(source, reply)
 
-    def test_help_lists_subscribe_and_unsubscribe(self):
+    def test_help_lists_subscribe_unsubscribe_and_latest(self):
         self.assertIn("/start", command_reply("/help"))
         self.assertIn("/stop", command_reply("/help"))
+        self.assertIn("/latest", command_reply("/help"))
+
+    def test_latest_returns_five_newest_messages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            records = {
+                str(i): {"message": f"listing-{i}", "sent_at": f"2026-12-18T00:0{i}:00+00:00"}
+                for i in range(1, 8)
+            }
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"ids": [], "messages": records, "settings": {}}, file)
+            self.assertEqual(
+                get_latest_messages(limit=5, state_path=path),
+                ["listing-7", "listing-6", "listing-5", "listing-4", "listing-3"],
+            )
+
+    def test_latest_falls_back_to_saved_listing_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"messages": {"old": {"title": "Mazda", "price": 150000, "url": "https://example.com"}}}, file)
+            result = get_latest_messages(state_path=path)
+            self.assertIn("Mazda", result[0])
+            self.assertIn("150,000 ₽", result[0])
 
     def test_any_private_chat_can_start(self):
         update = {"message": {"text": "/start", "chat": {"id": 123, "type": "private"}, "from": {"is_bot": False}}}
