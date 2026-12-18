@@ -2431,7 +2431,9 @@
     "200k|114483959.html",
     "200k|567132037.html",
     "200k|listing:drom:114483959",
-    "200k|listing:drom:567132037"
+    "200k|listing:drom:567132037",
+    "200k|938063385.html",
+    "200k|listing:drom:938063385"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24954,6 +24956,26 @@
       "canonical_key": "listing:drom:567132037",
       "mode": "200k",
       "sent_at": "2026-12-18T12:28:39.038248+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|938063385.html": {
+      "message_id": 2505,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/938063385.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2006 1.6 MT 11183-31-040 Норма 1.6 л (81 л.с.) , бензин , механика , передний , 200 000 км 95 000 ₽ без оце",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2006 1 6 mt 11183 31 040 норма 1 6 л 81 л с бензин механика передний 200 000 км 95 000 без оце",
+        "price": 95000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:938063385",
+      "mode": "200k",
+      "sent_at": "2026-12-18T13:08:56.969233+00:00",
       "unavailable_checks": 0
     }
   },
