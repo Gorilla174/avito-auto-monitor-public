@@ -2441,7 +2441,9 @@
     "200k|594425391.html",
     "200k|listing:drom:594425391",
     "200k|247902141.html",
-    "200k|listing:drom:247902141"
+    "200k|listing:drom:247902141",
+    "200k|227804345.html",
+    "200k|listing:drom:227804345"
   ],
   "messages": {
     "avito:8497548831": {
@@ -25064,6 +25066,26 @@
       "canonical_key": "listing:drom:247902141",
       "mode": "200k",
       "sent_at": "2026-12-18T14:38:44.059503+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|227804345.html": {
+      "message_id": 2510,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/aspire/227804345.html",
+      "source": "Drom",
+      "title": "Mitsubishi Aspire, 2001 2.0 Viento 2.0 л (145 л.с.) , бензин , АКПП , передний , 255 000 км 170 000 ₽ без оценки Челябин",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi aspire 2001 2 0 viento 2 0 л 145 л с бензин акпп передний 255 000 км 170 000 без оценки челябин",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 255000
+      },
+      "canonical_key": "listing:drom:227804345",
+      "mode": "200k",
+      "sent_at": "2026-12-18T14:49:02.166501+00:00",
       "unavailable_checks": 0
     }
   },
