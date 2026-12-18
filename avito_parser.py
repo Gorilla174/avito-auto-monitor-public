@@ -111,6 +111,11 @@ def find_offers(data):
             name = data.get("name")
             price = data.get("price")
             url = data.get("url")
+            image = data.get("image")
+            if isinstance(image, list):
+                image = image[0] if image else ""
+            if isinstance(image, dict):
+                image = image.get("url", "")
 
             if name and price and url:
                 try:
@@ -120,7 +125,8 @@ def find_offers(data):
                         results.append({
                             "title": name,
                             "price": price,
-                            "url": normalize_url(url)
+                            "url": normalize_url(url),
+                            "photo_url": image if isinstance(image, str) else ""
                         })
                 except (ValueError, TypeError):
                     pass
@@ -246,12 +252,20 @@ def extract_drom_card_offers(soup):
             (slug for name, slug in city_names.items() if name in normalized_text),
             "",
         )
+        image_node = node.select_one("img[src], img[data-src], img[srcset]")
+        photo_url = ""
+        if image_node:
+            photo_url = image_node.get("src") or image_node.get("data-src") or ""
+            if not photo_url and image_node.get("srcset"):
+                photo_url = image_node.get("srcset").split(",")[0].strip().split(" ")[0]
+            photo_url = urljoin("https://auto.drom.ru", photo_url) if photo_url else ""
         results.append({
             "title": title,
             "price": price,
             "url": url,
             "card_text": card_text,
             "location": location,
+            "photo_url": photo_url,
         })
         seen.add(url)
 
