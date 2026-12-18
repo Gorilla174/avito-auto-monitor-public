@@ -2427,7 +2427,11 @@
     "200k|524016762.html",
     "200k|listing:drom:524016762",
     "200k|565202243.html",
-    "200k|listing:drom:565202243"
+    "200k|listing:drom:565202243",
+    "200k|114483959.html",
+    "200k|567132037.html",
+    "200k|listing:drom:114483959",
+    "200k|listing:drom:567132037"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24910,6 +24914,46 @@
       "canonical_key": "listing:drom:565202243",
       "mode": "200k",
       "sent_at": "2026-12-18T12:04:23.856805+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|114483959.html": {
+      "message_id": 2503,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/114483959.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2006 1.6 л (74 л.с.) , бензин , механика , задний , 170 000 км 75 000 ₽ без оценки Челябинск 9 минут назад",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2006 1 6 л 74 л с бензин механика задний 170 000 км 75 000 без оценки челябинск 9 минут назад",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:drom:114483959",
+      "mode": "200k",
+      "sent_at": "2026-12-18T12:28:36.046100+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|567132037.html": {
+      "message_id": 2504,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/567132037.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2002 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 600 км только на Дроме 65 000",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2002 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 600 км только на дроме 65 000",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:567132037",
+      "mode": "200k",
+      "sent_at": "2026-12-18T12:28:39.038248+00:00",
       "unavailable_checks": 0
     }
   },
