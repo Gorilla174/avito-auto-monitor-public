@@ -37,3 +37,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Isolated speed-test branch trigger; no production behavior change.
