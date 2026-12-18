@@ -2433,7 +2433,9 @@
     "200k|listing:drom:114483959",
     "200k|listing:drom:567132037",
     "200k|938063385.html",
-    "200k|listing:drom:938063385"
+    "200k|listing:drom:938063385",
+    "200k|419739427.html",
+    "200k|listing:drom:419739427"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24976,6 +24978,26 @@
       "canonical_key": "listing:drom:938063385",
       "mode": "200k",
       "sent_at": "2026-12-18T13:08:56.969233+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|419739427.html": {
+      "message_id": 2506,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/audi/a6/419739427.html",
+      "source": "Drom",
+      "title": "Audi A6, 1997 1.8 л (164 л.с.) , бензин , механика , передний , 350 000 км 170 000 ₽ без оценки Челябинск 7 минут назад",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "audi a6 1997 1 8 л 164 л с бензин механика передний 350 000 км 170 000 без оценки челябинск 7 минут назад",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:drom:419739427",
+      "mode": "200k",
+      "sent_at": "2026-12-18T13:29:37.420540+00:00",
       "unavailable_checks": 0
     }
   },
