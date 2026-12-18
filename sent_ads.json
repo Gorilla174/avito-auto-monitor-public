@@ -2451,7 +2451,9 @@
     "200k|listing:drom:475980557",
     "200k|listing:drom:837266732",
     "200k|291551952.html",
-    "200k|listing:drom:291551952"
+    "200k|listing:drom:291551952",
+    "200k|783967597.html",
+    "200k|listing:drom:783967597"
   ],
   "messages": {
     "avito:8497548831": {
@@ -25174,6 +25176,26 @@
       "canonical_key": "listing:drom:291551952",
       "mode": "200k",
       "sent_at": "2026-12-18T17:39:16.364845+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|783967597.html": {
+      "message_id": 2519,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/783967597.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2006 1.5 л (86 л.с.) , бензин , механика , передний , 233 000 км 70 000 ₽ без оценки Челябинск 2 минуты",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2006 1 5 л 86 л с бензин механика передний 233 000 км 70 000 без оценки челябинск 2 минуты",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 233000
+      },
+      "canonical_key": "listing:drom:783967597",
+      "mode": "200k",
+      "sent_at": "2026-12-18T17:44:24.821693+00:00",
       "unavailable_checks": 0
     }
   },
