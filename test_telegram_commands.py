@@ -31,7 +31,7 @@ class TelegramCommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "sent_ads.json")
             records = {
-                str(i): {"message": f"listing-{i}", "sent_at": f"2026-12-18T00:0{i}:00+00:00"}
+                str(i): {"message": f"listing-{i}", "sent_at": f"2026-12-18T00:00:{i:03d}+00:00"}
                 for i in range(1, 106)
             }
             with open(path, "w", encoding="utf-8") as file:
