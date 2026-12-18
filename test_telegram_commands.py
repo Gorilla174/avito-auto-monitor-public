@@ -27,18 +27,18 @@ class TelegramCommandTests(unittest.TestCase):
         self.assertIn("/stop", command_reply("/help"))
         self.assertIn("/latest", command_reply("/help"))
 
-    def test_latest_returns_five_newest_messages(self):
+    def test_latest_returns_up_to_100_newest_messages(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "sent_ads.json")
             records = {
                 str(i): {"message": f"listing-{i}", "sent_at": f"2026-12-18T00:0{i}:00+00:00"}
-                for i in range(1, 8)
+                for i in range(1, 106)
             }
             with open(path, "w", encoding="utf-8") as file:
                 json.dump({"ids": [], "messages": records, "settings": {}}, file)
             self.assertEqual(
-                get_latest_messages(limit=5, state_path=path),
-                ["listing-7", "listing-6", "listing-5", "listing-4", "listing-3"],
+                get_latest_messages(limit=100, state_path=path),
+                [f"listing-{i}" for i in range(105, 5, -1)],
             )
 
     def test_latest_falls_back_to_saved_listing_fields(self):
