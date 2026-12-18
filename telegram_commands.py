@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 import requests
 
 STATE_FILE = "sent_ads.json"
@@ -81,33 +82,36 @@ def set_update_offset(offset, state_path=STATE_FILE):
     save_state(data, state_path)
 
 
-def get_latest_messages(limit=5, state_path=STATE_FILE):
-    """Return the newest stored listing messages, newest first."""
+def get_latest_records(limit=100, state_path=STATE_FILE):
+    """Return newest listing records with saved photo and URL, newest first."""
     records = load_state(state_path).get("messages", {})
     if not isinstance(records, dict):
         return []
-    ordered = sorted(
-        records.values(),
-        key=lambda item: str(item.get("sent_at", "")),
-        reverse=True,
-    )
+    ordered = sorted(records.values(), key=lambda item: str(item.get("sent_at", "")), reverse=True)
     results = []
     for record in ordered:
         if not isinstance(record, dict):
             continue
-        message = record.get("message")
+        item = dict(record)
+        message = item.get("message")
         if not message:
-            title = record.get("title", "Объявление")
-            price = record.get("price")
-            location = record.get("location", "")
-            url = record.get("url", "")
+            title = item.get("title", "Объявление")
+            price = item.get("price")
+            location = item.get("location", "")
+            url = item.get("url", "")
             price_text = f"{int(price):,} ₽" if str(price or "").isdigit() else "Цена не указана"
-            message = f"🚗 {title}\n💰 {price_text}\n📍 {location}\n🔗 {url}"
+            message = f"🚗 {title}\\n💰 {price_text}\\n📍 {location}\\n🔗 {url}"
+        item["message"] = message
         if message.strip():
-            results.append(message)
+            results.append(item)
         if len(results) >= max(0, int(limit)):
             break
     return results
+
+
+def get_latest_messages(limit=5, state_path=STATE_FILE):
+    """Backward-compatible text-only view used by tests and older integrations."""
+    return [item["message"] for item in get_latest_records(limit, state_path)]
 
 
 def command_reply(text):
@@ -212,25 +216,34 @@ def main():
                         {"chat_id": target, "text": reply_text, "disable_web_page_preview": True},
                     )
                     if command == "/latest":
-                        latest = get_latest_messages(limit=100)
+                        latest = get_latest_records(limit=100)
                         if latest:
-                            # Batch listings to avoid Telegram per-chat message rate limits.
-                            batch = ""
-                            for listing_message in latest:
-                                candidate = f"{batch}\n\n{listing_message}" if batch else listing_message
-                                if len(candidate) > 3800 and batch:
-                                    telegram_call(
-                                        token, "sendMessage",
-                                        {"chat_id": target, "text": batch, "disable_web_page_preview": True},
-                                    )
-                                    batch = listing_message
-                                else:
-                                    batch = candidate
-                            if batch:
-                                telegram_call(
-                                    token, "sendMessage",
-                                    {"chat_id": target, "text": batch, "disable_web_page_preview": True},
-                                )
+                            for index, listing in enumerate(latest):
+                                listing_message = listing["message"]
+                                photo_url = listing.get("photo_url", "")
+                                url = listing.get("url", "")
+                                caption = listing_message
+                                if url and url not in caption:
+                                    caption += f"\\n🔗 {url}"
+                                if len(caption) > 950:
+                                    caption = caption[:900].rstrip() + f"\\n…\\n🔗 {url}"
+                                sent = False
+                                if photo_url and photo_url.startswith(("https://", "http://")):
+                                    try:
+                                        telegram_call(token, "sendPhoto", {
+                                            "chat_id": target, "photo": photo_url,
+                                            "caption": caption[:1024],
+                                        })
+                                        sent = True
+                                    except Exception as photo_error:
+                                        print(f"Фото в /latest не отправилось, будет текст: {photo_error}")
+                                if not sent:
+                                    telegram_call(token, "sendMessage", {
+                                        "chat_id": target, "text": listing_message,
+                                        "disable_web_page_preview": False,
+                                    })
+                                if index < len(latest) - 1:
+                                    time.sleep(1)
                         else:
                             telegram_call(
                                 token, "sendMessage",
