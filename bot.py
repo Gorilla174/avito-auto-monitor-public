@@ -1156,6 +1156,7 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
 
             message_records[mode_ad_id] = {
                 "message_id": int(message_id),
+                "message": message,
                 "chat_id": CHAT_ID,
                 "delivered_chat_ids": delivered,
                 "url": ad["url"],
