@@ -434,7 +434,7 @@ def parse_atom_feed(xml_text):
             summary_soup = BeautifulSoup(summary, "html.parser")
             image = summary_soup.select_one("img[src]")
             if image:
-                photo_url = image.get("src", "")
+                photo_url = urljoin("https://www.avito.ru", image.get("src", ""))
         link_node = entry.find("atom:link", ns)
         if link_node is None:
             link_node = entry.find("link")
