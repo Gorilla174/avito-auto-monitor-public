@@ -6,6 +6,7 @@ import sys
 import time
 import requests
 from urllib.parse import urljoin
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 STATE_FILE = "sent_ads.json"
 API_TIMEOUT = 12
@@ -91,7 +92,7 @@ def find_page_photo(listing_url):
         response = requests.get(
             listing_url,
             headers={"User-Agent": "Mozilla/5.0"},
-            timeout=8,
+            timeout=4,
         )
         if response.status_code != 200:
             return ""
@@ -108,6 +109,25 @@ def find_page_photo(listing_url):
     except requests.RequestException as error:
         print(f"Не удалось получить фото со страницы объявления: {error}")
     return ""
+
+
+def resolve_missing_photos(listings):
+    """Fetch missing Open Graph photos concurrently so /latest stays within workflow time."""
+    pending = {
+        executor.submit(find_page_photo, item.get("url", "")): item
+        for item in listings if not item.get("photo_url") and item.get("url")
+    }
+    if not pending:
+        return
+    try:
+        for future in as_completed(pending, timeout=6):
+            item = pending[future]
+            try:
+                item["photo_url"] = future.result() or ""
+            except Exception:
+                item["photo_url"] = ""
+    except TimeoutError:
+        pass
 
 
 def get_latest_records(limit=100, state_path=STATE_FILE):
@@ -246,6 +266,8 @@ def main():
                     if command == "/latest":
                         latest = get_latest_records(limit=100)
                         if latest:
+                            with ThreadPoolExecutor(max_workers=20) as executor:
+                                resolve_missing_photos(latest)
                             for index, listing in enumerate(latest):
                                 listing_message = listing["message"]
                                 url = listing.get("url", "")
