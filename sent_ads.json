@@ -2439,7 +2439,9 @@
     "200k|432810828.html",
     "200k|listing:drom:432810828",
     "200k|594425391.html",
-    "200k|listing:drom:594425391"
+    "200k|listing:drom:594425391",
+    "200k|247902141.html",
+    "200k|listing:drom:247902141"
   ],
   "messages": {
     "avito:8497548831": {
@@ -25042,6 +25044,26 @@
       "canonical_key": "listing:drom:594425391",
       "mode": "200k",
       "sent_at": "2026-12-18T13:58:41.263965+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|247902141.html": {
+      "message_id": 2509,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/247902141.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2003",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2003",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:247902141",
+      "mode": "200k",
+      "sent_at": "2026-12-18T14:38:44.059503+00:00",
       "unavailable_checks": 0
     }
   },
