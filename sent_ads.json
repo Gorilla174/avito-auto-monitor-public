@@ -2507,7 +2507,21 @@
     "200k|listing:drom:679447140",
     "200k|listing:drom:697308856",
     "200k|listing:drom:721635992",
-    "200k|listing:drom:741252670"
+    "200k|listing:drom:741252670",
+    "200k|837152739.html",
+    "200k|850364687.html",
+    "200k|862539786.html",
+    "200k|885877862.html",
+    "200k|892197938.html",
+    "200k|892883243.html",
+    "200k|941372227.html",
+    "200k|listing:drom:837152739",
+    "200k|listing:drom:850364687",
+    "200k|listing:drom:862539786",
+    "200k|listing:drom:885877862",
+    "200k|listing:drom:892197938",
+    "200k|listing:drom:892883243",
+    "200k|listing:drom:941372227"
   ],
   "messages": {
     "avito:8497548831": {
@@ -25923,6 +25937,181 @@
       "canonical_key": "listing:drom:515358678",
       "mode": "200k",
       "sent_at": "2026-12-18T21:28:17.601325+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|941372227.html": {
+      "message_id": 2672,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 370 000 км от собственника только\\n💰 Цена: 145,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2114/941372227.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Bsz0UUcVBd6NspBL5JQfEd4Y6psh0eCT2ljhNULcYVJNsVSYwmkBD7J9S67xNF5eUGSA8fW4_maQHDkQ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/941372227.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 370 000 км от собственника только",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2005 1 5 mt базовая 1 5 л 77 л с бензин механика передний 370 000 км от собственника только",
+        "price": 145000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 370000
+      },
+      "canonical_key": "listing:drom:941372227",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:03.016538+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|892883243.html": {
+      "message_id": 2673,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2005 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 151 000 км только на Дроме 75 00\\n💰 Цена: 75,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/892883243.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/_bciz6ZvFyP3oH9Jcbf4cjC6hc6CjwzR8OWLbvsPQoB8rgfm8Vc2pk6ilZyRYUeDqdVkyjHjI9Mz2ort/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/892883243.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2005 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 151 000 км только на Дроме 75 00",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2005 1 5i mt базовая 1 5 л 76 л с бензин механика передний 151 000 км только на дроме 75 00",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 151000
+      },
+      "canonical_key": "listing:drom:892883243",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:07.357253+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|892197938.html": {
+      "message_id": 2674,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2010 1.6 MT 21154-22-010 1.6 л (81 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 1\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/892197938.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/rHRj6t7qZoiaC4X9LcHqjQ09n17Xoz3dCns7MoToXsQJlcQXSQgOeV_VxnQ1beDMEzC5wbsq4k5Tzf_t/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/892197938.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2010 1.6 MT 21154-22-010 1.6 л (81 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 1",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2010 1 6 mt 21154 22 010 1 6 л 81 л с бензин механика передний 180 000 км только на дроме 1",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:892197938",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:11.134196+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|885877862.html": {
+      "message_id": 2675,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Vortex Corda, 2010 1.5 MT Basic 1.5 л (109 л.с.) , бензин , механика , передний , 241 000 км только на Дроме 120 000 ₽ х\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/vortex/corda/885877862.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Hxvzkyv8Ba2sZ7Mb2WVIlLFJideMuKdi_GKiPCCtpo4dBqoQEIaTtS1VwsqTPay8mgdW-q2mSALx9TcR/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/vortex/corda/885877862.html",
+      "source": "Drom",
+      "title": "Vortex Corda, 2010 1.5 MT Basic 1.5 л (109 л.с.) , бензин , механика , передний , 241 000 км только на Дроме 120 000 ₽ х",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "vortex corda 2010 1 5 mt basic 1 5 л 109 л с бензин механика передний 241 000 км только на дроме 120 000 х",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 241000
+      },
+      "canonical_key": "listing:drom:885877862",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:14.563680+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|862539786.html": {
+      "message_id": 2676,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Volkswagen Golf, 1986 1.6 MT C 1.6 л (75 л.с.) , бензин , механика , передний , 380 000 км только на Дроме 99 999 ₽ хоро\\n💰 Цена: 99,999 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/volkswagen/golf/862539786.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/znj8nF2GsuYA5EFjeIHx4cGJ0YATGQ7jltgMxeXr07Fuoe1sjA_k3SRh8-PGWRE6z973-NsgmpdoejJ6/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/golf/862539786.html",
+      "source": "Drom",
+      "title": "Volkswagen Golf, 1986 1.6 MT C 1.6 л (75 л.с.) , бензин , механика , передний , 380 000 км только на Дроме 99 999 ₽ хоро",
+      "price": 99999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen golf 1986 1 6 mt c 1 6 л 75 л с бензин механика передний 380 000 км только на дроме 99 999 хоро",
+        "price": 99999,
+        "location": "chelyabinsk",
+        "year": 1986,
+        "mileage": 380000
+      },
+      "canonical_key": "listing:drom:862539786",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:18.168947+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|850364687.html": {
+      "message_id": 2677,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus, 2002 1.8 л (115 л.с.) , бензин , механика , передний , 280 000 км только на Дроме 80 000 ₽ без оценки Челяби\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/850364687.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uetNV7xOSPWNCUiw27A3tPJuUyw7Ibg2NCLw0gxlGWt_TwW-H7PMMpm-ecti-kf4XPD6JYe6urzXzyRe/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/850364687.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2002 1.8 л (115 л.с.) , бензин , механика , передний , 280 000 км только на Дроме 80 000 ₽ без оценки Челяби",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2002 1 8 л 115 л с бензин механика передний 280 000 км только на дроме 80 000 без оценки челяби",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:drom:850364687",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:21.684376+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|837152739.html": {
+      "message_id": 2678,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2003 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 80 00\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/837152739.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/ShoJ28mt5sWllVeRSvbM7tzt8FqeUFxGdjyqzrlFU0-EGQO8VoFR9QeR8eVouYg-p8EQl4h4hbNArN3U/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/837152739.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2003 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 80 00",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2003 1 5i mt базовая 1 5 л 76 л с бензин механика передний 180 000 км только на дроме 80 00",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:837152739",
+      "mode": "200k",
+      "sent_at": "2026-12-18T21:33:25.028892+00:00",
       "unavailable_checks": 0
     }
   },
