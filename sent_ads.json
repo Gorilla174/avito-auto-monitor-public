@@ -2435,7 +2435,9 @@
     "200k|938063385.html",
     "200k|listing:drom:938063385",
     "200k|419739427.html",
-    "200k|listing:drom:419739427"
+    "200k|listing:drom:419739427",
+    "200k|432810828.html",
+    "200k|listing:drom:432810828"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24998,6 +25000,26 @@
       "canonical_key": "listing:drom:419739427",
       "mode": "200k",
       "sent_at": "2026-12-18T13:29:37.420540+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|432810828.html": {
+      "message_id": 2507,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/oka/432810828.html",
+      "source": "Drom",
+      "title": "Лада 1111 Ока, 2002 0.6 MT 11113 0.7 л (33 л.с.) , бензин , механика , передний , 55 000 км 49 999 ₽ без оценки Челябинс",
+      "price": 49999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 1111 ока 2002 0 6 mt 11113 0 7 л 33 л с бензин механика передний 55 000 км 49 999 без оценки челябинс",
+        "price": 49999,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 55000
+      },
+      "canonical_key": "listing:drom:432810828",
+      "mode": "200k",
+      "sent_at": "2026-12-18T13:33:57.109345+00:00",
       "unavailable_checks": 0
     }
   },
