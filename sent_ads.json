@@ -2411,7 +2411,9 @@
     "200k|listing:avito:8618191239",
     "200k|listing:avito:8619658830",
     "200k|listing:avito:8685219222",
-    "200k|listing:avito:8704896425"
+    "200k|listing:avito:8704896425",
+    "200k|460862948.html",
+    "200k|listing:drom:460862948"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24734,6 +24736,26 @@
       "canonical_key": "listing:avito:8460545229",
       "mode": "200k",
       "sent_at": "2026-12-18T08:48:34.197122+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|460862948.html": {
+      "message_id": 2494,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/honda/civic/460862948.html",
+      "source": "Drom",
+      "title": "Honda Civic, 1996 1.4i MT 1.4 л (90 л.с.) , бензин , механика , передний , 422 000 км 148 999 ₽ без оценки Челябинск 3 м",
+      "price": 148999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda civic 1996 1 4i mt 1 4 л 90 л с бензин механика передний 422 000 км 148 999 без оценки челябинск 3 м",
+        "price": 148999,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 422000
+      },
+      "canonical_key": "listing:drom:460862948",
+      "mode": "200k",
+      "sent_at": "2026-12-18T09:08:13.619659+00:00",
       "unavailable_checks": 0
     }
   },
