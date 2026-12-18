@@ -6,6 +6,7 @@ import unittest
 from telegram_commands import (
     add_subscriber, command_reply, get_latest_messages, get_subscribers, get_update_offset,
     remove_subscriber, reply_for_update, set_update_offset,
+    process_pending_commands_during_latest,
 )
 
 
@@ -105,6 +106,35 @@ class TelegramCommandTests(unittest.TestCase):
             set_update_offset(456, path)
             self.assertEqual(get_update_offset(path), 456)
             self.assertEqual(get_subscribers(path), ["123"])
+
+    def test_stop_during_latest_removes_subscriber_and_replies_immediately(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            add_subscriber(123, path)
+            set_update_offset(10, path)
+            calls = []
+
+            def fake_telegram(token, method, data):
+                calls.append((method, data))
+                if method == "getUpdates":
+                    return [{
+                        "update_id": 10,
+                        "message": {
+                            "text": "/stop",
+                            "chat": {"id": 123, "type": "private"},
+                            "from": {"is_bot": False},
+                        },
+                    }]
+                return {}
+
+            stopped = process_pending_commands_during_latest(
+                "token", "123", state_path=path, call=fake_telegram
+            )
+            self.assertTrue(stopped)
+            self.assertEqual(get_subscribers(path), [])
+            self.assertEqual(get_update_offset(path), 11)
+            self.assertEqual(calls[-1][0], "sendMessage")
+            self.assertIn("отключена", calls[-1][1]["text"])
 
     def test_budget_switch_commands_are_not_exposed(self):
         self.assertIsNone(command_reply("/search200"))
