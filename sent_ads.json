@@ -2383,7 +2383,9 @@
     "200k|467335036.html",
     "200k|listing:drom:467335036",
     "200k|256535899.html",
-    "200k|listing:drom:256535899"
+    "200k|listing:drom:256535899",
+    "200k|369846419.html",
+    "200k|listing:drom:369846419"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24426,6 +24428,26 @@
       "canonical_key": "listing:drom:256535899",
       "mode": "200k",
       "sent_at": "2026-12-18T06:18:09.452497+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|369846419.html": {
+      "message_id": 2480,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/369846419.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX 1.5 л (90 л.с.) , бензин , вариатор , передний , 320 км только на Дроме 170 000 ₽ б",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx 1 5 л 90 л с бензин вариатор передний 320 км только на дроме 170 000 б",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:369846419",
+      "mode": "200k",
+      "sent_at": "2026-12-18T07:33:22.779076+00:00",
       "unavailable_checks": 0
     }
   },
