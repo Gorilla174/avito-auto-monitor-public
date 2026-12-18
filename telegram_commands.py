@@ -225,6 +225,38 @@ def telegram_call(token, method, data):
     return payload.get("result")
 
 
+def process_pending_commands_during_latest(token, active_chat_id, state_path=STATE_FILE, call=None):
+    """Poll Telegram during /latest so /stop can interrupt the remaining history."""
+    telegram = call or telegram_call
+    offset = get_update_offset(state_path)
+    request = {"timeout": 0, "allowed_updates": ["message", "edited_message"]}
+    if offset is not None:
+        request["offset"] = offset
+    updates = telegram(token, "getUpdates", request) or []
+    stopped_active_chat = False
+
+    for update in updates:
+        update_id = update.get("update_id")
+        if not isinstance(update_id, int):
+            continue
+        reply = reply_for_update(update)
+        if reply:
+            target, reply_text, command = reply
+            if command == "/start":
+                add_subscriber(target, state_path)
+            elif command == "/stop":
+                remove_subscriber(target, state_path)
+                if target == str(active_chat_id):
+                    stopped_active_chat = True
+            telegram(token, "sendMessage", {
+                "chat_id": target,
+                "text": reply_text,
+                "disable_web_page_preview": True,
+            })
+        set_update_offset(update_id + 1, state_path)
+    return stopped_active_chat
+
+
 def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     owner_chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -264,6 +296,9 @@ def main():
                         {"chat_id": target, "text": reply_text, "disable_web_page_preview": True},
                     )
                     if command == "/latest":
+                        # Mark /latest handled before the long send loop, so polling
+                        # during delivery can receive a new /stop command.
+                        set_update_offset(update_id + 1)
                         latest = get_latest_records(limit=100)
                         if latest:
                             with ThreadPoolExecutor(max_workers=20) as executor:
@@ -294,6 +329,12 @@ def main():
                                     })
                                 if index < len(latest) - 1:
                                     time.sleep(1)
+                                    try:
+                                        if process_pending_commands_during_latest(token, target):
+                                            print(f"/latest остановлена командой /stop после {index + 1} объявлений.")
+                                            break
+                                    except Exception as poll_error:
+                                        print(f"Не удалось проверить /stop во время /latest: {poll_error}")
                         else:
                             telegram_call(
                                 token, "sendMessage",
