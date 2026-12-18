@@ -2453,7 +2453,11 @@
     "200k|291551952.html",
     "200k|listing:drom:291551952",
     "200k|783967597.html",
-    "200k|listing:drom:783967597"
+    "200k|listing:drom:783967597",
+    "200k|520253422.html",
+    "200k|798942198.html",
+    "200k|listing:drom:520253422",
+    "200k|listing:drom:798942198"
   ],
   "messages": {
     "avito:8497548831": {
@@ -25196,6 +25200,54 @@
       "canonical_key": "listing:drom:783967597",
       "mode": "200k",
       "sent_at": "2026-12-18T17:44:24.821693+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|798942198.html": {
+      "message_id": 2522,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 270 000 км только на Дроме 1\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/798942198.html",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/798942198.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 270 000 км только на Дроме 1",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 270 000 км только на дроме 1",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:drom:798942198",
+      "mode": "200k",
+      "sent_at": "2026-12-18T18:52:42.913440+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|520253422.html": {
+      "message_id": 2523,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2006 1.8 MT Люкс 5-дв. 1.8 л (98 л.с.) , бензин , механика , передний , 249 000 км от собственника только на \\n💰 Цена: 160,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/520253422.html",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/520253422.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2006 1.8 MT Люкс 5-дв. 1.8 л (98 л.с.) , бензин , механика , передний , 249 000 км от собственника только на ",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2006 1 8 mt люкс 5 дв 1 8 л 98 л с бензин механика передний 249 000 км от собственника только на",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 249000
+      },
+      "canonical_key": "listing:drom:520253422",
+      "mode": "200k",
+      "sent_at": "2026-12-18T18:52:45.186244+00:00",
       "unavailable_checks": 0
     }
   },
