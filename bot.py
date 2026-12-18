@@ -238,36 +238,58 @@ def get_delivery_chat_ids():
 
 def send_message(message, chat_id=None):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-
     data = {
         "chat_id": str(chat_id or CHAT_ID),
         "text": message,
-        "disable_web_page_preview": True
+        "disable_web_page_preview": False
     }
-
     for attempt in range(1, 4):
         try:
-            response = requests.post(
-                url,
-                data=data,
-                timeout=30
-            )
-
-            result = response.json()
-
+            result = requests.post(url, data=data, timeout=30).json()
             if result.get("ok"):
                 return result.get("result", {}).get("message_id")
-
             print("Ошибка Telegram:", result)
             return None
-
         except Exception as error:
             print(f"Попытка отправки {attempt}:", error)
-
             if attempt < 3:
                 time.sleep(10)
-
     return None
+
+
+def send_photo(photo_url, caption, chat_id=None):
+    """Send a listing photo with its clickable URL; return message id or None."""
+    if not photo_url or not str(photo_url).startswith(("https://", "http://")):
+        return None
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+    data = {
+        "chat_id": str(chat_id or CHAT_ID),
+        "photo": photo_url,
+        "caption": caption[:1024],
+        "disable_notification": False
+    }
+    for attempt in range(1, 3):
+        try:
+            result = requests.post(url, data=data, timeout=35).json()
+            if result.get("ok"):
+                return result.get("result", {}).get("message_id")
+            print("Telegram sendPhoto не принял изображение:", result)
+            return None
+        except Exception as error:
+            print(f"Попытка отправки фото {attempt}:", error)
+            if attempt < 2:
+                time.sleep(3)
+    return None
+
+
+def listing_caption(message, url):
+    """Keep photo caption within Telegram's limit and retain a clickable listing URL."""
+    body = (message or "").strip()
+    if url and url not in body:
+        body = body + "\\n🔗 " + url
+    if len(body) > 950:
+        body = body[:900].rstrip() + "\\n…\\n🔗 " + (url or "")
+    return body[:1024]
 
 
 # ==================================================
@@ -677,6 +699,18 @@ def check_post(post, channel):
     if not data_post:
         return None
 
+    photo_url = ""
+    photo_node = post.select_one(".tgme_widget_message_photo, .tgme_widget_message_video_thumb")
+    if photo_node:
+        style = photo_node.get("style", "")
+        photo_match = re.search(r"url\\(['\\"]?(https?://[^)'\\"]+)", style)
+        if photo_match:
+            photo_url = photo_match.group(1)
+    if not photo_url:
+        image_node = post.select_one(".tgme_widget_message_photo img, .tgme_widget_message img")
+        if image_node:
+            photo_url = image_node.get("src", "")
+
     date_element = post.select_one(
         ".tgme_widget_message_date"
     )
@@ -708,7 +742,8 @@ def check_post(post, channel):
         "url": link,
         "text": text,
         "source": "Telegram",
-        "channel": channel
+        "channel": channel,
+        "photo_url": photo_url
     }
 
 
@@ -1140,8 +1175,18 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
         recipient_chat_ids = get_delivery_chat_ids()
         delivered = []
         message_id = None
+        photo_url = ad.get("photo_url", "")
         for recipient_chat_id in recipient_chat_ids:
-            recipient_message_id = send_message(message, recipient_chat_id)
+            if photo_url:
+                recipient_message_id = send_photo(
+                    photo_url, listing_caption(message, ad.get("url", "")), recipient_chat_id
+                )
+                if not recipient_message_id:
+                    print("Фото не отправилось, пробуем текст:", ad.get("title", ad_id))
+            else:
+                recipient_message_id = None
+            if not recipient_message_id:
+                recipient_message_id = send_message(message, recipient_chat_id)
             if recipient_message_id:
                 delivered.append(recipient_chat_id)
                 if str(recipient_chat_id) == str(CHAT_ID) or message_id is None:
@@ -1157,6 +1202,7 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
             message_records[mode_ad_id] = {
                 "message_id": int(message_id),
                 "message": message,
+                "photo_url": photo_url,
                 "chat_id": CHAT_ID,
                 "delivered_chat_ids": delivered,
                 "url": ad["url"],
