@@ -2379,7 +2379,9 @@
     "200k|831649262.html",
     "200k|listing:drom:831649262",
     "200k|582878656.html",
-    "200k|listing:drom:582878656"
+    "200k|listing:drom:582878656",
+    "200k|467335036.html",
+    "200k|listing:drom:467335036"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24382,6 +24384,26 @@
       "canonical_key": "listing:drom:582878656",
       "mode": "200k",
       "sent_at": "2026-12-18T05:18:31.497921+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|467335036.html": {
+      "message_id": 2478,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/467335036.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2010",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2010",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:467335036",
+      "mode": "200k",
+      "sent_at": "2026-12-18T05:22:59.016442+00:00",
       "unavailable_checks": 0
     }
   },
