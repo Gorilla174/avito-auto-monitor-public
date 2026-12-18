@@ -2369,7 +2369,11 @@
     "200k|listing:avito:8613508751",
     "200k|listing:avito:8627092633",
     "200k|545564365.html",
-    "200k|listing:drom:545564365"
+    "200k|listing:drom:545564365",
+    "200k|avito:8569664161",
+    "200k|avito:8672327688",
+    "200k|listing:avito:8569664161",
+    "200k|listing:avito:8672327688"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24272,6 +24276,46 @@
       "canonical_key": "listing:drom:545564365",
       "mode": "200k",
       "sent_at": "2026-12-18T01:08:05.294482+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672327688": {
+      "message_id": 2473,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2002_666_666_km_8672327688",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2002, 666 666 км",
+      "price": 100000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2002 666 666 км",
+        "price": 100000,
+        "location": "екатеринбург",
+        "year": 2002,
+        "mileage": 666666
+      },
+      "canonical_key": "listing:avito:8672327688",
+      "mode": "200k",
+      "sent_at": "2026-12-18T04:47:51.382746+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569664161": {
+      "message_id": 2474,
+      "chat_id": "855965031",
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.6_mt_2006_276_000_km_8569664161",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2006, 276 000 км",
+      "price": 170000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2006 276 000 км",
+        "price": 170000,
+        "location": "копейск",
+        "year": 2006,
+        "mileage": 276000
+      },
+      "canonical_key": "listing:avito:8569664161",
+      "mode": "200k",
+      "sent_at": "2026-12-18T04:47:52.731267+00:00",
       "unavailable_checks": 0
     }
   },
