@@ -80,7 +80,12 @@ def get_update_offset(state_path=STATE_FILE):
 
 def set_update_offset(offset, state_path=STATE_FILE):
     data = load_state(state_path)
-    data["settings"]["telegram_update_offset"] = int(offset)
+    current = data["settings"].get("telegram_update_offset")
+    if not isinstance(current, int) or current < 0:
+        current = -1
+    # Telegram update offsets must only move forward; a stale nested poll
+    # must never make an already handled command eligible again.
+    data["settings"]["telegram_update_offset"] = max(current, int(offset))
     save_state(data, state_path)
 
 
