@@ -2377,7 +2377,9 @@
     "200k|772811386.html",
     "200k|listing:drom:772811386",
     "200k|831649262.html",
-    "200k|listing:drom:831649262"
+    "200k|listing:drom:831649262",
+    "200k|582878656.html",
+    "200k|listing:drom:582878656"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24360,6 +24362,26 @@
       "canonical_key": "listing:drom:831649262",
       "mode": "200k",
       "sent_at": "2026-12-18T05:13:04.302982+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|582878656.html": {
+      "message_id": 2477,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/582878656.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2008",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2008",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:582878656",
+      "mode": "200k",
+      "sent_at": "2026-12-18T05:18:31.497921+00:00",
       "unavailable_checks": 0
     }
   },
