@@ -271,7 +271,7 @@ def main():
                             for index, listing in enumerate(latest):
                                 listing_message = listing["message"]
                                 url = listing.get("url", "")
-                                photo_url = listing.get("photo_url", "") or find_page_photo(url)
+                                photo_url = listing.get("photo_url", "")
                                 caption = listing_message
                                 if url and url not in caption:
                                     caption += f"\n🔗 {url}"
