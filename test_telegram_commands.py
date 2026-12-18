@@ -105,6 +105,8 @@ class TelegramCommandTests(unittest.TestCase):
             add_subscriber(123, path)
             set_update_offset(456, path)
             self.assertEqual(get_update_offset(path), 456)
+            set_update_offset(400, path)
+            self.assertEqual(get_update_offset(path), 456)
             self.assertEqual(get_subscribers(path), ["123"])
 
     def test_stop_during_latest_removes_subscriber_and_replies_immediately(self):
