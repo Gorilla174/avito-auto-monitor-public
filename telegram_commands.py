@@ -344,7 +344,9 @@ def main():
                 except Exception as error:
                     print(f"Не удалось ответить на команду update_id={update_id}: {error}")
                     break
-            set_update_offset(update_id + 1)
+            current_offset = get_update_offset()
+            if current_offset is None or current_offset < update_id + 1:
+                set_update_offset(update_id + 1)
         return 0
     except Exception as error:
         print(f"Обработка команд Telegram временно недоступна: {error}")
