@@ -5,6 +5,7 @@ import re
 import sys
 import time
 import requests
+from urllib.parse import urljoin
 
 STATE_FILE = "sent_ads.json"
 API_TIMEOUT = 12
@@ -82,6 +83,33 @@ def set_update_offset(offset, state_path=STATE_FILE):
     save_state(data, state_path)
 
 
+def find_page_photo(listing_url):
+    """Best-effort fallback for older records or feeds without an image URL."""
+    if not listing_url or not listing_url.startswith(("https://", "http://")):
+        return ""
+    try:
+        response = requests.get(
+            listing_url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=8,
+        )
+        if response.status_code != 200:
+            return ""
+        html = response.text[:500000]
+        patterns = (
+            r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
+            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']',
+            r'<meta[^>]+name=["\\']twitter:image["\\'][^>]+content=["\\']([^"\\']+)',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, html, re.I)
+            if match:
+                return urljoin(listing_url, match.group(1).replace("&amp;", "&"))
+    except requests.RequestException as error:
+        print(f"Не удалось получить фото со страницы объявления: {error}")
+    return ""
+
+
 def get_latest_records(limit=100, state_path=STATE_FILE):
     """Return newest listing records with saved photo and URL, newest first."""
     records = load_state(state_path).get("messages", {})
@@ -100,7 +128,7 @@ def get_latest_records(limit=100, state_path=STATE_FILE):
             location = item.get("location", "")
             url = item.get("url", "")
             price_text = f"{int(price):,} ₽" if str(price or "").isdigit() else "Цена не указана"
-            message = f"🚗 {title}\\n💰 {price_text}\\n📍 {location}\\n🔗 {url}"
+            message = f"🚗 {title}\n💰 {price_text}\n📍 {location}\n🔗 {url}"
         item["message"] = message
         if message.strip():
             results.append(item)
@@ -220,13 +248,13 @@ def main():
                         if latest:
                             for index, listing in enumerate(latest):
                                 listing_message = listing["message"]
-                                photo_url = listing.get("photo_url", "")
                                 url = listing.get("url", "")
+                                photo_url = listing.get("photo_url", "") or find_page_photo(url)
                                 caption = listing_message
                                 if url and url not in caption:
-                                    caption += f"\\n🔗 {url}"
+                                    caption += f"\n🔗 {url}"
                                 if len(caption) > 950:
-                                    caption = caption[:900].rstrip() + f"\\n…\\n🔗 {url}"
+                                    caption = caption[:900].rstrip() + f"\n…\n🔗 {url}"
                                 sent = False
                                 if photo_url and photo_url.startswith(("https://", "http://")):
                                     try:
