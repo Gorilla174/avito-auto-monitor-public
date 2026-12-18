@@ -421,18 +421,15 @@ def parse_atom_feed(xml_text):
         summary = child_text("summary") or child_text("content")
         published = child_text("published") or child_text("updated")
         photo_url = ""
-        for media_tag in entry.find_all(["thumbnail", "content"]):
-            candidate = media_tag.get("url") or media_tag.get("href")
-            if candidate and candidate.startswith(("https://", "http://")):
+        for media_tag in entry.iter():
+            tag_name = media_tag.tag.rsplit("}", 1)[-1].lower()
+            candidate = media_tag.attrib.get("url") or media_tag.attrib.get("href", "")
+            if tag_name in ("thumbnail", "content") and candidate.startswith(("https://", "http://")):
                 photo_url = candidate
                 break
-        if not photo_url:
-            for enclosure in entry.find_all("link"):
-                if enclosure.get("rel") == "enclosure":
-                    candidate = enclosure.get("href", "")
-                    if candidate.startswith(("https://", "http://")):
-                        photo_url = candidate
-                        break
+            if tag_name == "link" and media_tag.attrib.get("rel") == "enclosure" and candidate.startswith(("https://", "http://")):
+                photo_url = candidate
+                break
         if not photo_url:
             summary_soup = BeautifulSoup(summary, "html.parser")
             image = summary_soup.select_one("img[src]")
