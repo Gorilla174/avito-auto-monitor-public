@@ -4,6 +4,7 @@ import json
 import time
 import re
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from datetime import datetime, timedelta, timezone
 from bs4 import BeautifulSoup
@@ -506,10 +507,26 @@ def check_and_delete_removed_messages():
     if len(candidates) > len(selected):
         print(f"Проверка снятия: {len(selected)} из {len(candidates)} объявлений; остальные — в следующих запусках.")
 
+    # Сетевые проверки независимы: выполняем ограниченным пулом, не меняя логику подтверждения.
     for _, listing_id, record in selected:
         record["last_status_check"] = now.isoformat()
         changed = True
-        status = check_listing_status(record)
+
+    def safe_status_check(record):
+        try:
+            return check_listing_status(record)
+        except Exception as error:
+            print(f"Проверка статуса не удалась: {error}")
+            return "unknown"
+
+    with ThreadPoolExecutor(max_workers=min(8, len(selected) or 1)) as executor:
+        status_by_id = dict(zip(
+            [listing_id for _, listing_id, _ in selected],
+            executor.map(safe_status_check, [record for _, _, record in selected])
+        ))
+
+    for _, listing_id, record in selected:
+        status = status_by_id.get(listing_id, "unknown")
         if status == "removed":
             record["unavailable_checks"] = int(record.get("unavailable_checks", 0)) + 1
             print(f"Объявление {listing_id}: снятие подтверждено {record['unavailable_checks']}/2 проверок")
@@ -1310,9 +1327,8 @@ if __name__ == "__main__":
     all_ads = []
     source_failures = []
 
-    # Каждый источник запускается независимо: ошибка одного не мешает остальным.
     print("\n" + "=" * 60)
-    print("ЭТАП 1. ПОИСК НА DROM")
+    print("ЭТАПЫ 1–3. ПАРАЛЛЕЛЬНЫЙ ПОИСК DROM, AVITO И TELEGRAM")
     print("=" * 60)
 
     def fetch_drom():
@@ -1321,17 +1337,25 @@ if __name__ == "__main__":
             ad["source"] = "Drom"
         return ads
 
-    collect_source("Drom", fetch_drom, all_ads, source_failures)
-
-    print("\n" + "=" * 60)
-    print("ЭТАП 2. ПОИСК НА AVITO")
-    print("=" * 60)
-    collect_source("Avito", get_avito_ads, all_ads, source_failures)
-
-    print("\n" + "=" * 60)
-    print("ЭТАП 3. ПОИСК В TELEGRAM")
-    print("=" * 60)
-    collect_source("Telegram", get_telegram_ads, all_ads, source_failures)
+    source_jobs = {
+        "Drom": fetch_drom,
+        "Avito": get_avito_ads,
+        "Telegram": get_telegram_ads,
+    }
+    # Каждый источник использует собственные HTTP-сессии; ограничиваем пул тремя задачами.
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        futures = {
+            executor.submit(fetch,): source_name
+            for source_name, fetch in source_jobs.items()
+        }
+        for future in as_completed(futures):
+            source_name = futures[future]
+            collect_source(
+                source_name,
+                future.result,
+                all_ads,
+                source_failures,
+            )
 
     print("\nСВОДКА ДОСТУПНОСТИ ИСТОЧНИКОВ")
     print(f"Успешно: {3 - len(source_failures)} из 3")
