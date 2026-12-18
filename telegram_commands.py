@@ -102,7 +102,7 @@ def get_latest_messages(limit=5, state_path=STATE_FILE):
             location = record.get("location", "")
             url = record.get("url", "")
             price_text = f"{int(price):,} ₽" if str(price or "").isdigit() else "Цена не указана"
-            message = f"🚗 {title}\\n💰 {price_text}\\n📍 {location}\\n🔗 {url}"
+            message = f"🚗 {title}\n💰 {price_text}\n📍 {location}\n🔗 {url}"
         if message.strip():
             results.append(message)
         if len(results) >= max(0, int(limit)):
@@ -112,7 +112,7 @@ def get_latest_messages(limit=5, state_path=STATE_FILE):
 
 def command_reply(text):
     value = (text or "").strip()
-    match = re.match(r"^/(start|stop|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
+    match = re.match(r"^/(start|stop|status|sources|latest|help)(?:@\w+)?(?:\s|$)", value, re.I)
     if not match:
         return None
     command = match.group(1).lower()
