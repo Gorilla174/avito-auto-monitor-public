@@ -111,7 +111,7 @@ def find_page_photo(listing_url):
     return ""
 
 
-def resolve_missing_photos(listings):
+def resolve_missing_photos(listings, executor):
     """Fetch missing Open Graph photos concurrently so /latest stays within workflow time."""
     pending = {
         executor.submit(find_page_photo, item.get("url", "")): item
@@ -267,7 +267,7 @@ def main():
                         latest = get_latest_records(limit=100)
                         if latest:
                             with ThreadPoolExecutor(max_workers=20) as executor:
-                                resolve_missing_photos(latest)
+                                resolve_missing_photos(latest, executor)
                             for index, listing in enumerate(latest):
                                 listing_message = listing["message"]
                                 url = listing.get("url", "")
