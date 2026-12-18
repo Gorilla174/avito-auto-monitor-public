@@ -2521,7 +2521,9 @@
     "200k|listing:drom:885877862",
     "200k|listing:drom:892197938",
     "200k|listing:drom:892883243",
-    "200k|listing:drom:941372227"
+    "200k|listing:drom:941372227",
+    "200k|394745165.html",
+    "200k|listing:drom:394745165"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26112,6 +26114,31 @@
       "canonical_key": "listing:drom:837152739",
       "mode": "200k",
       "sent_at": "2026-12-18T21:33:25.028892+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|394745165.html": {
+      "message_id": 2679,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 1993 1.6 MT 21074 1.6 л (76 л.с.) , бензин , механика , задний , 130 000 км 93 000 ₽ нормальная цена Челябинс\\n💰 Цена: 93,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/394745165.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/XrD_Km3Eern95mK-M4Gm788lKJDjjvYshJcKaUgdEzstm3FPYHkXZMEV5kI6Vyva7crBtHuwSsfoMQKw/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/394745165.html",
+      "source": "Drom",
+      "title": "Лада 2107, 1993 1.6 MT 21074 1.6 л (76 л.с.) , бензин , механика , задний , 130 000 км 93 000 ₽ нормальная цена Челябинс",
+      "price": 93000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 1993 1 6 mt 21074 1 6 л 76 л с бензин механика задний 130 000 км 93 000 нормальная цена челябинс",
+        "price": 93000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 130000
+      },
+      "canonical_key": "listing:drom:394745165",
+      "mode": "200k",
+      "sent_at": "2026-12-18T23:12:37.161987+00:00",
       "unavailable_checks": 0
     }
   },
