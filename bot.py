@@ -291,6 +291,32 @@ def listing_caption(message, url):
         body = body[:900].rstrip() + "\\n…\\n🔗 " + (url or "")
     return body[:1024]
 
+def find_page_photo(listing_url):
+    """Best-effort Open Graph image fallback for listing sources without card images."""
+    if not listing_url or not listing_url.startswith(("https://", "http://")):
+        return ""
+    try:
+        response = requests.get(listing_url, headers=HEADERS, timeout=8)
+        if response.status_code != 200:
+            return ""
+        html = response.text[:500000]
+        patterns = (
+            r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
+            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']',
+            r'<meta[^>]+name=["\\']twitter:image["\\'][^>]+content=["\\']([^"\\']+)',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, html, re.I)
+            if match:
+                from urllib.parse import urljoin
+                return urljoin(listing_url, match.group(1).replace("&amp;", "&"))
+    except requests.RequestException as error:
+        print(f"Не удалось получить фото объявления: {error}")
+    return ""
+
+
+
+
 
 # ==================================================
 # СОХРАНЕНИЕ ОТПРАВЛЕННЫХ ОБЪЯВЛЕНИЙ
@@ -1175,7 +1201,7 @@ def process_ads(ads, mode_key="200k", max_price=MAX_PRICE):
         recipient_chat_ids = get_delivery_chat_ids()
         delivered = []
         message_id = None
-        photo_url = ad.get("photo_url", "")
+        photo_url = ad.get("photo_url", "") or find_page_photo(ad.get("url", ""))
         for recipient_chat_id in recipient_chat_ids:
             if photo_url:
                 recipient_message_id = send_photo(
