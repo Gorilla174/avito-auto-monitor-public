@@ -2419,7 +2419,11 @@
     "200k|430217657.html",
     "200k|listing:drom:430217657",
     "200k|102548846.html",
-    "200k|listing:drom:102548846"
+    "200k|listing:drom:102548846",
+    "200k|288436127.html",
+    "200k|725038265.html",
+    "200k|listing:drom:288436127",
+    "200k|listing:drom:725038265"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24822,6 +24826,46 @@
       "canonical_key": "listing:drom:102548846",
       "mode": "200k",
       "sent_at": "2026-12-18T10:59:01.370868+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|725038265.html": {
+      "message_id": 2499,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/familia/725038265.html",
+      "source": "Drom",
+      "title": "Mazda Familia, 2002 1.3 ES 1.3 л (85 л.с.) , бензин , АКПП , передний , 359 999 км 130 000 ₽ без оценки Челябинск 8 мину",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda familia 2002 1 3 es 1 3 л 85 л с бензин акпп передний 359 999 км 130 000 без оценки челябинск 8 мину",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 359999
+      },
+      "canonical_key": "listing:drom:725038265",
+      "mode": "200k",
+      "sent_at": "2026-12-18T11:43:32.356456+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|288436127.html": {
+      "message_id": 2500,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/288436127.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2011 1.6 л (81 л.с.) , бензин , механика , передний , 156 000 км только на Дроме 178 000 ₽ хорошая цен",
+      "price": 178000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2011 1 6 л 81 л с бензин механика передний 156 000 км только на дроме 178 000 хорошая цен",
+        "price": 178000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 156000
+      },
+      "canonical_key": "listing:drom:288436127",
+      "mode": "200k",
+      "sent_at": "2026-12-18T11:43:34.602102+00:00",
       "unavailable_checks": 0
     }
   },
