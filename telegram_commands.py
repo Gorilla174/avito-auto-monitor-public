@@ -1,105 +1,100 @@
-"""Register Telegram bot commands and answer commands queued between monitor runs.
-
-The GitHub Actions monitor is intentionally short-lived, so this script performs
-one non-blocking getUpdates poll on every scheduled run.
-"""
+"""Opt-in Telegram subscriptions for new car listings."""
 import json
 import os
 import re
 import sys
-
 import requests
-
 
 STATE_FILE = "sent_ads.json"
 API_TIMEOUT = 12
 COMMANDS = [
-    {"command": "start", "description": "Запустить бота"},
+    {"command": "start", "description": "Подключить получение объявлений"},
+    {"command": "stop", "description": "Отключить получение объявлений"},
     {"command": "status", "description": "Состояние и расписание поиска"},
     {"command": "sources", "description": "Источники объявлений"},
     {"command": "help", "description": "Список команд"},
 ]
 
 
-def requested_search_mode(text):
-    """Return the requested price mode for a valid selection command."""
-    match = re.match(r"^/(search200|search100)(?:@\w+)?(?:\s|$)", (text or "").strip(), re.I)
-    if not match:
-        return None
-    return "200k" if match.group(1).lower() == "search200" else "100k"
-
-
-def set_search_mode(mode, state_path=STATE_FILE):
-    """Persist the selected search mode without changing sent listing history."""
-    if mode not in ("100k", "200k"):
-        raise ValueError("Неизвестный режим поиска")
-
+def load_state(state_path=STATE_FILE):
     try:
         with open(state_path, "r", encoding="utf-8") as file:
             data = json.load(file)
-    except FileNotFoundError:
-        data = {"ids": [], "messages": {}}
-
+    except (FileNotFoundError, json.JSONDecodeError):
+        data = {"ids": [], "messages": {}, "settings": {}}
     if isinstance(data, list):
-        data = {"ids": [str(item) for item in data], "messages": {}}
+        data = {"ids": [str(item) for item in data], "messages": {}, "settings": {}}
     if not isinstance(data, dict):
-        raise ValueError("Файл истории объявлений имеет неподдерживаемый формат")
+        data = {"ids": [], "messages": {}, "settings": {}}
+    data.setdefault("ids", [])
+    data.setdefault("messages", {})
+    if not isinstance(data.get("settings"), dict):
+        data["settings"] = {}
+    return data
 
-    settings = data.get("settings")
-    if not isinstance(settings, dict):
-        settings = {}
-    settings["active_search_mode"] = mode
-    data["settings"] = settings
 
+def save_state(data, state_path=STATE_FILE):
     temporary_path = state_path + ".tmp"
     with open(temporary_path, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
     os.replace(temporary_path, state_path)
 
 
+def get_subscribers(state_path=STATE_FILE):
+    values = load_state(state_path)["settings"].get("subscriber_chat_ids", [])
+    return [str(value) for value in values] if isinstance(values, list) else []
+
+
+def add_subscriber(chat_id, state_path=STATE_FILE):
+    data = load_state(state_path)
+    subscribers = data["settings"].get("subscriber_chat_ids", [])
+    if not isinstance(subscribers, list):
+        subscribers = []
+    chat_id = str(chat_id)
+    if chat_id not in [str(value) for value in subscribers]:
+        subscribers.append(chat_id)
+    data["settings"]["subscriber_chat_ids"] = subscribers
+    save_state(data, state_path)
+    return chat_id in [str(value) for value in subscribers]
+
+
+def remove_subscriber(chat_id, state_path=STATE_FILE):
+    data = load_state(state_path)
+    subscribers = data["settings"].get("subscriber_chat_ids", [])
+    if not isinstance(subscribers, list):
+        subscribers = []
+    data["settings"]["subscriber_chat_ids"] = [
+        str(value) for value in subscribers if str(value) != str(chat_id)
+    ]
+    save_state(data, state_path)
+
 
 def get_update_offset(state_path=STATE_FILE):
-    """Return the next Telegram update offset persisted from the prior run."""
-    try:
-        with open(state_path, "r", encoding="utf-8") as file:
-            data = json.load(file)
-    except FileNotFoundError:
-        return None
-    settings = data.get("settings", {}) if isinstance(data, dict) else {}
-    value = settings.get("telegram_update_offset") if isinstance(settings, dict) else None
+    value = load_state(state_path)["settings"].get("telegram_update_offset")
     return value if isinstance(value, int) and value >= 0 else None
 
 
 def set_update_offset(offset, state_path=STATE_FILE):
-    """Persist the next Telegram update offset without changing other state."""
-    try:
-        with open(state_path, "r", encoding="utf-8") as file:
-            data = json.load(file)
-    except FileNotFoundError:
-        data = {"ids": [], "messages": {}}
-    if isinstance(data, list):
-        data = {"ids": [str(item) for item in data], "messages": {}}
-    if not isinstance(data, dict):
-        raise ValueError("Файл истории объявлений имеет неподдерживаемый формат")
-    settings = data.get("settings")
-    if not isinstance(settings, dict):
-        settings = {}
-    settings["telegram_update_offset"] = int(offset)
-    data["settings"] = settings
-    temporary_path = state_path + ".tmp"
-    with open(temporary_path, "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
-    os.replace(temporary_path, state_path)
+    data = load_state(state_path)
+    data["settings"]["telegram_update_offset"] = int(offset)
+    save_state(data, state_path)
 
 
 def command_reply(text):
-    """Return a Russian reply for a supported Telegram command."""
     value = (text or "").strip()
-    match = re.match(r"^/(start|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
+    match = re.match(r"^/(start|stop|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
     if not match:
         return None
-
     command = match.group(1).lower()
+    if command == "start":
+        return (
+            "Готово! Этот чат подключён к рассылке новых объявлений.\n"
+            "Ищу автомобили до 200 000 ₽ в радиусе 250 км от Челябинска.\n"
+            "Поиск работает автоматически каждые 5 минут.\n"
+            "Отключить сообщения: /stop"
+        )
+    if command == "stop":
+        return "Подписка отключена. Чтобы снова получать объявления, отправь /start."
     if command == "sources":
         return (
             "Источники поиска:\n"
@@ -109,41 +104,30 @@ def command_reply(text):
         )
     if command == "status":
         return (
-            "Бот отвечает на команды. Поиск автомобилей запускается "
-            "внешним планировщиком каждые 5 минут. Результаты поиска "
-            "отправляются отдельными сообщениями."
-        )
-    if command == "start":
-        return (
-            "Привет! Я ищу автомобили стоимостью до 200 000 ₽. "
-            "Используй /status для состояния, /sources для списка источников "
-            "и /help для подсказки."
+            "Бот активен. Поиск автомобилей запускается внешним планировщиком "
+            "каждые 5 минут. Новые результаты отправляются подписанным чатам."
         )
     return (
         "Доступные команды:\n"
+        "/start — подключить получение объявлений\n"
+        "/stop — отключить получение объявлений\n"
         "/status — состояние и расписание поиска\n"
         "/sources — источники объявлений\n"
-        "/start — приветствие\n"
         "/help — эта подсказка"
     )
 
 
-def reply_for_update(update, target_chat_id):
-    """Return (chat_id, text) only for commands in the configured chat."""
+def reply_for_update(update):
     message = update.get("message") or update.get("edited_message") or {}
     chat = message.get("chat") or {}
-    if str(chat.get("id", "")) != str(target_chat_id):
-        return None
-
     sender = message.get("from") or {}
-    if sender.get("is_bot"):
+    if chat.get("type") != "private" or sender.get("is_bot"):
         return None
-
     reply = command_reply(message.get("text", ""))
     if not reply:
         return None
-
-    return str(chat["id"]), reply
+    command = message.get("text", "").strip().split()[0].split("@")[0].lower()
+    return str(chat.get("id", "")), reply, command
 
 
 def telegram_call(token, method, data):
@@ -158,18 +142,16 @@ def telegram_call(token, method, data):
 
 def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    owner_chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not owner_chat_id:
         print("Telegram-команды пропущены: не заданы секреты.")
         return 0
-
     try:
         try:
             telegram_call(token, "setMyCommands", {"commands": COMMANDS})
             print("Меню команд Telegram зарегистрировано.")
         except Exception as error:
             print(f"Не удалось обновить меню команд: {error}")
-
         offset = get_update_offset()
         request = {"timeout": 0, "allowed_updates": ["message", "edited_message"]}
         if offset is not None:
@@ -178,38 +160,31 @@ def main():
         if not updates:
             print("Новых команд Telegram нет.")
             return 0
-
         for update in updates:
             update_id = update.get("update_id")
             if not isinstance(update_id, int):
-                print("Пропущено обновление Telegram без корректного update_id.")
                 continue
-
-            reply = reply_for_update(update, chat_id)
+            reply = reply_for_update(update)
             if reply:
-                message = update.get("message") or update.get("edited_message") or {}
-                selected_mode = requested_search_mode(message.get("text", ""))
-                if selected_mode:
-                    set_search_mode(selected_mode)
-                    print(f"Выбран режим поиска: {selected_mode}.")
-                target, reply_text = reply
+                target, reply_text, command = reply
+                if command == "/start":
+                    add_subscriber(target)
+                    print("Подписчик добавлен.")
+                elif command == "/stop":
+                    remove_subscriber(target)
+                    print("Подписчик отключён.")
                 try:
                     telegram_call(
-                        token,
-                        "sendMessage",
+                        token, "sendMessage",
                         {"chat_id": target, "text": reply_text, "disable_web_page_preview": True},
                     )
                     print(f"Ответ на команду отправлен (update_id={update_id}).")
                 except Exception as error:
                     print(f"Не удалось ответить на команду update_id={update_id}: {error}")
                     break
-
-            # Save the next offset; the next scheduled run acknowledges only
-            # updates already handled here, without consuming newly arrived ones.
             set_update_offset(update_id + 1)
         return 0
     except Exception as error:
-        # A Telegram API hiccup must not stop the vehicle search itself.
         print(f"Обработка команд Telegram временно недоступна: {error}")
         return 0
 
