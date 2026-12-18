@@ -420,6 +420,24 @@ def parse_atom_feed(xml_text):
         title = child_text("title")
         summary = child_text("summary") or child_text("content")
         published = child_text("published") or child_text("updated")
+        photo_url = ""
+        for media_tag in entry.find_all(["thumbnail", "content"]):
+            candidate = media_tag.get("url") or media_tag.get("href")
+            if candidate and candidate.startswith(("https://", "http://")):
+                photo_url = candidate
+                break
+        if not photo_url:
+            for enclosure in entry.find_all("link"):
+                if enclosure.get("rel") == "enclosure":
+                    candidate = enclosure.get("href", "")
+                    if candidate.startswith(("https://", "http://")):
+                        photo_url = candidate
+                        break
+        if not photo_url:
+            summary_soup = BeautifulSoup(summary, "html.parser")
+            image = summary_soup.select_one("img[src]")
+            if image:
+                photo_url = image.get("src", "")
         link_node = entry.find("atom:link", ns)
         if link_node is None:
             link_node = entry.find("link")
@@ -484,6 +502,7 @@ def parse_atom_feed(xml_text):
             "url": url.split("?")[0],
             "text": combined[:1000],
             "source": "Avito",
+            "photo_url": photo_url,
         })
 
     return ads
