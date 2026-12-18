@@ -2373,7 +2373,9 @@
     "200k|avito:8569664161",
     "200k|avito:8672327688",
     "200k|listing:avito:8569664161",
-    "200k|listing:avito:8672327688"
+    "200k|listing:avito:8672327688",
+    "200k|772811386.html",
+    "200k|listing:drom:772811386"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24316,6 +24318,26 @@
       "canonical_key": "listing:avito:8569664161",
       "mode": "200k",
       "sent_at": "2026-12-18T04:47:52.731267+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|772811386.html": {
+      "message_id": 2475,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/772811386.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2012",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2012",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:772811386",
+      "mode": "200k",
+      "sent_at": "2026-12-18T04:53:18.317218+00:00",
       "unavailable_checks": 0
     }
   },
