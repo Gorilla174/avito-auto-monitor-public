@@ -2367,7 +2367,9 @@
     "200k|listing:avito:8573667155",
     "200k|listing:avito:8599661384",
     "200k|listing:avito:8613508751",
-    "200k|listing:avito:8627092633"
+    "200k|listing:avito:8627092633",
+    "200k|545564365.html",
+    "200k|listing:drom:545564365"
   ],
   "messages": {
     "avito:8497548831": {
@@ -24250,6 +24252,26 @@
       "canonical_key": "listing:avito:8599661384",
       "mode": "200k",
       "sent_at": "2026-12-17T22:47:59.091093+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|545564365.html": {
+      "message_id": 2471,
+      "chat_id": "855965031",
+      "url": "https://auto.drom.ru/chelyabinsk/subaru/outback/545564365.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.5 MX 1.5 л (90 л.с.) , бензин , вариатор , передний , 320 км только на Дроме 170 000 ₽ б",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 5 mx 1 5 л 90 л с бензин вариатор передний 320 км только на дроме 170 000 б",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:545564365",
+      "mode": "200k",
+      "sent_at": "2026-12-18T01:08:05.294482+00:00",
       "unavailable_checks": 0
     }
   },
