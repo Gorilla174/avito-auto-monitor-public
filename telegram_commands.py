@@ -12,7 +12,7 @@ COMMANDS = [
     {"command": "stop", "description": "Отключить получение объявлений"},
     {"command": "status", "description": "Состояние и расписание поиска"},
     {"command": "sources", "description": "Источники объявлений"},
-    {"command": "latest", "description": "Показать 5 последних объявлений"},
+    {"command": "latest", "description": "Показать 100 последних объявлений"},
     {"command": "help", "description": "Список команд"},
 ]
 
@@ -138,7 +138,7 @@ def command_reply(text):
             "каждые 5 минут. Новые результаты отправляются подписанным чатам."
         )
     if command == "latest":
-        return "Сейчас отправлю 5 последних найденных объявлений."
+        return "Сейчас отправлю до 100 последних найденных объявлений."
     return (
         "Доступные команды:\n"
         "/start — подключить получение объявлений\n"
@@ -211,12 +211,24 @@ def main():
                         {"chat_id": target, "text": reply_text, "disable_web_page_preview": True},
                     )
                     if command == "/latest":
-                        latest = get_latest_messages(limit=5)
+                        latest = get_latest_messages(limit=100)
                         if latest:
+                            # Batch listings to avoid Telegram per-chat message rate limits.
+                            batch = ""
                             for listing_message in latest:
+                                candidate = f"{batch}\n\n{listing_message}" if batch else listing_message
+                                if len(candidate) > 3800 and batch:
+                                    telegram_call(
+                                        token, "sendMessage",
+                                        {"chat_id": target, "text": batch, "disable_web_page_preview": True},
+                                    )
+                                    batch = listing_message
+                                else:
+                                    batch = candidate
+                            if batch:
                                 telegram_call(
                                     token, "sendMessage",
-                                    {"chat_id": target, "text": listing_message, "disable_web_page_preview": True},
+                                    {"chat_id": target, "text": batch, "disable_web_page_preview": True},
                                 )
                         else:
                             telegram_call(
