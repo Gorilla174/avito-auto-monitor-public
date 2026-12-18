@@ -703,7 +703,7 @@ def check_post(post, channel):
     photo_node = post.select_one(".tgme_widget_message_photo, .tgme_widget_message_video_thumb")
     if photo_node:
         style = photo_node.get("style", "")
-        photo_match = re.search(r"url\\(['\\"]?(https?://[^)'\\"]+)", style)
+        photo_match = re.search(r"""url\(['"]?(https?://[^)'"]+)""", style)
         if photo_match:
             photo_url = photo_match.group(1)
     if not photo_url:
