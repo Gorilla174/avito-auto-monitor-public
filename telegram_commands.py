@@ -12,6 +12,7 @@ COMMANDS = [
     {"command": "stop", "description": "Отключить получение объявлений"},
     {"command": "status", "description": "Состояние и расписание поиска"},
     {"command": "sources", "description": "Источники объявлений"},
+    {"command": "latest", "description": "Показать 5 последних объявлений"},
     {"command": "help", "description": "Список команд"},
 ]
 
@@ -80,6 +81,35 @@ def set_update_offset(offset, state_path=STATE_FILE):
     save_state(data, state_path)
 
 
+def get_latest_messages(limit=5, state_path=STATE_FILE):
+    """Return the newest stored listing messages, newest first."""
+    records = load_state(state_path).get("messages", {})
+    if not isinstance(records, dict):
+        return []
+    ordered = sorted(
+        records.values(),
+        key=lambda item: str(item.get("sent_at", "")),
+        reverse=True,
+    )
+    results = []
+    for record in ordered:
+        if not isinstance(record, dict):
+            continue
+        message = record.get("message")
+        if not message:
+            title = record.get("title", "Объявление")
+            price = record.get("price")
+            location = record.get("location", "")
+            url = record.get("url", "")
+            price_text = f"{int(price):,} ₽" if str(price or "").isdigit() else "Цена не указана"
+            message = f"🚗 {title}\\n💰 {price_text}\\n📍 {location}\\n🔗 {url}"
+        if message.strip():
+            results.append(message)
+        if len(results) >= max(0, int(limit)):
+            break
+    return results
+
+
 def command_reply(text):
     value = (text or "").strip()
     match = re.match(r"^/(start|stop|status|sources|help)(?:@\w+)?(?:\s|$)", value, re.I)
@@ -107,6 +137,8 @@ def command_reply(text):
             "Бот активен. Поиск автомобилей запускается внешним планировщиком "
             "каждые 5 минут. Новые результаты отправляются подписанным чатам."
         )
+    if command == "latest":
+        return "Сейчас отправлю 5 последних найденных объявлений."
     return (
         "Доступные команды:\n"
         "/start — подключить получение объявлений\n"
@@ -178,6 +210,19 @@ def main():
                         token, "sendMessage",
                         {"chat_id": target, "text": reply_text, "disable_web_page_preview": True},
                     )
+                    if command == "/latest":
+                        latest = get_latest_messages(limit=5)
+                        if latest:
+                            for listing_message in latest:
+                                telegram_call(
+                                    token, "sendMessage",
+                                    {"chat_id": target, "text": listing_message, "disable_web_page_preview": True},
+                                )
+                        else:
+                            telegram_call(
+                                token, "sendMessage",
+                                {"chat_id": target, "text": "В сохранённой истории пока нет объявлений."},
+                            )
                     print(f"Ответ на команду отправлен (update_id={update_id}).")
                 except Exception as error:
                     print(f"Не удалось ответить на команду update_id={update_id}: {error}")
