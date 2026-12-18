@@ -41,6 +41,23 @@ class TelegramCommandTests(unittest.TestCase):
                 [f"listing-{i}" for i in range(105, 5, -1)],
             )
 
+    def test_latest_records_keep_photo_and_clickable_url(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sent_ads.json")
+            record = {
+                "message": "Mazda 6\\n150 000 ₽",
+                "photo_url": "https://img.example/car.jpg",
+                "url": "https://example.com/car",
+                "sent_at": "2026-12-18T00:00:00+00:00",
+            }
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"messages": {"car": record}}, file)
+            from telegram_commands import get_latest_records
+            latest = get_latest_records(state_path=path)
+            self.assertEqual(latest[0]["photo_url"], record["photo_url"])
+            self.assertEqual(latest[0]["url"], record["url"])
+
+
     def test_latest_falls_back_to_saved_listing_fields(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "sent_ads.json")
