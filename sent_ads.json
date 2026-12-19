@@ -2569,7 +2569,9 @@
     "200k|792832968.html",
     "200k|listing:drom:792832968",
     "200k|762090322.html",
-    "200k|listing:drom:762090322"
+    "200k|listing:drom:762090322",
+    "200k|533221143.html",
+    "200k|listing:drom:533221143"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26760,6 +26762,31 @@
       "canonical_key": "listing:drom:762090322",
       "mode": "200k",
       "sent_at": "2026-12-19T05:22:43.514567+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|533221143.html": {
+      "message_id": 2705,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина Спорт, 2009\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina_sport/533221143.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina_sport/533221143.html",
+      "source": "Drom",
+      "title": "Лада Калина Спорт, 2009",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина спорт 2009",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:533221143",
+      "mode": "200k",
+      "sent_at": "2026-12-19T05:47:42.566116+00:00",
       "unavailable_checks": 0
     }
   },
