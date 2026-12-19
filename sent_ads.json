@@ -2627,7 +2627,11 @@
     "200k|listing:avito:8569796351",
     "200k|listing:avito:8598241792",
     "200k|listing:avito:8598438496",
-    "200k|listing:avito:8672417852"
+    "200k|listing:avito:8672417852",
+    "200k|228816013.html",
+    "200k|405478092.html",
+    "200k|listing:drom:228816013",
+    "200k|listing:drom:405478092"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27556,6 +27560,58 @@
       "canonical_key": "listing:avito:8672417852",
       "mode": "200k",
       "sent_at": "2026-12-19T10:48:35.163143+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|228816013.html": {
+      "message_id": 2749,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2111, 2007 1.6i MT Норма 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км 120 000 ₽ без оценки Челябинск\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2111/228816013.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/_yMuhuY7eE_R8ZghRlxSlHopsh73RnOs5EAzi1JdYmUrMoiHvAzOCIMiOly1DUIaOmI_7SKxPuehd9Hc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/228816013.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2007 1.6i MT Норма 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км 120 000 ₽ без оценки Челябинск",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2007 1 6i mt норма 1 6 л 89 л с бензин механика передний 260 000 км 120 000 без оценки челябинск",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:drom:228816013",
+      "mode": "200k",
+      "sent_at": "2026-12-19T10:58:16.257130+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|405478092.html": {
+      "message_id": 2751,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2006 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 262 000 км 101 000 ₽ хорошая цена Челябин\\n💰 Цена: 101,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/405478092.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nOlRvX4eam_OiG_Bq7WMUfx0C3izL4mB5XwyoL-ixkfYBz6cyA-iP36QrrS4ZhuMBoufahwWtdZln61C/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/405478092.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2006 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 262 000 км 101 000 ₽ хорошая цена Челябин",
+      "price": 101000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2006 1 6i mt 21101 1 6 л 80 л с бензин механика передний 262 000 км 101 000 хорошая цена челябин",
+        "price": 101000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 262000
+      },
+      "canonical_key": "listing:drom:405478092",
+      "mode": "200k",
+      "sent_at": "2026-12-19T10:58:20.066027+00:00",
       "unavailable_checks": 0
     }
   },
