@@ -27197,6 +27197,9 @@
   },
   "settings": {
     "active_search_mode": "200k",
-    "telegram_update_offset": 115558390
+    "telegram_update_offset": 115558403,
+    "subscriber_chat_ids": [
+      "651749767"
+    ]
   }
 }
