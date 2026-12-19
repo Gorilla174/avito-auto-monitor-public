@@ -2643,7 +2643,9 @@
     "200k|876606333.html",
     "200k|listing:drom:876606333",
     "200k|111293587.html",
-    "200k|listing:drom:111293587"
+    "200k|listing:drom:111293587",
+    "200k|283875063.html",
+    "200k|listing:drom:283875063"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27780,6 +27782,32 @@
       "canonical_key": "listing:drom:111293587",
       "mode": "200k",
       "sent_at": "2026-12-19T14:58:12.519215+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|283875063.html": {
+      "message_id": 2767,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга, 2009 2.3 MT 2.3 л (131 л.с.) , бензин , механика , задний , 259 000 км 180 000 ₽ без оценки Челябинск 4\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/gaz/31105_volga/283875063.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/GG9g7UcgL6YY3_WfXaN1ZV1rVOozoGcGFMwR-fOlfknMbfoRt0l3ys_qyI7PK038xc5Kz7Tq427pChqa/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/31105_volga/283875063.html",
+      "source": "Drom",
+      "title": "ГАЗ 31105 Волга, 2009 2.3 MT 2.3 л (131 л.с.) , бензин , механика , задний , 259 000 км 180 000 ₽ без оценки Челябинск 4",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 31105 волга 2009 2 3 mt 2 3 л 131 л с бензин механика задний 259 000 км 180 000 без оценки челябинск 4",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 259000
+      },
+      "canonical_key": "listing:drom:283875063",
+      "mode": "200k",
+      "sent_at": "2026-12-19T15:49:10.806692+00:00",
       "unavailable_checks": 0
     }
   },
