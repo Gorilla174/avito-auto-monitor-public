@@ -2609,7 +2609,11 @@
     "200k|333308798.html",
     "200k|listing:drom:333308798",
     "200k|639586553.html",
-    "200k|listing:drom:639586553"
+    "200k|listing:drom:639586553",
+    "200k|309821841.html",
+    "200k|622283866.html",
+    "200k|listing:drom:309821841",
+    "200k|listing:drom:622283866"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27304,6 +27308,58 @@
       "canonical_key": "listing:drom:639586553",
       "mode": "200k",
       "sent_at": "2026-12-19T10:37:55.713192+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|622283866.html": {
+      "message_id": 2731,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2005\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/622283866.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/622283866.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2005",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2005",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:622283866",
+      "mode": "200k",
+      "sent_at": "2026-12-19T10:43:08.315897+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|309821841.html": {
+      "message_id": 2733,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2111, 1999 1.5 л (78 л.с.) , бензин , механика , передний , 226 609 км 79 000 ₽ хорошая цена Челябинск 5 минут наза\\n💰 Цена: 79,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2111/309821841.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/IcWBEfBS1g7lElO-Qj7VxBuuksLIXhbp92jWyh8Ut6Y2VNtDG-kI7VHBJZZ5B5idJiRTuRCQl7FAr9EJ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/309821841.html",
+      "source": "Drom",
+      "title": "Лада 2111, 1999 1.5 л (78 л.с.) , бензин , механика , передний , 226 609 км 79 000 ₽ хорошая цена Челябинск 5 минут наза",
+      "price": 79000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 1999 1 5 л 78 л с бензин механика передний 226 609 км 79 000 хорошая цена челябинск 5 минут наза",
+        "price": 79000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 226609
+      },
+      "canonical_key": "listing:drom:309821841",
+      "mode": "200k",
+      "sent_at": "2026-12-19T10:43:11.859384+00:00",
       "unavailable_checks": 0
     }
   },
