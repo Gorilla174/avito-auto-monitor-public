@@ -2603,7 +2603,9 @@
     "200k|listing:avito:8618647516",
     "200k|listing:avito:8703652363",
     "200k|559837761.html",
-    "200k|listing:drom:559837761"
+    "200k|listing:drom:559837761",
+    "200k|660503499.html",
+    "200k|listing:drom:660503499"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27220,6 +27222,32 @@
       "canonical_key": "listing:drom:559837761",
       "mode": "200k",
       "sent_at": "2026-12-19T09:27:55.997140+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|660503499.html": {
+      "message_id": 2725,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Niva, 2006 1.7 MT L 1.7 л (80 л.с.) , бензин , механика , 4WD , 205 000 км 200 000 ₽ без оценки Челябинск 4 ми\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/niva/660503499.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uIr6rVMek-KdSddDRQAHUFJN9tNOlJ8wqwDbB1eIZU7Nej-F9R_mktrMym4Yyv59GY1mso4Xpm25aogc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/niva/660503499.html",
+      "source": "Drom",
+      "title": "Chevrolet Niva, 2006 1.7 MT L 1.7 л (80 л.с.) , бензин , механика , 4WD , 205 000 км 200 000 ₽ без оценки Челябинск 4 ми",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet niva 2006 1 7 mt l 1 7 л 80 л с бензин механика 4wd 205 000 км 200 000 без оценки челябинск 4 ми",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 205000
+      },
+      "canonical_key": "listing:drom:660503499",
+      "mode": "200k",
+      "sent_at": "2026-12-19T09:33:51.477081+00:00",
       "unavailable_checks": 0
     }
   },
