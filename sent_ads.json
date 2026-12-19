@@ -2563,7 +2563,9 @@
     "200k|listing:avito:8702828824",
     "200k|listing:avito:8703162523",
     "200k|listing:avito:8705575940",
-    "200k|listing:avito:8705740129"
+    "200k|listing:avito:8705740129",
+    "200k|avito:8613515431",
+    "200k|listing:avito:8613515431"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26679,6 +26681,31 @@
       "canonical_key": "listing:avito:8536141686",
       "mode": "200k",
       "sent_at": "2026-12-19T04:49:13.990956+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613515431": {
+      "message_id": 2702,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 2002, 257 000 км\\n💰 Цена: 110,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_2002_257_000_km_8613515431",
+      "photo_url": "https://c90.img.avito.st/image/1/1.UQ3Voba4_eTjFn_p-8QYSacB_-JrAH_y4w3_5mUI9e5j.8nlupmKvSqmjz1BanLfCNClbthgayajaGK6AKINgWvM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_2002_257_000_km_8613515431",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 2002, 257 000 км",
+      "price": 110000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 2002 257 000 км",
+        "price": 110000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 257000
+      },
+      "canonical_key": "listing:avito:8613515431",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:52:33.087783+00:00",
       "unavailable_checks": 0
     }
   },
