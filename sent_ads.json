@@ -2655,7 +2655,9 @@
     "200k|298098317.html",
     "200k|601997010.html",
     "200k|listing:drom:298098317",
-    "200k|listing:drom:601997010"
+    "200k|listing:drom:601997010",
+    "200k|828047865.html",
+    "200k|listing:drom:828047865"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27948,6 +27950,32 @@
       "canonical_key": "listing:drom:601997010",
       "mode": "200k",
       "sent_at": "2026-12-19T18:19:00.624265+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|828047865.html": {
+      "message_id": 2781,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Ларгус, 2018 1.6 л (106 л.с.) , бензин , механика , передний , 100 000 км 200 000 ₽ без оценки Челябинск 9 минут на\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/largus/828047865.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/OBQOG75t2-XslSVLXEta4ueCV6sfSZS8vad-Y6YBeT5uzN2gKn8s2AwkF6tQ8qfeuRsP7WimnCoA5zln/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/largus/828047865.html",
+      "source": "Drom",
+      "title": "Лада Ларгус, 2018 1.6 л (106 л.с.) , бензин , механика , передний , 100 000 км 200 000 ₽ без оценки Челябинск 9 минут на",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада ларгус 2018 1 6 л 106 л с бензин механика передний 100 000 км 200 000 без оценки челябинск 9 минут на",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2018,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:828047865",
+      "mode": "200k",
+      "sent_at": "2026-12-19T18:38:30.396990+00:00",
       "unavailable_checks": 0
     }
   },
