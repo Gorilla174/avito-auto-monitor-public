@@ -2697,7 +2697,11 @@
     "200k|listing:drom:663866401",
     "200k|listing:drom:672952099",
     "200k|listing:drom:696995947",
-    "200k|listing:drom:768815813"
+    "200k|listing:drom:768815813",
+    "200k|899361908.html",
+    "200k|930534545.html",
+    "200k|listing:drom:899361908",
+    "200k|listing:drom:930534545"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28536,6 +28540,58 @@
       "canonical_key": "listing:drom:594371801",
       "mode": "200k",
       "sent_at": "2026-12-19T21:27:35.298970+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|930534545.html": {
+      "message_id": 2823,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Audi 80, 1985 1.6 л (85 л.с.) , бензин , механика , передний , 300 000 км 99 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 99,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/audi/80/930534545.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/ICCOdE-6erlWOn0WbYVa40Pfzln04C2SSacQjy0ww-tPaGBqapKDpdVhfkoB5denFt8-9vHQtfnbYJwm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/audi/80/930534545.html",
+      "source": "Drom",
+      "title": "Audi 80, 1985 1.6 л (85 л.с.) , бензин , механика , передний , 300 000 км 99 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 99000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "audi 80 1985 1 6 л 85 л с бензин механика передний 300 000 км 99 000 без оценки челябинск 4 минуты назад",
+        "price": 99000,
+        "location": "chelyabinsk",
+        "year": 1985,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:930534545",
+      "mode": "200k",
+      "sent_at": "2026-12-19T21:33:16.862110+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|899361908.html": {
+      "message_id": 2825,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 4x4 2131 Нива, 2004 1.7 MT Стандарт-2131 1.7 л (79 л.с.) , бензин , механика , 4WD , 140 000 км только на Дроме 170\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2131_4x4_niva/899361908.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/rHiYkm3GcbJV6xa0Cjhw_xUYrtEahL-BTdgnCjK4dJZVqqS7z6i0egCyWIXS9XtpLk1SSP93yMO_Hyvo/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2131_4x4_niva/899361908.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2131 Нива, 2004 1.7 MT Стандарт-2131 1.7 л (79 л.с.) , бензин , механика , 4WD , 140 000 км только на Дроме 170",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2131 нива 2004 1 7 mt стандарт 2131 1 7 л 79 л с бензин механика 4wd 140 000 км только на дроме 170",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 140000
+      },
+      "canonical_key": "listing:drom:899361908",
+      "mode": "200k",
+      "sent_at": "2026-12-19T21:33:19.948095+00:00",
       "unavailable_checks": 0
     }
   },
