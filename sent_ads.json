@@ -2523,7 +2523,47 @@
     "200k|listing:drom:892883243",
     "200k|listing:drom:941372227",
     "200k|394745165.html",
-    "200k|listing:drom:394745165"
+    "200k|listing:drom:394745165",
+    "200k|avito:8459903181",
+    "200k|avito:8475132986",
+    "200k|avito:8476552054",
+    "200k|avito:8525975309",
+    "200k|avito:8536141686",
+    "200k|avito:8536541658",
+    "200k|avito:8538759407",
+    "200k|avito:8551720175",
+    "200k|avito:8569295160",
+    "200k|avito:8569643897",
+    "200k|avito:8598650623",
+    "200k|avito:8610814288",
+    "200k|avito:8613024309",
+    "200k|avito:8619501538",
+    "200k|avito:8649080017",
+    "200k|avito:8649526043",
+    "200k|avito:8702828824",
+    "200k|avito:8703162523",
+    "200k|avito:8705575940",
+    "200k|avito:8705740129",
+    "200k|listing:avito:8459903181",
+    "200k|listing:avito:8475132986",
+    "200k|listing:avito:8476552054",
+    "200k|listing:avito:8525975309",
+    "200k|listing:avito:8536141686",
+    "200k|listing:avito:8536541658",
+    "200k|listing:avito:8538759407",
+    "200k|listing:avito:8551720175",
+    "200k|listing:avito:8569295160",
+    "200k|listing:avito:8569643897",
+    "200k|listing:avito:8598650623",
+    "200k|listing:avito:8610814288",
+    "200k|listing:avito:8613024309",
+    "200k|listing:avito:8619501538",
+    "200k|listing:avito:8649080017",
+    "200k|listing:avito:8649526043",
+    "200k|listing:avito:8702828824",
+    "200k|listing:avito:8703162523",
+    "200k|listing:avito:8705575940",
+    "200k|listing:avito:8705740129"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26139,6 +26179,506 @@
       "canonical_key": "listing:drom:394745165",
       "mode": "200k",
       "sent_at": "2026-12-18T23:12:37.161987+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551720175": {
+      "message_id": 2682,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2111 1.6 MT, 2004, 280 000 км\\n💰 Цена: 95,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.6_mt_2004_280_000_km_8551720175",
+      "photo_url": "https://30.img.avito.st/image/1/1.ovl61ra4DhBMYYwdMrDMqAh2DBbEd4wGTHoMEsp_BhrM.mqu4WpITXMQY1Ze-oVB2UJVS5NtJiubf5gMVXzB9B6g?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.6_mt_2004_280_000_km_8551720175",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2004, 280 000 км",
+      "price": 95000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2004 280 000 км",
+        "price": 95000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:avito:8551720175",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:00.305282+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475132986": {
+      "message_id": 2683,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 235 000 км\\n💰 Цена: 155,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2008_235_000_km_8475132986",
+      "photo_url": "https://50.img.avito.st/image/1/1.d2QFzLa4240ze1mAZ8VdPXds2Yu7bVmbM2DZj7Vl04ez.bK6ffrAikNmVg8pgWR1knaBpjj3TUppKtga1V1_wtnE",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2008_235_000_km_8475132986",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 235 000 км",
+      "price": 155000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 235 000 км",
+        "price": 155000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 235000
+      },
+      "canonical_key": "listing:avito:8475132986",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:02.501869+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8459903181": {
+      "message_id": 2684,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Passo 1.0 AT, 2004, 275 000 км\\n💰 Цена: 189,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/toyota_passo_1.0_at_2004_275_000_km_8459903181",
+      "photo_url": "https://40.img.avito.st/image/1/1.3dMWfra4cTogyfM3IDXnth7eczyo3_MsINJzOKbXeTCg.0-h-hPuGuqg69LzFFiR85Xm58ug6ww8D0H2_cS3wiyA",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/toyota_passo_1.0_at_2004_275_000_km_8459903181",
+      "source": "Avito",
+      "title": "Toyota Passo 1.0 AT, 2004, 275 000 км",
+      "price": 189000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "toyota passo 1 0 at 2004 275 000 км",
+        "price": 189000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 275000
+      },
+      "canonical_key": "listing:avito:8459903181",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:04.494874+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8619501538": {
+      "message_id": 2685,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 180 000 км\\n💰 Цена: 145,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_180_000_km_8619501538",
+      "photo_url": "https://90.img.avito.st/image/1/1.pt5lZLa4CjdT04g6JX7viRfECDHbxYghU8gINdXNAj3T.CB3GVm1X73jJBKQmthdBMq5nHd8TA6JaVxwxa0Euzyg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_180_000_km_8619501538",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 180 000 км",
+      "price": 145000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2008 180 000 км",
+        "price": 145000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8619501538",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:06.518833+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703162523": {
+      "message_id": 2686,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2005, 287 000 км\\n💰 Цена: 58,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2005_287_000_km_8703162523",
+      "photo_url": "https://10.img.avito.st/image/1/1.hj9x5ra4KtZHUajbceDPbwNGKNDPR6jAR0oo1MFPItzH.rxk02Ktn7GMRXBwsCjDmwxi3lP8Z15PYLHhifyr-bGk?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2005_287_000_km_8703162523",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2005, 287 000 км",
+      "price": 58000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2005 287 000 км",
+        "price": 58000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 287000
+      },
+      "canonical_key": "listing:avito:8703162523",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:12.586320+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569643897": {
+      "message_id": 2687,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 УАЗ 31519 2.4 MT, 1998, 58 000 км\\n💰 Цена: 120,002 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/uaz_31519_2.4_mt_1998_58_000_km_8569643897",
+      "photo_url": "https://70.img.avito.st/image/1/1.cIW6X7a43GyM6F5h1kZWus7_3moE_l56jPPebgr21GYM.6h6Vf23z3CyakyMVED-Bdyv6eVEHLCzimc2RXLUGPRc",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/uaz_31519_2.4_mt_1998_58_000_km_8569643897",
+      "source": "Avito",
+      "title": "УАЗ 31519 2.4 MT, 1998, 58 000 км",
+      "price": 120002,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "уаз 31519 2 4 mt 1998 58 000 км",
+        "price": 120002,
+        "location": "екатеринбург",
+        "year": 1998,
+        "mileage": 58000
+      },
+      "canonical_key": "listing:avito:8569643897",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:14.612612+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613024309": {
+      "message_id": 2688,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Cefiro 2.0 AT, 2000, 258 000 км\\n💰 Цена: 130,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/nissan_cefiro_2.0_at_2000_258_000_km_8613024309",
+      "photo_url": "https://c90.img.avito.st/image/1/1.cBJe0ra43PtoZV72MoMqSCxy3v3gc17taH7e-e571PHo.5ZfwgZxHoS8pqhkairEfD67AJ1I-boOZ_XpVa7xzRUs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_cefiro_2.0_at_2000_258_000_km_8613024309",
+      "source": "Avito",
+      "title": "Nissan Cefiro 2.0 AT, 2000, 258 000 км",
+      "price": 130000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan cefiro 2 0 at 2000 258 000 км",
+        "price": 130000,
+        "location": "челябинск",
+        "year": 2000,
+        "mileage": 258000
+      },
+      "canonical_key": "listing:avito:8613024309",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:16.733979+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569295160": {
+      "message_id": 2689,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2005, 100 000 км\\n💰 Цена: 177,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2005_100_000_km_8569295160",
+      "photo_url": "https://20.img.avito.st/image/1/1.I3WlNba4j5yTgg2R7zEhWNGVjZoblA2Kk5mNnhWch5YT.WCFzEsRa55SVfJdmJMTOG5iLkmpBWKn5H7gELpO_P0E?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2005_100_000_km_8569295160",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2005, 100 000 км",
+      "price": 177000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2005 100 000 км",
+        "price": 177000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8569295160",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:23.062195+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649080017": {
+      "message_id": 2690,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Corolla Levin 1.5 AT, 1992, 308 000 км\\n💰 Цена: 130,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/toyota_corolla_levin_1.5_at_1992_308_000_km_8649080017",
+      "photo_url": "https://10.img.avito.st/image/1/1.nPPumLa4MBrYL7IX2vbLtpw4MhxQObIM2DQyGF4xOBBY.C9uvtmdMDCkUPuSvtyDyToINliJRqZpo9XyoNI-sYv8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/toyota_corolla_levin_1.5_at_1992_308_000_km_8649080017",
+      "source": "Avito",
+      "title": "Toyota Corolla Levin 1.5 AT, 1992, 308 000 км",
+      "price": 130000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "toyota corolla levin 1 5 at 1992 308 000 км",
+        "price": 130000,
+        "location": "миасс",
+        "year": 1992,
+        "mileage": 308000
+      },
+      "canonical_key": "listing:avito:8649080017",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:29.155984+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476552054": {
+      "message_id": 2691,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.6 MT, 2010, 120 213 км\\n💰 Цена: 99,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.6_mt_2010_120_213_km_8476552054",
+      "photo_url": "https://b10.img.avito.st/image/1/1.2Bp-hba4dPNIMvb-Qr67TAwldvXAJPblSCl28c4sfPnI.Lscl6PRlEU877mBi-XREfQu_Ni0Cfe_cgrmcl4IG1cQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.6_mt_2010_120_213_km_8476552054",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2010, 120 213 км",
+      "price": 99000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2010 120 213 км",
+        "price": 99000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 120213
+      },
+      "canonical_key": "listing:avito:8476552054",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:35.241465+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8525975309": {
+      "message_id": 2692,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2012, 109 000 км\\n💰 Цена: 129,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2012_109_000_km_8525975309",
+      "photo_url": "https://c90.img.avito.st/image/1/1.QzNG4ba479pwVm3XTOw0bzRB7dz4QG3McE3t2PZI59Dw.XLnZQ4rnkVK2H-54yha7H6GgEInt10t5qGDyo4LAiKI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2012_109_000_km_8525975309",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2012, 109 000 км",
+      "price": 129000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2012 109 000 км",
+        "price": 129000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 109000
+      },
+      "canonical_key": "listing:avito:8525975309",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:37.658154+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598650623": {
+      "message_id": 2693,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2004, 71 250 км\\n💰 Цена: 98,000 ₽\\n📍 Щучье\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/schuche/avtomobili/vaz_lada_2107_1.6_mt_2004_71_250_km_8598650623",
+      "photo_url": "https://b20.img.avito.st/image/1/1.cO1j5ra43ARVUV4JD-dNiGtG3gLdR14SVUreBtNP1A7V.bA1m1tWjAGxKLXdZMGl2RJ95W6RreXVJux2s9EmAtZg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/schuche/avtomobili/vaz_lada_2107_1.6_mt_2004_71_250_km_8598650623",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2004, 71 250 км",
+      "price": 98000,
+      "location": "Щучье",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2004 71 250 км",
+        "price": 98000,
+        "location": "щучье",
+        "year": 2004,
+        "mileage": 71250
+      },
+      "canonical_key": "listing:avito:8598650623",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:43.844455+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649526043": {
+      "message_id": 2694,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2001, 219 746 км\\n💰 Цена: 125,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2110_1.5_mt_2001_219_746_km_8649526043",
+      "photo_url": "https://60.img.avito.st/image/1/1.jSJuA7a4IctYtKPGeDmjR2ajI83QoqPdWK8jyd6qKcHY.rzmCuKyHWAej6OG_-i2C1AcK7ZsoU7IXjUnY0bsMpCA",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2110_1.5_mt_2001_219_746_km_8649526043",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2001, 219 746 км",
+      "price": 125000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2001 219 746 км",
+        "price": 125000,
+        "location": "челябинск",
+        "year": 2001,
+        "mileage": 219746
+      },
+      "canonical_key": "listing:avito:8649526043",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:45.900865+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705575940": {
+      "message_id": 2695,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 2005, 97 872 км\\n💰 Цена: 99,999 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2005_97_872_km_8705575940",
+      "photo_url": "https://c90.img.avito.st/image/1/1.IzNPT7a4j9p5-A3XBQM_az3vjdzx7g3MeeON2P_mh9D5.BPk09VOOg8MdHy7AWrX6VM7NRAAwlDfDmNe_OU6-Sus",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2005_97_872_km_8705575940",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 2005, 97 872 км",
+      "price": 99999,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 2005 97 872 км",
+        "price": 99999,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 97872
+      },
+      "canonical_key": "listing:avito:8705575940",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:48.550753+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705740129": {
+      "message_id": 2696,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan 1.4 MT, 2005, 197 000 км\\n💰 Цена: 120,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2005_197_000_km_8705740129",
+      "photo_url": "https://50.img.avito.st/image/1/1.dwtAPra42-J2iVnvIlNKKDSe2eT-n1n0dpLZ4PCX0-j2.ICwhwMPtrcjYt5LqgUqzHK9Lkb8gan1nkojb57C5BrY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2005_197_000_km_8705740129",
+      "source": "Avito",
+      "title": "Renault Logan 1.4 MT, 2005, 197 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "renault logan 1 4 mt 2005 197 000 км",
+        "price": 120000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 197000
+      },
+      "canonical_key": "listing:avito:8705740129",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:50.542530+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538759407": {
+      "message_id": 2697,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 1999, 73 000 км\\n💰 Цена: 200,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_1999_73_000_km_8538759407",
+      "photo_url": "https://00.img.avito.st/image/1/1.ljPeUra4Otro5bjX_iSyCqryONxg87jM6P442G77MtBo.ILqzTwxuPiu94SyOHrxYHvIzghLhD8f2c5dfyFUeq1I?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_1999_73_000_km_8538759407",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 1999, 73 000 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 1999 73 000 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 1999,
+        "mileage": 73000
+      },
+      "canonical_key": "listing:avito:8538759407",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:56.730195+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8702828824": {
+      "message_id": 2698,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Audi A6 1.8 MT, 1997, 350 000 км\\n💰 Цена: 190,000 ₽\\n📍 Щучье\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/schuche/avtomobili/audi_a6_1.8_mt_1997_350_000_km_8702828824",
+      "photo_url": "https://c70.img.avito.st/image/1/1.0yv7O7a4f8LNjP3P0Vynb4mbfcRFmv3UzZd9wEuSd8hN.8iYigaZfFEPiJQuK_chtcyv3txFp1aD8dvuF1Inul8Y",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/schuche/avtomobili/audi_a6_1.8_mt_1997_350_000_km_8702828824",
+      "source": "Avito",
+      "title": "Audi A6 1.8 MT, 1997, 350 000 км",
+      "price": 190000,
+      "location": "Щучье",
+      "fingerprint": {
+        "title": "audi a6 1 8 mt 1997 350 000 км",
+        "price": 190000,
+        "location": "щучье",
+        "year": 1997,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:avito:8702828824",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:48:59.502843+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8610814288": {
+      "message_id": 2699,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2002, 120 000 км\\n💰 Цена: 100,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.5_mt_2002_120_000_km_8610814288",
+      "photo_url": "https://c50.img.avito.st/image/1/1.pZEInra4CXg-KYt1TpS4z3o-C362P4tuPjILerg3AXK-.aNHmHOAjr9VpUm-ZevJakSgK5bDSNZCN-JDMXTuKEP4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.5_mt_2002_120_000_km_8610814288",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2002, 120 000 км",
+      "price": 100000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2002 120 000 км",
+        "price": 100000,
+        "location": "копейск",
+        "year": 2002,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8610814288",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:49:01.594818+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8536541658": {
+      "message_id": 2700,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 1999, 150 000 км\\n💰 Цена: 38,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1999_150_000_km_8536541658",
+      "photo_url": "https://b20.img.avito.st/image/1/1.qT79QLa4BdfL94fao0qaYI_gB9FD4YfBy-wH1U3pDd1L.xWxvZ_l1wZTBPuH1NfRy8tga1Rici9TCZ4hSACWoFX0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1999_150_000_km_8536541658",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1999, 150 000 км",
+      "price": 38000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1999 150 000 км",
+        "price": 38000,
+        "location": "челябинск",
+        "year": 1999,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8536541658",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:49:07.736931+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8536141686": {
+      "message_id": 2701,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.6 MT, 2010, 45 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.6_mt_2010_45_000_km_8536141686",
+      "photo_url": "https://b10.img.avito.st/image/1/1.hCSuEra4KM2YparAqgiAYtyyKssQs6rbmL4qzx67IMcY.uv624WpLRpone62tICLBvGQYMJVPW6jSBFYerRREFvM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.6_mt_2010_45_000_km_8536141686",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.6 MT, 2010, 45 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 6 mt 2010 45 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 45000
+      },
+      "canonical_key": "listing:avito:8536141686",
+      "mode": "200k",
+      "sent_at": "2026-12-19T04:49:13.990956+00:00",
       "unavailable_checks": 0
     }
   },
