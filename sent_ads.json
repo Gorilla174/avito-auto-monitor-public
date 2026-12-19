@@ -2581,7 +2581,11 @@
     "200k|703997183.html",
     "200k|listing:drom:703997183",
     "200k|listing:telegram:atvochelyabinsk:39764",
-    "200k|tg:AtvoChelyabinsk/39764"
+    "200k|tg:AtvoChelyabinsk/39764",
+    "200k|avito:8538028678",
+    "200k|avito:8704968786",
+    "200k|listing:avito:8538028678",
+    "200k|listing:avito:8704968786"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26922,6 +26926,56 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39764",
       "mode": "200k",
       "sent_at": "2026-12-19T06:42:50.281567+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704968786": {
+      "message_id": 2711,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 242 000 км\\n💰 Цена: 170,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2007_242_000_km_8704968786",
+      "photo_url": "https://c60.img.avito.st/image/1/1.Xiw6ura48sUMDXDICotZcEga8MOEG3DTDBbwx4oT-s-M.HoIG2CI03OG_4SiAqdU63WIIRrpNbJFvtG4bHjLVal0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2007_242_000_km_8704968786",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 242 000 км",
+      "price": 170000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 242 000 км",
+        "price": 170000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 242000
+      },
+      "canonical_key": "listing:avito:8704968786",
+      "mode": "200k",
+      "sent_at": "2026-12-19T06:47:32.565019+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538028678": {
+      "message_id": 2712,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2006, 301 919 км\\n💰 Цена: 195,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_301_919_km_8538028678",
+      "photo_url": "https://70.img.avito.st/image/1/1.uQgw3ba4FeEGapfsTv-5XEJ9F-eOfJf3BnEX44B0HeuG.puAHtRi4Q2h46mr0FGf6dquSUd9XaN8By46LIZVj8Dk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_301_919_km_8538028678",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 301 919 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 301 919 км",
+        "price": 195000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 301919
+      },
+      "canonical_key": "listing:avito:8538028678",
+      "mode": "200k",
+      "sent_at": "2026-12-19T06:47:34.434467+00:00",
       "unavailable_checks": 0
     }
   },
