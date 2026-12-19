@@ -2637,7 +2637,9 @@
     "200k|listing:drom:225232834",
     "200k|listing:drom:723833864",
     "200k|883273811.html",
-    "200k|listing:drom:883273811"
+    "200k|listing:drom:883273811",
+    "200k|843782949.html",
+    "200k|listing:drom:843782949"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27696,6 +27698,32 @@
       "canonical_key": "listing:drom:883273811",
       "mode": "200k",
       "sent_at": "2026-12-19T13:23:43.499575+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|843782949.html": {
+      "message_id": 2761,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely MK, 2011 1.5 MT MK Comfort 1.5 л (94 л.с.) , бензин , механика , передний , 115 000 км от собственника только на Д\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/geely/mk/843782949.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/y3JzBuVaQUYfaDuEd840suocL_NDdlxUqdX2KE54YwduSkobx6xSBpmUN0A4ETn6HgaX95Q5wGfGTjIf/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/geely/mk/843782949.html",
+      "source": "Drom",
+      "title": "Geely MK, 2011 1.5 MT MK Comfort 1.5 л (94 л.с.) , бензин , механика , передний , 115 000 км от собственника только на Д",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "geely mk 2011 1 5 mt mk comfort 1 5 л 94 л с бензин механика передний 115 000 км от собственника только на д",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 115000
+      },
+      "canonical_key": "listing:drom:843782949",
+      "mode": "200k",
+      "sent_at": "2026-12-19T14:34:01.014808+00:00",
       "unavailable_checks": 0
     }
   },
