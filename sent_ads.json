@@ -2661,7 +2661,13 @@
     "200k|565879643.html",
     "200k|listing:drom:565879643",
     "200k|520600807.html",
-    "200k|listing:drom:520600807"
+    "200k|listing:drom:520600807",
+    "200k|106152547.html",
+    "200k|161615570.html",
+    "200k|167199680.html",
+    "200k|listing:drom:106152547",
+    "200k|listing:drom:161615570",
+    "200k|listing:drom:167199680"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28032,6 +28038,84 @@
       "canonical_key": "listing:drom:520600807",
       "mode": "200k",
       "sent_at": "2026-12-19T18:49:00.450820+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|167199680.html": {
+      "message_id": 2787,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz, 2006 0.8 MT MX 18 0.8 л (51 л.с.) , бензин , механика , передний , 206 000 км только на Дроме 125 000 ₽ но\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/matiz/167199680.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/sQzFjJEvEmAKfP7D7u6JJXwRlySXePkgsfCemYO_wmWNN4j7-E6u7p0DJzEV3X0riit_VKtFRgldg6Ir/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/167199680.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2006 0.8 MT MX 18 0.8 л (51 л.с.) , бензин , механика , передний , 206 000 км только на Дроме 125 000 ₽ но",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2006 0 8 mt mx 18 0 8 л 51 л с бензин механика передний 206 000 км только на дроме 125 000 но",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 206000
+      },
+      "canonical_key": "listing:drom:167199680",
+      "mode": "200k",
+      "sent_at": "2026-12-19T21:17:42.986458+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|161615570.html": {
+      "message_id": 2789,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2010 1.6 MT 21154-20-010 1.6 л (81 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 1\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/161615570.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/W7X5rtXSa5ZwKgUyk9b5EP0E-CkKxSYkwd6lJ0yBQLOcQsQs8hcLzRu1lqA_tvw64UUN8-9oWim3CsWg/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/161615570.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2010 1.6 MT 21154-20-010 1.6 л (81 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 1",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2010 1 6 mt 21154 20 010 1 6 л 81 л с бензин механика передний 200 000 км только на дроме 1",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:161615570",
+      "mode": "200k",
+      "sent_at": "2026-12-19T21:17:46.302629+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|106152547.html": {
+      "message_id": 2791,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Carina E, 1997 1.6 MT GLi 1.6 л (106 л.с.) , бензин , механика , передний , 390 000 км только на Дроме 130 000 ₽ \\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/carina_e/106152547.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/dmbgVjREPYRrE21WpMW4bP_kNFHSTovl0w-0YrG5Tw8UqIRxrOquhW8i-CaLFNfdspD9NIGB1c1ooZDC/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/carina_e/106152547.html",
+      "source": "Drom",
+      "title": "Toyota Carina E, 1997 1.6 MT GLi 1.6 л (106 л.с.) , бензин , механика , передний , 390 000 км только на Дроме 130 000 ₽ ",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota carina e 1997 1 6 mt gli 1 6 л 106 л с бензин механика передний 390 000 км только на дроме 130 000",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 390000
+      },
+      "canonical_key": "listing:drom:106152547",
+      "mode": "200k",
+      "sent_at": "2026-12-19T21:17:49.627567+00:00",
       "unavailable_checks": 0
     }
   },
