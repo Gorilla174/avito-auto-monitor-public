@@ -2641,7 +2641,9 @@
     "200k|843782949.html",
     "200k|listing:drom:843782949",
     "200k|876606333.html",
-    "200k|listing:drom:876606333"
+    "200k|listing:drom:876606333",
+    "200k|111293587.html",
+    "200k|listing:drom:111293587"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27752,6 +27754,32 @@
       "canonical_key": "listing:drom:876606333",
       "mode": "200k",
       "sent_at": "2026-12-19T14:53:40.087250+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|111293587.html": {
+      "message_id": 2765,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2006 1.5 MT SOHC GLE 1.5 л (75 л.с.) , бензин , механика , передний , 203 000 км 95 000 ₽ хорошая цена Чел\\n💰 Цена: 95,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/111293587.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/HTr7W5DZ1t7cbnMoYxYasBoEyQLgv8u1-QZGdA2sYKJbHhHonmV09A3I1bSpJl_3obtn6tPTfvQ_i98P/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/111293587.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2006 1.5 MT SOHC GLE 1.5 л (75 л.с.) , бензин , механика , передний , 203 000 км 95 000 ₽ хорошая цена Чел",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2006 1 5 mt sohc gle 1 5 л 75 л с бензин механика передний 203 000 км 95 000 хорошая цена чел",
+        "price": 95000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 203000
+      },
+      "canonical_key": "listing:drom:111293587",
+      "mode": "200k",
+      "sent_at": "2026-12-19T14:58:12.519215+00:00",
       "unavailable_checks": 0
     }
   },
