@@ -2565,7 +2565,9 @@
     "200k|listing:avito:8705575940",
     "200k|listing:avito:8705740129",
     "200k|avito:8613515431",
-    "200k|listing:avito:8613515431"
+    "200k|listing:avito:8613515431",
+    "200k|792832968.html",
+    "200k|listing:drom:792832968"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26706,6 +26708,31 @@
       "canonical_key": "listing:avito:8613515431",
       "mode": "200k",
       "sent_at": "2026-12-19T04:52:33.087783+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|792832968.html": {
+      "message_id": 2703,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Skoda 105/120/125, 1984 1.3 л (59 л.с.) , бензин , механика , задний , 77 000 км только на Дроме 155 000 ₽ без оценки Че\\n💰 Цена: 155,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/skoda/105-120-125/792832968.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/DXlGrWGxl71PwIkNakbS6t-49JlkpHSrKSBN7hs5LrzKmImk5M6w8eVrxNxSvDxbAfzu1Z_lYWXl8Xon/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/skoda/105-120-125/792832968.html",
+      "source": "Drom",
+      "title": "Skoda 105/120/125, 1984 1.3 л (59 л.с.) , бензин , механика , задний , 77 000 км только на Дроме 155 000 ₽ без оценки Че",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "skoda 105 120 125 1984 1 3 л 59 л с бензин механика задний 77 000 км только на дроме 155 000 без оценки че",
+        "price": 155000,
+        "location": "chelyabinsk",
+        "year": 1984,
+        "mileage": 77000
+      },
+      "canonical_key": "listing:drom:792832968",
+      "mode": "200k",
+      "sent_at": "2026-12-19T05:12:43.579054+00:00",
       "unavailable_checks": 0
     }
   },
