@@ -2589,7 +2589,19 @@
     "200k|527788154.html",
     "200k|listing:drom:527788154",
     "200k|490920521.html",
-    "200k|listing:drom:490920521"
+    "200k|listing:drom:490920521",
+    "200k|avito:8510558008",
+    "200k|avito:8527950911",
+    "200k|avito:8599432482",
+    "200k|avito:8599547005",
+    "200k|avito:8618647516",
+    "200k|avito:8703652363",
+    "200k|listing:avito:8510558008",
+    "200k|listing:avito:8527950911",
+    "200k|listing:avito:8599432482",
+    "200k|listing:avito:8599547005",
+    "200k|listing:avito:8618647516",
+    "200k|listing:avito:8703652363"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27030,6 +27042,156 @@
       "canonical_key": "listing:drom:490920521",
       "mode": "200k",
       "sent_at": "2026-12-19T08:42:48.213838+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599432482": {
+      "message_id": 2715,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 210 000 км\\n💰 Цена: 40,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_210_000_km_8599432482",
+      "photo_url": "https://b10.img.avito.st/image/1/1.lt3mUra4OjTQ5bg5xkTD6pLyODJY87gi0P44Nlb7Mj5Q.G_HeyzMTIO2xLwu3v0mcum7TssQNziVMpCISKpC6tv8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_210_000_km_8599432482",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 210 000 км",
+      "price": 40000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 210 000 км",
+        "price": 40000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 210000
+      },
+      "canonical_key": "listing:avito:8599432482",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:49.039693+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618647516": {
+      "message_id": 2716,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 1996, 32 450 км\\n💰 Цена: 90,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_1996_32_450_km_8618647516",
+      "photo_url": "https://c30.img.avito.st/image/1/1.rizl9ba4AsXTQoDItfvTfZdVAMNbVIDT01kAx1VcCs9T.zqcV-bxn6_NvwgL1CbN66rTbNaIy44hfOly3mTwfjxY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_1996_32_450_km_8618647516",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 1996, 32 450 км",
+      "price": 90000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 1996 32 450 км",
+        "price": 90000,
+        "location": "екатеринбург",
+        "year": 1996,
+        "mileage": 32450
+      },
+      "canonical_key": "listing:avito:8618647516",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:50.953000+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8510558008": {
+      "message_id": 2717,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra 1.6 MT, 2008, 240 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/kia_spectra_1.6_mt_2008_240_000_km_8510558008",
+      "photo_url": "https://50.img.avito.st/image/1/1.4J4yn7a4THcEKM56foi3p0Y_TnGMPs5hBDNOdYI2RH2E.f0qptW_GTGEKhJ5i6uscT-MHkPmFnjV3FElMx0Lw7SM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/kia_spectra_1.6_mt_2008_240_000_km_8510558008",
+      "source": "Avito",
+      "title": "Kia Spectra 1.6 MT, 2008, 240 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "kia spectra 1 6 mt 2008 240 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:avito:8510558008",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:52.588701+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8527950911": {
+      "message_id": 2718,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus 1.6 MT, 2004, 176 521 км\\n💰 Цена: 188,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.6_mt_2004_176_521_km_8527950911",
+      "photo_url": "https://b10.img.avito.st/image/1/1.UOSGkra4_A2wJX4AqrcWzPQy_gs4M34bsD7-DzY79Acw.SmL1mPsZncYJlrAIkaBaT5GiHT37cQkRorWTN3X0-iY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.6_mt_2004_176_521_km_8527950911",
+      "source": "Avito",
+      "title": "Ford Focus 1.6 MT, 2004, 176 521 км",
+      "price": 188000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ford focus 1 6 mt 2004 176 521 км",
+        "price": 188000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 176521
+      },
+      "canonical_key": "listing:avito:8527950911",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:54.550184+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599547005": {
+      "message_id": 2719,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2007, 185 000 км\\n💰 Цена: 189,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_185_000_km_8599547005",
+      "photo_url": "https://b10.img.avito.st/image/1/1.52r3gLa4S4PBN8mOtZOERIUgSYVJIcmVwSxJgUcpQ4lB.O9lfKmKOcCzks0up4sZ4FOfGxcGDfW1RQUjSX7lQoVE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_185_000_km_8599547005",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 185 000 км",
+      "price": 189000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 185 000 км",
+        "price": 189000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 185000
+      },
+      "canonical_key": "listing:avito:8599547005",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:56.384411+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703652363": {
+      "message_id": 2720,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 185 000 км\\n💰 Цена: 185,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_185_000_km_8703652363",
+      "photo_url": "https://c70.img.avito.st/image/1/1.L4ujIra4g2KVlQFv8V5IpNGCgWQdgwF0lY6BYBOLi2gV.GyNsQrDZLJkLgEb2ANeYIOC37RqcHwtR01wHUCQKYHo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_185_000_km_8703652363",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 185 000 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 185 000 км",
+        "price": 185000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 185000
+      },
+      "canonical_key": "listing:avito:8703652363",
+      "mode": "200k",
+      "sent_at": "2026-12-19T08:47:58.470289+00:00",
       "unavailable_checks": 0
     }
   },
