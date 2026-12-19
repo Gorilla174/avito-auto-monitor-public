@@ -2701,7 +2701,9 @@
     "200k|899361908.html",
     "200k|930534545.html",
     "200k|listing:drom:899361908",
-    "200k|listing:drom:930534545"
+    "200k|listing:drom:930534545",
+    "200k|listing:telegram:atvochelyabinsk:39835",
+    "200k|tg:AtvoChelyabinsk/39835"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28592,6 +28594,32 @@
       "canonical_key": "listing:drom:899361908",
       "mode": "200k",
       "sent_at": "2026-12-19T21:33:19.948095+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39835": {
+      "message_id": 2827,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚘 Марка и модель: #Ваз 2114 📏 Пробег: 100000 📆 Год: 2005 📝 КПП: #Механическая ⚙️ Описание: на всех д\\n💰 Цена: 85,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚘 Марка и модель: #Ваз 2114 📏 Пробег: 100000 📆 Год: 2005 📝 КПП: #Механическая ⚙️ Описание: на всех документах, на учете стоит. по технике: двигатель работает нормально, не дымит, не троит, по коробке вылетает вторая, в остальном все хорошо. печка дует. дно, стаканы балка, все целое. опрятный салон, стоят ковшы, стоит простенькая музыка с блютусом. покрашена в раптор, выглядит красиво, не боится царапин. на домиках. на летней резине, на новых штампах. 💰 Цена: 85000 🌍 Город: #Челябинск 📞 Телефон: 89772562806 🙋 ‍ Нажмите, чтобы связаться с продавцом в ТГ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39835",
+      "photo_url": "https://cdn4.telesco.pe/file/kra6TYczRI4SoTj0h8rvV65dvrTiwAtIOvXZnlYAUCBdYavOU2bbpS2lRPWhUTUfyaSwEIJefMRahlP0k7CUOlF2h9fPGOLQvnmu2ne8DjvDhDgX2GxCylOEhM-UXUnQGm2BAgHxarEPHlSSUgHwhQXhr8VU8sZ5penwX18pkiRa_OjwFfWXh29RDgTcbvDTPr8Nr-2lihHDsyo4HqVlZ1z4AgC6lzcFC54jgzMqBFpqDpxmrNCMnSjAiqj1KtJ8pnAjICEOCrztQ8immrHLBnKqW6y3NNSRhan0nUEoLO4HM7rOAVf1smNccHk-Uits30mDPDAjw5HfPdQAW7lsHA.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39835",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: #Ваз 2114 📏 Пробег: 100000 📆 Год: 2005 📝 КПП: #Механическая ⚙️ Описание: на всех д",
+      "price": 85000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель ваз 2114 пробег 100000 год 2005 кпп механическая описание на всех д",
+        "price": 85000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39835",
+      "mode": "200k",
+      "sent_at": "2026-12-19T22:13:02.175892+00:00",
       "unavailable_checks": 0
     }
   },
