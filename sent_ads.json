@@ -2631,7 +2631,11 @@
     "200k|228816013.html",
     "200k|405478092.html",
     "200k|listing:drom:228816013",
-    "200k|listing:drom:405478092"
+    "200k|listing:drom:405478092",
+    "200k|225232834.html",
+    "200k|723833864.html",
+    "200k|listing:drom:225232834",
+    "200k|listing:drom:723833864"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27612,6 +27616,58 @@
       "canonical_key": "listing:drom:405478092",
       "mode": "200k",
       "sent_at": "2026-12-19T10:58:20.066027+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|723833864.html": {
+      "message_id": 2754,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2004 1.6 л (74 л.с.) , бензин , механика , задний , 50 000 км 90 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 90,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/723833864.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/CsapFad3C8jX2p9xd3CB3KWEaToYQ_kxzCp261sIy3EWceof1ccVfRRP3RopDj07uo2CoRD86aC0bSQ4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/723833864.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2004 1.6 л (74 л.с.) , бензин , механика , задний , 50 000 км 90 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2004 1 6 л 74 л с бензин механика задний 50 000 км 90 000 без оценки челябинск 4 минуты назад",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 50000
+      },
+      "canonical_key": "listing:drom:723833864",
+      "mode": "200k",
+      "sent_at": "2026-12-19T13:03:41.495864+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|225232834.html": {
+      "message_id": 2756,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2007 1.6 л (74 л.с.) , бензин , механика , задний , 60 000 км 70 000 ₽ без оценки Челябинск 7 минут назад\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/225232834.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/z5Wy_Mxpp6gO_NMgkqNeiDErXw8mDyt6da_8D0N5PvqMBP8yeL1JG9ng0J5yRj8QIqSfa6kAMNrYSmWW/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/225232834.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2007 1.6 л (74 л.с.) , бензин , механика , задний , 60 000 км 70 000 ₽ без оценки Челябинск 7 минут назад",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2007 1 6 л 74 л с бензин механика задний 60 000 км 70 000 без оценки челябинск 7 минут назад",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 60000
+      },
+      "canonical_key": "listing:drom:225232834",
+      "mode": "200k",
+      "sent_at": "2026-12-19T13:03:45.108233+00:00",
       "unavailable_checks": 0
     }
   },
