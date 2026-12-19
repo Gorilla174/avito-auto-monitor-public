@@ -2647,7 +2647,9 @@
     "200k|283875063.html",
     "200k|listing:drom:283875063",
     "200k|764423981.html",
-    "200k|listing:drom:764423981"
+    "200k|listing:drom:764423981",
+    "200k|187408785.html",
+    "200k|listing:drom:187408785"
   ],
   "messages": {
     "avito:8497548831": {
@@ -27836,6 +27838,32 @@
       "canonical_key": "listing:drom:764423981",
       "mode": "200k",
       "sent_at": "2026-12-19T15:58:49.762258+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|187408785.html": {
+      "message_id": 2771,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra, 2007 1.6 MT Комфорт+ 1.6 л (101 л.с.) , бензин , механика , передний , 101 111 км только на Дроме 105 000 ₽\\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/spectra/187408785.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/PB_E-EsfejbGOEFtCFlMlIhPEtTECxredMxOkg9weRqlPqFTUHRRpWs3Fv2ZUUxxGrR4t5idMDd4c7nX/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/187408785.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2007 1.6 MT Комфорт+ 1.6 л (101 л.с.) , бензин , механика , передний , 101 111 км только на Дроме 105 000 ₽",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2007 1 6 mt комфорт 1 6 л 101 л с бензин механика передний 101 111 км только на дроме 105 000",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 101111
+      },
+      "canonical_key": "listing:drom:187408785",
+      "mode": "200k",
+      "sent_at": "2026-12-19T16:54:15.736860+00:00",
       "unavailable_checks": 0
     }
   },
