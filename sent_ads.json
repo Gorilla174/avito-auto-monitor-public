@@ -2579,7 +2579,9 @@
     "200k|782883354.html",
     "200k|listing:drom:782883354",
     "200k|703997183.html",
-    "200k|listing:drom:703997183"
+    "200k|listing:drom:703997183",
+    "200k|listing:telegram:atvochelyabinsk:39764",
+    "200k|tg:AtvoChelyabinsk/39764"
   ],
   "messages": {
     "avito:8497548831": {
@@ -26895,6 +26897,31 @@
       "canonical_key": "listing:drom:703997183",
       "mode": "200k",
       "sent_at": "2026-12-19T06:32:57.049563+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39764": {
+      "message_id": 2710,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2005 ⚙️ Карбюратор 📍 г. Копейск ✅ СОСТОЯНИЕ: • Состояние 7/10 • Не на учё\\n💰 Цена: 60,000 ₽\\n📍 Копейск — 13 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2005 ⚙️ Карбюратор 📍 г. Копейск ✅ СОСТОЯНИЕ: • Состояние 7/10 • Не на учёте • На зимней резине • Стоит без дела — думал заниматься, нет времени 📄 ПТС, ДКП на руках ━━━━━━━━━━━━━━━━━━ 💰 Цена: 60 000 ₽ (торг) 📞 https://vk.ru/fuckpolice774 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39764",
+      "photo_url": "https://cdn4.telesco.pe/file/CMsRvR-TdKTntgWQ4Khtz7uzFyjT2_rCA8zcrxguZrrXmQMQxsNbYJ0uEAFkH_QW4lMa7MClflCu8AhBjJhFHR2xT33q1H0RrU0v_J4tvo1QPzqowKbv7GduU8pld0sxTv6uDp_aYsY5ZLaVxIcXQi7FdLiOBR7PS_46R1RcL3qTW7HjLq7PvbFkD_pNhrxpO3ec8nVFqFr53A9OlfVE553ip1s2AoUyvAsRW_l93FjRR8tz0XTFEEVHjDt6fWaMIrv95LPNNj9CYzQQFlKn3AemSPNdisYt9NfAaNYkXsKuACKJEQMB2KrJXI6DRJlb4qKMiM_Ejmsq3kndICPHvg.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39764",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2005 ⚙️ Карбюратор 📍 г. Копейск ✅ СОСТОЯНИЕ: • Состояние 7/10 • Не на учё",
+      "price": 60000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "продаю ваз 2107 год 2005 карбюратор г копейск состояние состояние 7 10 не на учё",
+        "price": 60000,
+        "location": "копейск",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39764",
+      "mode": "200k",
+      "sent_at": "2026-12-19T06:42:50.281567+00:00",
       "unavailable_checks": 0
     }
   },
