@@ -2719,7 +2719,9 @@
     "200k|551078493.html",
     "200k|876193196.html",
     "200k|listing:drom:551078493",
-    "200k|listing:drom:876193196"
+    "200k|listing:drom:876193196",
+    "200k|687900106.html",
+    "200k|listing:drom:687900106"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28844,6 +28846,32 @@
       "canonical_key": "listing:drom:551078493",
       "mode": "200k",
       "sent_at": "2026-12-20T08:08:01.230897+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|687900106.html": {
+      "message_id": 2847,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan AD, 2002 1.5 л (100 л.с.) , бензин , АКПП , передний , 220 000 км 150 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/adwagon/687900106.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/xI8mH2EPlAuW52-6BHc4XVBxpIu4H5yAy4Ykcm-RZUKOI8N7oT4KNdJoD4hjOkoHITGzy4FCOx8AmTEW/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/adwagon/687900106.html",
+      "source": "Drom",
+      "title": "Nissan AD, 2002 1.5 л (100 л.с.) , бензин , АКПП , передний , 220 000 км 150 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan ad 2002 1 5 л 100 л с бензин акпп передний 220 000 км 150 000 без оценки челябинск 4 минуты назад",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:drom:687900106",
+      "mode": "200k",
+      "sent_at": "2026-12-20T08:33:07.950790+00:00",
       "unavailable_checks": 0
     }
   },
