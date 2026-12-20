@@ -2715,7 +2715,11 @@
     "200k|770070884.html",
     "200k|listing:drom:770070884",
     "200k|521708037.html",
-    "200k|listing:drom:521708037"
+    "200k|listing:drom:521708037",
+    "200k|551078493.html",
+    "200k|876193196.html",
+    "200k|listing:drom:551078493",
+    "200k|listing:drom:876193196"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28788,6 +28792,58 @@
       "canonical_key": "listing:drom:521708037",
       "mode": "200k",
       "sent_at": "2026-12-20T08:03:04.286387+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|876193196.html": {
+      "message_id": 2842,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra, 2006 1.6 л (101 л.с.) , бензин , механика , передний , 264 132 км 140 000 ₽ без оценки Челябинск 6 минут на\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/spectra/876193196.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/tSK03CjldRhUbG4zyhhgVSFzoxpoz6WG8NUPIg1WG_kPodsOcpfhL-T_M-HOPvf1M7chg1gSAJaNlcp9/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/876193196.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2006 1.6 л (101 л.с.) , бензин , механика , передний , 264 132 км 140 000 ₽ без оценки Челябинск 6 минут на",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2006 1 6 л 101 л с бензин механика передний 264 132 км 140 000 без оценки челябинск 6 минут на",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 264132
+      },
+      "canonical_key": "listing:drom:876193196",
+      "mode": "200k",
+      "sent_at": "2026-12-20T08:07:57.772501+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|551078493.html": {
+      "message_id": 2844,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2109, 2002 1.5 л (70 л.с.) , бензин , механика , передний , 200 000 км 85 000 ₽ без оценки Челябинск 13 минут назад\\n💰 Цена: 85,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2109/551078493.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/6SKbzx-SrVJO8K_QSyF5g-SeccfZWDBBe7nTP2aTBKAbsh6mo4cC-EZBMllCvjJjTO8AqXVu-nw9KLKE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/551078493.html",
+      "source": "Drom",
+      "title": "Лада 2109, 2002 1.5 л (70 л.с.) , бензин , механика , передний , 200 000 км 85 000 ₽ без оценки Челябинск 13 минут назад",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 2002 1 5 л 70 л с бензин механика передний 200 000 км 85 000 без оценки челябинск 13 минут назад",
+        "price": 85000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:551078493",
+      "mode": "200k",
+      "sent_at": "2026-12-20T08:08:01.230897+00:00",
       "unavailable_checks": 0
     }
   },
