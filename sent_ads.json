@@ -2827,7 +2827,9 @@
     "200k|listing:avito:8551020884",
     "200k|listing:avito:8573472698",
     "200k|listing:avito:8642019960",
-    "200k|listing:avito:8703005870"
+    "200k|listing:avito:8703005870",
+    "200k|338181966.html",
+    "200k|listing:drom:338181966"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30356,6 +30358,32 @@
       "canonical_key": "listing:avito:8573472698",
       "mode": "200k",
       "sent_at": "2026-12-20T16:49:56.682088+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|338181966.html": {
+      "message_id": 2971,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2012 1.6 л (81 л.с.) , бензин , механика , передний , 230 000 км только на Дроме 90 000 ₽ без оценки Ч\\n💰 Цена: 90,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/338181966.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/F0Llhupjp7FUjzw_PkGRF-_9NPeNqcMaVf_c4W_crYZ8jjfODOSy1cVbWOcLGTeJygqDImdZAEYeQoGM/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/338181966.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2012 1.6 л (81 л.с.) , бензин , механика , передний , 230 000 км только на Дроме 90 000 ₽ без оценки Ч",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2012 1 6 л 81 л с бензин механика передний 230 000 км только на дроме 90 000 без оценки ч",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:338181966",
+      "mode": "200k",
+      "sent_at": "2026-12-20T16:54:33.506612+00:00",
       "unavailable_checks": 0
     }
   },
