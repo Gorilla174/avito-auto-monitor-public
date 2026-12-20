@@ -2887,7 +2887,21 @@
     "200k|listing:drom:418842187",
     "200k|listing:drom:431767781",
     "200k|listing:drom:432859364",
-    "200k|listing:drom:532401745"
+    "200k|listing:drom:532401745",
+    "200k|510887060.html",
+    "200k|528846456.html",
+    "200k|529839139.html",
+    "200k|698269443.html",
+    "200k|712309843.html",
+    "200k|735612258.html",
+    "200k|757550882.html",
+    "200k|listing:drom:510887060",
+    "200k|listing:drom:528846456",
+    "200k|listing:drom:529839139",
+    "200k|listing:drom:698269443",
+    "200k|listing:drom:712309843",
+    "200k|listing:drom:735612258",
+    "200k|listing:drom:757550882"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31196,6 +31210,188 @@
       "canonical_key": "listing:drom:196842261",
       "mode": "200k",
       "sent_at": "2026-12-20T21:23:27.103433+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|757550882.html": {
+      "message_id": 3031,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Corsa, 2008 1.0 MT Edition 5dr. 1.0 л (60 л.с.) , бензин , механика , передний , 244 000 км только на Дроме 200 000\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/corsa/757550882.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/6mc7MEsGxivFsVXmyz4_69FG2tKuFfmbdfimRQWupFKXhqUo1T9IU9qOo2P88DzYsfOc2mkmJ4N3e_dc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/corsa/757550882.html",
+      "source": "Drom",
+      "title": "Opel Corsa, 2008 1.0 MT Edition 5dr. 1.0 л (60 л.с.) , бензин , механика , передний , 244 000 км только на Дроме 200 000",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel corsa 2008 1 0 mt edition 5dr 1 0 л 60 л с бензин механика передний 244 000 км только на дроме 200 000",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 244000
+      },
+      "canonical_key": "listing:drom:757550882",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:29.497403+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|735612258.html": {
+      "message_id": 3033,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2109, 2001 1.5 л (72 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 55 000 ₽ без оценки Челябинс\\n💰 Цена: 55,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2109/735612258.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/C36Jra4y5zTlCGeFjdJecQiUVBjLxsURYcGlsckzttL4DRADuXsrkE3gfWl2xxfYFaupTaANkE0AOoPD/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/735612258.html",
+      "source": "Drom",
+      "title": "Лада 2109, 2001 1.5 л (72 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 55 000 ₽ без оценки Челябинс",
+      "price": 55000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 2001 1 5 л 72 л с бензин механика передний 250 000 км только на дроме 55 000 без оценки челябинс",
+        "price": 55000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:735612258",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:33.176504+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|712309843.html": {
+      "message_id": 3035,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Corona, 1992 2.0D EX saloon 2.0 л (73 л.с.) , дизель , АКПП , передний , 300 000 км только на Дроме 180 000 ₽ нор\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/corona/712309843.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/dwwHIbB71G71ht89XbAmOkGfyQPM5RWojVTpCmPFQukHU6t7Sexli-K6PZS4gM5Ver8ajW16THTui5Zp/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/corona/712309843.html",
+      "source": "Drom",
+      "title": "Toyota Corona, 1992 2.0D EX saloon 2.0 л (73 л.с.) , дизель , АКПП , передний , 300 000 км только на Дроме 180 000 ₽ нор",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota corona 1992 2 0d ex saloon 2 0 л 73 л с дизель акпп передний 300 000 км только на дроме 180 000 нор",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 1992,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:712309843",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:37.207002+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|698269443.html": {
+      "message_id": 3037,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2104, 2002 1.5 MT4 21043 1.5 л (71 л.с.) , бензин , механика , задний , 210 000 км от собственника только на Дроме \\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2104/698269443.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/E9Di2uNEUG3t6s-7H6a84E7Y6VXDo7J6CheG94tA7SOzQ3dYMCkI0KbPamlCUnNpAAUVPPHPhMfjrF1K/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/698269443.html",
+      "source": "Drom",
+      "title": "Лада 2104, 2002 1.5 MT4 21043 1.5 л (71 л.с.) , бензин , механика , задний , 210 000 км от собственника только на Дроме ",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 2002 1 5 mt4 21043 1 5 л 71 л с бензин механика задний 210 000 км от собственника только на дроме",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 210000
+      },
+      "canonical_key": "listing:drom:698269443",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:42.104135+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|529839139.html": {
+      "message_id": 3039,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Vitz, 2000 1.0 B 1.0 л (70 л.с.) , бензин , механика , передний , 255 000 км только на Дроме 190 000 ₽ хорошая це\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/vitz/529839139.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/tEXRnSYgJ9Wu_EzgPYZ0u1OxPK48_r8_qFDP01seDum-H6vLbjLRgu9OxBj7yMA8Gr2pDCLdUwK5_umn/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/vitz/529839139.html",
+      "source": "Drom",
+      "title": "Toyota Vitz, 2000 1.0 B 1.0 л (70 л.с.) , бензин , механика , передний , 255 000 км только на Дроме 190 000 ₽ хорошая це",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota vitz 2000 1 0 b 1 0 л 70 л с бензин механика передний 255 000 км только на дроме 190 000 хорошая це",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 255000
+      },
+      "canonical_key": "listing:drom:529839139",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:45.933372+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|528846456.html": {
+      "message_id": 3041,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2008 1.4 MT 11184-33-046 Люкс 1.4 л (89 л.с.) , бензин , механика , передний , 171 030 км только на Дроме 1\\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/528846456.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/c4wZj-mBsq8oOhd5x0S0tzD4wOg-2BO43O2g7AFW6qpWBwVkqrJG029ReJGAXMtrtrpqe4EyB3JppZqS/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/528846456.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.4 MT 11184-33-046 Люкс 1.4 л (89 л.с.) , бензин , механика , передний , 171 030 км только на Дроме 1",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 4 mt 11184 33 046 люкс 1 4 л 89 л с бензин механика передний 171 030 км только на дроме 1",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 171030
+      },
+      "canonical_key": "listing:drom:528846456",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:53.854126+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|510887060.html": {
+      "message_id": 3043,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2008 1.6 MT Люкс 21703-03-020 1.6 л (98 л.с.) , бензин , механика , передний , 332 080 км только на Дроме 1\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/510887060.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/4MBzJEfSKwwPOmcqomUWWJGYB4Y7Kq0fhFeB0GGW_E64kjsxFc0shK0kgMKpJPKaxbaqKszxroS_BBLn/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/510887060.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 MT Люкс 21703-03-020 1.6 л (98 л.с.) , бензин , механика , передний , 332 080 км только на Дроме 1",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 mt люкс 21703 03 020 1 6 л 98 л с бензин механика передний 332 080 км только на дроме 1",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 332080
+      },
+      "canonical_key": "listing:drom:510887060",
+      "mode": "200k",
+      "sent_at": "2026-12-20T21:27:58.555068+00:00",
       "unavailable_checks": 0
     }
   },
