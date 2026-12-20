@@ -2705,7 +2705,9 @@
     "200k|listing:telegram:atvochelyabinsk:39835",
     "200k|tg:AtvoChelyabinsk/39835",
     "200k|919905287.html",
-    "200k|listing:drom:919905287"
+    "200k|listing:drom:919905287",
+    "200k|245481927.html",
+    "200k|listing:drom:245481927"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28648,6 +28650,32 @@
       "canonical_key": "listing:drom:919905287",
       "mode": "200k",
       "sent_at": "2026-12-20T06:27:47.647495+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|245481927.html": {
+      "message_id": 2832,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Caldina, 2001 2.0 G 2.0 л (135 л.с.) , бензин , АКПП , 4WD , 290 000 км 190 000 ₽ без оценки Челябинск 3 минуты н\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/caldina/245481927.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/rPgTxpXwFC7LHXrwtwpxr8gKQ9zIN8sPeksbg7nXQByciEwa4IHYdOkNLWg89FyZ789Q9zh5cfDCZhwU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/caldina/245481927.html",
+      "source": "Drom",
+      "title": "Toyota Caldina, 2001 2.0 G 2.0 л (135 л.с.) , бензин , АКПП , 4WD , 290 000 км 190 000 ₽ без оценки Челябинск 3 минуты н",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota caldina 2001 2 0 g 2 0 л 135 л с бензин акпп 4wd 290 000 км 190 000 без оценки челябинск 3 минуты н",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 290000
+      },
+      "canonical_key": "listing:drom:245481927",
+      "mode": "200k",
+      "sent_at": "2026-12-20T06:42:47.921302+00:00",
       "unavailable_checks": 0
     }
   },
