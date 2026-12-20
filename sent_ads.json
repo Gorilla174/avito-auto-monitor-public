@@ -2793,7 +2793,17 @@
     "200k|443475650.html",
     "200k|listing:drom:443475650",
     "200k|475725736.html",
-    "200k|listing:drom:475725736"
+    "200k|listing:drom:475725736",
+    "200k|403274406.html",
+    "200k|avito:8474953673",
+    "200k|avito:8590870534",
+    "200k|avito:8591798499",
+    "200k|avito:8648893700",
+    "200k|listing:avito:8474953673",
+    "200k|listing:avito:8590870534",
+    "200k|listing:avito:8591798499",
+    "200k|listing:avito:8648893700",
+    "200k|listing:drom:403274406"
   ],
   "messages": {
     "avito:8497548831": {
@@ -29880,6 +29890,136 @@
       "canonical_key": "listing:drom:475725736",
       "mode": "200k",
       "sent_at": "2026-12-20T14:04:20.727399+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8590870534": {
+      "message_id": 2921,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 2001, 170 000 км\\n💰 Цена: 180,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_4x4_niva_1.7_mt_2001_170_000_km_8590870534",
+      "photo_url": "https://50.img.avito.st/image/1/1.tOHt_La4GAjbS5oFifbl7J9cGg5TXZoe21AaCl1VEAJb._FrvsHWwVt7xJdSnKEWGK1qKqGiDJaMTcRwNJ6kRlYM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_4x4_niva_1.7_mt_2001_170_000_km_8590870534",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 2001, 170 000 км",
+      "price": 180000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 2001 170 000 км",
+        "price": 180000,
+        "location": "миасс",
+        "year": 2001,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8590870534",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:48:35.744469+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591798499": {
+      "message_id": 2923,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2007, 125 000 км\\n💰 Цена: 45,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2007_125_000_km_8591798499",
+      "photo_url": "https://b00.img.avito.st/image/1/1.n29cura4M4ZqDbGLbtzQbC4aMYDiG7GQahYxhOwTO4zq.Ou2eosDBKF4toE5jeN2jKmIwhhOKGceJDcNpsmEJzY0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2007_125_000_km_8591798499",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2007, 125 000 км",
+      "price": 45000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2007 125 000 км",
+        "price": 45000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 125000
+      },
+      "canonical_key": "listing:avito:8591798499",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:48:42.587755+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8648893700": {
+      "message_id": 2925,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2004, 167 000 км\\n💰 Цена: 115,000 ₽\\n📍 Коркино\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/korkino/avtomobili/vaz_lada_2112_1.5_mt_2004_167_000_km_8648893700",
+      "photo_url": "https://c60.img.avito.st/image/1/1.F25Qsba4u4dmBjmKcu06eiQRuYHuEDmRZh25heAYs43m.soyu0cLrc2-DhnCLuM3K-R1okUOkilD-8kg2Miq2jQ0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/korkino/avtomobili/vaz_lada_2112_1.5_mt_2004_167_000_km_8648893700",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2004, 167 000 км",
+      "price": 115000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2004 167 000 км",
+        "price": 115000,
+        "location": "коркино",
+        "year": 2004,
+        "mileage": 167000
+      },
+      "canonical_key": "listing:avito:8648893700",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:48:50.844151+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474953673": {
+      "message_id": 2927,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2005, 100 000 км\\n💰 Цена: 160,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2005_100_000_km_8474953673",
+      "photo_url": "https://70.img.avito.st/image/1/1.HUbwtba4sa_GAjOixsFXT4IVs6lOFDO5xhmzrUAcuaVG.cwSOPa4JQCR7ocEXy4A_xIyE2do7CughgaYn0Ffh7XY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2005_100_000_km_8474953673",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2005, 100 000 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2005 100 000 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8474953673",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:48:53.634356+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|403274406.html": {
+      "message_id": 2929,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2008 1.6 MT 21074-40-015 1.6 л (72 л.с.) , бензин , механика , задний , 48 000 км только на Дроме 199 999 ₽ в\\n💰 Цена: 199,999 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/403274406.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/6BNsfVSvAn8ooppobFF7f38TSjIv3PBLU1S0c7DH2BD_XtQcF0sflOWvyoLfqVAwtPOwoQSSr3z2dEhm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/403274406.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2008 1.6 MT 21074-40-015 1.6 л (72 л.с.) , бензин , механика , задний , 48 000 км только на Дроме 199 999 ₽ в",
+      "price": 199999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2008 1 6 mt 21074 40 015 1 6 л 72 л с бензин механика задний 48 000 км только на дроме 199 999 в",
+        "price": 199999,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 48000
+      },
+      "canonical_key": "listing:drom:403274406",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:48:58.350019+00:00",
       "unavailable_checks": 0
     }
   },
