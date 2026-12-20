@@ -2781,7 +2781,15 @@
     "200k|listing:avito:8618933433",
     "200k|listing:avito:8619477126",
     "200k|listing:avito:8672001347",
-    "200k|listing:avito:8703296478"
+    "200k|listing:avito:8703296478",
+    "200k|740800173.html",
+    "200k|avito:8613761588",
+    "200k|avito:8626813705",
+    "200k|avito:8685159442",
+    "200k|listing:avito:8613761588",
+    "200k|listing:avito:8626813705",
+    "200k|listing:avito:8685159442",
+    "200k|listing:drom:740800173"
   ],
   "messages": {
     "avito:8497548831": {
@@ -29712,6 +29720,110 @@
       "canonical_key": "listing:avito:8564952446",
       "mode": "200k",
       "sent_at": "2026-12-20T12:49:26.446762+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8613761588": {
+      "message_id": 2909,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Москвич 2141 1.5 MT, 1993, 263 722 км\\n💰 Цена: 30,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/moskvich_2141_1.5_mt_1993_263_722_km_8613761588",
+      "photo_url": "https://70.img.avito.st/image/1/1.zXcRVLa4YZ4n4-OTB3uNamX0Y5iv9eOIJ_hjnKH9aZSn.6VNMhVHqk4VyPp2bYk6wqqr6KOEr8ivpxOQiF0jeJqA",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/moskvich_2141_1.5_mt_1993_263_722_km_8613761588",
+      "source": "Avito",
+      "title": "Москвич 2141 1.5 MT, 1993, 263 722 км",
+      "price": 30000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "москвич 2141 1 5 mt 1993 263 722 км",
+        "price": 30000,
+        "location": "троицк",
+        "year": 1993,
+        "mileage": 263722
+      },
+      "canonical_key": "listing:avito:8613761588",
+      "mode": "200k",
+      "sent_at": "2026-12-20T12:53:45.199017+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685159442": {
+      "message_id": 2911,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 1997, 153 700 км\\n💰 Цена: 80,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1997_153_700_km_8685159442",
+      "photo_url": "https://c90.img.avito.st/image/1/1.M5XO_La4n3z4Sx1xpOQLnrxcnXpwXR1q-FCdfn5Vl3Z4.3NSmcRI2I_IlR6YppeO1dNylJMC5g5y_HBV3YkIw9KM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1997_153_700_km_8685159442",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1997, 153 700 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1997 153 700 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 1997,
+        "mileage": 153700
+      },
+      "canonical_key": "listing:avito:8685159442",
+      "mode": "200k",
+      "sent_at": "2026-12-20T12:53:47.984370+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8626813705": {
+      "message_id": 2913,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2000, 55 000 км\\n💰 Цена: 75,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2000_55_000_km_8626813705",
+      "photo_url": "https://50.img.avito.st/image/1/1.Avn_L7a4rhDJmCwd9xtBz42PrBZBjiwGyYOsEk-GphpJ.6WxP3Uhp6f8eHAdF1d7iXAnZ6BpA-TjZfFBnzG5-dG0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2000_55_000_km_8626813705",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2000, 55 000 км",
+      "price": 75000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2000 55 000 км",
+        "price": 75000,
+        "location": "челябинск",
+        "year": 2000,
+        "mileage": 55000
+      },
+      "canonical_key": "listing:avito:8626813705",
+      "mode": "200k",
+      "sent_at": "2026-12-20T12:53:51.220342+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|740800173.html": {
+      "message_id": 2915,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 100 000 км 63 000 ₽ без оценки Че\\n💰 Цена: 63,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2114/740800173.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/a7nX-9sQv1jwVXp7jnCwxood0fjNEOp5YN8nVQEgCVUvl_VjDPl3Xd9ttYW6wX6JuakgV7rz1YN4rOkp/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/740800173.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 100 000 км 63 000 ₽ без оценки Че",
+      "price": 63000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2005 1 5 mt базовая 1 5 л 77 л с бензин механика передний 100 000 км 63 000 без оценки че",
+        "price": 63000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:740800173",
+      "mode": "200k",
+      "sent_at": "2026-12-20T12:53:54.579402+00:00",
       "unavailable_checks": 0
     }
   },
