@@ -2803,7 +2803,9 @@
     "200k|listing:avito:8590870534",
     "200k|listing:avito:8591798499",
     "200k|listing:avito:8648893700",
-    "200k|listing:drom:403274406"
+    "200k|listing:drom:403274406",
+    "200k|listing:telegram:atvochelyabinsk:39898",
+    "200k|tg:AtvoChelyabinsk/39898"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30020,6 +30022,32 @@
       "canonical_key": "listing:drom:403274406",
       "mode": "200k",
       "sent_at": "2026-12-20T14:48:58.350019+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39898": {
+      "message_id": 2931,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАМ VOLKSWAGEN GOLF, 1992 г. 🚗 📍 Город: Миасс ✅ СОСТОЯНИЕ: • Хорошая надёжная техничка • Нет пе\\n💰 Цена: 65,000 ₽\\n📍 Миасс — 86 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАМ VOLKSWAGEN GOLF, 1992 г. 🚗 📍 Город: Миасс ✅ СОСТОЯНИЕ: • Хорошая надёжная техничка • Нет переднего правого стекла 📊 ХАРАКТЕРИСТИКИ: • Двигатель 1.9 л, дизель • На ходу 📄 Из документов СТС, в наследство не вступали. ━━━━━━━━━━━━━━━━━━ 💰 Цена: 65 000 ₽ (торг) 📞 Тел: +7 905 83 88 80 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39898",
+      "photo_url": "https://cdn4.telesco.pe/file/kra6TYczRI4SoTj0h8rvV65dvrTiwAtIOvXZnlYAUCBdYavOU2bbpS2lRPWhUTUfyaSwEIJefMRahlP0k7CUOlF2h9fPGOLQvnmu2ne8DjvDhDgX2GxCylOEhM-UXUnQGm2BAgHxarEPHlSSUgHwhQXhr8VU8sZ5penwX18pkiRa_OjwFfWXh29RDgTcbvDTPr8Nr-2lihHDsyo4HqVlZ1z4AgC6lzcFC54jgzMqBFpqDpxmrNCMnSjAiqj1KtJ8pnAjICEOCrztQ8immrHLBnKqW6y3NNSRhan0nUEoLO4HM7rOAVf1smNccHk-Uits30mDPDAjw5HfPdQAW7lsHA.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39898",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ VOLKSWAGEN GOLF, 1992 г. 🚗 📍 Город: Миасс ✅ СОСТОЯНИЕ: • Хорошая надёжная техничка • Нет пе",
+      "price": 65000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "продам volkswagen golf 1992 г город миасс состояние хорошая надёжная техничка нет пе",
+        "price": 65000,
+        "location": "миасс",
+        "year": 1992,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39898",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:52:38.262330+00:00",
       "unavailable_checks": 0
     }
   },
