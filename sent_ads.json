@@ -2805,7 +2805,9 @@
     "200k|listing:avito:8648893700",
     "200k|listing:drom:403274406",
     "200k|listing:telegram:atvochelyabinsk:39898",
-    "200k|tg:AtvoChelyabinsk/39898"
+    "200k|tg:AtvoChelyabinsk/39898",
+    "200k|319637942.html",
+    "200k|listing:drom:319637942"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30048,6 +30050,32 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39898",
       "mode": "200k",
       "sent_at": "2026-12-20T14:52:38.262330+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|319637942.html": {
+      "message_id": 2933,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км 65 000 ₽ без оцен\\n💰 Цена: 65,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/319637942.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/vBW-D3NoojTCHcKx7i2-TmRdePIhr7uzZULQ-y5chVKzHi5XosDcyBtzFqheSFl6nsRRejJxjIhqx2Ze/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/319637942.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км 65 000 ₽ без оцен",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 260 000 км 65 000 без оцен",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:drom:319637942",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:59:39.621306+00:00",
       "unavailable_checks": 0
     }
   },
