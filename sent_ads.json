@@ -2791,7 +2791,9 @@
     "200k|listing:avito:8685159442",
     "200k|listing:drom:740800173",
     "200k|443475650.html",
-    "200k|listing:drom:443475650"
+    "200k|listing:drom:443475650",
+    "200k|475725736.html",
+    "200k|listing:drom:475725736"
   ],
   "messages": {
     "avito:8497548831": {
@@ -29852,6 +29854,32 @@
       "canonical_key": "listing:drom:443475650",
       "mode": "200k",
       "sent_at": "2026-12-20T12:58:21.647247+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|475725736.html": {
+      "message_id": 2919,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Audi 100, 1989 2.3 MT quattro 2.3 л (136 л.с.) , бензин , механика , 4WD , 290 000 км только на Дроме 199 999 ₽ высокая \\n💰 Цена: 199,999 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 2 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/audi/100/475725736.html",
+      "photo_url": "https://s31.auto.drom.ru/photo/v2/blGbGa3fg61y5WybRey_yS8UsQ8spEHyYf28Di9Gszu7FlF_lBmouKirJfpLwfKWuSu97JD5BRc6TFhr/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/audi/100/475725736.html",
+      "source": "Drom",
+      "title": "Audi 100, 1989 2.3 MT quattro 2.3 л (136 л.с.) , бензин , механика , 4WD , 290 000 км только на Дроме 199 999 ₽ высокая ",
+      "price": 199999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "audi 100 1989 2 3 mt quattro 2 3 л 136 л с бензин механика 4wd 290 000 км только на дроме 199 999 высокая",
+        "price": 199999,
+        "location": "chelyabinsk",
+        "year": 1989,
+        "mileage": 290000
+      },
+      "canonical_key": "listing:drom:475725736",
+      "mode": "200k",
+      "sent_at": "2026-12-20T14:04:20.727399+00:00",
       "unavailable_checks": 0
     }
   },
