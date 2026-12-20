@@ -2839,7 +2839,15 @@
     "200k|770300592.html",
     "200k|828963912.html",
     "200k|listing:drom:770300592",
-    "200k|listing:drom:828963912"
+    "200k|listing:drom:828963912",
+    "200k|avito:8541865257",
+    "200k|avito:8591211239",
+    "200k|avito:8598783257",
+    "200k|avito:8618180334",
+    "200k|listing:avito:8541865257",
+    "200k|listing:avito:8591211239",
+    "200k|listing:avito:8598783257",
+    "200k|listing:avito:8618180334"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30524,6 +30532,110 @@
       "canonical_key": "listing:drom:828963912",
       "mode": "200k",
       "sent_at": "2026-12-20T18:44:09.456735+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591211239": {
+      "message_id": 2983,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 185 000 км\\n💰 Цена: 197,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_185_000_km_8591211239",
+      "photo_url": "https://80.img.avito.st/image/1/1.VBFxqba4-PhHHnr1VbhGHgMJ-v7PCHruRwX6-sEA8PLH.-POY3uoNkhPKxIFb_Rz5VFhklyr69qHFKA2Xf-o0SeY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_185_000_km_8591211239",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 185 000 км",
+      "price": 197000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 185 000 км",
+        "price": 197000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 185000
+      },
+      "canonical_key": "listing:avito:8591211239",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:49:17.857081+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8541865257": {
+      "message_id": 2985,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Camry 1.8 AT, 1990, 300 000 км\\n💰 Цена: 200,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/toyota_camry_1.8_at_1990_300_000_km_8541865257",
+      "photo_url": "https://b00.img.avito.st/image/1/1.XfnFDba48RDzunMd8wxJ-bet8xZ7rHMG86HzEnWk-Rpz.K3_vD_9ubsHpi-xuIXbbHHCn6DBxldtxLchGhs1LKkI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/toyota_camry_1.8_at_1990_300_000_km_8541865257",
+      "source": "Avito",
+      "title": "Toyota Camry 1.8 AT, 1990, 300 000 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "toyota camry 1 8 at 1990 300 000 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 1990,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8541865257",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:49:21.619008+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598783257": {
+      "message_id": 2987,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2004, 340 000 км\\n💰 Цена: 120,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2115_samara_1.5_mt_2004_340_000_km_8598783257",
+      "photo_url": "https://30.img.avito.st/image/1/1.GdZXtba4tT9hAjcyaY0d0CUVtznpFDcpYRm3PeccvTXh.csV8UEhdC5lkhHxFZYQWSr3eLAmZ90rflSbN2TkLBNo?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2115_samara_1.5_mt_2004_340_000_km_8598783257",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2004, 340 000 км",
+      "price": 120000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2004 340 000 км",
+        "price": 120000,
+        "location": "миасс",
+        "year": 2004,
+        "mileage": 340000
+      },
+      "canonical_key": "listing:avito:8598783257",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:49:25.181142+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618180334": {
+      "message_id": 2989,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 151 000 км\\n💰 Цена: 174,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_151_000_km_8618180334",
+      "photo_url": "https://c90.img.avito.st/image/1/1.2YrpR7a4dWPf8Pdu1zDAhZvnd2VX5vd13-t3YVnufWlf.d34EbmJcj-2Y3rx7BxepsvlH9IWxXSj0JRrSVQcEF5M",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_151_000_km_8618180334",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 151 000 км",
+      "price": 174000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 151 000 км",
+        "price": 174000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 151000
+      },
+      "canonical_key": "listing:avito:8618180334",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:49:28.796299+00:00",
       "unavailable_checks": 0
     }
   },
