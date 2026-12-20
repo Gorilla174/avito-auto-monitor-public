@@ -2729,7 +2729,11 @@
     "200k|547491768.html",
     "200k|listing:drom:547491768",
     "200k|436375915.html",
-    "200k|listing:drom:436375915"
+    "200k|listing:drom:436375915",
+    "200k|547181652.html",
+    "200k|636128791.html",
+    "200k|listing:drom:547181652",
+    "200k|listing:drom:636128791"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28984,6 +28988,58 @@
       "canonical_key": "listing:drom:436375915",
       "mode": "200k",
       "sent_at": "2026-12-20T09:48:31.553712+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|636128791.html": {
+      "message_id": 2857,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2007 1.6i MT 21104 1.6 л (89 л.с.) , бензин , механика , передний , 379 000 км 110 000 ₽ без оценки Челябинск\\n💰 Цена: 110,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/636128791.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/8hGErpK-uuQCDRCm7K_wRnAX2K7Fh8vLa309IFokpwhEMcn2vVS0MDK4WoNBYmQMfMruiPdG54e3P0iR/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/636128791.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2007 1.6i MT 21104 1.6 л (89 л.с.) , бензин , механика , передний , 379 000 км 110 000 ₽ без оценки Челябинск",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2007 1 6i mt 21104 1 6 л 89 л с бензин механика передний 379 000 км 110 000 без оценки челябинск",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 379000
+      },
+      "canonical_key": "listing:drom:636128791",
+      "mode": "200k",
+      "sent_at": "2026-12-20T11:33:48.454630+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|547181652.html": {
+      "message_id": 2859,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 BMW 5-Series, 1998 520i MT 2.0 л (150 л.с.) , бензин , механика , задний , 300 000 км 190 000 ₽ без оценки Челябинск 10 \\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/bmw/5-series/547181652.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/9AV-4rNjVaYPy4BAFq2PDLi2HT-UMDyExblQIfUA1u16yZtqrf3GudRaMZHNCVItMCv8RjYJy2Bex5Pj/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/bmw/5-series/547181652.html",
+      "source": "Drom",
+      "title": "BMW 5-Series, 1998 520i MT 2.0 л (150 л.с.) , бензин , механика , задний , 300 000 км 190 000 ₽ без оценки Челябинск 10 ",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "bmw 5 series 1998 520i mt 2 0 л 150 л с бензин механика задний 300 000 км 190 000 без оценки челябинск 10",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:547181652",
+      "mode": "200k",
+      "sent_at": "2026-12-20T11:33:51.959819+00:00",
       "unavailable_checks": 0
     }
   },
