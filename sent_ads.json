@@ -2725,7 +2725,9 @@
     "200k|253862825.html",
     "200k|listing:drom:253862825",
     "200k|473922146.html",
-    "200k|listing:drom:473922146"
+    "200k|listing:drom:473922146",
+    "200k|547491768.html",
+    "200k|listing:drom:547491768"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28928,6 +28930,32 @@
       "canonical_key": "listing:drom:473922146",
       "mode": "200k",
       "sent_at": "2026-12-20T09:17:57.574062+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|547491768.html": {
+      "message_id": 2853,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2005 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 90 000 км только на Дроме 147 00\\n💰 Цена: 147,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/547491768.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/BwIurlJE8HtADVU48aVMBipu2Ft9y7GnTc0XAY8OtnJG7xw7bM_zz67zKh90SOSkoEoWhPjU7_LgVb1U/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/547491768.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2005 1.5i MT Базовая 1.5 л (76 л.с.) , бензин , механика , передний , 90 000 км только на Дроме 147 00",
+      "price": 147000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2005 1 5i mt базовая 1 5 л 76 л с бензин механика передний 90 000 км только на дроме 147 00",
+        "price": 147000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 90000
+      },
+      "canonical_key": "listing:drom:547491768",
+      "mode": "200k",
+      "sent_at": "2026-12-20T09:27:51.510841+00:00",
       "unavailable_checks": 0
     }
   },
