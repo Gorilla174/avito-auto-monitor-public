@@ -2709,7 +2709,9 @@
     "200k|245481927.html",
     "200k|listing:drom:245481927",
     "200k|421369551.html",
-    "200k|listing:drom:421369551"
+    "200k|listing:drom:421369551",
+    "200k|840621325.html",
+    "200k|listing:drom:840621325"
   ],
   "messages": {
     "avito:8497548831": {
@@ -28704,6 +28706,32 @@
       "canonical_key": "listing:drom:421369551",
       "mode": "200k",
       "sent_at": "2026-12-20T07:27:42.751259+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|840621325.html": {
+      "message_id": 2836,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 1111 Ока, 2004\\n💰 Цена: 40,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/oka/840621325.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/oka/840621325.html",
+      "source": "Drom",
+      "title": "Лада 1111 Ока, 2004",
+      "price": 40000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 1111 ока 2004",
+        "price": 40000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:840621325",
+      "mode": "200k",
+      "sent_at": "2026-12-20T07:32:49.456540+00:00",
       "unavailable_checks": 0
     }
   },
