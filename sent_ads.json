@@ -2809,7 +2809,9 @@
     "200k|319637942.html",
     "200k|listing:drom:319637942",
     "200k|590017225.html",
-    "200k|listing:drom:590017225"
+    "200k|listing:drom:590017225",
+    "200k|listing:telegram:atvochelyabinsk:39904",
+    "200k|tg:AtvoChelyabinsk/39904"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30104,6 +30106,32 @@
       "canonical_key": "listing:drom:590017225",
       "mode": "200k",
       "sent_at": "2026-12-20T15:50:21.526017+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39904": {
+      "message_id": 2937,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАМ ВАЗ 2110, 2001 г. 🚗 📍 Город: Челябинск ✅ СОСТОЯНИЕ: • Подгнили передние стаканы, в остально\\n💰 Цена: 70,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАМ ВАЗ 2110, 2001 г. 🚗 📍 Город: Челябинск ✅ СОСТОЯНИЕ: • Подгнили передние стаканы, в остальном вся целая • Не жужжит бензонасос, в остальном проблем не было • Свежее масло • Недавно менялось сцепление, подушки двигателя, вакуумник, главный цилиндр тормозов, передние ступицы и мелкие детали 📊 ХАРАКТЕРИСТИКИ: • Двигатель 8 кл • Авторегулировка зеркал 📄 На учете, с документами проблем нет ━━━━━━━━━━━━━━━━━━ 💰 Цена: 70 000 ₽ 📞 Тел: +7 908 079 18 27 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39904",
+      "photo_url": "https://cdn4.telesco.pe/file/kra6TYczRI4SoTj0h8rvV65dvrTiwAtIOvXZnlYAUCBdYavOU2bbpS2lRPWhUTUfyaSwEIJefMRahlP0k7CUOlF2h9fPGOLQvnmu2ne8DjvDhDgX2GxCylOEhM-UXUnQGm2BAgHxarEPHlSSUgHwhQXhr8VU8sZ5penwX18pkiRa_OjwFfWXh29RDgTcbvDTPr8Nr-2lihHDsyo4HqVlZ1z4AgC6lzcFC54jgzMqBFpqDpxmrNCMnSjAiqj1KtJ8pnAjICEOCrztQ8immrHLBnKqW6y3NNSRhan0nUEoLO4HM7rOAVf1smNccHk-Uits30mDPDAjw5HfPdQAW7lsHA.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39904",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2110, 2001 г. 🚗 📍 Город: Челябинск ✅ СОСТОЯНИЕ: • Подгнили передние стаканы, в остально",
+      "price": 70000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продам ваз 2110 2001 г город челябинск состояние подгнили передние стаканы в остально",
+        "price": 70000,
+        "location": "челябинск",
+        "year": 2001,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39904",
+      "mode": "200k",
+      "sent_at": "2026-12-20T16:41:57.139705+00:00",
       "unavailable_checks": 0
     }
   },
