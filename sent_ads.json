@@ -2733,7 +2733,9 @@
     "200k|547181652.html",
     "200k|636128791.html",
     "200k|listing:drom:547181652",
-    "200k|listing:drom:636128791"
+    "200k|listing:drom:636128791",
+    "200k|480582139.html",
+    "200k|listing:drom:480582139"
   ],
   "messages": {
     "avito:8497548831": {
@@ -29040,6 +29042,32 @@
       "canonical_key": "listing:drom:547181652",
       "mode": "200k",
       "sent_at": "2026-12-20T11:33:51.959819+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|480582139.html": {
+      "message_id": 2861,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2101, 1982 1.2 MT 21013 1.2 л (59 л.с.) , бензин , механика , задний , 31 250 км только на Дроме 130 000 ₽ без оцен\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2101/480582139.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/wTF1L-E35PdLWcPAFu840a-SSht0yvVTmLuAVPEkLbQtbVf6TZllXbZH-2ZYTGR84xV3q4WQNfB7ZwLM/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2101/480582139.html",
+      "source": "Drom",
+      "title": "Лада 2101, 1982 1.2 MT 21013 1.2 л (59 л.с.) , бензин , механика , задний , 31 250 км только на Дроме 130 000 ₽ без оцен",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2101 1982 1 2 mt 21013 1 2 л 59 л с бензин механика задний 31 250 км только на дроме 130 000 без оцен",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 1982,
+        "mileage": 31250
+      },
+      "canonical_key": "listing:drom:480582139",
+      "mode": "200k",
+      "sent_at": "2026-12-20T12:08:49.590908+00:00",
       "unavailable_checks": 0
     }
   },
