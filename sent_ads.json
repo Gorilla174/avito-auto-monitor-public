@@ -2847,7 +2847,13 @@
     "200k|listing:avito:8541865257",
     "200k|listing:avito:8591211239",
     "200k|listing:avito:8598783257",
-    "200k|listing:avito:8618180334"
+    "200k|listing:avito:8618180334",
+    "200k|avito:8474910714",
+    "200k|avito:8591003733",
+    "200k|avito:8598312393",
+    "200k|listing:avito:8474910714",
+    "200k|listing:avito:8591003733",
+    "200k|listing:avito:8598312393"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30636,6 +30642,84 @@
       "canonical_key": "listing:avito:8618180334",
       "mode": "200k",
       "sent_at": "2026-12-20T18:49:28.796299+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591003733": {
+      "message_id": 2991,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan 1.6 MT, 2006, 252 192 км\\n💰 Цена: 199,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/renault_logan_1.6_mt_2006_252_192_km_8591003733",
+      "photo_url": "https://b00.img.avito.st/image/1/1.-VvXrba4VbLhGte_qfr1XqUNV7RpDNek4QFXsGcEXbhh.kFa0OWvOdEWn3Cx-nGcBDHQDeLcXamKbGJLahwNHlsM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/renault_logan_1.6_mt_2006_252_192_km_8591003733",
+      "source": "Avito",
+      "title": "Renault Logan 1.6 MT, 2006, 252 192 км",
+      "price": 199000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "renault logan 1 6 mt 2006 252 192 км",
+        "price": 199000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 252192
+      },
+      "canonical_key": "listing:avito:8591003733",
+      "mode": "200k",
+      "sent_at": "2026-12-20T20:47:29.150399+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8474910714": {
+      "message_id": 2993,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2004, 100 000 км\\n💰 Цена: 115,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2004_100_000_km_8474910714",
+      "photo_url": "https://c60.img.avito.st/image/1/1.mWs52ra4NYIPbbePB_T2f016N4SHe7eUD3Y3gIlzPYiP.lEsNREppOsbTOQ19S_yGY6G1hhklPy-BYBYPeBy5hsI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2004_100_000_km_8474910714",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2004, 100 000 км",
+      "price": 115000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2004 100 000 км",
+        "price": 115000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8474910714",
+      "mode": "200k",
+      "sent_at": "2026-12-20T20:47:36.556584+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598312393": {
+      "message_id": 2995,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2004, 52 549 км\\n💰 Цена: 115,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2107_1.5_mt_2004_52_549_km_8598312393",
+      "photo_url": "https://c60.img.avito.st/image/1/1.Rm5Frba46odzGmiKRexVejEN6IH7DGiRcwHohfUE4o3z.l2miuHkswrEk9VEkfbEYM6hEvwbbMe30zyT6nCMEj4E",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2107_1.5_mt_2004_52_549_km_8598312393",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2004, 52 549 км",
+      "price": 115000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2004 52 549 км",
+        "price": 115000,
+        "location": "снежинск",
+        "year": 2004,
+        "mileage": 52549
+      },
+      "canonical_key": "listing:avito:8598312393",
+      "mode": "200k",
+      "sent_at": "2026-12-20T20:47:42.158282+00:00",
       "unavailable_checks": 0
     }
   },
