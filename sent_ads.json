@@ -2835,7 +2835,11 @@
     "200k|928388578.html",
     "200k|listing:drom:928388578",
     "200k|693795742.html",
-    "200k|listing:drom:693795742"
+    "200k|listing:drom:693795742",
+    "200k|770300592.html",
+    "200k|828963912.html",
+    "200k|listing:drom:770300592",
+    "200k|listing:drom:828963912"
   ],
   "messages": {
     "avito:8497548831": {
@@ -30468,6 +30472,58 @@
       "canonical_key": "listing:drom:693795742",
       "mode": "200k",
       "sent_at": "2026-12-20T18:24:25.488855+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|770300592.html": {
+      "message_id": 2979,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan, 2006 1.6 MT Privilege 1.6 л (87 л.с.) , бензин , механика , передний , 252 192 км 199 000 ₽ хорошая цена \\n💰 Цена: 199,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/renault/logan/770300592.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/po4F6Z0UbOAfmc_OqDRKOfYaMYUbwb0lT7nYLvDWYFE7owcLLmj8IGKCEof8IGGcSVUH36CfkaEcOLH9/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/renault/logan/770300592.html",
+      "source": "Drom",
+      "title": "Renault Logan, 2006 1.6 MT Privilege 1.6 л (87 л.с.) , бензин , механика , передний , 252 192 км 199 000 ₽ хорошая цена ",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault logan 2006 1 6 mt privilege 1 6 л 87 л с бензин механика передний 252 192 км 199 000 хорошая цена",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 252192
+      },
+      "canonical_key": "listing:drom:770300592",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:44:05.506667+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|828963912.html": {
+      "message_id": 2981,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Corolla, 1995 1.6 MT 1.6 л (114 л.с.) , бензин , механика , передний , 156 000 км 80 000 ₽ без оценки Челябинск 1\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/corolla/828963912.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/_-zonBsi163WPDvBVok23JjErwuFpcJZ9MqLOpZIybFrOZf9vtLFZumdxWVN2B8VMDgHIM2h77n24ArS/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/corolla/828963912.html",
+      "source": "Drom",
+      "title": "Toyota Corolla, 1995 1.6 MT 1.6 л (114 л.с.) , бензин , механика , передний , 156 000 км 80 000 ₽ без оценки Челябинск 1",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota corolla 1995 1 6 mt 1 6 л 114 л с бензин механика передний 156 000 км 80 000 без оценки челябинск 1",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1995,
+        "mileage": 156000
+      },
+      "canonical_key": "listing:drom:828963912",
+      "mode": "200k",
+      "sent_at": "2026-12-20T18:44:09.456735+00:00",
       "unavailable_checks": 0
     }
   },
