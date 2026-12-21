@@ -3027,7 +3027,9 @@
     "200k|listing:drom:368509531",
     "200k|listing:drom:532580826",
     "200k|662129509.html",
-    "200k|listing:drom:662129509"
+    "200k|listing:drom:662129509",
+    "200k|323361997.html",
+    "200k|listing:drom:323361997"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33156,6 +33158,32 @@
       "canonical_key": "listing:drom:662129509",
       "mode": "200k",
       "sent_at": "2026-12-21T14:28:24.259153+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|323361997.html": {
+      "message_id": 3173,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2006 1.6 л (74 л.с.) , бензин , механика , задний , 163 000 км только на Дроме 100 000 ₽ хорошая цена Челябин\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/323361997.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nP77DGb4qXPXzZBFOPWtn3a3yrnyR0DXnGkG-sEyN_zciTLCjVdKPrYT2BBwYpLASPdmU_6Oa25YX6VS/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/323361997.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2006 1.6 л (74 л.с.) , бензин , механика , задний , 163 000 км только на Дроме 100 000 ₽ хорошая цена Челябин",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2006 1 6 л 74 л с бензин механика задний 163 000 км только на дроме 100 000 хорошая цена челябин",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 163000
+      },
+      "canonical_key": "listing:drom:323361997",
+      "mode": "200k",
+      "sent_at": "2026-12-21T14:43:36.231088+00:00",
       "unavailable_checks": 0
     }
   },
