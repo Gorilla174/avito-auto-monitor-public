@@ -3057,7 +3057,9 @@
     "200k|467687031.html",
     "200k|listing:drom:467687031",
     "200k|326369020.html",
-    "200k|listing:drom:326369020"
+    "200k|listing:drom:326369020",
+    "200k|714262008.html",
+    "200k|listing:drom:714262008"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33576,6 +33578,32 @@
       "canonical_key": "listing:drom:326369020",
       "mode": "200k",
       "sent_at": "2026-12-21T16:08:42.471932+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|714262008.html": {
+      "message_id": 3203,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Kimo A1, 2011 1.3 л (83 л.с.) , бензин , механика , передний , 154 000 км 171 000 ₽ нормальная цена Челябинск 8 ми\\n💰 Цена: 171,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/kimo/714262008.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/z8qqG0UZLNWxx_o44eNaHw9gYPom0YdBg2ZJcc8Hwqa__OCOvIen25WVj_MQacV7P7J4447TQ2h1BUgl/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/kimo/714262008.html",
+      "source": "Drom",
+      "title": "Chery Kimo A1, 2011 1.3 л (83 л.с.) , бензин , механика , передний , 154 000 км 171 000 ₽ нормальная цена Челябинск 8 ми",
+      "price": 171000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery kimo a1 2011 1 3 л 83 л с бензин механика передний 154 000 км 171 000 нормальная цена челябинск 8 ми",
+        "price": 171000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 154000
+      },
+      "canonical_key": "listing:drom:714262008",
+      "mode": "200k",
+      "sent_at": "2026-12-21T16:38:48.387220+00:00",
       "unavailable_checks": 0
     }
   },
