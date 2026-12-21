@@ -3077,7 +3077,9 @@
     "200k|457342246.html",
     "200k|listing:drom:457342246",
     "200k|834398739.html",
-    "200k|listing:drom:834398739"
+    "200k|listing:drom:834398739",
+    "200k|270913462.html",
+    "200k|listing:drom:270913462"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33856,6 +33858,32 @@
       "canonical_key": "listing:drom:834398739",
       "mode": "200k",
       "sent_at": "2026-12-21T17:29:07.108050+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|270913462.html": {
+      "message_id": 3223,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2012 1.6 DOHC MT НД16 1.6 л (109 л.с.) , бензин , механика , передний , 200 000 км 175 000 ₽ Челябинск 3 м\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/270913462.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/45t8lm5P0sM9QYgob0fo0sBRsIOj9x3m1l1Wx9aOij3NWewAVISaJMucLWg7hYXnQbffQ3DDXdHD07qi/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/270913462.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2012 1.6 DOHC MT НД16 1.6 л (109 л.с.) , бензин , механика , передний , 200 000 км 175 000 ₽ Челябинск 3 м",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2012 1 6 dohc mt нд16 1 6 л 109 л с бензин механика передний 200 000 км 175 000 челябинск 3 м",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:270913462",
+      "mode": "200k",
+      "sent_at": "2026-12-21T17:58:37.281186+00:00",
       "unavailable_checks": 0
     }
   },
