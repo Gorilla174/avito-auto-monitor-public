@@ -2975,7 +2975,19 @@
     "200k|609988964.html",
     "200k|listing:drom:609988964",
     "200k|218972219.html",
-    "200k|listing:drom:218972219"
+    "200k|listing:drom:218972219",
+    "200k|avito:8476784093",
+    "200k|avito:8526792304",
+    "200k|avito:8565622455",
+    "200k|avito:8642058015",
+    "200k|avito:8649161265",
+    "200k|avito:8705700386",
+    "200k|listing:avito:8476784093",
+    "200k|listing:avito:8526792304",
+    "200k|listing:avito:8565622455",
+    "200k|listing:avito:8642058015",
+    "200k|listing:avito:8649161265",
+    "200k|listing:avito:8705700386"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32428,6 +32440,162 @@
       "canonical_key": "listing:drom:218972219",
       "mode": "200k",
       "sent_at": "2026-12-21T10:27:56.221099+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565622455": {
+      "message_id": 3120,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 77 903 км\\n💰 Цена: 160,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_77_903_km_8565622455",
+      "photo_url": "https://b20.img.avito.st/image/1/1.y3P_mra4Z5rJLeWX5em-G4w6ZZxBO-WMyTZlmE8zb5BJ.cQAkzIK-_fu4BF3ifQul57VIw2tPzc0y29NYBl4ZTQI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_77_903_km_8565622455",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 77 903 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2005 77 903 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 77903
+      },
+      "canonical_key": "listing:avito:8565622455",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:04.303701+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642058015": {
+      "message_id": 3122,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2008, 145 500 км\\n💰 Цена: 135,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2008_145_500_km_8642058015",
+      "photo_url": "https://c80.img.avito.st/image/1/1.2hd6kra4dv5MJfTzQrmlfwkydPjEM_ToTD50_Mo7fvTM.MDr48nkpJRHOBGQCDrdkVyXpJGJiU4YT92dTVEVQOdw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2008_145_500_km_8642058015",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2008, 145 500 км",
+      "price": 135000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2008 145 500 км",
+        "price": 135000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 145500
+      },
+      "canonical_key": "listing:avito:8642058015",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:07.273983+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649161265": {
+      "message_id": 3124,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ Соболь 2752 2.3 MT, 2003, 300 000 км\\n💰 Цена: 95,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/gaz_sobol_2752_2.3_mt_2003_300_000_km_8649161265",
+      "photo_url": "https://c60.img.avito.st/image/1/1.XfNdZba48Rpr0nMXa1BR5i_F8xzjxHMMa8nzGO3M-RDr.gL9b_FlQ1LcLr-OpbD_E5rB6Vc_cHNna-uwf0WbCdS0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/gaz_sobol_2752_2.3_mt_2003_300_000_km_8649161265",
+      "source": "Avito",
+      "title": "ГАЗ Соболь 2752 2.3 MT, 2003, 300 000 км",
+      "price": 95000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "газ соболь 2752 2 3 mt 2003 300 000 км",
+        "price": 95000,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8649161265",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:09.825924+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476784093": {
+      "message_id": 3126,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2104 1.6 MT, 2011, 161 000 км\\n💰 Цена: 80,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2104_1.6_mt_2011_161_000_km_8476784093",
+      "photo_url": "https://50.img.avito.st/image/1/1.zOfGILa4YA7wl-ID0nfK8rSAYgh4geIY8IxiDHaJaARw.GEtqIuo4CuuI1SyNMZT5xIodrz9rE6AbQQHjllpddWk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2104_1.6_mt_2011_161_000_km_8476784093",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2104 1.6 MT, 2011, 161 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2104 1 6 mt 2011 161 000 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 161000
+      },
+      "canonical_key": "listing:avito:8476784093",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:11.980607+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705700386": {
+      "message_id": 3128,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 80 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_80_000_km_8705700386",
+      "photo_url": "https://90.img.avito.st/image/1/1.LwgcgLa4g-EqNwHsToBGMxQggeeiIQH3KiyB46wpi-uq.eMqxVXnQL6mEcDen4X5uLnc_ZddUp1CKVpLVssjdHtc",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_80_000_km_8705700386",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 80 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2012 80 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 80000
+      },
+      "canonical_key": "listing:avito:8705700386",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:14.420773+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526792304": {
+      "message_id": 3130,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 РАФ 2203 2.4 MT, 1988, 43 000 км\\n💰 Цена: 200,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/raf_2203_2.4_mt_1988_43_000_km_8526792304",
+      "photo_url": "https://b20.img.avito.st/image/1/1.jUFIv7a4Iah-CKOlXpXAXDofI672HqO-fhMjqvgWKaL-.zmiC3IOJ-Vb6AFojCfdz6k17gkDma8DCB4ZhIPVi-6M?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/raf_2203_2.4_mt_1988_43_000_km_8526792304",
+      "source": "Avito",
+      "title": "РАФ 2203 2.4 MT, 1988, 43 000 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "раф 2203 2 4 mt 1988 43 000 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 1988,
+        "mileage": 43000
+      },
+      "canonical_key": "listing:avito:8526792304",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:48:16.806710+00:00",
       "unavailable_checks": 0
     }
   },
