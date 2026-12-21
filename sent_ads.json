@@ -3101,7 +3101,17 @@
     "200k|595479928.html",
     "200k|listing:drom:160203041",
     "200k|listing:drom:167714908",
-    "200k|listing:drom:595479928"
+    "200k|listing:drom:595479928",
+    "200k|237867448.html",
+    "200k|356062409.html",
+    "200k|379483758.html",
+    "200k|486072688.html",
+    "200k|492988231.html",
+    "200k|listing:drom:237867448",
+    "200k|listing:drom:356062409",
+    "200k|listing:drom:379483758",
+    "200k|listing:drom:486072688",
+    "200k|listing:drom:492988231"
   ],
   "messages": {
     "avito:8497548831": {
@@ -34192,6 +34202,136 @@
       "canonical_key": "listing:drom:595479928",
       "mode": "200k",
       "sent_at": "2026-12-21T21:17:29.490205+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|492988231.html": {
+      "message_id": 3248,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Pulsar, 1999 1.5 CJ-I 1.5 л (105 л.с.) , бензин , АКПП , 4WD , 120 000 км 70 000 ₽ без оценки Челябинск 2 минуты \\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/pulsar/492988231.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/jEfhNYS9_6sQwkIvlu6rGIZcauji8IrIyUTVwofjpV9pIErVXlXFaBfEM34C_4zOqx23kAg0Yz1Jb32Y/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/pulsar/492988231.html",
+      "source": "Drom",
+      "title": "Nissan Pulsar, 1999 1.5 CJ-I 1.5 л (105 л.с.) , бензин , АКПП , 4WD , 120 000 км 70 000 ₽ без оценки Челябинск 2 минуты ",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan pulsar 1999 1 5 cj i 1 5 л 105 л с бензин акпп 4wd 120 000 км 70 000 без оценки челябинск 2 минуты",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:drom:492988231",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:22:48.562759+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|486072688.html": {
+      "message_id": 3250,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Largo, 1993 2.0 л (100 л.с.) , дизель , АКПП , задний , 174 174 км только на Дроме 150 000 ₽ без оценки Челябинск\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/largo/486072688.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/sFMEAfUN0_k5l3hbb-oUZmXQa4Pu0DP6WeHmCw-6CcJ3yKtrWHGXtmafq-t6XEGS02X7z9qoM4QZkLG0/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/largo/486072688.html",
+      "source": "Drom",
+      "title": "Nissan Largo, 1993 2.0 л (100 л.с.) , дизель , АКПП , задний , 174 174 км только на Дроме 150 000 ₽ без оценки Челябинск",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan largo 1993 2 0 л 100 л с дизель акпп задний 174 174 км только на дроме 150 000 без оценки челябинск",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 174174
+      },
+      "canonical_key": "listing:drom:486072688",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:22:52.107849+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|379483758.html": {
+      "message_id": 3252,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 2000 1.5 MT 21099-02 Люкс 1.5 л (70 л.с.) , бензин , механика , передний , 234 000 км 95 000 ₽ нормальная це\\n💰 Цена: 95,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/379483758.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/D3l7LpSjmzKps_2rFFsjspwXdJc5tSnIKI7EyzTmiw_Ohbm5xOINsC0X2SmfQwSS0HF-C6xD8YZs_kgZ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/379483758.html",
+      "source": "Drom",
+      "title": "Лада 21099, 2000 1.5 MT 21099-02 Люкс 1.5 л (70 л.с.) , бензин , механика , передний , 234 000 км 95 000 ₽ нормальная це",
+      "price": 95000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 2000 1 5 mt 21099 02 люкс 1 5 л 70 л с бензин механика передний 234 000 км 95 000 нормальная це",
+        "price": 95000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 234000
+      },
+      "canonical_key": "listing:drom:379483758",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:22:56.316658+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|356062409.html": {
+      "message_id": 3254,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Honda Logo, 1996 1.3 л (66 л.с.) , бензин , вариатор , передний , 99 999 км только на Дроме 50 000 ₽ без оценки Челябинс\\n💰 Цена: 50,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/honda/logo/356062409.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/kbR9HYuV3A4onH12wZaYWp2SX-oOkwNeQ76saX64FciPjfz6bsTMm6WCilO3FRf2Ca961zzrT-jIasCx/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/honda/logo/356062409.html",
+      "source": "Drom",
+      "title": "Honda Logo, 1996 1.3 л (66 л.с.) , бензин , вариатор , передний , 99 999 км только на Дроме 50 000 ₽ без оценки Челябинс",
+      "price": 50000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda logo 1996 1 3 л 66 л с бензин вариатор передний 99 999 км только на дроме 50 000 без оценки челябинс",
+        "price": 50000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:356062409",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:22:59.945973+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|237867448.html": {
+      "message_id": 3256,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Caldina, 1993 1.5 л (100 л.с.) , бензин , механика , передний , 250 000 км 110 000 ₽ без оценки Челябинск 6 минут\\n💰 Цена: 110,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/caldina/237867448.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Ak2QwpTh5ishUpk2Grtp35o22_5UKl6WxKCnTWYUTeJYduQi_W9XzJoGmwrZYDPofS4uDOYriHeGqd2s/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/caldina/237867448.html",
+      "source": "Drom",
+      "title": "Toyota Caldina, 1993 1.5 л (100 л.с.) , бензин , механика , передний , 250 000 км 110 000 ₽ без оценки Челябинск 6 минут",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota caldina 1993 1 5 л 100 л с бензин механика передний 250 000 км 110 000 без оценки челябинск 6 минут",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:237867448",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:23:03.904183+00:00",
       "unavailable_checks": 0
     }
   },
