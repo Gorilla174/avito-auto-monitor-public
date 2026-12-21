@@ -3055,7 +3055,9 @@
     "200k|listing:drom:627267513",
     "200k|listing:drom:879579497",
     "200k|467687031.html",
-    "200k|listing:drom:467687031"
+    "200k|listing:drom:467687031",
+    "200k|326369020.html",
+    "200k|listing:drom:326369020"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33548,6 +33550,32 @@
       "canonical_key": "listing:drom:467687031",
       "mode": "200k",
       "sent_at": "2026-12-21T15:48:29.609988+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|326369020.html": {
+      "message_id": 3201,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2000\\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/326369020.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/H07mBIPjgo0VxOAaO05UZoTKr1XxbF2VNKgSJcvKyvBIFoVRaLLi4eukhRT5htWrub8fWSw6uQl0sc4X/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/326369020.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2000",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2000",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:326369020",
+      "mode": "200k",
+      "sent_at": "2026-12-21T16:08:42.471932+00:00",
       "unavailable_checks": 0
     }
   },
