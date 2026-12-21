@@ -2921,7 +2921,9 @@
     "200k|572685682.html",
     "200k|listing:drom:572685682",
     "200k|707027757.html",
-    "200k|listing:drom:707027757"
+    "200k|listing:drom:707027757",
+    "200k|avito:8569093929",
+    "200k|listing:avito:8569093929"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31672,6 +31674,32 @@
       "canonical_key": "listing:drom:707027757",
       "mode": "200k",
       "sent_at": "2026-12-21T02:17:32.852162+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569093929": {
+      "message_id": 3065,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 280 000 км\\n💰 Цена: 80,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_280_000_km_8569093929",
+      "photo_url": "https://c60.img.avito.st/image/1/1.B2-XqLa4q4ahHymLlehkauUIqYApCSmQoQSphCcBo4wh.l9Y0k-dhXQNxb3nfHsNQzMsz3r8QL7NxYKwxUcxIvNw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_280_000_km_8569093929",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 280 000 км",
+      "price": 80000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 280 000 км",
+        "price": 80000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:avito:8569093929",
+      "mode": "200k",
+      "sent_at": "2026-12-21T02:47:32.458558+00:00",
       "unavailable_checks": 0
     }
   },
