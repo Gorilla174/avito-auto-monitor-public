@@ -2989,7 +2989,9 @@
     "200k|listing:avito:8649161265",
     "200k|listing:avito:8705700386",
     "200k|312171854.html",
-    "200k|listing:drom:312171854"
+    "200k|listing:drom:312171854",
+    "200k|827469086.html",
+    "200k|listing:drom:827469086"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32624,6 +32626,32 @@
       "canonical_key": "listing:drom:312171854",
       "mode": "200k",
       "sent_at": "2026-12-21T10:52:45.152527+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|827469086.html": {
+      "message_id": 3135,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга, 2007 2.4 MT 2.4 л (137 л.с.) , бензин , механика , задний , 193 000 км 147 000 ₽ без оценки Челябинск 6\\n💰 Цена: 147,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/gaz/31105_volga/827469086.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/0wfjwS5YLL7lCMz-4-yS788D6vWcRo4JYwVfrmu85ljXKYzHT4Rkh88Jp09YiHE34NTkPYUATYYeIRKX/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/31105_volga/827469086.html",
+      "source": "Drom",
+      "title": "ГАЗ 31105 Волга, 2007 2.4 MT 2.4 л (137 л.с.) , бензин , механика , задний , 193 000 км 147 000 ₽ без оценки Челябинск 6",
+      "price": 147000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 31105 волга 2007 2 4 mt 2 4 л 137 л с бензин механика задний 193 000 км 147 000 без оценки челябинск 6",
+        "price": 147000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 193000
+      },
+      "canonical_key": "listing:drom:827469086",
+      "mode": "200k",
+      "sent_at": "2026-12-21T11:21:25.351342+00:00",
       "unavailable_checks": 0
     }
   },
