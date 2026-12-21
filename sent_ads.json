@@ -2917,7 +2917,9 @@
     "200k|745224334.html",
     "200k|listing:drom:745224334",
     "200k|avito:8550095455",
-    "200k|listing:avito:8550095455"
+    "200k|listing:avito:8550095455",
+    "200k|572685682.html",
+    "200k|listing:drom:572685682"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31616,6 +31618,32 @@
       "canonical_key": "listing:avito:8550095455",
       "mode": "200k",
       "sent_at": "2026-12-21T00:47:40.089939+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|572685682.html": {
+      "message_id": 3061,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mercedes-Benz E-Class, 1997 E 230 AT 2.3 л (150 л.с.) , бензин , АКПП , задний , 438 000 км только на Дроме 199 999 ₽ бе\\n💰 Цена: 199,999 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 2 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mercedes-benz/e-class/572685682.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/gim3WqrLV9Z9VGnV7NPS3Dzuf-unOIHaEHwy7EYZyZfa5wgaLHdS9IPboG9EpXm4fT85AxNFFIvnqVoG/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mercedes-benz/e-class/572685682.html",
+      "source": "Drom",
+      "title": "Mercedes-Benz E-Class, 1997 E 230 AT 2.3 л (150 л.с.) , бензин , АКПП , задний , 438 000 км только на Дроме 199 999 ₽ бе",
+      "price": 199999,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mercedes benz e class 1997 e 230 at 2 3 л 150 л с бензин акпп задний 438 000 км только на дроме 199 999 бе",
+        "price": 199999,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 438000
+      },
+      "canonical_key": "listing:drom:572685682",
+      "mode": "200k",
+      "sent_at": "2026-12-21T00:57:14.854800+00:00",
       "unavailable_checks": 0
     }
   },
