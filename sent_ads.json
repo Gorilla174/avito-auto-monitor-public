@@ -3167,7 +3167,9 @@
     "200k|listing:drom:937145206",
     "200k|listing:drom:946173509",
     "200k|944296039.html",
-    "200k|listing:drom:944296039"
+    "200k|listing:drom:944296039",
+    "200k|645752601.html",
+    "200k|listing:drom:645752601"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35116,6 +35118,32 @@
       "canonical_key": "listing:drom:944296039",
       "mode": "200k",
       "sent_at": "2026-12-21T22:07:18.477459+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|645752601.html": {
+      "message_id": 3314,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Vectra, 1999 1.6 MT GL 1.6 л (75 л.с.) , бензин , механика , передний , 257 000 км 175 000 ₽ нормальная цена Челяби\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/vectra/645752601.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/ykjRW_STAIyssSAKbNOWp5QpB5KhOlxyKpdmDjT7f42bofq--BaGBHc0IJzAf_lF4-NSEW2eduw7wOou/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/vectra/645752601.html",
+      "source": "Drom",
+      "title": "Opel Vectra, 1999 1.6 MT GL 1.6 л (75 л.с.) , бензин , механика , передний , 257 000 км 175 000 ₽ нормальная цена Челяби",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel vectra 1999 1 6 mt gl 1 6 л 75 л с бензин механика передний 257 000 км 175 000 нормальная цена челяби",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 257000
+      },
+      "canonical_key": "listing:drom:645752601",
+      "mode": "200k",
+      "sent_at": "2026-12-21T22:57:34.283007+00:00",
       "unavailable_checks": 0
     }
   },
