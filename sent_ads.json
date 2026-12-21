@@ -2925,7 +2925,9 @@
     "200k|avito:8569093929",
     "200k|listing:avito:8569093929",
     "200k|837696404.html",
-    "200k|listing:drom:837696404"
+    "200k|listing:drom:837696404",
+    "200k|727702863.html",
+    "200k|listing:drom:727702863"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31728,6 +31730,32 @@
       "canonical_key": "listing:drom:837696404",
       "mode": "200k",
       "sent_at": "2026-12-21T03:33:17.255711+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|727702863.html": {
+      "message_id": 3070,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz, 2011 0.8 л (51 л.с.) , бензин , механика , передний , 94 000 км от собственника только на Дроме 160 000 ₽ \\n💰 Цена: 160,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/matiz/727702863.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/CMuhmPGLED3-h8AjF1k6xgZFeCJRXYsItkmuYUecKAzglezZtAcxjmLQO8Iu0D3ElDO1vykfypNfYrRy/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/727702863.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2011 0.8 л (51 л.с.) , бензин , механика , передний , 94 000 км от собственника только на Дроме 160 000 ₽ ",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2011 0 8 л 51 л с бензин механика передний 94 000 км от собственника только на дроме 160 000",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 94000
+      },
+      "canonical_key": "listing:drom:727702863",
+      "mode": "200k",
+      "sent_at": "2026-12-21T04:42:55.828729+00:00",
       "unavailable_checks": 0
     }
   },
