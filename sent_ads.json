@@ -2937,7 +2937,9 @@
     "200k|135369406.html",
     "200k|listing:drom:135369406",
     "200k|701813670.html",
-    "200k|listing:drom:701813670"
+    "200k|listing:drom:701813670",
+    "200k|608499432.html",
+    "200k|listing:drom:608499432"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31896,6 +31898,32 @@
       "canonical_key": "listing:drom:701813670",
       "mode": "200k",
       "sent_at": "2026-12-21T06:03:15.098441+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|608499432.html": {
+      "message_id": 3082,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Colt, 2003 1.3 л (90 л.с.) , бензин , вариатор , передний , 300 000 км 175 000 ₽ без оценки Челябинск 3 минут\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/colt/608499432.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nwL8RJsgc3LAdsHA67AJ8mQpjtUVuiE29ar0iwdhfwcyT6uwqdF9pp5RS4k6mJe4REv1EC2z6uwasTEK/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/colt/608499432.html",
+      "source": "Drom",
+      "title": "Mitsubishi Colt, 2003 1.3 л (90 л.с.) , бензин , вариатор , передний , 300 000 км 175 000 ₽ без оценки Челябинск 3 минут",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi colt 2003 1 3 л 90 л с бензин вариатор передний 300 000 км 175 000 без оценки челябинск 3 минут",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:608499432",
+      "mode": "200k",
+      "sent_at": "2026-12-21T07:17:50.100854+00:00",
       "unavailable_checks": 0
     }
   },
