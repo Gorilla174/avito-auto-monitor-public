@@ -2997,7 +2997,9 @@
     "200k|930774774.html",
     "200k|listing:drom:106122999",
     "200k|listing:drom:830858352",
-    "200k|listing:drom:930774774"
+    "200k|listing:drom:930774774",
+    "200k|804167019.html",
+    "200k|listing:drom:804167019"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32736,6 +32738,32 @@
       "canonical_key": "listing:drom:830858352",
       "mode": "200k",
       "sent_at": "2026-12-21T11:28:24.212109+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|804167019.html": {
+      "message_id": 3143,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2010 1.6 л (98 л.с.) , бензин , механика , передний , 230 000 км 155 000 ₽ без оценки Челябинск 6 минут наз\\n💰 Цена: 155,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/804167019.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/OOaEc18bHlJYRhflD_lSqm33LDdrogdkSwZENLPWx8iaNkYx1fv5edypNhK55jLrtw1FwO8WfZw7lcPE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/804167019.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2010 1.6 л (98 л.с.) , бензин , механика , передний , 230 000 км 155 000 ₽ без оценки Челябинск 6 минут наз",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2010 1 6 л 98 л с бензин механика передний 230 000 км 155 000 без оценки челябинск 6 минут наз",
+        "price": 155000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:804167019",
+      "mode": "200k",
+      "sent_at": "2026-12-21T11:33:20.427406+00:00",
       "unavailable_checks": 0
     }
   },
