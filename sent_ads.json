@@ -2987,7 +2987,9 @@
     "200k|listing:avito:8565622455",
     "200k|listing:avito:8642058015",
     "200k|listing:avito:8649161265",
-    "200k|listing:avito:8705700386"
+    "200k|listing:avito:8705700386",
+    "200k|312171854.html",
+    "200k|listing:drom:312171854"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32596,6 +32598,32 @@
       "canonical_key": "listing:avito:8526792304",
       "mode": "200k",
       "sent_at": "2026-12-21T10:48:16.806710+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|312171854.html": {
+      "message_id": 3132,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Capella, 1999 2.0 Fi 2.0 л (140 л.с.) , бензин , АКПП , 4WD , 235 888 км 198 000 ₽ нормальная цена Челябинск 18 де\\n💰 Цена: 198,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 3 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/capella/312171854.html",
+      "photo_url": "https://s31.auto.drom.ru/photo/v2/IFfazrCaIWbVHDK3wTGf7Dg6WTcLJf0blBfS-iEjqD0GXBSEmQssjcEmof_WP7Tg4Rdn66Z6o0PENZNw/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/capella/312171854.html",
+      "source": "Drom",
+      "title": "Mazda Capella, 1999 2.0 Fi 2.0 л (140 л.с.) , бензин , АКПП , 4WD , 235 888 км 198 000 ₽ нормальная цена Челябинск 18 де",
+      "price": 198000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda capella 1999 2 0 fi 2 0 л 140 л с бензин акпп 4wd 235 888 км 198 000 нормальная цена челябинск 18 де",
+        "price": 198000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 235888
+      },
+      "canonical_key": "listing:drom:312171854",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:52:45.152527+00:00",
       "unavailable_checks": 0
     }
   },
