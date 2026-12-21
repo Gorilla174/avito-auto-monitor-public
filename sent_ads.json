@@ -3081,7 +3081,11 @@
     "200k|270913462.html",
     "200k|listing:drom:270913462",
     "200k|617696676.html",
-    "200k|listing:drom:617696676"
+    "200k|listing:drom:617696676",
+    "200k|avito:8598806639",
+    "200k|avito:8649600763",
+    "200k|listing:avito:8598806639",
+    "200k|listing:avito:8649600763"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33912,6 +33916,58 @@
       "canonical_key": "listing:drom:617696676",
       "mode": "200k",
       "sent_at": "2026-12-21T18:09:21.572878+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649600763": {
+      "message_id": 3228,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 1999, 300 000 км\\n💰 Цена: 50,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1999_300_000_km_8649600763",
+      "photo_url": "https://c30.img.avito.st/image/1/1.pkWsbra4Cqya2Yih7FCxO9_OCKoSz4i6msIIrhzHAqYa.ojEqgwqBMFjT2tqKJmzRCjZlnck2IJy-4QVcSAVJVt4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_1999_300_000_km_8649600763",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1999, 300 000 км",
+      "price": 50000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1999 300 000 км",
+        "price": 50000,
+        "location": "челябинск",
+        "year": 1999,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8649600763",
+      "mode": "200k",
+      "sent_at": "2026-12-21T18:54:01.146095+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598806639": {
+      "message_id": 3230,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 260 000 км\\n💰 Цена: 63,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_260_000_km_8598806639",
+      "photo_url": "https://30.img.avito.st/image/1/1.TCtdXLa44MJr62LPSWEqcCj84sTj_WLUa_DiwO316Mjr.O6a-EWzvIUnkZz6rvLkoNBhvitMha_VszIXshB2bOGI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_260_000_km_8598806639",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 260 000 км",
+      "price": 63000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 260 000 км",
+        "price": 63000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:avito:8598806639",
+      "mode": "200k",
+      "sent_at": "2026-12-21T18:54:03.474461+00:00",
       "unavailable_checks": 0
     }
   },
