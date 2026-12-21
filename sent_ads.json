@@ -2965,7 +2965,9 @@
     "200k|listing:avito:8618777330",
     "200k|listing:avito:8619010620",
     "200k|listing:telegram:atvochelyabinsk:39936",
-    "200k|tg:AtvoChelyabinsk/39936"
+    "200k|tg:AtvoChelyabinsk/39936",
+    "200k|537339564.html",
+    "200k|listing:drom:537339564"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32288,6 +32290,32 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:39936",
       "mode": "200k",
       "sent_at": "2026-12-21T08:52:45.170610+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|537339564.html": {
+      "message_id": 3110,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2109, 1987 1.3 MT 1.3 л (64 л.с.) , бензин , механика , передний , 55 000 км 80 000 ₽ без оценки Челябинск 5 минут \\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2109/537339564.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/aqOL5EpFWbU9W3cj7gErIdena-2rVipBdeyUkSdLQDPWLHknbIyTi8R1WZ5matF-1KrjD95aL9Q6Wyf_/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2109/537339564.html",
+      "source": "Drom",
+      "title": "Лада 2109, 1987 1.3 MT 1.3 л (64 л.с.) , бензин , механика , передний , 55 000 км 80 000 ₽ без оценки Челябинск 5 минут ",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2109 1987 1 3 mt 1 3 л 64 л с бензин механика передний 55 000 км 80 000 без оценки челябинск 5 минут",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1987,
+        "mileage": 55000
+      },
+      "canonical_key": "listing:drom:537339564",
+      "mode": "200k",
+      "sent_at": "2026-12-21T08:57:37.386110+00:00",
       "unavailable_checks": 0
     }
   },
