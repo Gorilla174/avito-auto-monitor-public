@@ -3017,7 +3017,11 @@
     "200k|272126033.html",
     "200k|793800193.html",
     "200k|listing:drom:272126033",
-    "200k|listing:drom:793800193"
+    "200k|listing:drom:793800193",
+    "200k|358751917.html",
+    "200k|465061934.html",
+    "200k|listing:drom:358751917",
+    "200k|listing:drom:465061934"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33016,6 +33020,58 @@
       "canonical_key": "listing:drom:272126033",
       "mode": "200k",
       "sent_at": "2026-12-21T13:33:57.848636+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|465061934.html": {
+      "message_id": 3163,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Carina, 1996 1.8 л (115 л.с.) , бензин , АКПП , передний , 255 000 км 100 000 ₽ без оценки Челябинск 2 минуты наз\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/carina/465061934.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/8ZRuYP96KMb5cNhgt_daXWn-9EwPfQLjQ0_4A8LNVwfdiWVw4RIr58-RmnG35PQkAlKl7G5Fz_e73czJ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/carina/465061934.html",
+      "source": "Drom",
+      "title": "Toyota Carina, 1996 1.8 л (115 л.с.) , бензин , АКПП , передний , 255 000 км 100 000 ₽ без оценки Челябинск 2 минуты наз",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota carina 1996 1 8 л 115 л с бензин акпп передний 255 000 км 100 000 без оценки челябинск 2 минуты наз",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 255000
+      },
+      "canonical_key": "listing:drom:465061934",
+      "mode": "200k",
+      "sent_at": "2026-12-21T13:57:54.463246+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|358751917.html": {
+      "message_id": 3165,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2008 1.6 л (98 л.с.) , бензин , механика , передний , 200 000 км 200 000 ₽ нормальная цена Челябинск 3 мину\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/358751917.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/pnTmeybG3j20SSrn3DmWyqSCdNwFmHtIgqTRj4c462A7Wu2teiVb6oqUOW6K0I0yrTNa2LckKXSmyzlc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/358751917.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 л (98 л.с.) , бензин , механика , передний , 200 000 км 200 000 ₽ нормальная цена Челябинск 3 мину",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 л 98 л с бензин механика передний 200 000 км 200 000 нормальная цена челябинск 3 мину",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:358751917",
+      "mode": "200k",
+      "sent_at": "2026-12-21T13:57:57.799754+00:00",
       "unavailable_checks": 0
     }
   },
