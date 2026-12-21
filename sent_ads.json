@@ -2931,7 +2931,9 @@
     "200k|avito:8538782874",
     "200k|avito:8548298891",
     "200k|listing:avito:8538782874",
-    "200k|listing:avito:8548298891"
+    "200k|listing:avito:8548298891",
+    "200k|listing:telegram:atvochelyabinsk:39930",
+    "200k|tg:AtvoChelyabinsk/39930"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31812,6 +31814,32 @@
       "canonical_key": "listing:avito:8538782874",
       "mode": "200k",
       "sent_at": "2026-12-21T04:47:44.523159+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39930": {
+      "message_id": 3076,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2006 📍 г. Челябинск ⚙️ ТЕХНИКА: • По мотору без нареканий • Карб настроен\\n💰 Цена: 65,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2006 📍 г. Челябинск ⚙️ ТЕХНИКА: • По мотору без нареканий • Карб настроен идеально — запуск с полтычка, летит аж словами не передать • Новая коробка передач — переключение без вопросов • Печка работает, но дует холодным — надо очистить радиатор (забит) • Глушитель в багажнике ✅ КУЗОВ: • По дну без моментов 🎛 ОПЦИИ: • 2 пары динамиков • Спортивный руль 📄 Юридически чистая, все документы на руках, ДКП в бардачке ━━━━━━━━━━━━━━━━━━ 💰 Цена: 65 000 ₽ 📞 https://vk.ru/avtosale774 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39930",
+      "photo_url": "https://cdn4.telesco.pe/file/mknrXrMxLoVMsl1fBMyU3uGYxAVOg7PbIJaRTQ7nsOm31AhlCTZMLUnGj_0Raik7-mDJfvtbS1Iz04NQiXLUpw2E4Jy_H5jsNGNRxswHnPubMHT8ShikzHb401y21Skat2VjmXVuNLO-hoYYD8WYS1hrYXtOZEZjHpxdMwCzVM5qz0Px9Dt2O01wVzProE0G5Rx_yAAhyIzBAZLR9KwpLq10oLHg9Pg3ioAPCfwIxtb2zn_G8ykxo0FKHS5drvYncGPFvtqxaXSbR8PJtllM0R2sGxu7HinbCKa0W7k3uoga1PgX_dktSjsznJrtVfRss0TsiTbUxNmptWg79M3yzw.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39930",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАЮ ВАЗ 2107 🚗 📅 Год: 2006 📍 г. Челябинск ⚙️ ТЕХНИКА: • По мотору без нареканий • Карб настроен",
+      "price": 65000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продаю ваз 2107 год 2006 г челябинск техника по мотору без нареканий карб настроен",
+        "price": 65000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39930",
+      "mode": "200k",
+      "sent_at": "2026-12-21T04:52:33.263800+00:00",
       "unavailable_checks": 0
     }
   },
