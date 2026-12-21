@@ -3011,7 +3011,9 @@
     "200k|576952406.html",
     "200k|listing:drom:576952406",
     "200k|101045022.html",
-    "200k|listing:drom:101045022"
+    "200k|listing:drom:101045022",
+    "200k|928726138.html",
+    "200k|listing:drom:928726138"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32932,6 +32934,32 @@
       "canonical_key": "listing:drom:101045022",
       "mode": "200k",
       "sent_at": "2026-12-21T12:52:59.462662+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|928726138.html": {
+      "message_id": 3157,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Bassara, 2001 2.4 л (150 л.с.) , бензин , АКПП , 4WD , 300 000 км 170 000 ₽ без оценки Челябинск 3 минуты назад\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/bassara/928726138.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Ol4XZfWGtz8NgGyCHiOiLkuzo7x0LlotYH7OBiNyfbSwqTSTXi7G-KBYZ5rnv-8xVNjBz3TyKo13swcs/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/bassara/928726138.html",
+      "source": "Drom",
+      "title": "Nissan Bassara, 2001 2.4 л (150 л.с.) , бензин , АКПП , 4WD , 300 000 км 170 000 ₽ без оценки Челябинск 3 минуты назад",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan bassara 2001 2 4 л 150 л с бензин акпп 4wd 300 000 км 170 000 без оценки челябинск 3 минуты назад",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:928726138",
+      "mode": "200k",
+      "sent_at": "2026-12-21T13:13:10.291201+00:00",
       "unavailable_checks": 0
     }
   },
