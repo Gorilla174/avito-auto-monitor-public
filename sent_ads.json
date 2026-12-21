@@ -2991,7 +2991,13 @@
     "200k|312171854.html",
     "200k|listing:drom:312171854",
     "200k|827469086.html",
-    "200k|listing:drom:827469086"
+    "200k|listing:drom:827469086",
+    "200k|106122999.html",
+    "200k|830858352.html",
+    "200k|930774774.html",
+    "200k|listing:drom:106122999",
+    "200k|listing:drom:830858352",
+    "200k|listing:drom:930774774"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32652,6 +32658,84 @@
       "canonical_key": "listing:drom:827469086",
       "mode": "200k",
       "sent_at": "2026-12-21T11:21:25.351342+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|106122999.html": {
+      "message_id": 3137,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2002 1.5i MT 21103 1.5 л (89 л.с.) , бензин , механика , передний , 230 000 км 35 000 ₽ без оценки Челябинск \\n💰 Цена: 35,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/106122999.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/MkR1oKU4XDjdY2SFmEiin-L8Bo2epva_7rAj4ffBmu7DzQCM-8rCkHPmpc5HbgAfW3N23EE_CSOXzs-r/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/106122999.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2002 1.5i MT 21103 1.5 л (89 л.с.) , бензин , механика , передний , 230 000 км 35 000 ₽ без оценки Челябинск ",
+      "price": 35000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2002 1 5i mt 21103 1 5 л 89 л с бензин механика передний 230 000 км 35 000 без оценки челябинск",
+        "price": 35000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:106122999",
+      "mode": "200k",
+      "sent_at": "2026-12-21T11:28:13.317362+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|930774774.html": {
+      "message_id": 3139,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Fiat Linea, 2011 1.4 л (120 л.с.) , бензин , механика , передний , 230 000 км 125 000 ₽ без оценки Челябинск 4 минуты на\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/fiat/linea/930774774.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/l33vmCGP8d5P7BFfvx8o5stCVYxyoYVMeUUjPXWvJrKY5PeMaH9rqSdhwWVRfvxisnf5BDmCKxcQo7jG/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/fiat/linea/930774774.html",
+      "source": "Drom",
+      "title": "Fiat Linea, 2011 1.4 л (120 л.с.) , бензин , механика , передний , 230 000 км 125 000 ₽ без оценки Челябинск 4 минуты на",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat linea 2011 1 4 л 120 л с бензин механика передний 230 000 км 125 000 без оценки челябинск 4 минуты на",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:930774774",
+      "mode": "200k",
+      "sent_at": "2026-12-21T11:28:21.067554+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|830858352.html": {
+      "message_id": 3141,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Colt, 2003 1.3 л (90 л.с.) , бензин , вариатор , передний , 230 000 км 125 000 ₽ Челябинск 5 минут назад\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/colt/830858352.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/8dT7NdXFA3KSByAxPI5NEN5J6xJBPbUPLzI7gn3fZhqygvkyhz0hyNtA-XuP4B2kWYhx8XkL0ojQKLj2/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/colt/830858352.html",
+      "source": "Drom",
+      "title": "Mitsubishi Colt, 2003 1.3 л (90 л.с.) , бензин , вариатор , передний , 230 000 км 125 000 ₽ Челябинск 5 минут назад",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi colt 2003 1 3 л 90 л с бензин вариатор передний 230 000 км 125 000 челябинск 5 минут назад",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:830858352",
+      "mode": "200k",
+      "sent_at": "2026-12-21T11:28:24.212109+00:00",
       "unavailable_checks": 0
     }
   },
