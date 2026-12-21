@@ -3085,7 +3085,17 @@
     "200k|avito:8598806639",
     "200k|avito:8649600763",
     "200k|listing:avito:8598806639",
-    "200k|listing:avito:8649600763"
+    "200k|listing:avito:8649600763",
+    "200k|avito:8475722820",
+    "200k|avito:8492819788",
+    "200k|avito:8550622717",
+    "200k|avito:8573233235",
+    "200k|avito:8599778910",
+    "200k|listing:avito:8475722820",
+    "200k|listing:avito:8492819788",
+    "200k|listing:avito:8550622717",
+    "200k|listing:avito:8573233235",
+    "200k|listing:avito:8599778910"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33968,6 +33978,136 @@
       "canonical_key": "listing:avito:8598806639",
       "mode": "200k",
       "sent_at": "2026-12-21T18:54:03.474461+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492819788": {
+      "message_id": 3232,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2010, 293 000 км\\n💰 Цена: 190,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/vaz_lada_priora_1.6_mt_2010_293_000_km_8492819788",
+      "photo_url": "https://90.img.avito.st/image/1/1.dibLF7a42s_9oFjCqxJ8Vbi32Ml1tljZ_bvYzXu-0sV9.eC0qBmQbrJVmRKBuLxAreHXeW5HPQSrsWD1UO1tSt5s",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_priora_1.6_mt_2010_293_000_km_8492819788",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2010, 293 000 км",
+      "price": 190000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2010 293 000 км",
+        "price": 190000,
+        "location": "кыштым",
+        "year": 2010,
+        "mileage": 293000
+      },
+      "canonical_key": "listing:avito:8492819788",
+      "mode": "200k",
+      "sent_at": "2026-12-21T20:47:26.540111+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599778910": {
+      "message_id": 3234,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 2001, 90 000 км\\n💰 Цена: 65,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_2001_90_000_km_8599778910",
+      "photo_url": "https://b10.img.avito.st/image/1/1.d3DbSLa425nt_1mUuUknD6jo2Z9l6VmP7eTZm2vh05Nt.VUrvmQyw7CrFV1RKeyD0bWfI-2OTm-9UoPYNoyCSlcY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_2001_90_000_km_8599778910",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 2001, 90 000 км",
+      "price": 65000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 2001 90 000 км",
+        "price": 65000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 90000
+      },
+      "canonical_key": "listing:avito:8599778910",
+      "mode": "200k",
+      "sent_at": "2026-12-21T20:47:29.075040+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573233235": {
+      "message_id": 3236,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Volkswagen Passat 1.8 AT, 2002, 392 000 км\\n💰 Цена: 200,000 ₽\\n📍 Южноуральск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/yuzhnouralsk/avtomobili/volkswagen_passat_1.8_at_2002_392_000_km_8573233235",
+      "photo_url": "https://00.img.avito.st/image/1/1.tYTO7ba4GW34WptgqJ-q_r1NG2twTJt7-EEbb35EEWd4.PN_OFh9jad9W-ztqiOrkHhrxK5IUOBOU4U_GO1bMnv4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/yuzhnouralsk/avtomobili/volkswagen_passat_1.8_at_2002_392_000_km_8573233235",
+      "source": "Avito",
+      "title": "Volkswagen Passat 1.8 AT, 2002, 392 000 км",
+      "price": 200000,
+      "location": "Южноуральск",
+      "fingerprint": {
+        "title": "volkswagen passat 1 8 at 2002 392 000 км",
+        "price": 200000,
+        "location": "южноуральск",
+        "year": 2002,
+        "mileage": 392000
+      },
+      "canonical_key": "listing:avito:8573233235",
+      "mode": "200k",
+      "sent_at": "2026-12-21T20:47:33.386956+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475722820": {
+      "message_id": 3238,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2005, 90 000 км\\n💰 Цена: 60,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2107_1.5_mt_2005_90_000_km_8475722820",
+      "photo_url": "https://30.img.avito.st/image/1/1.yRz2xba4ZfXAcuf46JLaZoVlZ_NIZOfjwGln90Zsbf9A.O2R6gl-MZ83oQWKqrJ9c6g_RiqZmVBDz0v1kyxUxj7w?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2107_1.5_mt_2005_90_000_km_8475722820",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2005, 90 000 км",
+      "price": 60000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2005 90 000 км",
+        "price": 60000,
+        "location": "троицк",
+        "year": 2005,
+        "mileage": 90000
+      },
+      "canonical_key": "listing:avito:8475722820",
+      "mode": "200k",
+      "sent_at": "2026-12-21T20:47:37.795759+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550622717": {
+      "message_id": 3240,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2011, 361 596 км\\n💰 Цена: 150,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_priora_1.6_mt_2011_361_596_km_8550622717",
+      "photo_url": "https://c70.img.avito.st/image/1/1.JsZ7f7a4ii9NyAgiOx8gvwjfiCnF3gg5TdOILcvWgiXN.7PpTiLEw8kwv7CXiW5KZM49FIACqPhSIVv43gpTSshM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_priora_1.6_mt_2011_361_596_km_8550622717",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2011, 361 596 км",
+      "price": 150000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2011 361 596 км",
+        "price": 150000,
+        "location": "миасс",
+        "year": 2011,
+        "mileage": 361596
+      },
+      "canonical_key": "listing:avito:8550622717",
+      "mode": "200k",
+      "sent_at": "2026-12-21T20:47:40.839746+00:00",
       "unavailable_checks": 0
     }
   },
