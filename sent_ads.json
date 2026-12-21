@@ -2963,7 +2963,9 @@
     "200k|listing:avito:8591067515",
     "200k|listing:avito:8599269843",
     "200k|listing:avito:8618777330",
-    "200k|listing:avito:8619010620"
+    "200k|listing:avito:8619010620",
+    "200k|listing:telegram:atvochelyabinsk:39936",
+    "200k|tg:AtvoChelyabinsk/39936"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32260,6 +32262,32 @@
       "canonical_key": "listing:avito:8591053360",
       "mode": "200k",
       "sent_at": "2026-12-21T08:48:15.863816+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/39936": {
+      "message_id": 3108,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚘 Марка и модель: #Ваз 2112 📏 Пробег: 172000 📆 Год: 2006 📝 КПП: #Механическая ⚙️ Описание: Ваз 2112 \\n💰 Цена: 135,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚘 Марка и модель: #Ваз 2112 📏 Пробег: 172000 📆 Год: 2006 📝 КПП: #Механическая ⚙️ Описание: Ваз 2112 на ГУРе || 2006г выпуска На полном уверенном ходу! Полностью обслужена ! Из последних работ: был заменен радиатор печки, свечи, катушки зажигания, так же обслужен мотор ( заменена прокладка ГБЦ, сальники, проточка, чистка клапанов и тд.) Чистка печки, в салоне ташкент. Салон аккуратный, дверные карты, торпеда обшиты накладками. Находиться приятно, девченку посадить не стыдно!) По документам кристально чистая, на учет встанет без каких либо проблем! По кузовщине есть моменты, но не критично, дно пороги более менее целые. За машиной ухаживали, денег не жалели. В подарок, комплект хорошей летней резины. Присутствует очень хороший торг, быстрым адекватным покупателям! 💰 Цена: 135.000 🌍 Город: #Челябинск 📞 Телефон: 8 993 933 92 33 🙋 ‍ Нажмите, чтобы связаться с продавцом в ТГ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/39936",
+      "photo_url": "https://cdn4.telesco.pe/file/mknrXrMxLoVMsl1fBMyU3uGYxAVOg7PbIJaRTQ7nsOm31AhlCTZMLUnGj_0Raik7-mDJfvtbS1Iz04NQiXLUpw2E4Jy_H5jsNGNRxswHnPubMHT8ShikzHb401y21Skat2VjmXVuNLO-hoYYD8WYS1hrYXtOZEZjHpxdMwCzVM5qz0Px9Dt2O01wVzProE0G5Rx_yAAhyIzBAZLR9KwpLq10oLHg9Pg3ioAPCfwIxtb2zn_G8ykxo0FKHS5drvYncGPFvtqxaXSbR8PJtllM0R2sGxu7HinbCKa0W7k3uoga1PgX_dktSjsznJrtVfRss0TsiTbUxNmptWg79M3yzw.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/39936",
+      "source": "Telegram",
+      "title": "🚘 Марка и модель: #Ваз 2112 📏 Пробег: 172000 📆 Год: 2006 📝 КПП: #Механическая ⚙️ Описание: Ваз 2112 ",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "марка и модель ваз 2112 пробег 172000 год 2006 кпп механическая описание ваз 2112",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:39936",
+      "mode": "200k",
+      "sent_at": "2026-12-21T08:52:45.170610+00:00",
       "unavailable_checks": 0
     }
   },
