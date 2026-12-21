@@ -3075,7 +3075,9 @@
     "200k|listing:avito:8627328275",
     "200k|listing:avito:8703385929",
     "200k|457342246.html",
-    "200k|listing:drom:457342246"
+    "200k|listing:drom:457342246",
+    "200k|834398739.html",
+    "200k|listing:drom:834398739"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33828,6 +33830,32 @@
       "canonical_key": "listing:drom:457342246",
       "mode": "200k",
       "sent_at": "2026-12-21T16:53:26.192342+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|834398739.html": {
+      "message_id": 3221,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra, 2008 1.6 л (101 л.с.) , бензин , механика , передний , 200 000 км 89 000 ₽ Челябинск 11 минут назад\\n💰 Цена: 89,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/spectra/834398739.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Jc9hSMAxQFUg3-PC8L8vCUZ8gj5O03850t94h3lQux-usAAIP9BOmnwmlpI45DrcwMU520h3uvSA9RXf/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/834398739.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2008 1.6 л (101 л.с.) , бензин , механика , передний , 200 000 км 89 000 ₽ Челябинск 11 минут назад",
+      "price": 89000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2008 1 6 л 101 л с бензин механика передний 200 000 км 89 000 челябинск 11 минут назад",
+        "price": 89000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:834398739",
+      "mode": "200k",
+      "sent_at": "2026-12-21T17:29:07.108050+00:00",
       "unavailable_checks": 0
     }
   },
