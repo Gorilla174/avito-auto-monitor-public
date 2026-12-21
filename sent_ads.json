@@ -2923,7 +2923,9 @@
     "200k|707027757.html",
     "200k|listing:drom:707027757",
     "200k|avito:8569093929",
-    "200k|listing:avito:8569093929"
+    "200k|listing:avito:8569093929",
+    "200k|837696404.html",
+    "200k|listing:drom:837696404"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31700,6 +31702,32 @@
       "canonical_key": "listing:avito:8569093929",
       "mode": "200k",
       "sent_at": "2026-12-21T02:47:32.458558+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|837696404.html": {
+      "message_id": 3067,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2105, 1999 1.5 MT5 21053 1.5 л (71 л.с.) , бензин , механика , задний , 80 000 км только на Дроме 115 000 ₽ без оце\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2105/837696404.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/T3UshPQYmNxxrCpf3sHRG-yTaWoeX9si6QeywBwyfSyTMqYrbJegQx8MOUrmp-ne3u1Lz4R7RQvI7joc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/837696404.html",
+      "source": "Drom",
+      "title": "Лада 2105, 1999 1.5 MT5 21053 1.5 л (71 л.с.) , бензин , механика , задний , 80 000 км только на Дроме 115 000 ₽ без оце",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 1999 1 5 mt5 21053 1 5 л 71 л с бензин механика задний 80 000 км только на дроме 115 000 без оце",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 80000
+      },
+      "canonical_key": "listing:drom:837696404",
+      "mode": "200k",
+      "sent_at": "2026-12-21T03:33:17.255711+00:00",
       "unavailable_checks": 0
     }
   },
