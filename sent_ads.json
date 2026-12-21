@@ -3095,7 +3095,13 @@
     "200k|listing:avito:8492819788",
     "200k|listing:avito:8550622717",
     "200k|listing:avito:8573233235",
-    "200k|listing:avito:8599778910"
+    "200k|listing:avito:8599778910",
+    "200k|160203041.html",
+    "200k|167714908.html",
+    "200k|595479928.html",
+    "200k|listing:drom:160203041",
+    "200k|listing:drom:167714908",
+    "200k|listing:drom:595479928"
   ],
   "messages": {
     "avito:8497548831": {
@@ -34108,6 +34114,84 @@
       "canonical_key": "listing:avito:8550622717",
       "mode": "200k",
       "sent_at": "2026-12-21T20:47:40.839746+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|167714908.html": {
+      "message_id": 3242,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2008 1.5 MT SE 1.5 л (86 л.с.) , бензин , механика , передний , 232 600 км 150 000 ₽ нормальная цена Че\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/167714908.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/TWuSffEiKC_pty6FDgsCJmv6Auc_A2znFUC2YB115pnKCxixKSaWUAmme2w45QHh_32l5qjKH6ul63oX/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/167714908.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2008 1.5 MT SE 1.5 л (86 л.с.) , бензин , механика , передний , 232 600 км 150 000 ₽ нормальная цена Че",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2008 1 5 mt se 1 5 л 86 л с бензин механика передний 232 600 км 150 000 нормальная цена че",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 232600
+      },
+      "canonical_key": "listing:drom:167714908",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:17:22.803110+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|160203041.html": {
+      "message_id": 3244,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Cube, 2000 1.3 S 1.3 л (85 л.с.) , бензин , АКПП , передний , 265 000 км только на Дроме 130 000 ₽ нормальная цен\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/cube/160203041.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/-XOoRamMB6Dq16oWp1jtmaUuRjeCGRqLxXOXOGCeNUG_v6qHoIB2eLvm0AYcD1QjM1yW3H1MuNsvQtW-/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/cube/160203041.html",
+      "source": "Drom",
+      "title": "Nissan Cube, 2000 1.3 S 1.3 л (85 л.с.) , бензин , АКПП , передний , 265 000 км только на Дроме 130 000 ₽ нормальная цен",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan cube 2000 1 3 s 1 3 л 85 л с бензин акпп передний 265 000 км только на дроме 130 000 нормальная цен",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 265000
+      },
+      "canonical_key": "listing:drom:160203041",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:17:25.863775+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|595479928.html": {
+      "message_id": 3246,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2002 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 99 999 км 40 000 ₽ без оценки\\n💰 Цена: 40,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/595479928.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/UHSfuRLXRg_BF7A1oHNLdTrDLHUHKBi1qX7tmrjg5rvXqgAvn6ermXjUDwy2vrPTdRn6SX6128Mk8abI/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/595479928.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2002 1.5 MT Базовая 5-дв. 2112 1.5 л (91 л.с.) , бензин , механика , передний , 99 999 км 40 000 ₽ без оценки",
+      "price": 40000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2002 1 5 mt базовая 5 дв 2112 1 5 л 91 л с бензин механика передний 99 999 км 40 000 без оценки",
+        "price": 40000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:595479928",
+      "mode": "200k",
+      "sent_at": "2026-12-21T21:17:29.490205+00:00",
       "unavailable_checks": 0
     }
   },
