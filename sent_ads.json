@@ -2915,7 +2915,9 @@
     "200k|912149370.html",
     "200k|listing:drom:912149370",
     "200k|745224334.html",
-    "200k|listing:drom:745224334"
+    "200k|listing:drom:745224334",
+    "200k|avito:8550095455",
+    "200k|listing:avito:8550095455"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31588,6 +31590,32 @@
       "canonical_key": "listing:drom:745224334",
       "mode": "200k",
       "sent_at": "2026-12-20T23:27:44.858297+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550095455": {
+      "message_id": 3059,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2006, 250 000 км\\n💰 Цена: 40,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2006_250_000_km_8550095455",
+      "photo_url": "https://c70.img.avito.st/image/1/1.CQq5tba4peOPAifup9UfD8sVp-UHFCf1jxmn4QkcrekP.Gy8ni0Sq5igg0mwpUDA2mLZeaF13BA0HWg1dafCOR-M",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2006_250_000_km_8550095455",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2006, 250 000 км",
+      "price": 40000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2006 250 000 км",
+        "price": 40000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8550095455",
+      "mode": "200k",
+      "sent_at": "2026-12-21T00:47:40.089939+00:00",
       "unavailable_checks": 0
     }
   },
