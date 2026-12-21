@@ -2967,7 +2967,11 @@
     "200k|listing:telegram:atvochelyabinsk:39936",
     "200k|tg:AtvoChelyabinsk/39936",
     "200k|537339564.html",
-    "200k|listing:drom:537339564"
+    "200k|listing:drom:537339564",
+    "200k|198798080.html",
+    "200k|620673159.html",
+    "200k|listing:drom:198798080",
+    "200k|listing:drom:620673159"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32316,6 +32320,58 @@
       "canonical_key": "listing:drom:537339564",
       "mode": "200k",
       "sent_at": "2026-12-21T08:57:37.386110+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|620673159.html": {
+      "message_id": 3112,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2000 1.6 MT 21074 1.6 л (75 л.с.) , бензин , механика , задний , 56 000 км 70 000 ₽ без оценки Челябинск 5 ми\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/620673159.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/5VefCeyXwy0PpvfQ7iSxRq_FeIuc8EkSCRUMp-soTJtRYkCBqLbaRzoqk3sZ0BLQjp7bMGnDvf9uWjrJ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/620673159.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2000 1.6 MT 21074 1.6 л (75 л.с.) , бензин , механика , задний , 56 000 км 70 000 ₽ без оценки Челябинск 5 ми",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2000 1 6 mt 21074 1 6 л 75 л с бензин механика задний 56 000 км 70 000 без оценки челябинск 5 ми",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 56000
+      },
+      "canonical_key": "listing:drom:620673159",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:17:52.777895+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|198798080.html": {
+      "message_id": 3114,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Jaguar S-type, 2000 3.0 AT Executive 3.0 л (238 л.с.) , бензин , АКПП , задний , 210 000 км 100 000 ₽ без оценки Челябин\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/jaguar/s-type/198798080.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/VIM7S9kAUysTaVTpeuElwpvBCBWbF6514jamNp7YF3xwJiPWmMr2vXnovG0ixJpUVmMJJos4TMve58xZ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/jaguar/s-type/198798080.html",
+      "source": "Drom",
+      "title": "Jaguar S-type, 2000 3.0 AT Executive 3.0 л (238 л.с.) , бензин , АКПП , задний , 210 000 км 100 000 ₽ без оценки Челябин",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "jaguar s type 2000 3 0 at executive 3 0 л 238 л с бензин акпп задний 210 000 км 100 000 без оценки челябин",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 210000
+      },
+      "canonical_key": "listing:drom:198798080",
+      "mode": "200k",
+      "sent_at": "2026-12-21T10:17:55.903120+00:00",
       "unavailable_checks": 0
     }
   },
