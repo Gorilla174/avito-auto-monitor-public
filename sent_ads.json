@@ -3021,7 +3021,11 @@
     "200k|358751917.html",
     "200k|465061934.html",
     "200k|listing:drom:358751917",
-    "200k|listing:drom:465061934"
+    "200k|listing:drom:465061934",
+    "200k|368509531.html",
+    "200k|532580826.html",
+    "200k|listing:drom:368509531",
+    "200k|listing:drom:532580826"
   ],
   "messages": {
     "avito:8497548831": {
@@ -33072,6 +33076,58 @@
       "canonical_key": "listing:drom:358751917",
       "mode": "200k",
       "sent_at": "2026-12-21T13:57:57.799754+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|532580826.html": {
+      "message_id": 3167,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2003 1.6 л (74 л.с.) , бензин , механика , задний , 177 777 км 70 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/532580826.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/F9UKdnbQ9l5XAMjcEP9ICSjFcgyZj1zh8Lelw6RuI8jnfaaM7U8PEm_S00N-1CTGlYWZgpSsFJMpfzEi/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/532580826.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2003 1.6 л (74 л.с.) , бензин , механика , задний , 177 777 км 70 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2003 1 6 л 74 л с бензин механика задний 177 777 км 70 000 без оценки челябинск 4 минуты назад",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 177777
+      },
+      "canonical_key": "listing:drom:532580826",
+      "mode": "200k",
+      "sent_at": "2026-12-21T14:23:10.745049+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|368509531.html": {
+      "message_id": 3169,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Сенс, 2008 1.3 л (70 л.с.) , бензин , механика , передний , 300 000 км 23 000 ₽ Челябинск 6 минут назад\\n💰 Цена: 23,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/zaz/sens/368509531.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nHV_MwrrUSSUgaz3r2cZv0ohg9qA9LWgcN_GTqOQ-AaxIWI5SuMoflJ5WXrL0aAGSIs7hSeVz7Fu9wsA/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/sens/368509531.html",
+      "source": "Drom",
+      "title": "ЗАЗ Сенс, 2008 1.3 л (70 л.с.) , бензин , механика , передний , 300 000 км 23 000 ₽ Челябинск 6 минут назад",
+      "price": 23000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз сенс 2008 1 3 л 70 л с бензин механика передний 300 000 км 23 000 челябинск 6 минут назад",
+        "price": 23000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:368509531",
+      "mode": "200k",
+      "sent_at": "2026-12-21T14:23:13.654137+00:00",
       "unavailable_checks": 0
     }
   },
