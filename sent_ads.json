@@ -2935,7 +2935,9 @@
     "200k|listing:telegram:atvochelyabinsk:39930",
     "200k|tg:AtvoChelyabinsk/39930",
     "200k|135369406.html",
-    "200k|listing:drom:135369406"
+    "200k|listing:drom:135369406",
+    "200k|701813670.html",
+    "200k|listing:drom:701813670"
   ],
   "messages": {
     "avito:8497548831": {
@@ -31868,6 +31870,32 @@
       "canonical_key": "listing:drom:135369406",
       "mode": "200k",
       "sent_at": "2026-12-21T05:18:04.172333+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|701813670.html": {
+      "message_id": 3080,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2005 1.6 MT 21074-30-011 1.6 л (74 л.с.) , бензин , механика , задний , 93 000 км только на Дроме 65 000 ₽ бе\\n💰 Цена: 65,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/701813670.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/rdEjZIXuPNRBYxRkPks6oBnywDkin70Vv57eoVHFcs6QCOrpPj0uikAvSRNqlizYHhoIBkw2PK1GKZ1T/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/701813670.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2005 1.6 MT 21074-30-011 1.6 л (74 л.с.) , бензин , механика , задний , 93 000 км только на Дроме 65 000 ₽ бе",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2005 1 6 mt 21074 30 011 1 6 л 74 л с бензин механика задний 93 000 км только на дроме 65 000 бе",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 93000
+      },
+      "canonical_key": "listing:drom:701813670",
+      "mode": "200k",
+      "sent_at": "2026-12-21T06:03:15.098441+00:00",
       "unavailable_checks": 0
     }
   },
