@@ -3001,7 +3001,11 @@
     "200k|804167019.html",
     "200k|listing:drom:804167019",
     "200k|127028683.html",
-    "200k|listing:drom:127028683"
+    "200k|listing:drom:127028683",
+    "200k|488656723.html",
+    "200k|647146038.html",
+    "200k|listing:drom:488656723",
+    "200k|listing:drom:647146038"
   ],
   "messages": {
     "avito:8497548831": {
@@ -32792,6 +32796,58 @@
       "canonical_key": "listing:drom:127028683",
       "mode": "200k",
       "sent_at": "2026-12-21T11:38:19.445876+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|488656723.html": {
+      "message_id": 3147,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2114 Самара, 2007 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 130 000 км 90 000 ₽ без оценки Че\\n💰 Цена: 90,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2114/488656723.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/STw7Rc7sgu4lDlmEvsaZR49Q3T1FkxrJ6UW0FjavlZYh7VZd--B26oiU42coy01voOiTef245_hLA3lI/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/488656723.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2007 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 130 000 км 90 000 ₽ без оценки Че",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2007 1 5 mt базовая 1 5 л 77 л с бензин механика передний 130 000 км 90 000 без оценки че",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 130000
+      },
+      "canonical_key": "listing:drom:488656723",
+      "mode": "200k",
+      "sent_at": "2026-12-21T12:18:12.499721+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|647146038.html": {
+      "message_id": 3149,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2012 1.5 SOHC MT HC19 Business 1.5 л (80 л.с.) , бензин , механика , передний , 236 991 км 115 000 ₽ без о\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/647146038.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/cnKA-Mw0NGtMJxifFnxyFevA9u1sBjXWCeobBXyQQHkxLrNa-tm_SkPc08RopE5aa_E62q3YcZN2y_UF/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/647146038.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2012 1.5 SOHC MT HC19 Business 1.5 л (80 л.с.) , бензин , механика , передний , 236 991 км 115 000 ₽ без о",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2012 1 5 sohc mt hc19 business 1 5 л 80 л с бензин механика передний 236 991 км 115 000 без о",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 236991
+      },
+      "canonical_key": "listing:drom:647146038",
+      "mode": "200k",
+      "sent_at": "2026-12-21T12:18:16.043160+00:00",
       "unavailable_checks": 0
     }
   },
