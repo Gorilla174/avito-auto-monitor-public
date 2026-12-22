@@ -3183,7 +3183,9 @@
     "200k|avito:8500308986",
     "200k|avito:8598134188",
     "200k|listing:avito:8500308986",
-    "200k|listing:avito:8598134188"
+    "200k|listing:avito:8598134188",
+    "200k|205984826.html",
+    "200k|listing:drom:205984826"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35340,6 +35342,32 @@
       "canonical_key": "listing:avito:8598134188",
       "mode": "200k",
       "sent_at": "2026-12-22T04:47:58.719345+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|205984826.html": {
+      "message_id": 3332,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Mark II, 1993 2.4DT Groire 2.4 л (97 л.с.) , дизель , АКПП , задний , 130 000 км 135 000 ₽ без оценки Челябинск 3\\n💰 Цена: 135,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/mark_ii/205984826.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/xQsEG3FpdA6cpGw-NMQq3zcsEyY2y3GqaiGQh881MP0XX_QymSXPGtp_zJOqRZGtE8eKtTjBBZ1nZEFJ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/mark_ii/205984826.html",
+      "source": "Drom",
+      "title": "Toyota Mark II, 1993 2.4DT Groire 2.4 л (97 л.с.) , дизель , АКПП , задний , 130 000 км 135 000 ₽ без оценки Челябинск 3",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota mark ii 1993 2 4dt groire 2 4 л 97 л с дизель акпп задний 130 000 км 135 000 без оценки челябинск 3",
+        "price": 135000,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 130000
+      },
+      "canonical_key": "listing:drom:205984826",
+      "mode": "200k",
+      "sent_at": "2026-12-22T06:07:46.513795+00:00",
       "unavailable_checks": 0
     }
   },
