@@ -3275,7 +3275,9 @@
     "200k|listing:avito:8644852046",
     "200k|listing:avito:8703505245",
     "200k|listing:avito:8705133955",
-    "200k|listing:drom:198228987"
+    "200k|listing:drom:198228987",
+    "200k|416090719.html",
+    "200k|listing:drom:416090719"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36628,6 +36630,32 @@
       "canonical_key": "listing:drom:198228987",
       "mode": "200k",
       "sent_at": "2026-12-22T12:48:54.746882+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|416090719.html": {
+      "message_id": 3426,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 1997 1.5 л (70 л.с.) , бензин , механика , передний , 230 000 км 62 900 ₽ Челябинск 4 минуты назад\\n💰 Цена: 62,900 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/416090719.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/_Sginw5gDebG0_2v_0lLyGpzPxNuBYB8z0IiCKEERhXPBlNf9Uar8Mfjv3tH_LshoSLwBdGGHo9HeA62/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/416090719.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1997 1.5 л (70 л.с.) , бензин , механика , передний , 230 000 км 62 900 ₽ Челябинск 4 минуты назад",
+      "price": 62900,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1997 1 5 л 70 л с бензин механика передний 230 000 км 62 900 челябинск 4 минуты назад",
+        "price": 62900,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:drom:416090719",
+      "mode": "200k",
+      "sent_at": "2026-12-22T12:53:26.917310+00:00",
       "unavailable_checks": 0
     }
   },
