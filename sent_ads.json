@@ -3281,7 +3281,27 @@
     "200k|771920383.html",
     "200k|listing:drom:771920383",
     "200k|915050626.html",
-    "200k|listing:drom:915050626"
+    "200k|listing:drom:915050626",
+    "200k|avito:8498816602",
+    "200k|avito:8548655414",
+    "200k|avito:8550133614",
+    "200k|avito:8550363059",
+    "200k|avito:8564961860",
+    "200k|avito:8598441619",
+    "200k|avito:8599075958",
+    "200k|avito:8642509952",
+    "200k|avito:8643354250",
+    "200k|avito:8649232984",
+    "200k|listing:avito:8498816602",
+    "200k|listing:avito:8548655414",
+    "200k|listing:avito:8550133614",
+    "200k|listing:avito:8550363059",
+    "200k|listing:avito:8564961860",
+    "200k|listing:avito:8598441619",
+    "200k|listing:avito:8599075958",
+    "200k|listing:avito:8642509952",
+    "200k|listing:avito:8643354250",
+    "200k|listing:avito:8649232984"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36712,6 +36732,266 @@
       "canonical_key": "listing:drom:915050626",
       "mode": "200k",
       "sent_at": "2026-12-22T13:43:30.309344+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649232984": {
+      "message_id": 3432,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2007, 220 000 км\\n💰 Цена: 195,000 ₽\\n📍 Чебаркуль\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chebarkul/avtomobili/vaz_lada_kalina_1.6_mt_2007_220_000_km_8649232984",
+      "photo_url": "https://40.img.avito.st/image/1/1.ZC2dmra4yMSrLUrJ2ecPbu46ysIjO0rSqzbKxi0zwM4r.waxk-nW22Uib6Cyptogc56fyyjsfFEmklLvZNGKhOX8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chebarkul/avtomobili/vaz_lada_kalina_1.6_mt_2007_220_000_km_8649232984",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 220 000 км",
+      "price": 195000,
+      "location": "Чебаркуль",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 220 000 км",
+        "price": 195000,
+        "location": "чебаркуль",
+        "year": 2007,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8649232984",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:35.447798+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598441619": {
+      "message_id": 3434,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia 1.5 AT, 2001, 282 615 км\\n💰 Цена: 135,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2001_282_615_km_8598441619",
+      "photo_url": "https://c90.img.avito.st/image/1/1.WgtDX7a49uJ16HTve3ZHTzD_9OT9_nT0dfP04PP2_uj1.swtNwCHsJHcslHJE6M-MDDXP30BKA4k8rogKHOw41ao",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2001_282_615_km_8598441619",
+      "source": "Avito",
+      "title": "Mazda Familia 1.5 AT, 2001, 282 615 км",
+      "price": 135000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda familia 1 5 at 2001 282 615 км",
+        "price": 135000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 282615
+      },
+      "canonical_key": "listing:avito:8598441619",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:38.321803+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548655414": {
+      "message_id": 3436,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.6 MT, 2006, 80 000 км\\n💰 Цена: 193,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.6_mt_2006_80_000_km_8548655414",
+      "photo_url": "https://b10.img.avito.st/image/1/1.HIRRmra4sG1nLTJgZaokxSI6smvvOzJ7Zzayb-EzuGfn.mD4ECR4z1szrVu8dleWfXQ3TVTBj35ky7YSTAA6xLEE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.6_mt_2006_80_000_km_8548655414",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2006, 80 000 км",
+      "price": 193000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2006 80 000 км",
+        "price": 193000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 80000
+      },
+      "canonical_key": "listing:avito:8548655414",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:41.537693+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599075958": {
+      "message_id": 3438,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1999, 175 000 км\\n💰 Цена: 200,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1999_175_000_km_8599075958",
+      "photo_url": "https://70.img.avito.st/image/1/1.BiWzkra4qsyFJSjBs4JIYcAyqMoNMyjahT6ozgM7osYF.xaIDyDHvFyQVK0eJc5TWI4RhPv1PISs0XNGKD_KmVuI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1999_175_000_km_8599075958",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1999, 175 000 км",
+      "price": 200000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 1999 175 000 км",
+        "price": 200000,
+        "location": "снежинск",
+        "year": 1999,
+        "mileage": 175000
+      },
+      "canonical_key": "listing:avito:8599075958",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:43.673097+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498816602": {
+      "message_id": 3440,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 246 200 км\\n💰 Цена: 165,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2008_246_200_km_8498816602",
+      "photo_url": "https://c60.img.avito.st/image/1/1.8QygbLa4XeWW29_ozkf6StPMX-Mezd_zlsBf5xDFVe8W.GXqkpDMtWoaWompl3ayvPxkSAAGiPmytAXYis3R5GlQ",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2008_246_200_km_8498816602",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 246 200 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 246 200 км",
+        "price": 165000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 246200
+      },
+      "canonical_key": "listing:avito:8498816602",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:46.428126+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550133614": {
+      "message_id": 3442,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 220 000 км\\n💰 Цена: 139,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/chevrolet_lanos_1.5_mt_2008_220_000_km_8550133614",
+      "photo_url": "https://c90.img.avito.st/image/1/1.ag-c77a4xuaqWETrxKoYT-9PxOAiTkTwqkPE5CxGzuwq.CmQ3NHCRI_uR71hvgJ1jM0fMEr6vtSWeZdhHPHuBNqs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/chevrolet_lanos_1.5_mt_2008_220_000_km_8550133614",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 220 000 км",
+      "price": 139000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 220 000 км",
+        "price": 139000,
+        "location": "кыштым",
+        "year": 2008,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8550133614",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:49.503586+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550363059": {
+      "message_id": 3444,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2009, 235 222 км\\n💰 Цена: 125,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2009_235_222_km_8550363059",
+      "photo_url": "https://c90.img.avito.st/image/1/1.DJiOGra4oHG4rSJ8mj4Z3v26oncwuyJnuLaicz6zqHs4.ILM_11ypFADTtN5_uxpxAzzV3S-_WbLKHpjGmp7ZAMI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2009_235_222_km_8550363059",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2009, 235 222 км",
+      "price": 125000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2009 235 222 км",
+        "price": 125000,
+        "location": "троицк",
+        "year": 2009,
+        "mileage": 235222
+      },
+      "canonical_key": "listing:avito:8550363059",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:54.267752+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643354250": {
+      "message_id": 3446,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 200 000 км\\n💰 Цена: 67,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_200_000_km_8643354250",
+      "photo_url": "https://c80.img.avito.st/image/1/1.eNgRM7a41DEnhFY8bWZtlWKT1jevklYnJ5_WM6Ga3Dun.Wf8pT-6OE-oSVfhwVsko1EpqofYSU0QRzpT7XL9iNRI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_200_000_km_8643354250",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 200 000 км",
+      "price": 67000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 200 000 км",
+        "price": 67000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8643354250",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:48:59.633597+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8564961860": {
+      "message_id": 3448,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.4 MT, 2008, 193 500 км\\n💰 Цена: 195,000 ₽\\n📍 Чебаркуль\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chebarkul/avtomobili/vaz_lada_kalina_1.4_mt_2008_193_500_km_8564961860",
+      "photo_url": "https://50.img.avito.st/image/1/1.cHGN0La43Ji7Z16V4bFQM_5w3p4zcV6Ou3zemj151JI7.VL2Yt8UDKjRuoJQY8oTUPnMvDCRVj8DTunYdv30j3ao",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chebarkul/avtomobili/vaz_lada_kalina_1.4_mt_2008_193_500_km_8564961860",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.4 MT, 2008, 193 500 км",
+      "price": 195000,
+      "location": "Чебаркуль",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 4 mt 2008 193 500 км",
+        "price": 195000,
+        "location": "чебаркуль",
+        "year": 2008,
+        "mileage": 193500
+      },
+      "canonical_key": "listing:avito:8564961860",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:49:01.839434+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642509952": {
+      "message_id": 3450,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1998, 180 000 км\\n💰 Цена: 160,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_4x4_niva_1.7_mt_1998_180_000_km_8642509952",
+      "photo_url": "https://c90.img.avito.st/image/1/1.bhNJpba4wvp_EkD3GehxODwFwPz3BEDsfwnA-PkMyvD_.lMGiTdNKnbgnIu6Ct-fXB6zE79OqZJwul7vBJBV01IM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_4x4_niva_1.7_mt_1998_180_000_km_8642509952",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1998, 180 000 км",
+      "price": 160000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 1998 180 000 км",
+        "price": 160000,
+        "location": "златоуст",
+        "year": 1998,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8642509952",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:49:13.691948+00:00",
       "unavailable_checks": 0
     }
   },
