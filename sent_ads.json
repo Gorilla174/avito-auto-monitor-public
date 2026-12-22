@@ -3195,7 +3195,9 @@
     "200k|listing:avito:8542251981",
     "200k|listing:avito:8618368324",
     "200k|898894207.html",
-    "200k|listing:drom:898894207"
+    "200k|listing:drom:898894207",
+    "200k|821178359.html",
+    "200k|listing:drom:821178359"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35508,6 +35510,32 @@
       "canonical_key": "listing:drom:898894207",
       "mode": "200k",
       "sent_at": "2026-12-22T07:18:03.119380+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|821178359.html": {
+      "message_id": 3345,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2104, 2003 1.5 MT 21045D 1.5 л (53 л.с.) , дизель , механика , задний , 40 000 км 105 000 ₽ хорошая цена Челябинск \\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2104/821178359.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/hXzKIOn_ibU_GeSRqg1pJW6IroT6EoOyxeWi517o_BjAwcno1mYPvdC-HW9hCHY5TkYmXTYQIl2sNESU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2104/821178359.html",
+      "source": "Drom",
+      "title": "Лада 2104, 2003 1.5 MT 21045D 1.5 л (53 л.с.) , дизель , механика , задний , 40 000 км 105 000 ₽ хорошая цена Челябинск ",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2104 2003 1 5 mt 21045d 1 5 л 53 л с дизель механика задний 40 000 км 105 000 хорошая цена челябинск",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 40000
+      },
+      "canonical_key": "listing:drom:821178359",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:38:22.496357+00:00",
       "unavailable_checks": 0
     }
   },
