@@ -3301,7 +3301,9 @@
     "200k|listing:avito:8599075958",
     "200k|listing:avito:8642509952",
     "200k|listing:avito:8643354250",
-    "200k|listing:avito:8649232984"
+    "200k|listing:avito:8649232984",
+    "200k|124409058.html",
+    "200k|listing:drom:124409058"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36992,6 +36994,32 @@
       "canonical_key": "listing:avito:8642509952",
       "mode": "200k",
       "sent_at": "2026-12-22T14:49:13.691948+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|124409058.html": {
+      "message_id": 3452,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Wingroad, 2001 1.5 л (105 л.с.) , бензин , АКПП , передний , 240 000 км 89 000 ₽ без оценки Челябинск 4 минуты на\\n💰 Цена: 89,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/wingroad/124409058.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/NQ-RofeCMjfHgN8ElLqgEQAVBj7racVCt5xKjh2Vi9VNXPsBLbPPuLFaSgstX0EcTmKDER6V8xpE6NCq/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/wingroad/124409058.html",
+      "source": "Drom",
+      "title": "Nissan Wingroad, 2001 1.5 л (105 л.с.) , бензин , АКПП , передний , 240 000 км 89 000 ₽ без оценки Челябинск 4 минуты на",
+      "price": 89000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan wingroad 2001 1 5 л 105 л с бензин акпп передний 240 000 км 89 000 без оценки челябинск 4 минуты на",
+        "price": 89000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:drom:124409058",
+      "mode": "200k",
+      "sent_at": "2026-12-22T14:58:15.841811+00:00",
       "unavailable_checks": 0
     }
   },
