@@ -3187,7 +3187,13 @@
     "200k|205984826.html",
     "200k|listing:drom:205984826",
     "200k|278338285.html",
-    "200k|listing:drom:278338285"
+    "200k|listing:drom:278338285",
+    "200k|avito:8500700664",
+    "200k|avito:8542251981",
+    "200k|avito:8618368324",
+    "200k|listing:avito:8500700664",
+    "200k|listing:avito:8542251981",
+    "200k|listing:avito:8618368324"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35396,6 +35402,84 @@
       "canonical_key": "listing:drom:278338285",
       "mode": "200k",
       "sent_at": "2026-12-22T06:42:56.747346+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500700664": {
+      "message_id": 3336,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Sportage 2.0 MT, 2003, 240 000 км\\n💰 Цена: 150,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/kia_sportage_2.0_mt_2003_240_000_km_8500700664",
+      "photo_url": "https://50.img.avito.st/image/1/1.0jizr7a4ftGFGPzcm7i3T8APfNcNDvzHhQN80wMGdtsF.uXxnPxIutrVyvXm7ucXVeBC5yD9We5KvWLU0sm5O7sk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/kia_sportage_2.0_mt_2003_240_000_km_8500700664",
+      "source": "Avito",
+      "title": "Kia Sportage 2.0 MT, 2003, 240 000 км",
+      "price": 150000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "kia sportage 2 0 mt 2003 240 000 км",
+        "price": 150000,
+        "location": "снежинск",
+        "year": 2003,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:avito:8500700664",
+      "mode": "200k",
+      "sent_at": "2026-12-22T06:47:43.459533+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618368324": {
+      "message_id": 3338,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2106 1.5 MT, 1987, 100 км\\n💰 Цена: 100,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2106_1.5_mt_1987_100_km_8618368324",
+      "photo_url": "https://c50.img.avito.st/image/1/1.DUXUsLa4oaziByOhwrB5JacQo6pqESO64hyjrmQZqaZi.9s7MB1U-HiDKxijmYO953m8tm7PWUqUGLyZxFnVg7fw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2106_1.5_mt_1987_100_km_8618368324",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.5 MT, 1987, 100 км",
+      "price": 100000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 5 mt 1987 100 км",
+        "price": 100000,
+        "location": "копейск",
+        "year": 1987,
+        "mileage": null
+      },
+      "canonical_key": "listing:avito:8618368324",
+      "mode": "200k",
+      "sent_at": "2026-12-22T06:47:45.730651+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8542251981": {
+      "message_id": 3340,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Scenic 1.5 MT, 2008, 230 000 км\\n💰 Цена: 150,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/renault_scenic_1.5_mt_2008_230_000_km_8542251981",
+      "photo_url": "https://40.img.avito.st/image/1/1.S2OvBLa454qZs2WHtVFOFNyk5YwRpWWcmajliB-t74AZ.bdXg_5jh4887Rj4MQXh7wau0_lMOJ2-_HO49IS0L_bY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/renault_scenic_1.5_mt_2008_230_000_km_8542251981",
+      "source": "Avito",
+      "title": "Renault Scenic 1.5 MT, 2008, 230 000 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "renault scenic 1 5 mt 2008 230 000 км",
+        "price": 150000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8542251981",
+      "mode": "200k",
+      "sent_at": "2026-12-22T06:47:47.489261+00:00",
       "unavailable_checks": 0
     }
   },
