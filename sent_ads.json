@@ -3197,7 +3197,23 @@
     "200k|898894207.html",
     "200k|listing:drom:898894207",
     "200k|821178359.html",
-    "200k|listing:drom:821178359"
+    "200k|listing:drom:821178359",
+    "200k|avito:8492249621",
+    "200k|avito:8537820262",
+    "200k|avito:8538779408",
+    "200k|avito:8591039072",
+    "200k|avito:8599053889",
+    "200k|avito:8643104564",
+    "200k|avito:8672206254",
+    "200k|avito:8685088776",
+    "200k|listing:avito:8492249621",
+    "200k|listing:avito:8537820262",
+    "200k|listing:avito:8538779408",
+    "200k|listing:avito:8591039072",
+    "200k|listing:avito:8599053889",
+    "200k|listing:avito:8643104564",
+    "200k|listing:avito:8672206254",
+    "200k|listing:avito:8685088776"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35536,6 +35552,214 @@
       "canonical_key": "listing:drom:821178359",
       "mode": "200k",
       "sent_at": "2026-12-22T08:38:22.496357+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8537820262": {
+      "message_id": 3347,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2101 1.2 MT, 1984, 100 000 км\\n💰 Цена: 61,700 ₽\\n📍 Щучье\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/schuche/avtomobili/vaz_lada_2101_1.2_mt_1984_100_000_km_8537820262",
+      "photo_url": "https://60.img.avito.st/image/1/1.8mdYFra4Xo5uodyDMCHPLSu2XIjmt9yYbrpcjOi_VoTu.xviMdOEVp5nPpXtZvUnSIfUKYPhiEsvibNnendRunL0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/schuche/avtomobili/vaz_lada_2101_1.2_mt_1984_100_000_km_8537820262",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.2 MT, 1984, 100 000 км",
+      "price": 61700,
+      "location": "Щучье",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 2 mt 1984 100 000 км",
+        "price": 61700,
+        "location": "щучье",
+        "year": 1984,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8537820262",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:03.806545+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492249621": {
+      "message_id": 3349,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2106 1.5 MT, 1995, 60 000 км\\n💰 Цена: 160,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2106_1.5_mt_1995_60_000_km_8492249621",
+      "photo_url": "https://c50.img.avito.st/image/1/1.TSlw1ra44cBGYWPNZuNoZgN248bOd2PWRnrjwsB_6crG.vM4IHRvVwFKltaTNRaqigEvHrE5ZZqrE4hz8YCKxuM0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2106_1.5_mt_1995_60_000_km_8492249621",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.5 MT, 1995, 60 000 км",
+      "price": 160000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 5 mt 1995 60 000 км",
+        "price": 160000,
+        "location": "екатеринбург",
+        "year": 1995,
+        "mileage": 60000
+      },
+      "canonical_key": "listing:avito:8492249621",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:07.619396+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591039072": {
+      "message_id": 3351,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2006, 329 850 км\\n💰 Цена: 139,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.5_mt_2006_329_850_km_8591039072",
+      "photo_url": "https://40.img.avito.st/image/1/1.zNAEbLa4YDky2-I0EHfOmnfMYj-6zeIvMsBiO7TFaDOy.kdN30oaC-7K7tlnm45omKENbm52ZQVA2eKfx_DM7BQQ",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.5_mt_2006_329_850_km_8591039072",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2006, 329 850 км",
+      "price": 139000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2006 329 850 км",
+        "price": 139000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 329850
+      },
+      "canonical_key": "listing:avito:8591039072",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:10.210364+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538779408": {
+      "message_id": 3353,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Vortex Estina 1.6 MT, 2010, 118 972 км\\n💰 Цена: 190,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vortex_estina_1.6_mt_2010_118_972_km_8538779408",
+      "photo_url": "https://10.img.avito.st/image/1/1.AWDcRba4rYnq8i-E0kVQFa_lr49i5C-f6umvi2zspYNq.z6D3EtW2Is5w0OVisUbqDXPxDKrzwjPajGdFbBoCSPI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vortex_estina_1.6_mt_2010_118_972_km_8538779408",
+      "source": "Avito",
+      "title": "Vortex Estina 1.6 MT, 2010, 118 972 км",
+      "price": 190000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "vortex estina 1 6 mt 2010 118 972 км",
+        "price": 190000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 118972
+      },
+      "canonical_key": "listing:avito:8538779408",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:12.617145+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672206254": {
+      "message_id": 3355,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2000, 70 000 км\\n💰 Цена: 80,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2000_70_000_km_8672206254",
+      "photo_url": "https://c90.img.avito.st/image/1/1.-U3QPLa4VaTmi9eprlvkOqOcV6Jundey5pBXpmCVXa5m.jdTMm4WOmmkhB6g20LOSAZKe8-smoS0jgyZbDD1wt_c",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2000_70_000_km_8672206254",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2000, 70 000 км",
+      "price": 80000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2000 70 000 км",
+        "price": 80000,
+        "location": "екатеринбург",
+        "year": 2000,
+        "mileage": 70000
+      },
+      "canonical_key": "listing:avito:8672206254",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:15.462410+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599053889": {
+      "message_id": 3357,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 173 000 км\\n💰 Цена: 170,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_173_000_km_8599053889",
+      "photo_url": "https://b00.img.avito.st/image/1/1.LthNbra4gjF72QA8HVZWrz7OgDfzzwAne8KAM_3Hijv7.WO4RJfTn4VbUA96gVtnvFOKBnsm3WyQdi7aWDkZajGU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_173_000_km_8599053889",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 173 000 км",
+      "price": 170000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2005 173 000 км",
+        "price": 170000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 173000
+      },
+      "canonical_key": "listing:avito:8599053889",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:19.030475+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643104564": {
+      "message_id": 3359,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 FIAT Marea 1.8 MT, 1998, 377 000 км\\n💰 Цена: 110,000 ₽\\n📍 Коркино\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/korkino/avtomobili/fiat_marea_1.8_mt_1998_377_000_km_8643104564",
+      "photo_url": "https://c60.img.avito.st/image/1/1.Ht4obra4sjce2TA6GEJVqVvOsDGWzzAhHsKwNZjHuj2e.xlHGcdpR-hvam1DiEneCx05-k-QJcdGmL1PgRCsKqws",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/korkino/avtomobili/fiat_marea_1.8_mt_1998_377_000_km_8643104564",
+      "source": "Avito",
+      "title": "FIAT Marea 1.8 MT, 1998, 377 000 км",
+      "price": 110000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "fiat marea 1 8 mt 1998 377 000 км",
+        "price": 110000,
+        "location": "коркино",
+        "year": 1998,
+        "mileage": 377000
+      },
+      "canonical_key": "listing:avito:8643104564",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:21.933755+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685088776": {
+      "message_id": 3361,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2012, 252 000 км\\n💰 Цена: 115,000 ₽\\n📍 Еманжелинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_priora_1.6_mt_2012_252_000_km_8685088776",
+      "photo_url": "https://b20.img.avito.st/image/1/1.-LGFGra4VFizrdZV-W20-_a6Vl47u9ZOs7ZWWjWzXFIz.j1fUe6_ZyLXkftLcN9GpAlit6NHTl054mbHCegaZ-TI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_priora_1.6_mt_2012_252_000_km_8685088776",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2012, 252 000 км",
+      "price": 115000,
+      "location": "Еманжелинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2012 252 000 км",
+        "price": 115000,
+        "location": "еманжелинск",
+        "year": 2012,
+        "mileage": 252000
+      },
+      "canonical_key": "listing:avito:8685088776",
+      "mode": "200k",
+      "sent_at": "2026-12-22T08:48:28.909478+00:00",
       "unavailable_checks": 0
     }
   },
