@@ -3179,7 +3179,11 @@
     "200k|avito:8618922727",
     "200k|listing:avito:8498151862",
     "200k|listing:avito:8567823983",
-    "200k|listing:avito:8618922727"
+    "200k|listing:avito:8618922727",
+    "200k|avito:8500308986",
+    "200k|avito:8598134188",
+    "200k|listing:avito:8500308986",
+    "200k|listing:avito:8598134188"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35284,6 +35288,58 @@
       "canonical_key": "listing:avito:8618922727",
       "mode": "200k",
       "sent_at": "2026-12-22T02:47:27.297485+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500308986": {
+      "message_id": 3328,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2010, 146 000 км\\n💰 Цена: 135,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2010_146_000_km_8500308986",
+      "photo_url": "https://30.img.avito.st/image/1/1.Ahb1XLa4rv_D6yzy_XRET4D8rPlL_Szpw_Cs_UX1pvVD.fkkiENlXL2bFdnr-kB47c6_f8slEBKdSz8dW6V3wnm8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2010_146_000_km_8500308986",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2010, 146 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2010 146 000 км",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 146000
+      },
+      "canonical_key": "listing:avito:8500308986",
+      "mode": "200k",
+      "sent_at": "2026-12-22T04:47:56.117276+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598134188": {
+      "message_id": 3330,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 1990, 175 000 км\\n💰 Цена: 65,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_1990_175_000_km_8598134188",
+      "photo_url": "https://30.img.avito.st/image/1/1.LN9tlra4gDZbIQI7OZoirx42gjDTNwIgWzqCNN0_iDzb.p8MsDI2VN8tDjwlEWAePT4_KgvwZ_DC6YjLRQ4iZ3Xg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_1990_175_000_km_8598134188",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 1990, 175 000 км",
+      "price": 65000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 1990 175 000 км",
+        "price": 65000,
+        "location": "екатеринбург",
+        "year": 1990,
+        "mileage": 175000
+      },
+      "canonical_key": "listing:avito:8598134188",
+      "mode": "200k",
+      "sent_at": "2026-12-22T04:47:58.719345+00:00",
       "unavailable_checks": 0
     }
   },
