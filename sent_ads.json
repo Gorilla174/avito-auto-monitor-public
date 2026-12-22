@@ -3231,7 +3231,9 @@
     "200k|137909781.html",
     "200k|listing:drom:137909781",
     "200k|293451562.html",
-    "200k|listing:drom:293451562"
+    "200k|listing:drom:293451562",
+    "200k|315039945.html",
+    "200k|listing:drom:315039945"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36012,6 +36014,32 @@
       "canonical_key": "listing:drom:293451562",
       "mode": "200k",
       "sent_at": "2026-12-22T11:08:22.572582+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|315039945.html": {
+      "message_id": 3382,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Demio, 2002 1.5 л (100 л.с.) , бензин , АКПП , передний , 222 222 км только на Дроме 130 000 ₽ без оценки Челябинс\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/demio/315039945.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/1TUq0fM8ebk6YpoJ4jNN8htlfllKjjCaC_q6z2DDzqzPrEAwTORk7xMZUjCBxwbZ6mlWBwfOYU-fLanm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/demio/315039945.html",
+      "source": "Drom",
+      "title": "Mazda Demio, 2002 1.5 л (100 л.с.) , бензин , АКПП , передний , 222 222 км только на Дроме 130 000 ₽ без оценки Челябинс",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda demio 2002 1 5 л 100 л с бензин акпп передний 222 222 км только на дроме 130 000 без оценки челябинс",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 222222
+      },
+      "canonical_key": "listing:drom:315039945",
+      "mode": "200k",
+      "sent_at": "2026-12-22T11:32:56.480922+00:00",
       "unavailable_checks": 0
     }
   },
