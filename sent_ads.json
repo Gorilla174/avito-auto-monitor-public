@@ -3277,7 +3277,9 @@
     "200k|listing:avito:8705133955",
     "200k|listing:drom:198228987",
     "200k|416090719.html",
-    "200k|listing:drom:416090719"
+    "200k|listing:drom:416090719",
+    "200k|771920383.html",
+    "200k|listing:drom:771920383"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36656,6 +36658,32 @@
       "canonical_key": "listing:drom:416090719",
       "mode": "200k",
       "sent_at": "2026-12-22T12:53:26.917310+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|771920383.html": {
+      "message_id": 3428,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent, 2011 1.5 л (102 л.с.) , бензин , механика , передний , 250 000 км 134 000 ₽ без оценки Челябинск 3 минут\\n💰 Цена: 134,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/hyundai/accent/771920383.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/C89sTzm_LZYZ0d4UlImba-VfrWXHeKy5qTpMbQ8SxpWfGbfUed1Gs-Zj56MWgMj24x-w5a9lfBGIfJ3W/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/771920383.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2011 1.5 л (102 л.с.) , бензин , механика , передний , 250 000 км 134 000 ₽ без оценки Челябинск 3 минут",
+      "price": 134000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2011 1 5 л 102 л с бензин механика передний 250 000 км 134 000 без оценки челябинск 3 минут",
+        "price": 134000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:771920383",
+      "mode": "200k",
+      "sent_at": "2026-12-22T13:38:00.219712+00:00",
       "unavailable_checks": 0
     }
   },
