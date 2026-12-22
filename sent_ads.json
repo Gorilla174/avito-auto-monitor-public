@@ -3237,7 +3237,11 @@
     "200k|163282999.html",
     "200k|listing:drom:163282999",
     "200k|548660293.html",
-    "200k|listing:drom:548660293"
+    "200k|listing:drom:548660293",
+    "200k|423985436.html",
+    "200k|504027674.html",
+    "200k|listing:drom:423985436",
+    "200k|listing:drom:504027674"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36096,6 +36100,58 @@
       "canonical_key": "listing:drom:548660293",
       "mode": "200k",
       "sent_at": "2026-12-22T12:18:26.550593+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|504027674.html": {
+      "message_id": 3388,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Expert, 2002 1.8 VX-G 1.8 л (125 л.с.) , бензин , АКПП , передний , 300 000 км 200 000 ₽ без оценки Челябинск 2 м\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/expert/504027674.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/eGK3LjT9HQkzUrcNmnwgqRQfVIYi0hq7SdlbNkNg6vP10FBPbiaZuyURt0M8kDTyq_w8NAnvotT0crzO/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/expert/504027674.html",
+      "source": "Drom",
+      "title": "Nissan Expert, 2002 1.8 VX-G 1.8 л (125 л.с.) , бензин , АКПП , передний , 300 000 км 200 000 ₽ без оценки Челябинск 2 м",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan expert 2002 1 8 vx g 1 8 л 125 л с бензин акпп передний 300 000 км 200 000 без оценки челябинск 2 м",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:504027674",
+      "mode": "200k",
+      "sent_at": "2026-12-22T12:43:29.979112+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|423985436.html": {
+      "message_id": 3390,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 201 655 км от собственника 1\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 2 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/423985436.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/LIVaFsiLKHWNXF4XPb_y-JXtEamBCMsMCFsj2TRN7AZQaf9v0scCX9wZefLJHyNmIj1g05zBZtL2s0nU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/423985436.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 201 655 км от собственника 1",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 201 655 км от собственника 1",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 201655
+      },
+      "canonical_key": "listing:drom:423985436",
+      "mode": "200k",
+      "sent_at": "2026-12-22T12:43:35.714035+00:00",
       "unavailable_checks": 0
     }
   },
