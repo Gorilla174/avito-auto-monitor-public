@@ -3185,7 +3185,9 @@
     "200k|listing:avito:8500308986",
     "200k|listing:avito:8598134188",
     "200k|205984826.html",
-    "200k|listing:drom:205984826"
+    "200k|listing:drom:205984826",
+    "200k|278338285.html",
+    "200k|listing:drom:278338285"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35368,6 +35370,32 @@
       "canonical_key": "listing:drom:205984826",
       "mode": "200k",
       "sent_at": "2026-12-22T06:07:46.513795+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|278338285.html": {
+      "message_id": 3334,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 4x4 2121 Нива, 1984 1.6 л (73 л.с.) , бензин , механика , 4WD , 180 000 км от собственника 80 000 ₽ без оценки Челя\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/278338285.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Q8bDXeMxweQdq4SDZyeSXjWKnQByUN44LHLt8V3z4r2zRvKryS-Pz94rbESB5C3CKux7qsJguQQsV7aM/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/278338285.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 1984 1.6 л (73 л.с.) , бензин , механика , 4WD , 180 000 км от собственника 80 000 ₽ без оценки Челя",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 1984 1 6 л 73 л с бензин механика 4wd 180 000 км от собственника 80 000 без оценки челя",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1984,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:278338285",
+      "mode": "200k",
+      "sent_at": "2026-12-22T06:42:56.747346+00:00",
       "unavailable_checks": 0
     }
   },
