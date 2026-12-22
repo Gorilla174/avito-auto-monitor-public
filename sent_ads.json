@@ -3213,7 +3213,9 @@
     "200k|listing:avito:8599053889",
     "200k|listing:avito:8643104564",
     "200k|listing:avito:8672206254",
-    "200k|listing:avito:8685088776"
+    "200k|listing:avito:8685088776",
+    "200k|833911664.html",
+    "200k|listing:drom:833911664"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35760,6 +35762,32 @@
       "canonical_key": "listing:avito:8685088776",
       "mode": "200k",
       "sent_at": "2026-12-22T08:48:28.909478+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|833911664.html": {
+      "message_id": 3364,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Symbol, 2004 1.4 л (75 л.с.) , бензин , механика , передний , 182 710 км 195 000 ₽ без оценки KIA Центр на Копей\\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/renault/symbol/833911664.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/B-zX1G7BevSwqoOZ-DASQ6hGLxgSNVptEwUvRHud-fDbw9nkaZnYgJc2cz0kJFFt9p_VN8NRkWRaxY5v/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/renault/symbol/833911664.html",
+      "source": "Drom",
+      "title": "Renault Symbol, 2004 1.4 л (75 л.с.) , бензин , механика , передний , 182 710 км 195 000 ₽ без оценки KIA Центр на Копей",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault symbol 2004 1 4 л 75 л с бензин механика передний 182 710 км 195 000 без оценки kia центр на копей",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 182710
+      },
+      "canonical_key": "listing:drom:833911664",
+      "mode": "200k",
+      "sent_at": "2026-12-22T09:27:45.305835+00:00",
       "unavailable_checks": 0
     }
   },
