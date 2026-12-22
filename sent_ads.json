@@ -3227,7 +3227,9 @@
     "200k|listing:avito:8672443075",
     "200k|listing:avito:8703244881",
     "200k|122798775.html",
-    "200k|listing:drom:122798775"
+    "200k|listing:drom:122798775",
+    "200k|137909781.html",
+    "200k|listing:drom:137909781"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35956,6 +35958,32 @@
       "canonical_key": "listing:drom:122798775",
       "mode": "200k",
       "sent_at": "2026-12-22T10:57:59.037035+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|137909781.html": {
+      "message_id": 3378,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus, 2007 1.8 MT Style 1.8 л (125 л.с.) , бензин , механика , передний , 318 193 км только на Дроме 182 666 ₽ без\\n💰 Цена: 182,666 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/137909781.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uj8sEXJzPkgt1te2dA3HfvpkpmJriMeJGuWfaGVmEiixyuAyZKFV9pv_7cWeFGe_FNfre2mxedM_3Ain/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/137909781.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2007 1.8 MT Style 1.8 л (125 л.с.) , бензин , механика , передний , 318 193 км только на Дроме 182 666 ₽ без",
+      "price": 182666,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2007 1 8 mt style 1 8 л 125 л с бензин механика передний 318 193 км только на дроме 182 666 без",
+        "price": 182666,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 318193
+      },
+      "canonical_key": "listing:drom:137909781",
+      "mode": "200k",
+      "sent_at": "2026-12-22T11:03:23.129213+00:00",
       "unavailable_checks": 0
     }
   },
