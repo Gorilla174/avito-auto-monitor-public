@@ -3173,7 +3173,13 @@
     "200k|avito:8498599443",
     "200k|avito:8627523992",
     "200k|listing:avito:8498599443",
-    "200k|listing:avito:8627523992"
+    "200k|listing:avito:8627523992",
+    "200k|avito:8498151862",
+    "200k|avito:8567823983",
+    "200k|avito:8618922727",
+    "200k|listing:avito:8498151862",
+    "200k|listing:avito:8567823983",
+    "200k|listing:avito:8618922727"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35200,6 +35206,84 @@
       "canonical_key": "listing:avito:8498599443",
       "mode": "200k",
       "sent_at": "2026-12-22T00:47:26.734950+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498151862": {
+      "message_id": 3320,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2010, 157 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2010_157_000_km_8498151862",
+      "photo_url": "https://40.img.avito.st/image/1/1.CQ2rdba4peSdwifptRUzatjVp-IV1Cfyndmn5hvcre4d.Sr2CmAzb6FXqVP-LmTpjtfXH_oON8INWFUmmVyarZ7c",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2010_157_000_km_8498151862",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2010, 157 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2010 157 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 157000
+      },
+      "canonical_key": "listing:avito:8498151862",
+      "mode": "200k",
+      "sent_at": "2026-12-22T02:47:18.755418+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8567823983": {
+      "message_id": 3322,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Honda Civic Ferio 1.5 AT, 2000, 356 256 км\\n💰 Цена: 153,000 ₽\\n📍 Красногорский\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kamensk-uralskiy/avtomobili/honda_civic_ferio_1.5_at_2000_356_256_km_8567823983",
+      "photo_url": "https://b00.img.avito.st/image/1/1.6NjfGba4RDHprsY8g264pqy5RjdhuMYn6bVGM2-wTDtp.WnAncibGu6a7vHgyctGuYcYQ95vKZDGe2hfXbb3P1Ls?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kamensk-uralskiy/avtomobili/honda_civic_ferio_1.5_at_2000_356_256_km_8567823983",
+      "source": "Avito",
+      "title": "Honda Civic Ferio 1.5 AT, 2000, 356 256 км",
+      "price": 153000,
+      "location": "Красногорский",
+      "fingerprint": {
+        "title": "honda civic ferio 1 5 at 2000 356 256 км",
+        "price": 153000,
+        "location": "красногорский",
+        "year": 2000,
+        "mileage": 356256
+      },
+      "canonical_key": "listing:avito:8567823983",
+      "mode": "200k",
+      "sent_at": "2026-12-22T02:47:20.898053+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618922727": {
+      "message_id": 3324,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Москвич 407 1.4 MT, 1958, 45 000 км\\n💰 Цена: 75,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/moskvich_407_1.4_mt_1958_45_000_km_8618922727",
+      "photo_url": "https://b20.img.avito.st/image/1/1.E_IGOra4vxswjT0WLE5SjnWavR24mz0NMJa9GbaTtxGw.czkbSCPy7lqy4XuIV0vDKvtHF0VBRNUGUq45dKyz36Y?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/moskvich_407_1.4_mt_1958_45_000_km_8618922727",
+      "source": "Avito",
+      "title": "Москвич 407 1.4 MT, 1958, 45 000 км",
+      "price": 75000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "москвич 407 1 4 mt 1958 45 000 км",
+        "price": 75000,
+        "location": "челябинск",
+        "year": 1958,
+        "mileage": 45000
+      },
+      "canonical_key": "listing:avito:8618922727",
+      "mode": "200k",
+      "sent_at": "2026-12-22T02:47:27.297485+00:00",
       "unavailable_checks": 0
     }
   },
