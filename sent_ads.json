@@ -3279,7 +3279,9 @@
     "200k|416090719.html",
     "200k|listing:drom:416090719",
     "200k|771920383.html",
-    "200k|listing:drom:771920383"
+    "200k|listing:drom:771920383",
+    "200k|915050626.html",
+    "200k|listing:drom:915050626"
   ],
   "messages": {
     "avito:8497548831": {
@@ -36684,6 +36686,32 @@
       "canonical_key": "listing:drom:771920383",
       "mode": "200k",
       "sent_at": "2026-12-22T13:38:00.219712+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|915050626.html": {
+      "message_id": 3430,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2009\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/915050626.html",
+      "photo_url": "https://r2.drom.ru/js/bundles/media/drom-logo-mark.1bab1f050fa5edf7.svg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/915050626.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2009",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2009",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:915050626",
+      "mode": "200k",
+      "sent_at": "2026-12-22T13:43:30.309344+00:00",
       "unavailable_checks": 0
     }
   },
