@@ -3319,7 +3319,21 @@
     "200k|212596254.html",
     "200k|listing:drom:212596254",
     "200k|144934819.html",
-    "200k|listing:drom:144934819"
+    "200k|listing:drom:144934819",
+    "200k|avito:8476092531",
+    "200k|avito:8492712009",
+    "200k|avito:8547912709",
+    "200k|avito:8564946813",
+    "200k|avito:8567855505",
+    "200k|avito:8617833142",
+    "200k|avito:8645719840",
+    "200k|listing:avito:8476092531",
+    "200k|listing:avito:8492712009",
+    "200k|listing:avito:8547912709",
+    "200k|listing:avito:8564946813",
+    "200k|listing:avito:8567855505",
+    "200k|listing:avito:8617833142",
+    "200k|listing:avito:8645719840"
   ],
   "messages": {
     "avito:8497548831": {
@@ -37244,6 +37258,188 @@
       "canonical_key": "listing:drom:144934819",
       "mode": "200k",
       "sent_at": "2026-12-22T17:58:17.976749+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645719840": {
+      "message_id": 3482,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 153 425 км\\n💰 Цена: 150,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_153_425_km_8645719840",
+      "photo_url": "https://b40.img.avito.st/image/1/1.b3VCdLa4w5x0w0GREA1bJjHUwZr81UGKdNjBnvLdy5b0.LdisbE3WC6tTQi_3mbqZXWoE0YK8hUUXWM9NoZb1odk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_153_425_km_8645719840",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 153 425 км",
+      "price": 150000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2003 153 425 км",
+        "price": 150000,
+        "location": "копейск",
+        "year": 2003,
+        "mileage": 153425
+      },
+      "canonical_key": "listing:avito:8645719840",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:48:57.490457+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8547912709": {
+      "message_id": 3484,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2104 1.6 MT, 2011, 124 000 км\\n💰 Цена: 165,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2104_1.6_mt_2011_124_000_km_8547912709",
+      "photo_url": "https://b00.img.avito.st/image/1/1.vdx7MLa4ETVNh5M4DX7J4w6QEzPFkZMjTZwTN8uZGT_N.d2C8jSpfh5fYsEpzNZvNuJhsYfbj-TlxsHakRZNV4fs?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2104_1.6_mt_2011_124_000_km_8547912709",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2104 1.6 MT, 2011, 124 000 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2104 1 6 mt 2011 124 000 км",
+        "price": 165000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 124000
+      },
+      "canonical_key": "listing:avito:8547912709",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:04.393558+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8567855505": {
+      "message_id": 3486,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 150 000 км\\n💰 Цена: 90,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_150_000_km_8567855505",
+      "photo_url": "https://b10.img.avito.st/image/1/1.vFSIZra4EL2-0ZKw_AzQC_vGErs2x5KrvsoSvzjPGLc-.HXGh2Gp9SZHpPDDqKNY9ff04EnIlRpa5QVCjpGh-4wg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_150_000_km_8567855505",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 150 000 км",
+      "price": 90000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 150 000 км",
+        "price": 90000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8567855505",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:10.996831+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476092531": {
+      "message_id": 3488,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2000, 315 000 км\\n💰 Цена: 60,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.5_mt_2000_315_000_km_8476092531",
+      "photo_url": "https://b00.img.avito.st/image/1/1.eNhZ_ba41DFvSlY8Jch0hypd1jfnXFYnb1HWM-lU3Dvv.kOMq96yl5YvYfGzpRJSxxvLVI4C2kXPf85J7V1VUKiQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.5_mt_2000_315_000_km_8476092531",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2000, 315 000 км",
+      "price": 60000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2000 315 000 км",
+        "price": 60000,
+        "location": "копейск",
+        "year": 2000,
+        "mileage": 315000
+      },
+      "canonical_key": "listing:avito:8476092531",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:18.230846+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617833142": {
+      "message_id": 3490,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2109 1.5 MT, 2002, 265 000 км\\n💰 Цена: 90,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.5_mt_2002_265_000_km_8617833142",
+      "photo_url": "https://90.img.avito.st/image/1/1.uZfzTba4FX7F-pdzjWuAu4btF3hN7JdoxeEXfEPkHXRF.84iRPIYt3Zzi8QLh0R3CKeI9kx3MO0rsZ6_YQk3ez80",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.5_mt_2002_265_000_km_8617833142",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2109 1.5 MT, 2002, 265 000 км",
+      "price": 90000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2109 1 5 mt 2002 265 000 км",
+        "price": 90000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 265000
+      },
+      "canonical_key": "listing:avito:8617833142",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:20.379457+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492712009": {
+      "message_id": 3492,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2005, 2 000 км\\n💰 Цена: 165,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2005_2_000_km_8492712009",
+      "photo_url": "https://60.img.avito.st/image/1/1.BZd-rba4qX5IGitzeP0qyg0Nq3jADCtoSAGrfM4EoXTI.70R59O4Km_TFrwIsJvWfJXSuUudPeEPdRnqMWsVLo2k",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2005_2_000_km_8492712009",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2005, 2 000 км",
+      "price": 165000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2005 2 000 км",
+        "price": 165000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 2000
+      },
+      "canonical_key": "listing:avito:8492712009",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:22.334696+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8564946813": {
+      "message_id": 3494,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2008, 450 000 км\\n💰 Цена: 120,000 ₽\\n📍 Пласт\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/plast/avtomobili/vaz_lada_kalina_1.6_mt_2008_450_000_km_8564946813",
+      "photo_url": "https://50.img.avito.st/image/1/1.shAVf7a4HvkjyJz0fV2ET2bfHP-r3pzvI9Mc-6XWFvOj.Vw7FpX-_WLornGT8sK8f0cFfOOt33704qtNTd2TCFx8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/plast/avtomobili/vaz_lada_kalina_1.6_mt_2008_450_000_km_8564946813",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2008, 450 000 км",
+      "price": 120000,
+      "location": "Пласт",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2008 450 000 км",
+        "price": 120000,
+        "location": "пласт",
+        "year": 2008,
+        "mileage": 450000
+      },
+      "canonical_key": "listing:avito:8564946813",
+      "mode": "200k",
+      "sent_at": "2026-12-22T18:49:24.354417+00:00",
       "unavailable_checks": 0
     }
   },
