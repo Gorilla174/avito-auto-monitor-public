@@ -3225,7 +3225,9 @@
     "200k|listing:avito:8528962762",
     "200k|listing:avito:8619252538",
     "200k|listing:avito:8672443075",
-    "200k|listing:avito:8703244881"
+    "200k|listing:avito:8703244881",
+    "200k|122798775.html",
+    "200k|listing:drom:122798775"
   ],
   "messages": {
     "avito:8497548831": {
@@ -35928,6 +35930,32 @@
       "canonical_key": "listing:avito:8672443075",
       "mode": "200k",
       "sent_at": "2026-12-22T10:48:20.773659+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|122798775.html": {
+      "message_id": 3376,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Elantra, 2006 2.0 MT GLS 2.0 л (138 л.с.) , бензин , механика , передний , 238 000 км только на Дроме 153 000 ₽ \\n💰 Цена: 153,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 1 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/hyundai/elantra/122798775.html",
+      "photo_url": "https://s31.auto.drom.ru/photo/v2/V8zw17SyyEky6hdH0BMMHV_Tt8UJteWwCTY9m-iuU4ahQIyGV7wt6Mexkfo1-IfXnwhlob3nx6W43dyO/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/elantra/122798775.html",
+      "source": "Drom",
+      "title": "Hyundai Elantra, 2006 2.0 MT GLS 2.0 л (138 л.с.) , бензин , механика , передний , 238 000 км только на Дроме 153 000 ₽ ",
+      "price": 153000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai elantra 2006 2 0 mt gls 2 0 л 138 л с бензин механика передний 238 000 км только на дроме 153 000",
+        "price": 153000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 238000
+      },
+      "canonical_key": "listing:drom:122798775",
+      "mode": "200k",
+      "sent_at": "2026-12-22T10:57:59.037035+00:00",
       "unavailable_checks": 0
     }
   },
