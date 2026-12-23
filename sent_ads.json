@@ -3471,7 +3471,9 @@
     "200k|857656702.html",
     "200k|listing:drom:121099375",
     "200k|listing:drom:541809120",
-    "200k|listing:drom:857656702"
+    "200k|listing:drom:857656702",
+    "200k|384858409.html",
+    "200k|listing:drom:384858409"
   ],
   "messages": {
     "avito:8497548831": {
@@ -39372,6 +39374,32 @@
       "canonical_key": "listing:drom:857656702",
       "mode": "200k",
       "sent_at": "2026-12-23T09:42:53.968460+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|384858409.html": {
+      "message_id": 3642,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Mirage, 1997 1.5 л (110 л.с.) , бензин , АКПП , передний , 286 000 км только на Дроме 120 000 ₽ без оценки Че\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/mirage/384858409.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/JuBvIS-_lZw8LJp38LbareWAtW1LC7m53XWeDNKMo9sYYCBiWClDQxLc_MoZaiOeoF2Wdtuf4FaJfJSv/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/mirage/384858409.html",
+      "source": "Drom",
+      "title": "Mitsubishi Mirage, 1997 1.5 л (110 л.с.) , бензин , АКПП , передний , 286 000 км только на Дроме 120 000 ₽ без оценки Че",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi mirage 1997 1 5 л 110 л с бензин акпп передний 286 000 км только на дроме 120 000 без оценки че",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 286000
+      },
+      "canonical_key": "listing:drom:384858409",
+      "mode": "200k",
+      "sent_at": "2026-12-23T10:17:52.119989+00:00",
       "unavailable_checks": 0
     }
   },
