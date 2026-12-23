@@ -3461,7 +3461,9 @@
     "200k|listing:avito:8598644745",
     "200k|listing:avito:8641946787",
     "200k|listing:avito:8671982986",
-    "200k|listing:avito:8672556472"
+    "200k|listing:avito:8672556472",
+    "200k|206277708.html",
+    "200k|listing:drom:206277708"
   ],
   "messages": {
     "avito:8497548831": {
@@ -39232,6 +39234,32 @@
       "canonical_key": "listing:avito:8641946787",
       "mode": "200k",
       "sent_at": "2026-12-23T08:48:24.048073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|206277708.html": {
+      "message_id": 3632,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2003 1.5 MT4 2107 1.5 л (71 л.с.) , бензин , механика , задний , 41 000 км только на Дроме 125 000 ₽ нормальн\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/206277708.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/0XjALRWxw1mrcIHFLxX12zpBxrItaiUX5LoVGefTujvcJKxLB8ULdYtFuOznOwuSjaHBEMXWh-DW-4ck/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/206277708.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2003 1.5 MT4 2107 1.5 л (71 л.с.) , бензин , механика , задний , 41 000 км только на Дроме 125 000 ₽ нормальн",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2003 1 5 mt4 2107 1 5 л 71 л с бензин механика задний 41 000 км только на дроме 125 000 нормальн",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 41000
+      },
+      "canonical_key": "listing:drom:206277708",
+      "mode": "200k",
+      "sent_at": "2026-12-23T09:03:28.222788+00:00",
       "unavailable_checks": 0
     }
   },
