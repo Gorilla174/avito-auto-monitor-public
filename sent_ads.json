@@ -3551,7 +3551,9 @@
     "200k|listing:avito:8568587502",
     "200k|listing:avito:8573095584",
     "200k|listing:avito:8591009730",
-    "200k|listing:avito:8642594818"
+    "200k|listing:avito:8642594818",
+    "200k|500867763.html",
+    "200k|listing:drom:500867763"
   ],
   "messages": {
     "avito:8497548831": {
@@ -40492,6 +40494,32 @@
       "canonical_key": "listing:avito:8526285994",
       "mode": "200k",
       "sent_at": "2026-12-23T14:48:40.739915+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|500867763.html": {
+      "message_id": 3722,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Corsa, 1999 1.0 л (55 л.с.) , бензин , механика , передний , 152 000 км только на Дроме 180 000 ₽ высокая цена Челя\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/corsa/500867763.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/1J3qQBTdR3Q2ueCRdhzKp38bFY_VIcJCZslKQ0-rW53wfgi_qI7-0DiDPqjURm9gNwX33tFBp1ZZ01kj/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/corsa/500867763.html",
+      "source": "Drom",
+      "title": "Opel Corsa, 1999 1.0 л (55 л.с.) , бензин , механика , передний , 152 000 км только на Дроме 180 000 ₽ высокая цена Челя",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel corsa 1999 1 0 л 55 л с бензин механика передний 152 000 км только на дроме 180 000 высокая цена челя",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 152000
+      },
+      "canonical_key": "listing:drom:500867763",
+      "mode": "200k",
+      "sent_at": "2026-12-23T15:04:32.639461+00:00",
       "unavailable_checks": 0
     }
   },
