@@ -3607,7 +3607,15 @@
     "200k|listing:avito:8550134259",
     "200k|listing:avito:8598435452",
     "200k|listing:avito:8642510469",
-    "200k|listing:avito:8649646373"
+    "200k|listing:avito:8649646373",
+    "200k|102490924.html",
+    "200k|105871329.html",
+    "200k|126838669.html",
+    "200k|225021637.html",
+    "200k|listing:drom:102490924",
+    "200k|listing:drom:105871329",
+    "200k|listing:drom:126838669",
+    "200k|listing:drom:225021637"
   ],
   "messages": {
     "avito:8497548831": {
@@ -41276,6 +41284,110 @@
       "canonical_key": "listing:avito:8649646373",
       "mode": "200k",
       "sent_at": "2026-12-23T20:47:51.617588+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|225021637.html": {
+      "message_id": 3778,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Cube, 2000 1.3 Arte Hyper CVT-M6 1.3 л (85 л.с.) , бензин , вариатор , 4WD , 246 000 км 125 000 ₽ нормальная цена\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/cube/225021637.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/a-FLXLyXgOnBiZXTb1uMtHefe7XJnb7r_kvShHd-JHYgL_DdqclCQhk_sfe-NmitDaDXMeutr27zVcrQ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/cube/225021637.html",
+      "source": "Drom",
+      "title": "Nissan Cube, 2000 1.3 Arte Hyper CVT-M6 1.3 л (85 л.с.) , бензин , вариатор , 4WD , 246 000 км 125 000 ₽ нормальная цена",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan cube 2000 1 3 arte hyper cvt m6 1 3 л 85 л с бензин вариатор 4wd 246 000 км 125 000 нормальная цена",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 246000
+      },
+      "canonical_key": "listing:drom:225021637",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:18:00.723269+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|126838669.html": {
+      "message_id": 3780,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Aveo, 2007 1.2 MT Direct 1.2 л (72 л.с.) , бензин , механика , передний , 215 000 км от собственника 200 000 ₽\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/aveo/126838669.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/5i10dg_Cy25DhrUboIZcr2uO9a555zbLY6rLGCoLnFwHSpA669G1HhODJTseDcmyylH7sdDjzZn7-vz5/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/aveo/126838669.html",
+      "source": "Drom",
+      "title": "Chevrolet Aveo, 2007 1.2 MT Direct 1.2 л (72 л.с.) , бензин , механика , передний , 215 000 км от собственника 200 000 ₽",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet aveo 2007 1 2 mt direct 1 2 л 72 л с бензин механика передний 215 000 км от собственника 200 000",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 215000
+      },
+      "canonical_key": "listing:drom:126838669",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:18:06.239809+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|105871329.html": {
+      "message_id": 3782,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Proton Putra, 1999 1.8 л (135 л.с.) , автомат , передний , 300 000 км только на Дроме 200 000 ₽ без оценки Челябинск 3 м\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/proton/putra/105871329.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/-bKQcRsHUG1m5N-6X662pRoP_Buj2fgzzAA-F-hUKzeeFbI4WJ5TTfQcVHJtznSGBzjUDXH0fQRU13ET/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/proton/putra/105871329.html",
+      "source": "Drom",
+      "title": "Proton Putra, 1999 1.8 л (135 л.с.) , автомат , передний , 300 000 км только на Дроме 200 000 ₽ без оценки Челябинск 3 м",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "proton putra 1999 1 8 л 135 л с автомат передний 300 000 км только на дроме 200 000 без оценки челябинск 3 м",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:105871329",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:18:11.052152+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|102490924.html": {
+      "message_id": 3784,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Sonata, 1996 2.0 MT 2.0 л (115 л.с.) , бензин , механика , передний , 160 000 км 100 000 ₽ без оценки Челябинск \\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/hyundai/sonata/102490924.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/kaCcqPvc2tDmW_baiJ_4YsrrtE1myFu0NUCMqO7hUhyLmDyYmu635N2zUSfpgt1uMYOHTJZkXVQPUTAu/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/sonata/102490924.html",
+      "source": "Drom",
+      "title": "Hyundai Sonata, 1996 2.0 MT 2.0 л (115 л.с.) , бензин , механика , передний , 160 000 км 100 000 ₽ без оценки Челябинск ",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai sonata 1996 2 0 mt 2 0 л 115 л с бензин механика передний 160 000 км 100 000 без оценки челябинск",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 160000
+      },
+      "canonical_key": "listing:drom:102490924",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:18:17.448166+00:00",
       "unavailable_checks": 0
     }
   },
