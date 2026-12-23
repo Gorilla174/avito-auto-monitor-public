@@ -3465,7 +3465,13 @@
     "200k|206277708.html",
     "200k|listing:drom:206277708",
     "200k|398243134.html",
-    "200k|listing:drom:398243134"
+    "200k|listing:drom:398243134",
+    "200k|121099375.html",
+    "200k|541809120.html",
+    "200k|857656702.html",
+    "200k|listing:drom:121099375",
+    "200k|listing:drom:541809120",
+    "200k|listing:drom:857656702"
   ],
   "messages": {
     "avito:8497548831": {
@@ -39288,6 +39294,84 @@
       "canonical_key": "listing:drom:398243134",
       "mode": "200k",
       "sent_at": "2026-12-23T09:37:40.434269+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|121099375.html": {
+      "message_id": 3636,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Москвич 407, 1958 1.4 MT 1.4 л (45 л.с.) , бензин , механика , задний , 48 850 км 75 000 ₽ без оценки Челябинск 2 минуты\\n💰 Цена: 75,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/moskvitch/407/121099375.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/UYJ6yc3sO8MCq9rUQk3zLqxo5EyxdWx3HXLLfYi8nshpo6744pIzHRh2Wbxr3cNzg4vs0OzORNGHGkwv/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/moskvitch/407/121099375.html",
+      "source": "Drom",
+      "title": "Москвич 407, 1958 1.4 MT 1.4 л (45 л.с.) , бензин , механика , задний , 48 850 км 75 000 ₽ без оценки Челябинск 2 минуты",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "москвич 407 1958 1 4 mt 1 4 л 45 л с бензин механика задний 48 850 км 75 000 без оценки челябинск 2 минуты",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 1958,
+        "mileage": 48850
+      },
+      "canonical_key": "listing:drom:121099375",
+      "mode": "200k",
+      "sent_at": "2026-12-23T09:42:47.572697+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|541809120.html": {
+      "message_id": 3638,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 2000 1.5 л (70 л.с.) , бензин , механика , передний , 300 000 км 70 000 ₽ нормальная цена Челябинск 2 минуты\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/541809120.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/pit-KsNDoJXBysbicODp_x1mwnafqgOW6Oamj4CSmkjbq_GGBz9ySgXnEzXQ3VRO6cOfmr32nyxtLTFO/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/541809120.html",
+      "source": "Drom",
+      "title": "Лада 21099, 2000 1.5 л (70 л.с.) , бензин , механика , передний , 300 000 км 70 000 ₽ нормальная цена Челябинск 2 минуты",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 2000 1 5 л 70 л с бензин механика передний 300 000 км 70 000 нормальная цена челябинск 2 минуты",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:541809120",
+      "mode": "200k",
+      "sent_at": "2026-12-23T09:42:50.811191+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|857656702.html": {
+      "message_id": 3640,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2004 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 390 000 км 130 000 ₽ высокая цена Челябин\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/857656702.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/G2VB0M1F9_vI8vT4w7BwQhf2liVvT_WK7fu7MZRqxZEpoBRmUL6TivUsEJdibq2HeRijGuhWcbqImmNr/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/857656702.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2004 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 390 000 км 130 000 ₽ высокая цена Челябин",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2004 1 5i mt 21102 1 5 л 78 л с бензин механика передний 390 000 км 130 000 высокая цена челябин",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 390000
+      },
+      "canonical_key": "listing:drom:857656702",
+      "mode": "200k",
+      "sent_at": "2026-12-23T09:42:53.968460+00:00",
       "unavailable_checks": 0
     }
   },
