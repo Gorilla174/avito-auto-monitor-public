@@ -3437,7 +3437,9 @@
     "200k|listing:avito:8643215469",
     "200k|listing:avito:8649003295",
     "200k|932076793.html",
-    "200k|listing:drom:932076793"
+    "200k|listing:drom:932076793",
+    "200k|909244450.html",
+    "200k|listing:drom:909244450"
   ],
   "messages": {
     "avito:8497548831": {
@@ -38896,6 +38898,32 @@
       "canonical_key": "listing:drom:932076793",
       "mode": "200k",
       "sent_at": "2026-12-23T08:03:15.307978+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|909244450.html": {
+      "message_id": 3608,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Богдан 2110, 2012 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 137 000 ₽ от\\n💰 Цена: 137,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/bogdan/2110/909244450.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/rWnNxI4itdFfh_lRw07NoZf2lWpMIJD80aWxN0oxMdQODqYNtXhlZIhrLEyJd9Twd3iXmR52hiC0k0Tg/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/bogdan/2110/909244450.html",
+      "source": "Drom",
+      "title": "Богдан 2110, 2012 1.6i MT 21101 1.6 л (80 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 137 000 ₽ от",
+      "price": 137000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "богдан 2110 2012 1 6i mt 21101 1 6 л 80 л с бензин механика передний 200 000 км только на дроме 137 000 от",
+        "price": 137000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:909244450",
+      "mode": "200k",
+      "sent_at": "2026-12-23T08:18:20.518806+00:00",
       "unavailable_checks": 0
     }
   },
