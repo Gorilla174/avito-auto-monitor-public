@@ -3647,7 +3647,19 @@
     "200k|listing:drom:570672386",
     "200k|listing:drom:581172486",
     "200k|listing:drom:617897004",
-    "200k|listing:drom:719680648"
+    "200k|listing:drom:719680648",
+    "200k|643750793.html",
+    "200k|717505779.html",
+    "200k|827311570.html",
+    "200k|859868246.html",
+    "200k|888091604.html",
+    "200k|932503727.html",
+    "200k|listing:drom:643750793",
+    "200k|listing:drom:717505779",
+    "200k|listing:drom:827311570",
+    "200k|listing:drom:859868246",
+    "200k|listing:drom:888091604",
+    "200k|listing:drom:932503727"
   ],
   "messages": {
     "avito:8497548831": {
@@ -41836,6 +41848,162 @@
       "canonical_key": "listing:drom:438056957",
       "mode": "200k",
       "sent_at": "2026-12-23T21:28:09.051311+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|932503727.html": {
+      "message_id": 3818,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Славута, 2007 1.2i MT Стандарт 1.2 л (62 л.с.) , бензин , механика , передний , 125 600 км от собственника 70 000 ₽ \\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/zaz/slavuta/932503727.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Eshd9bWerluXKUFus41vugSX5ai4yLJKmoEoC3KXFxVwn-10WQrvixyShxL2Pe1pc_u9errk0kl4sbKv/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/slavuta/932503727.html",
+      "source": "Drom",
+      "title": "ЗАЗ Славута, 2007 1.2i MT Стандарт 1.2 л (62 л.с.) , бензин , механика , передний , 125 600 км от собственника 70 000 ₽ ",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз славута 2007 1 2i mt стандарт 1 2 л 62 л с бензин механика передний 125 600 км от собственника 70 000",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 125600
+      },
+      "canonical_key": "listing:drom:932503727",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:32.777854+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|888091604.html": {
+      "message_id": 3820,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2005 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 150 000 км 120 000 ₽ хорошая\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/888091604.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/X4ykmEe5ZyeftOnAWEfhHKMSzbCW7Ls2tyOSxEfxrVwtbqV4r7Ci3FV7sk9mfTMRc4Co09H4jM-gF2iE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/888091604.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2005 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 150 000 км 120 000 ₽ хорошая",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2005 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 150 000 км 120 000 хорошая",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:888091604",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:37.767364+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|859868246.html": {
+      "message_id": 3822,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2002 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 348 000 км 100 000 ₽ нормальная цена Челя\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/859868246.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/CmfHiyUvPcViPc7xnDhaHejOeZ6O8lzeECGFvZVw5dEbUqasxXswLvK7AQ-aMIQicfbNP-29KoZPDcLa/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/859868246.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2002 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 348 000 км 100 000 ₽ нормальная цена Челя",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2002 1 5i mt 21102 1 5 л 78 л с бензин механика передний 348 000 км 100 000 нормальная цена челя",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 348000
+      },
+      "canonical_key": "listing:drom:859868246",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:42.469437+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|827311570.html": {
+      "message_id": 3824,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2007 1.6 л (80 л.с.) , бензин , механика , передний , 205 888 км только на Дроме 175 000 ₽ нормальная цена \\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/827311570.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/1_ogS4TJGZWcRO4JcorY_AA4t6waqHo_UlcY0Oa-_09hBmDGQsgfTkyXI8QsNNQxV6gXD3O729VyOrHR/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/827311570.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007 1.6 л (80 л.с.) , бензин , механика , передний , 205 888 км только на Дроме 175 000 ₽ нормальная цена ",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007 1 6 л 80 л с бензин механика передний 205 888 км только на дроме 175 000 нормальная цена",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 205888
+      },
+      "canonical_key": "listing:drom:827311570",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:47.631906+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|717505779.html": {
+      "message_id": 3826,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2001 1.5 л (92 л.с.) , бензин , механика , передний , 315 658 км только на Дроме 90 000 ₽ хорошая цена Челяби\\n💰 Цена: 90,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/717505779.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/BcgbC3ieP08CHmBwVGIiGWJEGbO8l76YLUJYJRkVQenujIyuthdW25LDJ-Hag0SBfqltUne4OMnPgT5q/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/717505779.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2001 1.5 л (92 л.с.) , бензин , механика , передний , 315 658 км только на Дроме 90 000 ₽ хорошая цена Челяби",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2001 1 5 л 92 л с бензин механика передний 315 658 км только на дроме 90 000 хорошая цена челяби",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 315658
+      },
+      "canonical_key": "listing:drom:717505779",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:52.213534+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|643750793.html": {
+      "message_id": 3828,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Starlet, 1996 1.3 л (85 л.с.) , бензин , АКПП , передний , 250 000 км от собственника только на Дроме 200 000 ₽ н\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/starlet/643750793.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/WTKM3GrDOJb3fsv2ty0Jhf7EH07eLFqEQ8jYpJv8VFg902G_hpu_WeWOrgpEHUlQuV425IyntRyNmZMS/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/starlet/643750793.html",
+      "source": "Drom",
+      "title": "Toyota Starlet, 1996 1.3 л (85 л.с.) , бензин , АКПП , передний , 250 000 км от собственника только на Дроме 200 000 ₽ н",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota starlet 1996 1 3 л 85 л с бензин акпп передний 250 000 км от собственника только на дроме 200 000 н",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:643750793",
+      "mode": "200k",
+      "sent_at": "2026-12-23T21:32:56.372950+00:00",
       "unavailable_checks": 0
     }
   },
