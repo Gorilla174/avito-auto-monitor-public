@@ -3531,7 +3531,11 @@
     "200k|544287518.html",
     "200k|listing:drom:544287518",
     "200k|513673624.html",
-    "200k|listing:drom:513673624"
+    "200k|listing:drom:513673624",
+    "200k|566009608.html",
+    "200k|905032846.html",
+    "200k|listing:drom:566009608",
+    "200k|listing:drom:905032846"
   ],
   "messages": {
     "avito:8497548831": {
@@ -40212,6 +40216,58 @@
       "canonical_key": "listing:drom:513673624",
       "mode": "200k",
       "sent_at": "2026-12-23T14:23:36.475592+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|905032846.html": {
+      "message_id": 3702,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2011 1.6 л (98 л.с.) , бензин , механика , передний , 359 132 км 199 000 ₽ отличная цена Kia центр на Б.Каш\\n💰 Цена: 199,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/905032846.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Fwkith2I-AQ0wrMdMzWTB4amZYZKwybrK8PIybevWfqP7o6mvhROlPBFNKP9QIB8e_mGh0wN6gFEYwgs/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/905032846.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2011 1.6 л (98 л.с.) , бензин , механика , передний , 359 132 км 199 000 ₽ отличная цена Kia центр на Б.Каш",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2011 1 6 л 98 л с бензин механика передний 359 132 км 199 000 отличная цена kia центр на б каш",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 359132
+      },
+      "canonical_key": "listing:drom:905032846",
+      "mode": "200k",
+      "sent_at": "2026-12-23T14:28:33.204261+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|566009608.html": {
+      "message_id": 3704,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2008 1.4 л (89 л.с.) , бензин , механика , передний , 380 000 км 94 000 ₽ без оценки Kia центр на Б.Каширин\\n💰 Цена: 94,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/566009608.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/h6_jaoFUVNyyGWjU8bSxCPAKO2q0kCxE-99rpTQ2mh75hcAy-UCmGYlZbOKJ8AD77PKkkU3nOzr8aH7h/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/566009608.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.4 л (89 л.с.) , бензин , механика , передний , 380 000 км 94 000 ₽ без оценки Kia центр на Б.Каширин",
+      "price": 94000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 4 л 89 л с бензин механика передний 380 000 км 94 000 без оценки kia центр на б каширин",
+        "price": 94000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 380000
+      },
+      "canonical_key": "listing:drom:566009608",
+      "mode": "200k",
+      "sent_at": "2026-12-23T14:28:38.363813+00:00",
       "unavailable_checks": 0
     }
   },
