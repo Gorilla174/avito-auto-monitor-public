@@ -3659,7 +3659,13 @@
     "200k|listing:drom:827311570",
     "200k|listing:drom:859868246",
     "200k|listing:drom:888091604",
-    "200k|listing:drom:932503727"
+    "200k|listing:drom:932503727",
+    "200k|avito:8475299398",
+    "200k|avito:8526119155",
+    "200k|avito:8548287897",
+    "200k|listing:avito:8475299398",
+    "200k|listing:avito:8526119155",
+    "200k|listing:avito:8548287897"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42004,6 +42010,84 @@
       "canonical_key": "listing:drom:643750793",
       "mode": "200k",
       "sent_at": "2026-12-23T21:32:56.372950+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548287897": {
+      "message_id": 3830,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 224 000 км\\n💰 Цена: 133,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_224_000_km_8548287897",
+      "photo_url": "https://90.img.avito.st/image/1/1._rzhara4UlXX3dBYkWGjjZLKUFNfy9BD18ZQV1HDWl9X.JA6doCyT58y_L3ucrPXlLUgRTLanyxRGP2jstb0zBkM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_224_000_km_8548287897",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 224 000 км",
+      "price": 133000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 224 000 км",
+        "price": 133000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 224000
+      },
+      "canonical_key": "listing:avito:8548287897",
+      "mode": "200k",
+      "sent_at": "2026-12-23T22:47:35.967011+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475299398": {
+      "message_id": 3832,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 151 535 км\\n💰 Цена: 150,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_151_535_km_8475299398",
+      "photo_url": "https://c60.img.avito.st/image/1/1.NtTKara4mj383Rgwqk4q47nKmDt0yxgr_MaYP3rDkjd8.avE0RGw3_q8PYRN7uSFZwbWQnhL47d3R7HMRmu8VVxg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_151_535_km_8475299398",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 151 535 км",
+      "price": 150000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 151 535 км",
+        "price": 150000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 151535
+      },
+      "canonical_key": "listing:avito:8475299398",
+      "mode": "200k",
+      "sent_at": "2026-12-23T22:47:39.009972+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526119155": {
+      "message_id": 3834,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely MK Cross 1.5 MT, 2014, 151 000 км\\n💰 Цена: 125,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/geely_mk_cross_1.5_mt_2014_151_000_km_8526119155",
+      "photo_url": "https://c60.img.avito.st/image/1/1.NBL1h7a4mPvDMBr2kZMhJYYnmv1LJhrtwyua-UUukPFD.dgqh0QmOp1CuzKGPBJtUKE7Z0KbChQS47jLRl6xaDH4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/geely_mk_cross_1.5_mt_2014_151_000_km_8526119155",
+      "source": "Avito",
+      "title": "Geely MK Cross 1.5 MT, 2014, 151 000 км",
+      "price": 125000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "geely mk cross 1 5 mt 2014 151 000 км",
+        "price": 125000,
+        "location": "челябинск",
+        "year": 2014,
+        "mileage": 151000
+      },
+      "canonical_key": "listing:avito:8526119155",
+      "mode": "200k",
+      "sent_at": "2026-12-23T22:47:42.807253+00:00",
       "unavailable_checks": 0
     }
   },
