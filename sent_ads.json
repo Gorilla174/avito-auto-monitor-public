@@ -3423,7 +3423,19 @@
     "200k|641375619.html",
     "200k|listing:drom:641375619",
     "200k|120322494.html",
-    "200k|listing:drom:120322494"
+    "200k|listing:drom:120322494",
+    "200k|avito:8527986263",
+    "200k|avito:8550627001",
+    "200k|avito:8564902276",
+    "200k|avito:8641938404",
+    "200k|avito:8643215469",
+    "200k|avito:8649003295",
+    "200k|listing:avito:8527986263",
+    "200k|listing:avito:8550627001",
+    "200k|listing:avito:8564902276",
+    "200k|listing:avito:8641938404",
+    "200k|listing:avito:8643215469",
+    "200k|listing:avito:8649003295"
   ],
   "messages": {
     "avito:8497548831": {
@@ -38700,6 +38712,162 @@
       "canonical_key": "listing:drom:120322494",
       "mode": "200k",
       "sent_at": "2026-12-23T06:18:10.798667+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8641938404": {
+      "message_id": 3594,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer Cedia 1.8 CVT, 2001, 285 000 км\\n💰 Цена: 195,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_cedia_1.8_cvt_2001_285_000_km_8641938404",
+      "photo_url": "https://c60.img.avito.st/image/1/1.vOCK17a4EAm8YJIE_omztfl3Eg80dpIfvHsSCzp-GAM8.QNCjN7LZX9rJuoCDniJ30Q43XA4IHeTkeZdBmqz5ijw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_cedia_1.8_cvt_2001_285_000_km_8641938404",
+      "source": "Avito",
+      "title": "Mitsubishi Lancer Cedia 1.8 CVT, 2001, 285 000 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 1 8 cvt 2001 285 000 км",
+        "price": 195000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 285000
+      },
+      "canonical_key": "listing:avito:8641938404",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:28.527494+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649003295": {
+      "message_id": 3596,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz 0.8 AT, 2005, 150 000 км\\n💰 Цена: 165,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_at_2005_150_000_km_8649003295",
+      "photo_url": "https://40.img.avito.st/image/1/1.xZPY2ra4aXrubet33rnaxat6a3xme-ts7nZreGhzYXBu.luwasH86i_PunCTplpjtdFnkXVVeNTxUZwxJXcehepk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_at_2005_150_000_km_8649003295",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 AT, 2005, 150 000 км",
+      "price": 165000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 at 2005 150 000 км",
+        "price": 165000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8649003295",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:30.200820+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8564902276": {
+      "message_id": 3598,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 170 000 км\\n💰 Цена: 184,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_170_000_km_8564902276",
+      "photo_url": "https://c80.img.avito.st/image/1/1.ycaARLa4ZS-28-cinif9h_PkZyk-5ec5tuhnLTDtbSU2.WDJd9bOPhTtR-PrPg42bjZd0dkl20cGWfwcxeH_t3cE",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_170_000_km_8564902276",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 170 000 км",
+      "price": 184000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2012 170 000 км",
+        "price": 184000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8564902276",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:32.848695+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8527986263": {
+      "message_id": 3600,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 295 000 км\\n💰 Цена: 150,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_priora_1.6_mt_2008_295_000_km_8527986263",
+      "photo_url": "https://50.img.avito.st/image/1/1.FM_Ak7a4uCb2JDor5OMTs8kzuiB-Mjow9j-6JHA6sCx2.1AIfbYK78MRQgmJU2vbgaMkMzI2e5qbbv6xoqF0J1ko",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_priora_1.6_mt_2008_295_000_km_8527986263",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 295 000 км",
+      "price": 150000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 295 000 км",
+        "price": 150000,
+        "location": "златоуст",
+        "year": 2008,
+        "mileage": 295000
+      },
+      "canonical_key": "listing:avito:8527986263",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:34.528130+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550627001": {
+      "message_id": 3602,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2111 1.6 MT, 2005, 270 000 км\\n💰 Цена: 75,800 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2111_1.6_mt_2005_270_000_km_8550627001",
+      "photo_url": "https://c90.img.avito.st/image/1/1.4_LYOra4Txvujc0Wkj3f2quaTR1mm80N7pZNGWiTRxFu.Tb0YaiQm4oQ5i4kBL5nwJmU7fYtAuChK_1fQnGAD2jo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2111_1.6_mt_2005_270_000_km_8550627001",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2005, 270 000 км",
+      "price": 75800,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2005 270 000 км",
+        "price": 75800,
+        "location": "златоуст",
+        "year": 2005,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:avito:8550627001",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:36.857211+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643215469": {
+      "message_id": 3604,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2010, 215 000 км\\n💰 Цена: 125,500 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/moskovskaya_oblast_voskresenskoe/avtomobili/vaz_lada_2114_samara_1.6_mt_2010_215_000_km_8643215469",
+      "photo_url": "https://b20.img.avito.st/image/1/1.9MyLnra4WCW9Kdoo7-3pnPg-WiM1P9ozvTJaJzs3UC89.Zq7wPaHtnX5cMHihwY5qtWkmlgGTd-plsY4RwnCCQEw?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/moskovskaya_oblast_voskresenskoe/avtomobili/vaz_lada_2114_samara_1.6_mt_2010_215_000_km_8643215469",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2010, 215 000 км",
+      "price": 125500,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2010 215 000 км",
+        "price": 125500,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 215000
+      },
+      "canonical_key": "listing:avito:8643215469",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:47:39.307864+00:00",
       "unavailable_checks": 0
     }
   },
