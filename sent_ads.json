@@ -3421,7 +3421,9 @@
     "200k|834147196.html",
     "200k|listing:drom:834147196",
     "200k|641375619.html",
-    "200k|listing:drom:641375619"
+    "200k|listing:drom:641375619",
+    "200k|120322494.html",
+    "200k|listing:drom:120322494"
   ],
   "messages": {
     "avito:8497548831": {
@@ -38672,6 +38674,32 @@
       "canonical_key": "listing:drom:641375619",
       "mode": "200k",
       "sent_at": "2026-12-23T05:23:09.371259+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|120322494.html": {
+      "message_id": 3592,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2114 Самара, 2011 1.6 л (81 л.с.) , бензин , механика , передний , 200 000 км 57 000 ₽ Челябинск 2 минуты назад\\n💰 Цена: 57,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2114/120322494.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/9nYZQoYk7EPvSRzCZrH6OjS8iswWYkorI944SzlsC6Ga8Lv80v69CScXoRy6m7SruJUgpd-jeA_TUzNF/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/120322494.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2011 1.6 л (81 л.с.) , бензин , механика , передний , 200 000 км 57 000 ₽ Челябинск 2 минуты назад",
+      "price": 57000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2011 1 6 л 81 л с бензин механика передний 200 000 км 57 000 челябинск 2 минуты назад",
+        "price": 57000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:120322494",
+      "mode": "200k",
+      "sent_at": "2026-12-23T06:18:10.798667+00:00",
       "unavailable_checks": 0
     }
   },
