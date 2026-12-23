@@ -3499,7 +3499,33 @@
     "200k|853420171.html",
     "200k|listing:drom:853420171",
     "200k|362307822.html",
-    "200k|listing:drom:362307822"
+    "200k|listing:drom:362307822",
+    "200k|avito:8488485076",
+    "200k|avito:8528897272",
+    "200k|avito:8538254399",
+    "200k|avito:8550944006",
+    "200k|avito:8565757828",
+    "200k|avito:8568512685",
+    "200k|avito:8597812991",
+    "200k|avito:8598532296",
+    "200k|avito:8641977650",
+    "200k|avito:8643233293",
+    "200k|avito:8672256301",
+    "200k|avito:8684822402",
+    "200k|avito:8703684190",
+    "200k|listing:avito:8488485076",
+    "200k|listing:avito:8528897272",
+    "200k|listing:avito:8538254399",
+    "200k|listing:avito:8550944006",
+    "200k|listing:avito:8565757828",
+    "200k|listing:avito:8568512685",
+    "200k|listing:avito:8597812991",
+    "200k|listing:avito:8598532296",
+    "200k|listing:avito:8641977650",
+    "200k|listing:avito:8643233293",
+    "200k|listing:avito:8672256301",
+    "200k|listing:avito:8684822402",
+    "200k|listing:avito:8703684190"
   ],
   "messages": {
     "avito:8497548831": {
@@ -39764,6 +39790,344 @@
       "canonical_key": "listing:drom:362307822",
       "mode": "200k",
       "sent_at": "2026-12-23T12:33:09.956559+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8488485076": {
+      "message_id": 3670,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2106 1.5 MT, 1996, 60 000 км\\n💰 Цена: 175,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/vaz_lada_2106_1.5_mt_1996_60_000_km_8488485076",
+      "photo_url": "https://b20.img.avito.st/image/1/1.xa7A4La4aUf2V-tKxo_njLNAa0F-QetR9kxrRXBJYU12.4-nHWKbmIetSySaIanWdZQIaBFRnZrOFRL7onswumCU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_2106_1.5_mt_1996_60_000_km_8488485076",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.5 MT, 1996, 60 000 км",
+      "price": 175000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 5 mt 1996 60 000 км",
+        "price": 175000,
+        "location": "кыштым",
+        "year": 1996,
+        "mileage": 60000
+      },
+      "canonical_key": "listing:avito:8488485076",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:08.705816+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528897272": {
+      "message_id": 3672,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer 1.5 AT, 1999, 280 000 км\\n💰 Цена: 60,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/mitsubishi_lancer_1.5_at_1999_280_000_km_8528897272",
+      "photo_url": "https://b00.img.avito.st/image/1/1.ML7Epra4nFfyER5aqKZ9m7cGnlF6Bx5B8gqeVXQPlF1y.8GUhgJlwnmp47lJ5WnZPKGVaUFaOeJHLOt1KN--xBCU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/mitsubishi_lancer_1.5_at_1999_280_000_km_8528897272",
+      "source": "Avito",
+      "title": "Mitsubishi Lancer 1.5 AT, 1999, 280 000 км",
+      "price": 60000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "mitsubishi lancer 1 5 at 1999 280 000 км",
+        "price": 60000,
+        "location": "кыштым",
+        "year": 1999,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:avito:8528897272",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:11.556678+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565757828": {
+      "message_id": 3674,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2010, 270 700 км\\n💰 Цена: 195,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2010_270_700_km_8565757828",
+      "photo_url": "https://b00.img.avito.st/image/1/1.qO5A0ba4BAd2ZoYKHOPxyzNxBgH-cIYRdn0GBfB4DA32.t_6ZNn0lO6qQIB2nEwltBveQwAcxyFmEbCv336s1u2M?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2010_270_700_km_8565757828",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2010, 270 700 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2010 270 700 км",
+        "price": 195000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 270700
+      },
+      "canonical_key": "listing:avito:8565757828",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:14.462215+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8684822402": {
+      "message_id": 3676,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2004, 200 000 км\\n💰 Цена: 157,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2004_200_000_km_8684822402",
+      "photo_url": "https://50.img.avito.st/image/1/1.AP8yEba4rBYEpi4bPg133kGxrhCMsC4ABL2uFIK4pByE.CbzE02QWMicZ4yZRgdI2Ot0fMcwpQaH0EPz-EnohQpY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2004_200_000_km_8684822402",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2004, 200 000 км",
+      "price": 157000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2004 200 000 км",
+        "price": 157000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8684822402",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:16.341957+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703684190": {
+      "message_id": 3678,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.4 MT, 2008, 182 300 км\\n💰 Цена: 145,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.4_mt_2008_182_300_km_8703684190",
+      "photo_url": "https://50.img.avito.st/image/1/1.S70Pqra451Q5HWVZFat5nXwK5VKxC2VCOQblVr8D7165.0Feknl7pKsLMyxyZJms-9ocY2viACDsG8Lb0ghc9cPU",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.4_mt_2008_182_300_km_8703684190",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.4 MT, 2008, 182 300 км",
+      "price": 145000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 4 mt 2008 182 300 км",
+        "price": 145000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 182300
+      },
+      "canonical_key": "listing:avito:8703684190",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:18.195343+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8597812991": {
+      "message_id": 3680,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely MK 1.5 MT, 2011, 150 000 км\\n💰 Цена: 100,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/geely_mk_1.5_mt_2011_150_000_km_8597812991",
+      "photo_url": "https://c80.img.avito.st/image/1/1.13srRLa4e5Id8_mfCV_HW1jkeZSV5fmEHeh5kJvtc5id.4kJNpoKoaDagdaaZLbBhGC9dlgZHZybD5-zj4mqSxh4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/geely_mk_1.5_mt_2011_150_000_km_8597812991",
+      "source": "Avito",
+      "title": "Geely MK 1.5 MT, 2011, 150 000 км",
+      "price": 100000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "geely mk 1 5 mt 2011 150 000 км",
+        "price": 100000,
+        "location": "миасс",
+        "year": 2011,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8597812991",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:21.033905+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598532296": {
+      "message_id": 3682,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2001, 128 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.5_mt_2001_128_000_km_8598532296",
+      "photo_url": "https://60.img.avito.st/image/1/1.hFyXoba4KLWhFqq4k8PmfOQBKrMpAKqjoQ0qtycIIL8h.eiuUWVave42XGaw5jB-CfLVFQN3WXvuY7WrL30-Z3aI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2110_1.5_mt_2001_128_000_km_8598532296",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2001, 128 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2001 128 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 128000
+      },
+      "canonical_key": "listing:avito:8598532296",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:23.001294+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550944006": {
+      "message_id": 3684,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi L300 2.0 MT, 1990, 260 000 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/mitsubishi_l300_2.0_mt_1990_260_000_km_8550944006",
+      "photo_url": "https://80.img.avito.st/image/1/1.R7omsLa461MQB2leJMVtnlUQ6VWYEWlFEBzpUZYZ41mQ.UH4SJleECT_JIbbW2IZMRLc6mdH-vuZfiI67Vj1Brsk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/mitsubishi_l300_2.0_mt_1990_260_000_km_8550944006",
+      "source": "Avito",
+      "title": "Mitsubishi L300 2.0 MT, 1990, 260 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "mitsubishi l300 2 0 mt 1990 260 000 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 1990,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:avito:8550944006",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:24.878367+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643233293": {
+      "message_id": 3686,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 305 450 км\\n💰 Цена: 120,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2112_1.6_mt_2007_305_450_km_8643233293",
+      "photo_url": "https://c60.img.avito.st/image/1/1.IJmvIra4jHCZlQ5942J3u9yCjnYRgw5mmY6Och-LhHoZ.ScfhAQfYiDdUeObbGI1ufLbf5nfAbFGB8frGZnVTtUs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2112_1.6_mt_2007_305_450_km_8643233293",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 305 450 км",
+      "price": 120000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 305 450 км",
+        "price": 120000,
+        "location": "копейск",
+        "year": 2007,
+        "mileage": 305450
+      },
+      "canonical_key": "listing:avito:8643233293",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:27.760871+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538254399": {
+      "message_id": 3688,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2004, 100 000 км\\n💰 Цена: 87,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2004_100_000_km_8538254399",
+      "photo_url": "https://c80.img.avito.st/image/1/1.0fDGx7a4fRnwcP8U6JCB17Vnfx94Zv8P8Gt_G3ZudRNw.CY62HC71zY_95JVJLAg_AhrwAExhtRo4zmTTJ2Enb2o",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2004_100_000_km_8538254399",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2004, 100 000 км",
+      "price": 87000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2004 100 000 км",
+        "price": 87000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8538254399",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:30.523992+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568512685": {
+      "message_id": 3690,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Haima 3 1.8 MT, 2011, 220 000 км\\n💰 Цена: 180,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/haima_3_1.8_mt_2011_220_000_km_8568512685",
+      "photo_url": "https://b00.img.avito.st/image/1/1.53vSuLa4S5LkD8mfkNuQXKEYSZRsGcmE5BRJkGIRQ5hk.KQTfMY7Fo6dp0PeIfQmADBobB6W-286F-G73FkNh7gE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/haima_3_1.8_mt_2011_220_000_km_8568512685",
+      "source": "Avito",
+      "title": "Haima 3 1.8 MT, 2011, 220 000 км",
+      "price": 180000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "haima 3 1 8 mt 2011 220 000 км",
+        "price": 180000,
+        "location": "миасс",
+        "year": 2011,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8568512685",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:33.245540+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8641977650": {
+      "message_id": 3692,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chrysler PT Cruiser 2.4 MT, 2001, 200 000 км\\n💰 Цена: 170,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chrysler_pt_cruiser_2.4_mt_2001_200_000_km_8641977650",
+      "photo_url": "https://c70.img.avito.st/image/1/1.AmPCf7a4ror0yCyHyh9fT7HfrIx83iyc9NOsiHLWpoB0.-FhorE77yzkVx-937P4UHl6fM6s3RPO5cEHjIzuvG0s",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chrysler_pt_cruiser_2.4_mt_2001_200_000_km_8641977650",
+      "source": "Avito",
+      "title": "Chrysler PT Cruiser 2.4 MT, 2001, 200 000 км",
+      "price": 170000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chrysler pt cruiser 2 4 mt 2001 200 000 км",
+        "price": 170000,
+        "location": "челябинск",
+        "year": 2001,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8641977650",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:35.847592+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672256301": {
+      "message_id": 3694,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.6 MT, 2010, 117 300 км\\n💰 Цена: 84,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.6_mt_2010_117_300_km_8672256301",
+      "photo_url": "https://90.img.avito.st/image/1/1.OFv2Hba4lLLAqha_ikFXU4O9lrRIvBakwLGWsEa0nLhA.xO9yxm2tr6mrp0FevEVQgGMHwQN8HqhaGU_y7poxUUY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.6_mt_2010_117_300_km_8672256301",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.6 MT, 2010, 117 300 км",
+      "price": 84000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 6 mt 2010 117 300 км",
+        "price": 84000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 117300
+      },
+      "canonical_key": "listing:avito:8672256301",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:48:37.708743+00:00",
       "unavailable_checks": 0
     }
   },
