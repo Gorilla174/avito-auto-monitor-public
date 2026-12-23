@@ -3417,7 +3417,9 @@
     "200k|398803970.html",
     "200k|listing:drom:398803970",
     "200k|665760492.html",
-    "200k|listing:drom:665760492"
+    "200k|listing:drom:665760492",
+    "200k|834147196.html",
+    "200k|listing:drom:834147196"
   ],
   "messages": {
     "avito:8497548831": {
@@ -38616,6 +38618,32 @@
       "canonical_key": "listing:drom:665760492",
       "mode": "200k",
       "sent_at": "2026-12-23T03:52:47.266947+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|834147196.html": {
+      "message_id": 3588,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2005\\n💰 Цена: 165,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/834147196.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/834147196.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2005",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2005",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:834147196",
+      "mode": "200k",
+      "sent_at": "2026-12-23T05:17:56.991583+00:00",
       "unavailable_checks": 0
     }
   },
