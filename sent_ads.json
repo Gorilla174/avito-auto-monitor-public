@@ -3529,7 +3529,9 @@
     "200k|234415273.html",
     "200k|listing:drom:234415273",
     "200k|544287518.html",
-    "200k|listing:drom:544287518"
+    "200k|listing:drom:544287518",
+    "200k|513673624.html",
+    "200k|listing:drom:513673624"
   ],
   "messages": {
     "avito:8497548831": {
@@ -40184,6 +40186,32 @@
       "canonical_key": "listing:drom:544287518",
       "mode": "200k",
       "sent_at": "2026-12-23T13:03:19.361353+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|513673624.html": {
+      "message_id": 3700,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery QQ6 S21, 2009 1.3 MT Lux 1.3 л (83 л.с.) , бензин , механика , передний , 101 000 км только на Дроме 99 000 ₽ отли\\n💰 Цена: 99,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/qq6_s21/513673624.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/0LCcZpgDXnR_KfHjn1vHcgqP8hl_CnBWajA_ikC5DpBdnbUCmdXExgTbVG6CDSaD_yuXpI7mJde8q7sP/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/qq6_s21/513673624.html",
+      "source": "Drom",
+      "title": "Chery QQ6 S21, 2009 1.3 MT Lux 1.3 л (83 л.с.) , бензин , механика , передний , 101 000 км только на Дроме 99 000 ₽ отли",
+      "price": 99000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery qq6 s21 2009 1 3 mt lux 1 3 л 83 л с бензин механика передний 101 000 км только на дроме 99 000 отли",
+        "price": 99000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 101000
+      },
+      "canonical_key": "listing:drom:513673624",
+      "mode": "200k",
+      "sent_at": "2026-12-23T14:23:36.475592+00:00",
       "unavailable_checks": 0
     }
   },
