@@ -3497,7 +3497,9 @@
     "200k|163258377.html",
     "200k|listing:drom:163258377",
     "200k|853420171.html",
-    "200k|listing:drom:853420171"
+    "200k|listing:drom:853420171",
+    "200k|362307822.html",
+    "200k|listing:drom:362307822"
   ],
   "messages": {
     "avito:8497548831": {
@@ -39736,6 +39738,32 @@
       "canonical_key": "listing:drom:853420171",
       "mode": "200k",
       "sent_at": "2026-12-23T12:03:36.751582+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|362307822.html": {
+      "message_id": 3668,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 2000 1.5i MT 21099-20 Стандарт 1.5 л (78 л.с.) , бензин , механика , передний , 170 000 км 140 000 ₽ высокая\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/362307822.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/2WmXGRed5OIL3wROnDlIsuhykVlBtPR5T0z_GcIF9vrfb0rrCR7-4CBDAHt-I6imx1jfs0h6sM5NcW49/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/362307822.html",
+      "source": "Drom",
+      "title": "Лада 21099, 2000 1.5i MT 21099-20 Стандарт 1.5 л (78 л.с.) , бензин , механика , передний , 170 000 км 140 000 ₽ высокая",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 2000 1 5i mt 21099 20 стандарт 1 5 л 78 л с бензин механика передний 170 000 км 140 000 высокая",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:drom:362307822",
+      "mode": "200k",
+      "sent_at": "2026-12-23T12:33:09.956559+00:00",
       "unavailable_checks": 0
     }
   },
