@@ -3691,7 +3691,17 @@
     "200k|109218152.html",
     "200k|listing:drom:109218152",
     "200k|503949776.html",
-    "200k|listing:drom:503949776"
+    "200k|listing:drom:503949776",
+    "200k|avito:8475633073",
+    "200k|avito:8492149935",
+    "200k|avito:8538160076",
+    "200k|avito:8548765567",
+    "200k|avito:8644975656",
+    "200k|listing:avito:8475633073",
+    "200k|listing:avito:8492149935",
+    "200k|listing:avito:8538160076",
+    "200k|listing:avito:8548765567",
+    "200k|listing:avito:8644975656"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42452,6 +42462,136 @@
       "canonical_key": "listing:drom:503949776",
       "mode": "200k",
       "sent_at": "2026-12-24T08:33:20.047143+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548765567": {
+      "message_id": 3864,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Peugeot 206 1.4 MT, 2008, 270 000 км\\n💰 Цена: 130,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/peugeot_206_1.4_mt_2008_270_000_km_8548765567",
+      "photo_url": "https://50.img.avito.st/image/1/1.t3-ORra4G5a48Zmb7Fizev3mGZAw55mAuOoZlD7vE5w4.oSzROVx2UWKNRJxaAN8pdfEnxqdMYGMJERA4avYwuXQ",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/peugeot_206_1.4_mt_2008_270_000_km_8548765567",
+      "source": "Avito",
+      "title": "Peugeot 206 1.4 MT, 2008, 270 000 км",
+      "price": 130000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "peugeot 206 1 4 mt 2008 270 000 км",
+        "price": 130000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:avito:8548765567",
+      "mode": "200k",
+      "sent_at": "2026-12-24T08:47:31.570552+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492149935": {
+      "message_id": 3866,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2005, 99 999 км\\n💰 Цена: 90,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2005_99_999_km_8492149935",
+      "photo_url": "https://c80.img.avito.st/image/1/1.Ndl48ba4mTBORhs9HsFg2QtRmzbGUBsmTl2bMshYkTrO.fr40WuFefgrDI6K7qIIjrZrsPEwtedx2wZ9RplElU5I",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.5_mt_2005_99_999_km_8492149935",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2005, 99 999 км",
+      "price": 90000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2005 99 999 км",
+        "price": 90000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:avito:8492149935",
+      "mode": "200k",
+      "sent_at": "2026-12-24T08:47:34.621914+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538160076": {
+      "message_id": 3868,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2010, 185 000 км\\n💰 Цена: 180,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2010_185_000_km_8538160076",
+      "photo_url": "https://90.img.avito.st/image/1/1.Eqcfura4vk4pDTxDN755qmwavEihGzxYKRa8TK8TtkSp.dwARAolYNvcYVzV1Y3kS9_SUJviNCFaErpvkDfHf8ec",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2010_185_000_km_8538160076",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2010, 185 000 км",
+      "price": 180000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2010 185 000 км",
+        "price": 180000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 185000
+      },
+      "canonical_key": "listing:avito:8538160076",
+      "mode": "200k",
+      "sent_at": "2026-12-24T08:47:36.435543+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8644975656": {
+      "message_id": 3870,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга 2.4 MT, 2008, 105 000 км\\n💰 Цена: 120,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/gaz_31105_volga_2.4_mt_2008_105_000_km_8644975656",
+      "photo_url": "https://b20.img.avito.st/image/1/1.h3w_4ba4K5UJVqmYPZvqEk1BKZOBQKmDCU0pl49II5-J.FrNr6A5doFv0hBDo8SmkyYQxJt775i9fzda4z3wnPn4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/gaz_31105_volga_2.4_mt_2008_105_000_km_8644975656",
+      "source": "Avito",
+      "title": "ГАЗ 31105 Волга 2.4 MT, 2008, 105 000 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "газ 31105 волга 2 4 mt 2008 105 000 км",
+        "price": 120000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 105000
+      },
+      "canonical_key": "listing:avito:8644975656",
+      "mode": "200k",
+      "sent_at": "2026-12-24T08:47:39.030914+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8475633073": {
+      "message_id": 3872,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.4 MT, 2008, 115 000 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.4_mt_2008_115_000_km_8475633073",
+      "photo_url": "https://b40.img.avito.st/image/1/1.F8Aiara4uykU3TkkAGpUwlHKuS-cyzk_FMa5K5LDsyOU.pbP_BguNcXKzTvl7-y0hqy1zumH0vRBkNf71kJ5-Xmk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.4_mt_2008_115_000_km_8475633073",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.4 MT, 2008, 115 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 4 mt 2008 115 000 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 115000
+      },
+      "canonical_key": "listing:avito:8475633073",
+      "mode": "200k",
+      "sent_at": "2026-12-24T08:47:45.629083+00:00",
       "unavailable_checks": 0
     }
   },
