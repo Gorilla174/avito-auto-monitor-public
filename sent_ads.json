@@ -3667,7 +3667,11 @@
     "200k|listing:avito:8526119155",
     "200k|listing:avito:8548287897",
     "200k|930051419.html",
-    "200k|listing:drom:930051419"
+    "200k|listing:drom:930051419",
+    "200k|avito:8476615054",
+    "200k|avito:8548002656",
+    "200k|listing:avito:8476615054",
+    "200k|listing:avito:8548002656"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42116,6 +42120,58 @@
       "canonical_key": "listing:drom:930051419",
       "mode": "200k",
       "sent_at": "2026-12-23T23:02:47.749717+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548002656": {
+      "message_id": 3838,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2007, 222 222 км\\n💰 Цена: 160,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2007_222_222_km_8548002656",
+      "photo_url": "https://40.img.avito.st/image/1/1.5TD3JLa4SdnBk8vUsTPDIoKES99JhcvPwYhL20eNQdNB.6rKO4MNSSTMMSq3Uek7jJWvN2M2xldxA96L4YBv8J0Y",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2007_222_222_km_8548002656",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2007, 222 222 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2007 222 222 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 222222
+      },
+      "canonical_key": "listing:avito:8548002656",
+      "mode": "200k",
+      "sent_at": "2026-12-24T00:47:25.541552+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476615054": {
+      "message_id": 3840,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan 1.6 MT, 2008, 241 056 км\\n💰 Цена: 185,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/renault_logan_1.6_mt_2008_241_056_km_8476615054",
+      "photo_url": "https://c80.img.avito.st/image/1/1.ZPw1hba4yBUDMkoYcdAswEYlyhOLJEoDAynKF4UswB-D.Rv8LOtndVffx0PPkNYEPTyh6pEaLBfwFj4isvldAqoM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/renault_logan_1.6_mt_2008_241_056_km_8476615054",
+      "source": "Avito",
+      "title": "Renault Logan 1.6 MT, 2008, 241 056 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "renault logan 1 6 mt 2008 241 056 км",
+        "price": 185000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 241056
+      },
+      "canonical_key": "listing:avito:8476615054",
+      "mode": "200k",
+      "sent_at": "2026-12-24T00:48:01.613452+00:00",
       "unavailable_checks": 0
     }
   },
