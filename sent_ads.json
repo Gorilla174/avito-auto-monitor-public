@@ -3829,7 +3829,9 @@
     "200k|492517791.html",
     "200k|listing:drom:492517791",
     "200k|avito:8550794541",
-    "200k|listing:avito:8550794541"
+    "200k|listing:avito:8550794541",
+    "200k|168290884.html",
+    "200k|listing:drom:168290884"
   ],
   "messages": {
     "avito:8497548831": {
@@ -44384,6 +44386,32 @@
       "canonical_key": "listing:avito:8550794541",
       "mode": "200k",
       "sent_at": "2026-12-24T20:47:20.901391+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|168290884.html": {
+      "message_id": 4003,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Lifan Breez, 2011 1.3 л (89 л.с.) , бензин , механика , передний , 235 000 км только на Дроме 100 001 ₽ без оценки Челяб\\n💰 Цена: 100,001 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lifan/breez/168290884.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/dMXLewkCimCkmz3rV36IeJ0pDW36V2JPx818Go5BNUv4HZAbQQxt3qcgRlR5je2itOvFiVTbBSMShhG5/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lifan/breez/168290884.html",
+      "source": "Drom",
+      "title": "Lifan Breez, 2011 1.3 л (89 л.с.) , бензин , механика , передний , 235 000 км только на Дроме 100 001 ₽ без оценки Челяб",
+      "price": 100001,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "lifan breez 2011 1 3 л 89 л с бензин механика передний 235 000 км только на дроме 100 001 без оценки челяб",
+        "price": 100001,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 235000
+      },
+      "canonical_key": "listing:drom:168290884",
+      "mode": "200k",
+      "sent_at": "2026-12-24T21:17:28.965770+00:00",
       "unavailable_checks": 0
     }
   },
