@@ -3753,7 +3753,9 @@
     "200k|279231308.html",
     "200k|listing:drom:279231308",
     "200k|500868257.html",
-    "200k|listing:drom:500868257"
+    "200k|listing:drom:500868257",
+    "200k|155473233.html",
+    "200k|listing:drom:155473233"
   ],
   "messages": {
     "avito:8497548831": {
@@ -43320,6 +43322,32 @@
       "canonical_key": "listing:drom:500868257",
       "mode": "200k",
       "sent_at": "2026-12-24T12:13:05.657180+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|155473233.html": {
+      "message_id": 3927,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Capella, 1997 1.8 л (125 л.с.) , бензин , АКПП , передний , 200 000 км 135 000 ₽ без оценки Челябинск 3 минуты наз\\n💰 Цена: 135,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/capella/155473233.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/XZ-drC0dJKJL7_8BiBD8OJUPGK2Vfvl2Sb1UhaqCwt0o76IaGiyd4cCsjq4U-row6RyaQCOLiphh9Cqf/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/capella/155473233.html",
+      "source": "Drom",
+      "title": "Mazda Capella, 1997 1.8 л (125 л.с.) , бензин , АКПП , передний , 200 000 км 135 000 ₽ без оценки Челябинск 3 минуты наз",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda capella 1997 1 8 л 125 л с бензин акпп передний 200 000 км 135 000 без оценки челябинск 3 минуты наз",
+        "price": 135000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:155473233",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:17:58.683417+00:00",
       "unavailable_checks": 0
     }
   },
