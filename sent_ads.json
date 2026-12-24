@@ -3679,7 +3679,9 @@
     "200k|578094938.html",
     "200k|listing:drom:578094938",
     "200k|936334170.html",
-    "200k|listing:drom:936334170"
+    "200k|listing:drom:936334170",
+    "200k|300761431.html",
+    "200k|listing:drom:300761431"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42284,6 +42286,32 @@
       "canonical_key": "listing:drom:936334170",
       "mode": "200k",
       "sent_at": "2026-12-24T05:17:34.192063+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|300761431.html": {
+      "message_id": 3852,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2007\\n💰 Цена: 110,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/300761431.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/300761431.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:300761431",
+      "mode": "200k",
+      "sent_at": "2026-12-24T05:22:35.109839+00:00",
       "unavailable_checks": 0
     }
   },
