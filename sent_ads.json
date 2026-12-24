@@ -3817,7 +3817,15 @@
     "200k|listing:avito:8475827551",
     "200k|listing:avito:8498794473",
     "200k|594758444.html",
-    "200k|listing:drom:594758444"
+    "200k|listing:drom:594758444",
+    "200k|avito:8488278057",
+    "200k|avito:8642349879",
+    "200k|avito:8703396290",
+    "200k|avito:8704848840",
+    "200k|listing:avito:8488278057",
+    "200k|listing:avito:8642349879",
+    "200k|listing:avito:8703396290",
+    "200k|listing:avito:8704848840"
   ],
   "messages": {
     "avito:8497548831": {
@@ -44216,6 +44224,110 @@
       "canonical_key": "listing:drom:594758444",
       "mode": "200k",
       "sent_at": "2026-12-24T17:42:53.771125+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703396290": {
+      "message_id": 3991,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2101 1.3 MT, 1981, 17 000 км\\n💰 Цена: 187,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1981_17_000_km_8703396290",
+      "photo_url": "https://c60.img.avito.st/image/1/1.obvTMba4DVLlho9fnWfjraCRD1RtkI9E5Z0PUGOYBVhl.lY1XpbBKQX11yjnXD77hJB8zhoz-xDpEhyPYbw4hOS8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1981_17_000_km_8703396290",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.3 MT, 1981, 17 000 км",
+      "price": 187000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 3 mt 1981 17 000 км",
+        "price": 187000,
+        "location": "челябинск",
+        "year": 1981,
+        "mileage": 17000
+      },
+      "canonical_key": "listing:avito:8703396290",
+      "mode": "200k",
+      "sent_at": "2026-12-24T18:47:48.225874+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642349879": {
+      "message_id": 3993,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 227 000 км\\n💰 Цена: 165,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_227_000_km_8642349879",
+      "photo_url": "https://30.img.avito.st/image/1/1.USjTI7a4_cHllH_M_W46PKCD_8dtgn_X5Y__w2OK9ctl.C5V3S-4chgLObli-cITXpPFsuXnm8UZTknGaOF5jDoI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_227_000_km_8642349879",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 227 000 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 227 000 км",
+        "price": 165000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 227000
+      },
+      "canonical_key": "listing:avito:8642349879",
+      "mode": "200k",
+      "sent_at": "2026-12-24T18:47:50.819737+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8488278057": {
+      "message_id": 3995,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Cube 1.3 AT, 2002, 200 000 км\\n💰 Цена: 86,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/nissan_cube_1.3_at_2002_200_000_km_8488278057",
+      "photo_url": "https://b00.img.avito.st/image/1/1.T5rHKLa443Pxn2F-1R1t5bWI4XV5iWFl8YThcXeB63lx.2NvIOc5NBJmEb6qP_Y3oQMKoaFfa0CNc55c3GlSyZQQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_cube_1.3_at_2002_200_000_km_8488278057",
+      "source": "Avito",
+      "title": "Nissan Cube 1.3 AT, 2002, 200 000 км",
+      "price": 86000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan cube 1 3 at 2002 200 000 км",
+        "price": 86000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8488278057",
+      "mode": "200k",
+      "sent_at": "2026-12-24T18:47:53.720087+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704848840": {
+      "message_id": 3997,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.6 MT, 2005, 150 000 км\\n💰 Цена: 65,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.6_mt_2005_150_000_km_8704848840",
+      "photo_url": "https://20.img.avito.st/image/1/1.SWBc3La45Ylqa2eEQtVWCyx854_ifWefanDni-x17YPq.uwuW6IxkofxQFtfGddYS6pmWcD-OOpzEtPbuTCU05-4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.6_mt_2005_150_000_km_8704848840",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2005, 150 000 км",
+      "price": 65000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2005 150 000 км",
+        "price": 65000,
+        "location": "копейск",
+        "year": 2005,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8704848840",
+      "mode": "200k",
+      "sent_at": "2026-12-24T18:47:58.644025+00:00",
       "unavailable_checks": 0
     }
   },
