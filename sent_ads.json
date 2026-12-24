@@ -3743,7 +3743,9 @@
     "200k|listing:avito:8617941333",
     "200k|listing:avito:8618848642",
     "200k|listing:avito:8645212844",
-    "200k|listing:avito:8703120404"
+    "200k|listing:avito:8703120404",
+    "200k|289494078.html",
+    "200k|listing:drom:289494078"
   ],
   "messages": {
     "avito:8497548831": {
@@ -43180,6 +43182,32 @@
       "canonical_key": "listing:avito:8529438496",
       "mode": "200k",
       "sent_at": "2026-12-24T10:48:09.759766+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|289494078.html": {
+      "message_id": 3916,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2007\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/289494078.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/G9aDa_8z8GTzb0tp5-UdbblrbwC6f_TRWZoSdJBGMTW0eZ1mNHKd_16kM3kMLSibyS4lCVbwJbmdKfM4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/289494078.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2007",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2007",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:289494078",
+      "mode": "200k",
+      "sent_at": "2026-12-24T10:52:41.146976+00:00",
       "unavailable_checks": 0
     }
   },
