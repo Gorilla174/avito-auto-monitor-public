@@ -3703,7 +3703,9 @@
     "200k|listing:avito:8548765567",
     "200k|listing:avito:8644975656",
     "200k|330405116.html",
-    "200k|listing:drom:330405116"
+    "200k|listing:drom:330405116",
+    "200k|339631253.html",
+    "200k|listing:drom:339631253"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42620,6 +42622,32 @@
       "canonical_key": "listing:drom:330405116",
       "mode": "200k",
       "sent_at": "2026-12-24T09:02:55.769084+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|339631253.html": {
+      "message_id": 3876,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Primera, 2006\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/primera/339631253.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/primera/339631253.html",
+      "source": "Drom",
+      "title": "Nissan Primera, 2006",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan primera 2006",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:339631253",
+      "mode": "200k",
+      "sent_at": "2026-12-24T09:07:54.184842+00:00",
       "unavailable_checks": 0
     }
   },
