@@ -3715,7 +3715,9 @@
     "200k|listing:telegram:atvochelyabinsk:40172",
     "200k|tg:AtvoChelyabinsk/40172",
     "200k|389762747.html",
-    "200k|listing:drom:389762747"
+    "200k|listing:drom:389762747",
+    "200k|497615089.html",
+    "200k|listing:drom:497615089"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42788,6 +42790,32 @@
       "canonical_key": "listing:drom:389762747",
       "mode": "200k",
       "sent_at": "2026-12-24T09:57:41.441539+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|497615089.html": {
+      "message_id": 3888,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Datsun on-DO, 2015 1.6 л (87 л.с.) , бензин , механика , передний , 155 000 км 115 000 ₽ без оценки Челябинск минуту наз\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/datsun/on-do/497615089.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/G9aDa_8z8GTzb0tp5-UdbblrbwC6f_TRWZoSdJBGMTW0eZ1mNHKd_16kM3kMLSibyS4lCVbwJbmdKfM4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/datsun/on-do/497615089.html",
+      "source": "Drom",
+      "title": "Datsun on-DO, 2015 1.6 л (87 л.с.) , бензин , механика , передний , 155 000 км 115 000 ₽ без оценки Челябинск минуту наз",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "datsun on do 2015 1 6 л 87 л с бензин механика передний 155 000 км 115 000 без оценки челябинск минуту наз",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2015,
+        "mileage": 155000
+      },
+      "canonical_key": "listing:drom:497615089",
+      "mode": "200k",
+      "sent_at": "2026-12-24T10:07:45.428485+00:00",
       "unavailable_checks": 0
     }
   },
