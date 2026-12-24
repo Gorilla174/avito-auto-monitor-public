@@ -3673,7 +3673,9 @@
     "200k|listing:avito:8476615054",
     "200k|listing:avito:8548002656",
     "200k|377015604.html",
-    "200k|listing:drom:377015604"
+    "200k|listing:drom:377015604",
+    "200k|avito:8498176293",
+    "200k|listing:avito:8498176293"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42200,6 +42202,32 @@
       "canonical_key": "listing:drom:377015604",
       "mode": "200k",
       "sent_at": "2026-12-24T04:22:19.219552+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498176293": {
+      "message_id": 3846,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.2 MT, 1991, 53 887 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.2_mt_1991_53_887_km_8498176293",
+      "photo_url": "https://60.img.avito.st/image/1/1.E_Lowba4vxvedj0WwtVs-ZthvR1WYD0N3m29GVhotxFe.Deb_ZWpwqj95_Dpz2_Xtn0lwJgySccgmgfpEzrt8mUk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.2_mt_1991_53_887_km_8498176293",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.2 MT, 1991, 53 887 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 2 mt 1991 53 887 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 1991,
+        "mileage": 53887
+      },
+      "canonical_key": "listing:avito:8498176293",
+      "mode": "200k",
+      "sent_at": "2026-12-24T04:47:34.712537+00:00",
       "unavailable_checks": 0
     }
   },
