@@ -3781,7 +3781,9 @@
     "200k|647177353.html",
     "200k|listing:drom:647177353",
     "200k|103271926.html",
-    "200k|listing:drom:103271926"
+    "200k|listing:drom:103271926",
+    "200k|353685184.html",
+    "200k|listing:drom:353685184"
   ],
   "messages": {
     "avito:8497548831": {
@@ -43712,6 +43714,32 @@
       "canonical_key": "listing:drom:103271926",
       "mode": "200k",
       "sent_at": "2026-12-24T13:48:13.225606+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|353685184.html": {
+      "message_id": 3955,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan, 2006 1.4 MT Authentique 1.4 л (75 л.с.) , бензин , механика , передний , 294 852 км 195 000 ₽ нормальная \\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/renault/logan/353685184.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nGotnHkLsAHqhGB2ypxnQausdaIzvQ180B-g0Du2XQWN2xqQePoGUiN9isoNa6mMMnfagwJnTPREiPMQ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/renault/logan/353685184.html",
+      "source": "Drom",
+      "title": "Renault Logan, 2006 1.4 MT Authentique 1.4 л (75 л.с.) , бензин , механика , передний , 294 852 км 195 000 ₽ нормальная ",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault logan 2006 1 4 mt authentique 1 4 л 75 л с бензин механика передний 294 852 км 195 000 нормальная",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 294852
+      },
+      "canonical_key": "listing:drom:353685184",
+      "mode": "200k",
+      "sent_at": "2026-12-24T13:57:46.361162+00:00",
       "unavailable_checks": 0
     }
   },
