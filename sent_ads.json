@@ -3887,7 +3887,9 @@
     "200k|941101726.html",
     "200k|listing:drom:883799896",
     "200k|listing:drom:934004920",
-    "200k|listing:drom:941101726"
+    "200k|listing:drom:941101726",
+    "200k|avito:8492696499",
+    "200k|listing:avito:8492696499"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45196,6 +45198,32 @@
       "canonical_key": "listing:drom:883799896",
       "mode": "200k",
       "sent_at": "2026-12-24T21:33:23.306374+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492696499": {
+      "message_id": 4061,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2007, 210 000 км\\n💰 Цена: 80,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2007_210_000_km_8492696499",
+      "photo_url": "https://30.img.avito.st/image/1/1.gzEtELa4L9gbp63VJz6IWF2wLd6Tsa3OG7wt2p25J9Kb.LEX1mKjf5lUzR_CfUuO_wyQE1s2Pkjyx6gcF-sgGtPY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2007_210_000_km_8492696499",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 210 000 км",
+      "price": 80000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 210 000 км",
+        "price": 80000,
+        "location": "копейск",
+        "year": 2007,
+        "mileage": 210000
+      },
+      "canonical_key": "listing:avito:8492696499",
+      "mode": "200k",
+      "sent_at": "2026-12-24T22:47:33.485645+00:00",
       "unavailable_checks": 0
     }
   },
