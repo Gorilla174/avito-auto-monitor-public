@@ -3683,7 +3683,9 @@
     "200k|300761431.html",
     "200k|listing:drom:300761431",
     "200k|230815712.html",
-    "200k|listing:drom:230815712"
+    "200k|listing:drom:230815712",
+    "200k|avito:8599496291",
+    "200k|listing:avito:8599496291"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42340,6 +42342,32 @@
       "canonical_key": "listing:drom:230815712",
       "mode": "200k",
       "sent_at": "2026-12-24T05:52:45.294478+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8599496291": {
+      "message_id": 3856,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2004, 250 000 км\\n💰 Цена: 160,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2112_1.5_mt_2004_250_000_km_8599496291",
+      "photo_url": "https://c70.img.avito.st/image/1/1.fABbK7a40OltnFLkLxYKEi6L0u_lilL_bYfS6-uC2OPt.8xKo-xbaxWmxruZRQFxSo3ugWK8myWG87gsVlq2fL0w",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2112_1.5_mt_2004_250_000_km_8599496291",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2004, 250 000 км",
+      "price": 160000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2004 250 000 км",
+        "price": 160000,
+        "location": "троицк",
+        "year": 2004,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8599496291",
+      "mode": "200k",
+      "sent_at": "2026-12-24T06:47:35.837353+00:00",
       "unavailable_checks": 0
     }
   },
