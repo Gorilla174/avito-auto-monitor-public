@@ -3701,7 +3701,9 @@
     "200k|listing:avito:8492149935",
     "200k|listing:avito:8538160076",
     "200k|listing:avito:8548765567",
-    "200k|listing:avito:8644975656"
+    "200k|listing:avito:8644975656",
+    "200k|330405116.html",
+    "200k|listing:drom:330405116"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42592,6 +42594,32 @@
       "canonical_key": "listing:avito:8475633073",
       "mode": "200k",
       "sent_at": "2026-12-24T08:47:45.629083+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|330405116.html": {
+      "message_id": 3874,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга, 2008\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/gaz/31105_volga/330405116.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/9Ks-R3pKH9_-v1uVy7V0wlCTUutaTcpiQSQ8JujJzekgcgEhQ3F8tFmmUxphLnLrG6lXMwN0YKNBEoIK/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/31105_volga/330405116.html",
+      "source": "Drom",
+      "title": "ГАЗ 31105 Волга, 2008",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 31105 волга 2008",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:330405116",
+      "mode": "200k",
+      "sent_at": "2026-12-24T09:02:55.769084+00:00",
       "unavailable_checks": 0
     }
   },
