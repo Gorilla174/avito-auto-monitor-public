@@ -3685,7 +3685,9 @@
     "200k|230815712.html",
     "200k|listing:drom:230815712",
     "200k|avito:8599496291",
-    "200k|listing:avito:8599496291"
+    "200k|listing:avito:8599496291",
+    "200k|353985529.html",
+    "200k|listing:drom:353985529"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42368,6 +42370,32 @@
       "canonical_key": "listing:avito:8599496291",
       "mode": "200k",
       "sent_at": "2026-12-24T06:47:35.837353+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|353985529.html": {
+      "message_id": 3858,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2111, 2010 200 000 км только на Дроме 102 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 102,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2111/353985529.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Caxc3sdxpEGgzutM2y7kzHaudbztdHE_DMwowiemvGf5Dk1qVPVDTyRkSK3f5M7tekqhzbPmHdYeBbAl/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/353985529.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2010 200 000 км только на Дроме 102 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 102000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2010 200 000 км только на дроме 102 000 без оценки челябинск 4 минуты назад",
+        "price": 102000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:353985529",
+      "mode": "200k",
+      "sent_at": "2026-12-24T07:02:59.853841+00:00",
       "unavailable_checks": 0
     }
   },
