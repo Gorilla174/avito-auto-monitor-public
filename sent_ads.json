@@ -3713,7 +3713,9 @@
     "200k|852638550.html",
     "200k|listing:drom:852638550",
     "200k|listing:telegram:atvochelyabinsk:40172",
-    "200k|tg:AtvoChelyabinsk/40172"
+    "200k|tg:AtvoChelyabinsk/40172",
+    "200k|389762747.html",
+    "200k|listing:drom:389762747"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42760,6 +42762,32 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:40172",
       "mode": "200k",
       "sent_at": "2026-12-24T09:52:35.708443+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|389762747.html": {
+      "message_id": 3886,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2114 Самара, 2012 1.6 л (81 л.с.) , бензин , механика , передний , 150 000 км 155 000 ₽ отличная цена Челябинск 4 м\\n💰 Цена: 155,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2114/389762747.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/NDu1wPDWuW7WSsM133eBvgJ0nAvBRmhwWCGbaAqMwcYkvDeOd2qt9FBIJJVrMsHxvNPh36gD_6khpR-R/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2114/389762747.html",
+      "source": "Drom",
+      "title": "Лада 2114 Самара, 2012 1.6 л (81 л.с.) , бензин , механика , передний , 150 000 км 155 000 ₽ отличная цена Челябинск 4 м",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2114 самара 2012 1 6 л 81 л с бензин механика передний 150 000 км 155 000 отличная цена челябинск 4 м",
+        "price": 155000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:389762747",
+      "mode": "200k",
+      "sent_at": "2026-12-24T09:57:41.441539+00:00",
       "unavailable_checks": 0
     }
   },
