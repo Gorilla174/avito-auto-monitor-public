@@ -3827,7 +3827,9 @@
     "200k|listing:avito:8703396290",
     "200k|listing:avito:8704848840",
     "200k|492517791.html",
-    "200k|listing:drom:492517791"
+    "200k|listing:drom:492517791",
+    "200k|avito:8550794541",
+    "200k|listing:avito:8550794541"
   ],
   "messages": {
     "avito:8497548831": {
@@ -44356,6 +44358,32 @@
       "canonical_key": "listing:drom:492517791",
       "mode": "200k",
       "sent_at": "2026-12-24T19:03:19.866242+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550794541": {
+      "message_id": 4001,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 199 999 км\\n💰 Цена: 120,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_199_999_km_8550794541",
+      "photo_url": "https://b10.img.avito.st/image/1/1.ZWZI-7a4yY9-TEuCDtIPcztby4n2WkuZflfLjfhSwYX-.eiLKQVM4xJyPhn88aC3V3l7zEmYJPUkUy5Q4iGkjgkk?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_199_999_km_8550794541",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 199 999 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2004 199 999 км",
+        "price": 120000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 199999
+      },
+      "canonical_key": "listing:avito:8550794541",
+      "mode": "200k",
+      "sent_at": "2026-12-24T20:47:20.901391+00:00",
       "unavailable_checks": 0
     }
   },
