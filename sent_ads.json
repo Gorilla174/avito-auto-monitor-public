@@ -3775,7 +3775,9 @@
     "200k|listing:avito:8627258283",
     "200k|listing:avito:8703190987",
     "200k|listing:avito:8704906536",
-    "200k|listing:avito:8705436350"
+    "200k|listing:avito:8705436350",
+    "200k|221289981.html",
+    "200k|listing:drom:221289981"
   ],
   "messages": {
     "avito:8497548831": {
@@ -43628,6 +43630,32 @@
       "canonical_key": "listing:avito:8705436350",
       "mode": "200k",
       "sent_at": "2026-12-24T12:48:01.101384+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|221289981.html": {
+      "message_id": 3949,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2013 1.6 MT Норма 1.6 л (87 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 175 000 ₽ без\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/221289981.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Zpf2l6k4UjgcqGMKafM8BftmkyJqpsFfKlnN_jYuQtk1vtO0cYl1NCf_JJVpfUtY3KuWZQ06ijf0C_Gt/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/221289981.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2013 1.6 MT Норма 1.6 л (87 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 175 000 ₽ без",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2013 1 6 mt норма 1 6 л 87 л с бензин механика передний 180 000 км только на дроме 175 000 без",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2013,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:221289981",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:57:35.464286+00:00",
       "unavailable_checks": 0
     }
   },
