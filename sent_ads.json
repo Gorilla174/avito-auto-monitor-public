@@ -3763,7 +3763,19 @@
     "200k|539852740.html",
     "200k|listing:drom:539852740",
     "200k|112699442.html",
-    "200k|listing:drom:112699442"
+    "200k|listing:drom:112699442",
+    "200k|avito:8529739762",
+    "200k|avito:8598007125",
+    "200k|avito:8627258283",
+    "200k|avito:8703190987",
+    "200k|avito:8704906536",
+    "200k|avito:8705436350",
+    "200k|listing:avito:8529739762",
+    "200k|listing:avito:8598007125",
+    "200k|listing:avito:8627258283",
+    "200k|listing:avito:8703190987",
+    "200k|listing:avito:8704906536",
+    "200k|listing:avito:8705436350"
   ],
   "messages": {
     "avito:8497548831": {
@@ -43460,6 +43472,162 @@
       "canonical_key": "listing:drom:112699442",
       "mode": "200k",
       "sent_at": "2026-12-24T12:42:29.724354+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8627258283": {
+      "message_id": 3937,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2003, 168 000 км\\n💰 Цена: 70,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2003_168_000_km_8627258283",
+      "photo_url": "https://b10.img.avito.st/image/1/1.f54-k7a403cIJFF6TK5Z-0wz0XGAMlFhCD_RdY46232I.2gV9t36zIOzaX9ajKT8WtH0NsZx06EwunIhTkZvXDzU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2003_168_000_km_8627258283",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2003, 168 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2003 168 000 км",
+        "price": 70000,
+        "location": "екатеринбург",
+        "year": 2003,
+        "mileage": 168000
+      },
+      "canonical_key": "listing:avito:8627258283",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:47:46.897172+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704906536": {
+      "message_id": 3939,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Богдан 2310 1.6 MT, 2010, 197 000 км\\n💰 Цена: 197,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/bogdan_2310_1.6_mt_2010_197_000_km_8704906536",
+      "photo_url": "https://b10.img.avito.st/image/1/1.JweH1ra4i-6xYQnjxdoXKI52ieg5dwn4sXqJ7Dd_g-Qx.vjWt5Jt7M1ReY-MbVi2pOJztDFtYumKYOYgMUzcAGfI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/bogdan_2310_1.6_mt_2010_197_000_km_8704906536",
+      "source": "Avito",
+      "title": "Богдан 2310 1.6 MT, 2010, 197 000 км",
+      "price": 197000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "богдан 2310 1 6 mt 2010 197 000 км",
+        "price": 197000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 197000
+      },
+      "canonical_key": "listing:avito:8704906536",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:47:49.663625+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703190987": {
+      "message_id": 3941,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely MK 1.5 MT, 2008, 170 000 км\\n💰 Цена: 110,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/geely_mk_1.5_mt_2008_170_000_km_8703190987",
+      "photo_url": "https://b20.img.avito.st/image/1/1.mqnIb7a4NkD-2LRN8AnCz7rPNEZ2zrRW_sM0QnjGPkp-.pXaem6NyiFH1wKupFAJEipkqVa8OH6K6tvbcqj3DspI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/geely_mk_1.5_mt_2008_170_000_km_8703190987",
+      "source": "Avito",
+      "title": "Geely MK 1.5 MT, 2008, 170 000 км",
+      "price": 110000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "geely mk 1 5 mt 2008 170 000 км",
+        "price": 110000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:avito:8703190987",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:47:52.568078+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598007125": {
+      "message_id": 3943,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 135 000 км\\n💰 Цена: 128,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_135_000_km_8598007125",
+      "photo_url": "https://30.img.avito.st/image/1/1.4lOOr7a4Trq4GMy3xviZT_0PTLwwDsysuANMuD4GRrA4.M432vDihl4oDK6kB7MbcdXsO28x1AYYdmdPVLYvwC_Q?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_135_000_km_8598007125",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 135 000 км",
+      "price": 128000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2007 135 000 км",
+        "price": 128000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 135000
+      },
+      "canonical_key": "listing:avito:8598007125",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:47:55.214954+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8529739762": {
+      "message_id": 3945,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2007, 130 000 км\\n💰 Цена: 120,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_130_000_km_8529739762",
+      "photo_url": "https://b20.img.avito.st/image/1/1.V49fNLa4-2Zpg3lrfTEjkCyU-WDhlXlwaZj5ZO-d82zp.mSWyCNzoYk6FJHSne9e2K4VR0RkfXmlR6wdzb829RWY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_130_000_km_8529739762",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 130 000 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 130 000 км",
+        "price": 120000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 130000
+      },
+      "canonical_key": "listing:avito:8529739762",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:47:57.893125+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705436350": {
+      "message_id": 3947,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2008, 200 000 км\\n💰 Цена: 85,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2008_200_000_km_8705436350",
+      "photo_url": "https://c70.img.avito.st/image/1/1.PiGyhLa4ksiEMxDFwsx4JcEkkM4MJRDehCiQygItmsIE.oLFSDju-0UQQp8v9YX85nPjATybnw6ClDHWEmSlGFf4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2008_200_000_km_8705436350",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2008, 200 000 км",
+      "price": 85000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2008 200 000 км",
+        "price": 85000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8705436350",
+      "mode": "200k",
+      "sent_at": "2026-12-24T12:48:01.101384+00:00",
       "unavailable_checks": 0
     }
   },
