@@ -3709,7 +3709,11 @@
     "200k|575527554.html",
     "200k|listing:drom:575527554",
     "200k|397186849.html",
-    "200k|listing:drom:397186849"
+    "200k|listing:drom:397186849",
+    "200k|852638550.html",
+    "200k|listing:drom:852638550",
+    "200k|listing:telegram:atvochelyabinsk:40172",
+    "200k|tg:AtvoChelyabinsk/40172"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42704,6 +42708,58 @@
       "canonical_key": "listing:drom:397186849",
       "mode": "200k",
       "sent_at": "2026-12-24T09:38:02.657155+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|852638550.html": {
+      "message_id": 3882,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Peugeot 206, 2008\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/peugeot/206/852638550.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/206/852638550.html",
+      "source": "Drom",
+      "title": "Peugeot 206, 2008",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 206 2008",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:852638550",
+      "mode": "200k",
+      "sent_at": "2026-12-24T09:52:31.936209+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/40172": {
+      "message_id": 3884,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАМ ВАЗ 2110, 2006 г. 🚗 📍 Город: Челябинск 📌 Торг ✅ СОСТОЯНИЕ: • Полный ход • Чистые документы \\n💰 Цена: 138,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАМ ВАЗ 2110, 2006 г. 🚗 📍 Город: Челябинск 📌 Торг ✅ СОСТОЯНИЕ: • Полный ход • Чистые документы • Мотор 1.6, 124 клапана, не гнёт • Музыка в машине • Подогрев заднего стекла • Два стеклоподъемника • По коробке проблем нет • Внешка очень красивая, чёрный потолок ⚠️ Нужно поменять датчик холостого хода и пороги 📊 ХАРАКТЕРИСТИКИ: • Мотор 1.6, 124 клапана 📄 Доставка в любой город, торг у капота ━━━━━━━━━━━━━━━━━━ 💰 Цена: 138 000 ₽ (торг) 📞 Тел: +7 903 089-00-05 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/40172",
+      "photo_url": "https://cdn4.telesco.pe/file/meLzRcUrcYxytPQU32TbWBsi3417_0vhHTY7_p2BnikpFbsgw6NnttErylOsnNVTwb1Rb18rMq1lKjR0UorB8wyAFhz3oB66k4jHeax0JLzq4PPdynk4KIZdSwZscwc0yv2orFjzT7AHEbPmMTr4YLaHyOwXsxe91IFQ7ELC5h1aiZm8bPf2ndaRr_SD1a0Z6msZ3e0jnmjKDFxDtt-ZsL93liiSTHNduaY15PCTDLS-8am2kp5XSMn4OoXsVKxhE-Em8fKOmP3FtNpmDk1HUvsqzXLhdSdsjnGiNjZfwrPC6nIkrliAX7IyQajl0MQYyO3Zfz2liKTmTHq3ERCBhw.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/40172",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2110, 2006 г. 🚗 📍 Город: Челябинск 📌 Торг ✅ СОСТОЯНИЕ: • Полный ход • Чистые документы ",
+      "price": 138000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продам ваз 2110 2006 г город челябинск торг состояние полный ход чистые документы",
+        "price": 138000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:40172",
+      "mode": "200k",
+      "sent_at": "2026-12-24T09:52:35.708443+00:00",
       "unavailable_checks": 0
     }
   },
