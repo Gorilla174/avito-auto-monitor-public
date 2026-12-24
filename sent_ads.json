@@ -3687,7 +3687,9 @@
     "200k|avito:8599496291",
     "200k|listing:avito:8599496291",
     "200k|353985529.html",
-    "200k|listing:drom:353985529"
+    "200k|listing:drom:353985529",
+    "200k|109218152.html",
+    "200k|listing:drom:109218152"
   ],
   "messages": {
     "avito:8497548831": {
@@ -42396,6 +42398,32 @@
       "canonical_key": "listing:drom:353985529",
       "mode": "200k",
       "sent_at": "2026-12-24T07:02:59.853841+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|109218152.html": {
+      "message_id": 3860,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Audi 80, 1989 1.8S MT Base 1.8 л (90 л.с.) , бензин , механика , передний , 331 961 км 200 000 ₽ без оценки Челябинск 4 \\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/audi/80/109218152.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/yY7zG6zQx-MYI-QlhMbPpmyTP2LCLRhPxa92B6uBv-LfrosjiGeZ0DjTimeT2jy9x0XWhjRYzVhVBMoF/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/audi/80/109218152.html",
+      "source": "Drom",
+      "title": "Audi 80, 1989 1.8S MT Base 1.8 л (90 л.с.) , бензин , механика , передний , 331 961 км 200 000 ₽ без оценки Челябинск 4 ",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "audi 80 1989 1 8s mt base 1 8 л 90 л с бензин механика передний 331 961 км 200 000 без оценки челябинск 4",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 1989,
+        "mileage": 331961
+      },
+      "canonical_key": "listing:drom:109218152",
+      "mode": "200k",
+      "sent_at": "2026-12-24T07:57:23.163917+00:00",
       "unavailable_checks": 0
     }
   },
