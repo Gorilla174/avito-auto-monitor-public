@@ -4075,7 +4075,9 @@
     "200k|listing:avito:8644845835",
     "200k|listing:drom:274873908",
     "200k|391646978.html",
-    "200k|listing:drom:391646978"
+    "200k|listing:drom:391646978",
+    "200k|480791564.html",
+    "200k|listing:drom:480791564"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47828,6 +47830,32 @@
       "canonical_key": "listing:drom:391646978",
       "mode": "200k",
       "sent_at": "2026-12-25T19:17:51.752137+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|480791564.html": {
+      "message_id": 4252,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2111, 2004 1.5 л (78 л.с.) , бензин , механика , передний , 123 897 км 75 000 ₽ без оценки Сатурн, автомобили с про\\n💰 Цена: 75,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2111/480791564.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/PL7wLiXacT_hKvYowOsi6ltnwH7n6TMA2TGIY_vOszxjPY6bkWLoG08ZyrRjcH-JX3RASGdWN-FFpstk/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/480791564.html",
+      "source": "Drom",
+      "title": "Лада 2111, 2004 1.5 л (78 л.с.) , бензин , механика , передний , 123 897 км 75 000 ₽ без оценки Сатурн, автомобили с про",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 2004 1 5 л 78 л с бензин механика передний 123 897 км 75 000 без оценки сатурн автомобили с про",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 123897
+      },
+      "canonical_key": "listing:drom:480791564",
+      "mode": "200k",
+      "sent_at": "2026-12-25T19:22:48.431909+00:00",
       "unavailable_checks": 0
     }
   },
