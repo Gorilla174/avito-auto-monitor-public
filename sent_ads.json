@@ -3957,7 +3957,9 @@
     "200k|344390448.html",
     "200k|listing:drom:344390448",
     "200k|757984084.html",
-    "200k|listing:drom:757984084"
+    "200k|listing:drom:757984084",
+    "200k|386321848.html",
+    "200k|listing:drom:386321848"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46176,6 +46178,32 @@
       "canonical_key": "listing:drom:757984084",
       "mode": "200k",
       "sent_at": "2026-12-25T11:37:26.207581+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|386321848.html": {
+      "message_id": 4134,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Skoda Fabia, 2008 1.2 л (60 л.с.) , бензин , механика , передний , 131 000 км только на Дроме 170 000 ₽ без оценки Челяб\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/386321848.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/EJaXxcBslb7unqyUBAgH2RYIQKrrePvME78qEyurGBqewY-zpgmL-suM-m0a1wlHh6yOeDRkGjSGarzm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/386321848.html",
+      "source": "Drom",
+      "title": "Skoda Fabia, 2008 1.2 л (60 л.с.) , бензин , механика , передний , 131 000 км только на Дроме 170 000 ₽ без оценки Челяб",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "skoda fabia 2008 1 2 л 60 л с бензин механика передний 131 000 км только на дроме 170 000 без оценки челяб",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 131000
+      },
+      "canonical_key": "listing:drom:386321848",
+      "mode": "200k",
+      "sent_at": "2026-12-25T11:42:39.216323+00:00",
       "unavailable_checks": 0
     }
   },
