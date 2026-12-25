@@ -4005,7 +4005,9 @@
     "200k|listing:drom:316496947",
     "200k|listing:drom:424114997",
     "200k|632439849.html",
-    "200k|listing:drom:632439849"
+    "200k|listing:drom:632439849",
+    "200k|654582423.html",
+    "200k|listing:drom:654582423"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46848,6 +46850,32 @@
       "canonical_key": "listing:drom:632439849",
       "mode": "200k",
       "sent_at": "2026-12-25T13:57:16.232073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|654582423.html": {
+      "message_id": 4182,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2108, 1987 1.5 MT 21083-02 Люкс 1.5 л (76 л.с.) , бензин , механика , передний , 200 000 км 35 000 ₽ без оценки Чел\\n💰 Цена: 35,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2108/654582423.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/bBbeM1A0QaWHZ-38T04I2SlUZNGcujM_EoBQ6rA2nS3JPn8aiOMWEKBM52Ug6xEatKIR0eo2cGXo5FdD/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2108/654582423.html",
+      "source": "Drom",
+      "title": "Лада 2108, 1987 1.5 MT 21083-02 Люкс 1.5 л (76 л.с.) , бензин , механика , передний , 200 000 км 35 000 ₽ без оценки Чел",
+      "price": 35000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2108 1987 1 5 mt 21083 02 люкс 1 5 л 76 л с бензин механика передний 200 000 км 35 000 без оценки чел",
+        "price": 35000,
+        "location": "chelyabinsk",
+        "year": 1987,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:654582423",
+      "mode": "200k",
+      "sent_at": "2026-12-25T14:27:31.088044+00:00",
       "unavailable_checks": 0
     }
   },
