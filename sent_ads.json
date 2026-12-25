@@ -4057,7 +4057,9 @@
     "200k|listing:avito:8627282636",
     "200k|listing:avito:8703323069",
     "200k|945372931.html",
-    "200k|listing:drom:945372931"
+    "200k|listing:drom:945372931",
+    "200k|768301574.html",
+    "200k|listing:drom:768301574"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47576,6 +47578,32 @@
       "canonical_key": "listing:drom:945372931",
       "mode": "200k",
       "sent_at": "2026-12-25T16:52:50.917934+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|768301574.html": {
+      "message_id": 4234,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2108, 1993 16.0 л (110 л.с.) , бензин , механика , передний , 2 108 км только на Дроме 99 218 ₽ без оценки Челябинс\\n💰 Цена: 99,218 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2108/768301574.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/8sZVmfQpmrz13bitxw92pXxRxxzAVMOucymHHfKoV7F2LmVTxgJcKwuBXi-AEnMfZkMWBXz-RUFe09QN/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2108/768301574.html",
+      "source": "Drom",
+      "title": "Лада 2108, 1993 16.0 л (110 л.с.) , бензин , механика , передний , 2 108 км только на Дроме 99 218 ₽ без оценки Челябинс",
+      "price": 99218,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2108 1993 16 0 л 110 л с бензин механика передний 2 108 км только на дроме 99 218 без оценки челябинс",
+        "price": 99218,
+        "location": "chelyabinsk",
+        "year": 1993,
+        "mileage": 2108
+      },
+      "canonical_key": "listing:drom:768301574",
+      "mode": "200k",
+      "sent_at": "2026-12-25T17:17:45.414639+00:00",
       "unavailable_checks": 0
     }
   },
