@@ -3953,7 +3953,9 @@
     "200k|listing:avito:8598536172",
     "200k|listing:avito:8618973552",
     "200k|302979596.html",
-    "200k|listing:drom:302979596"
+    "200k|listing:drom:302979596",
+    "200k|344390448.html",
+    "200k|listing:drom:344390448"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46120,6 +46122,32 @@
       "canonical_key": "listing:drom:302979596",
       "mode": "200k",
       "sent_at": "2026-12-25T10:57:30.301584+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|344390448.html": {
+      "message_id": 4130,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2011 1.6 MT 21074-40-015 Стандарт 1.6 л (74 л.с.) , бензин , механика , задний , 81 000 км 105 000 ₽ без оцен\\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/344390448.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/oPXbXWbuHdEpBI0vmBy0rAlfKlGiB6vTQIMzxenWghjItCzGO2sNtnHZMgNSG-0dqq1u4uebMNW3nCU-/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/344390448.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2011 1.6 MT 21074-40-015 Стандарт 1.6 л (74 л.с.) , бензин , механика , задний , 81 000 км 105 000 ₽ без оцен",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2011 1 6 mt 21074 40 015 стандарт 1 6 л 74 л с бензин механика задний 81 000 км 105 000 без оцен",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 81000
+      },
+      "canonical_key": "listing:drom:344390448",
+      "mode": "200k",
+      "sent_at": "2026-12-25T11:17:43.792344+00:00",
       "unavailable_checks": 0
     }
   },
