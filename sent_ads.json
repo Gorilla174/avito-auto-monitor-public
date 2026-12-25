@@ -3915,7 +3915,21 @@
     "200k|283377056.html",
     "200k|listing:drom:283377056",
     "200k|784860530.html",
-    "200k|listing:drom:784860530"
+    "200k|listing:drom:784860530",
+    "200k|103676410.html",
+    "200k|936037034.html",
+    "200k|avito:8499927213",
+    "200k|avito:8551582713",
+    "200k|avito:8598050265",
+    "200k|avito:8598064541",
+    "200k|avito:8648881115",
+    "200k|listing:avito:8499927213",
+    "200k|listing:avito:8551582713",
+    "200k|listing:avito:8598050265",
+    "200k|listing:avito:8598064541",
+    "200k|listing:avito:8648881115",
+    "200k|listing:drom:103676410",
+    "200k|listing:drom:936037034"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45588,6 +45602,188 @@
       "canonical_key": "listing:drom:784860530",
       "mode": "200k",
       "sent_at": "2026-12-25T05:57:44.452256+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551582713": {
+      "message_id": 4091,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2008, 249 000 км\\n💰 Цена: 175,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2008_249_000_km_8551582713",
+      "photo_url": "https://70.img.avito.st/image/1/1.ovV68ba4DhxMRowRMpfKgwhRDBrEUIwKTF0MHspYBhbM.CdGn-GSntrMasr1rDZ0hcnNQ7urikzLQuWYzZxZnpqE",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2008_249_000_km_8551582713",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2008, 249 000 км",
+      "price": 175000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2008 249 000 км",
+        "price": 175000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 249000
+      },
+      "canonical_key": "listing:avito:8551582713",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:25.749437+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8499927213": {
+      "message_id": 4093,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz 0.8 MT, 2002, 259 000 км\\n💰 Цена: 130,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2002_259_000_km_8499927213",
+      "photo_url": "https://c90.img.avito.st/image/1/1.CxEjPba4p_gViiX1OTULf1Odpf6dnCXuFZGl-pOUr_KV.e2Kq-nUzD4GoNd3M_1eGeskOVVg96ipZqz0Gt-9l5Rs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2002_259_000_km_8499927213",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2002, 259 000 км",
+      "price": 130000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2002 259 000 км",
+        "price": 130000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 259000
+      },
+      "canonical_key": "listing:avito:8499927213",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:28.439389+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598064541": {
+      "message_id": 4095,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Tiggo (T11) 2.0 MT, 2005, 33 038 км\\n💰 Цена: 159,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chery_tiggo_t11_2.0_mt_2005_33_038_km_8598064541",
+      "photo_url": "https://30.img.avito.st/image/1/1.5j8sIba4StYalsjbbH7VUlyBSNCSgMjAGo1I1JyIQtya.0hOJXZVGkBueEfpAwc-Hy7TTHbeYu3mZSmqiNGbhdAE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chery_tiggo_t11_2.0_mt_2005_33_038_km_8598064541",
+      "source": "Avito",
+      "title": "Chery Tiggo (T11) 2.0 MT, 2005, 33 038 км",
+      "price": 159000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chery tiggo t11 2 0 mt 2005 33 038 км",
+        "price": 159000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 33038
+      },
+      "canonical_key": "listing:avito:8598064541",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:30.848528+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8648881115": {
+      "message_id": 4097,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2113 Samara 1.6 MT, 2008, 305 000 км\\n💰 Цена: 85,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2113_samara_1.6_mt_2008_305_000_km_8648881115",
+      "photo_url": "https://40.img.avito.st/image/1/1.KRfc9ra4hf7qQQfzgsIReaxWh_hiVwfo6lqH_GxfjfRq.-hEURz9T825-kX0KdjQGzn13nbw4fzIk8r2UKt-HbrY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2113_samara_1.6_mt_2008_305_000_km_8648881115",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2008, 305 000 км",
+      "price": 85000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2008 305 000 км",
+        "price": 85000,
+        "location": "златоуст",
+        "year": 2008,
+        "mileage": 305000
+      },
+      "canonical_key": "listing:avito:8648881115",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:32.632699+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598050265": {
+      "message_id": 4099,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2003, 253 400 км\\n💰 Цена: 165,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.5_mt_2003_253_400_km_8598050265",
+      "photo_url": "https://b10.img.avito.st/image/1/1.XLnQ0La48FDmZ3Jd5PV31KBw8lZucXJG5nzyUmB5-Fpm.ThybQ7qCDfxANjnHHO725w24MoLFIMvIEnXHx8Smp_A?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.5_mt_2003_253_400_km_8598050265",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2003, 253 400 км",
+      "price": 165000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2003 253 400 км",
+        "price": 165000,
+        "location": "златоуст",
+        "year": 2003,
+        "mileage": 253400
+      },
+      "canonical_key": "listing:avito:8598050265",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:34.987558+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|936037034.html": {
+      "message_id": 4101,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2010 1.6 MT Люкс 21703-02-018 1.6 л (98 л.с.) , бензин , механика , передний , 195 000 км 159 900 ₽ без оце\\n💰 Цена: 159,900 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/936037034.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/z9fUrO0re1p-989KTkqdIVUmxM9hb8kbRQkTtMQHzgXg5bK-2z1IES4Y8VjHmQM85PGlSgWWYixNwH5n/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/936037034.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2010 1.6 MT Люкс 21703-02-018 1.6 л (98 л.с.) , бензин , механика , передний , 195 000 км 159 900 ₽ без оце",
+      "price": 159900,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2010 1 6 mt люкс 21703 02 018 1 6 л 98 л с бензин механика передний 195 000 км 159 900 без оце",
+        "price": 159900,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 195000
+      },
+      "canonical_key": "listing:drom:936037034",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:38.361189+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|103676410.html": {
+      "message_id": 4103,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Cerato, 2005 1.6 MT LX 1.6 л (105 л.с.) , бензин , механика , передний , 143 720 км от собственника только на Дроме \\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 3 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/cerato/103676410.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/yrd7qF0h1t8dUG1sb6SS_DjR6XQGr7K7Q5HCVdiT3kqH3HbZTc8ukNOt4PJQeT_H7-S4bdtFl6xlD2-0/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/cerato/103676410.html",
+      "source": "Drom",
+      "title": "Kia Cerato, 2005 1.6 MT LX 1.6 л (105 л.с.) , бензин , механика , передний , 143 720 км от собственника только на Дроме ",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia cerato 2005 1 6 mt lx 1 6 л 105 л с бензин механика передний 143 720 км от собственника только на дроме",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 143720
+      },
+      "canonical_key": "listing:drom:103676410",
+      "mode": "200k",
+      "sent_at": "2026-12-25T06:47:58.651088+00:00",
       "unavailable_checks": 0
     }
   },
