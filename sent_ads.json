@@ -4029,7 +4029,9 @@
     "200k|listing:avito:8644810595",
     "200k|listing:avito:8649679919",
     "200k|listing:avito:8702863496",
-    "200k|listing:drom:327181991"
+    "200k|listing:drom:327181991",
+    "200k|543645785.html",
+    "200k|listing:drom:543645785"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47184,6 +47186,32 @@
       "canonical_key": "listing:drom:327181991",
       "mode": "200k",
       "sent_at": "2026-12-25T14:47:58.913484+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|543645785.html": {
+      "message_id": 4206,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus, 2005 1.8 MT 1.8 л (115 л.с.) , бензин , механика , передний , 265 000 км 195 000 ₽ без оценки Челябинск 5 ми\\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/543645785.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/GxxBgKLlSU2kMWPWS-702fl-N9P1LPcM53J_KJWK9jjNoXECeVbQU6Zo9cCA9eI6oU-6gdmaCBS2nIJu/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/543645785.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2005 1.8 MT 1.8 л (115 л.с.) , бензин , механика , передний , 265 000 км 195 000 ₽ без оценки Челябинск 5 ми",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2005 1 8 mt 1 8 л 115 л с бензин механика передний 265 000 км 195 000 без оценки челябинск 5 ми",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 265000
+      },
+      "canonical_key": "listing:drom:543645785",
+      "mode": "200k",
+      "sent_at": "2026-12-25T14:52:42.327933+00:00",
       "unavailable_checks": 0
     }
   },
