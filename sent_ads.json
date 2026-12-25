@@ -3993,7 +3993,11 @@
     "200k|listing:avito:8643555707",
     "200k|listing:avito:8649570812",
     "200k|listing:avito:8703725975",
-    "200k|listing:avito:8705026664"
+    "200k|listing:avito:8705026664",
+    "200k|255746507.html",
+    "200k|574251344.html",
+    "200k|listing:drom:255746507",
+    "200k|listing:drom:574251344"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46680,6 +46684,58 @@
       "canonical_key": "listing:avito:8476500116",
       "mode": "200k",
       "sent_at": "2026-12-25T12:48:51.872503+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|255746507.html": {
+      "message_id": 4170,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 50 000 ₽ Челяб\\n💰 Цена: 50,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/255746507.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/5z9gnrhqMgNWQnAayWWdO3RuL0M_USErnF3RlrSb19n6RoAa9bgR7g6AVWwktgdGL4lXKcsSmvY--Whw/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/255746507.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 50 000 ₽ Челяб",
+      "price": 50000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 5i mt 21102 1 5 л 78 л с бензин механика передний 200 000 км только на дроме 50 000 челяб",
+        "price": 50000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:255746507",
+      "mode": "200k",
+      "sent_at": "2026-12-25T13:43:07.666481+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|574251344.html": {
+      "message_id": 4172,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2010 1.6 MT Норма 21703-81-035 1.6 л (98 л.с.) , бензин , механика , передний , 314 000 км только на Дроме \\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/574251344.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/QGVR3yqQnFTQEvhQ4N2UxFoLNB-b-190orGPCLVOCq2EIeOeMg6d6eNolGBs_Uwsags0xVQqYXqrJCey/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/574251344.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2010 1.6 MT Норма 21703-81-035 1.6 л (98 л.с.) , бензин , механика , передний , 314 000 км только на Дроме ",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2010 1 6 mt норма 21703 81 035 1 6 л 98 л с бензин механика передний 314 000 км только на дроме",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 314000
+      },
+      "canonical_key": "listing:drom:574251344",
+      "mode": "200k",
+      "sent_at": "2026-12-25T13:43:11.152057+00:00",
       "unavailable_checks": 0
     }
   },
