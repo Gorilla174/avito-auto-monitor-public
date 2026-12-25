@@ -3891,7 +3891,9 @@
     "200k|avito:8492696499",
     "200k|listing:avito:8492696499",
     "200k|avito:8548260544",
-    "200k|listing:avito:8548260544"
+    "200k|listing:avito:8548260544",
+    "200k|avito:8500531377",
+    "200k|listing:avito:8500531377"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45252,6 +45254,32 @@
       "canonical_key": "listing:avito:8548260544",
       "mode": "200k",
       "sent_at": "2026-12-25T00:47:29.988649+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500531377": {
+      "message_id": 4065,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 185 000 км\\n💰 Цена: 160,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_185_000_km_8500531377",
+      "photo_url": "https://60.img.avito.st/image/1/1.N8I1NLa4mysDgxkmV2R230aUmS2LlRk9A5iZKYWdkyGD.EjGJRA5iTF1NHN1xR2IkCsYiMM858wBGl8PF3k8sAfk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_185_000_km_8500531377",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 185 000 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 185 000 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 185000
+      },
+      "canonical_key": "listing:avito:8500531377",
+      "mode": "200k",
+      "sent_at": "2026-12-25T02:47:21.375540+00:00",
       "unavailable_checks": 0
     }
   },
