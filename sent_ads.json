@@ -3999,7 +3999,11 @@
     "200k|listing:drom:255746507",
     "200k|listing:drom:574251344",
     "200k|155093795.html",
-    "200k|listing:drom:155093795"
+    "200k|listing:drom:155093795",
+    "200k|316496947.html",
+    "200k|424114997.html",
+    "200k|listing:drom:316496947",
+    "200k|listing:drom:424114997"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46764,6 +46768,58 @@
       "canonical_key": "listing:drom:155093795",
       "mode": "200k",
       "sent_at": "2026-12-25T13:47:34.295896+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|424114997.html": {
+      "message_id": 4176,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2012 1.5 л (80 л.с.) , бензин , механика , передний , 163 031 км 150 000 ₽ хорошая цена 142 500 ₽ цена со \\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/424114997.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/I0CahHzdAUlQJ6UhPwoObBE0v6nzx2lYwEU1467msdeBILvd5b571PVxcBCcGrEWsslzn049BPY-e-l3/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/424114997.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2012 1.5 л (80 л.с.) , бензин , механика , передний , 163 031 км 150 000 ₽ хорошая цена 142 500 ₽ цена со ",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2012 1 5 л 80 л с бензин механика передний 163 031 км 150 000 хорошая цена 142 500 цена со",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 163031
+      },
+      "canonical_key": "listing:drom:424114997",
+      "mode": "200k",
+      "sent_at": "2026-12-25T13:52:36.418382+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|316496947.html": {
+      "message_id": 4178,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Very A13, 2011 1.5 л (109 л.с.) , бензин , механика , передний , 208 512 км только на Дроме 90 000 ₽ без оценки 85\\n💰 Цена: 90,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/very/316496947.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/oCXHoNMk3ymQSiQCp0adWuU7CD2PHOU0c36Fuf6jFRd6XMUA1Ho_H7qO9vw5-QDV-DSy2F0VH1KfhQKU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/very/316496947.html",
+      "source": "Drom",
+      "title": "Chery Very A13, 2011 1.5 л (109 л.с.) , бензин , механика , передний , 208 512 км только на Дроме 90 000 ₽ без оценки 85",
+      "price": 90000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery very a13 2011 1 5 л 109 л с бензин механика передний 208 512 км только на дроме 90 000 без оценки 85",
+        "price": 90000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 208512
+      },
+      "canonical_key": "listing:drom:316496947",
+      "mode": "200k",
+      "sent_at": "2026-12-25T13:52:54.134224+00:00",
       "unavailable_checks": 0
     }
   },
