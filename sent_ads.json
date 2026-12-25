@@ -4087,7 +4087,9 @@
     "200k|listing:avito:8618889696",
     "200k|listing:avito:8703773660",
     "200k|751513667.html",
-    "200k|listing:drom:751513667"
+    "200k|listing:drom:751513667",
+    "200k|286150946.html",
+    "200k|listing:drom:286150946"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47996,6 +47998,32 @@
       "canonical_key": "listing:drom:751513667",
       "mode": "200k",
       "sent_at": "2026-12-25T21:07:20.747191+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|286150946.html": {
+      "message_id": 4264,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Corolla, 1990 1.5 SE Limited 1.5 л (94 л.с.) , бензин , АКПП , передний , 289 000 км только на Дроме 70 000 ₽ без\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/corolla/286150946.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/kBixJfyvU2x2mSqvAfiHfuzFdy0FJ4vCKEnzFwxewr6-DNBMFaiMbCMEBS_TdUltIcO6ipwSrKpBNypQ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/corolla/286150946.html",
+      "source": "Drom",
+      "title": "Toyota Corolla, 1990 1.5 SE Limited 1.5 л (94 л.с.) , бензин , АКПП , передний , 289 000 км только на Дроме 70 000 ₽ без",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota corolla 1990 1 5 se limited 1 5 л 94 л с бензин акпп передний 289 000 км только на дроме 70 000 без",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 1990,
+        "mileage": 289000
+      },
+      "canonical_key": "listing:drom:286150946",
+      "mode": "200k",
+      "sent_at": "2026-12-25T21:17:24.919052+00:00",
       "unavailable_checks": 0
     }
   },
