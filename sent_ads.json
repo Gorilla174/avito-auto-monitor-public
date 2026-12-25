@@ -3933,7 +3933,15 @@
     "200k|729884670.html",
     "200k|listing:drom:729884670",
     "200k|947744093.html",
-    "200k|listing:drom:947744093"
+    "200k|listing:drom:947744093",
+    "200k|avito:8601025506",
+    "200k|avito:8601316910",
+    "200k|avito:8642180135",
+    "200k|avito:8703240571",
+    "200k|listing:avito:8601025506",
+    "200k|listing:avito:8601316910",
+    "200k|listing:avito:8642180135",
+    "200k|listing:avito:8703240571"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45840,6 +45848,110 @@
       "canonical_key": "listing:drom:947744093",
       "mode": "200k",
       "sent_at": "2026-12-25T06:57:42.592272+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8601025506": {
+      "message_id": 4109,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2002, 108 000 км\\n💰 Цена: 50,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2002_108_000_km_8601025506",
+      "photo_url": "https://40.img.avito.st/image/1/1.P33Axra4k5T2cRGZstoBarNmkZJ-ZxGC9mqRlnBvm552._8_o7ItRlJ3-5bxow-R_qAfWacDiXR9Z-29ZTTPkwpc",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2002_108_000_km_8601025506",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2002, 108 000 км",
+      "price": 50000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2002 108 000 км",
+        "price": 50000,
+        "location": "екатеринбург",
+        "year": 2002,
+        "mileage": 108000
+      },
+      "canonical_key": "listing:avito:8601025506",
+      "mode": "200k",
+      "sent_at": "2026-12-25T08:47:38.385175+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642180135": {
+      "message_id": 4111,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely Emgrand EC7 1.5 MT, 2013, 205 000 км\\n💰 Цена: 185,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/geely_emgrand_ec7_1.5_mt_2013_205_000_km_8642180135",
+      "photo_url": "https://c50.img.avito.st/image/1/1.e7MQaLa411om31VXalUuxGLI1VyuyVVMJsTVWKDB31Cm.VX7HlxyXdGSJChJPoRxYFpXQ3wUCcgeJ7ehbCnm3VZw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/geely_emgrand_ec7_1.5_mt_2013_205_000_km_8642180135",
+      "source": "Avito",
+      "title": "Geely Emgrand EC7 1.5 MT, 2013, 205 000 км",
+      "price": 185000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "geely emgrand ec7 1 5 mt 2013 205 000 км",
+        "price": 185000,
+        "location": "екатеринбург",
+        "year": 2013,
+        "mileage": 205000
+      },
+      "canonical_key": "listing:avito:8642180135",
+      "mode": "200k",
+      "sent_at": "2026-12-25T08:47:41.213509+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703240571": {
+      "message_id": 4113,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Volkswagen Passat 1.6 MT, 1990, 400 000 км\\n💰 Цена: 120,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/volkswagen_passat_1.6_mt_1990_400_000_km_8703240571",
+      "photo_url": "https://50.img.avito.st/image/1/1.sqJevra4HktoCZxGNuyhzy4eHE3gH5xdaBIcSe4XFkHo.hVxlnialX6Deuvptv3Z0-GyrMnhXDTxlPjHB5jRqxuk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/volkswagen_passat_1.6_mt_1990_400_000_km_8703240571",
+      "source": "Avito",
+      "title": "Volkswagen Passat 1.6 MT, 1990, 400 000 км",
+      "price": 120000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "volkswagen passat 1 6 mt 1990 400 000 км",
+        "price": 120000,
+        "location": "златоуст",
+        "year": 1990,
+        "mileage": 400000
+      },
+      "canonical_key": "listing:avito:8703240571",
+      "mode": "200k",
+      "sent_at": "2026-12-25T08:47:43.344605+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8601316910": {
+      "message_id": 4115,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Chance 1.3 MT, 2011, 123 000 км\\n💰 Цена: 63,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/zaz_chance_1.3_mt_2011_123_000_km_8601316910",
+      "photo_url": "https://60.img.avito.st/image/1/1.LAiR8ra4gOGnRQLsxYINa-FSgucvUwL3p16C4yFbiOsn.XoMvHI41sJldg1uFgoeG371um8A2IgPMSyJgWVrsC0o",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/zaz_chance_1.3_mt_2011_123_000_km_8601316910",
+      "source": "Avito",
+      "title": "ЗАЗ Chance 1.3 MT, 2011, 123 000 км",
+      "price": 63000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "заз chance 1 3 mt 2011 123 000 км",
+        "price": 63000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 123000
+      },
+      "canonical_key": "listing:avito:8601316910",
+      "mode": "200k",
+      "sent_at": "2026-12-25T08:47:45.341695+00:00",
       "unavailable_checks": 0
     }
   },
