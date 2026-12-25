@@ -4061,7 +4061,19 @@
     "200k|768301574.html",
     "200k|listing:drom:768301574",
     "200k|858277355.html",
-    "200k|listing:drom:858277355"
+    "200k|listing:drom:858277355",
+    "200k|274873908.html",
+    "200k|avito:8538788030",
+    "200k|avito:8618792163",
+    "200k|avito:8642618487",
+    "200k|avito:8642797836",
+    "200k|avito:8644845835",
+    "200k|listing:avito:8538788030",
+    "200k|listing:avito:8618792163",
+    "200k|listing:avito:8642618487",
+    "200k|listing:avito:8642797836",
+    "200k|listing:avito:8644845835",
+    "200k|listing:drom:274873908"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47632,6 +47644,162 @@
       "canonical_key": "listing:drom:858277355",
       "mode": "200k",
       "sent_at": "2026-12-25T17:37:35.364662+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642618487": {
+      "message_id": 4238,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2011, 200 000 км\\n💰 Цена: 130,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2011_200_000_km_8642618487",
+      "photo_url": "https://c90.img.avito.st/image/1/1.40wVOba4T6Ujjs2oXx7sO2WZTaOrmM2zI5VNp6WQR6-j.RSr81UqhYKjUnl0CKv2nnzTQfEI3TA-EWwFIQEZx4hM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_2011_200_000_km_8642618487",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2011, 200 000 км",
+      "price": 130000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2011 200 000 км",
+        "price": 130000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8642618487",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:36.107471+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8644845835": {
+      "message_id": 4240,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Kimo (A1) 1.3 MT, 2008, 100 000 км\\n💰 Цена: 120,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chery_kimo_a1_1.3_mt_2008_100_000_km_8644845835",
+      "photo_url": "https://b10.img.avito.st/image/1/1.zL8DULa4YFY15-JbF3fAyXPwYlC98eJANfxiVLP5aFy1.LCwtLLBArlr_y35U0QZhFQc4_RePnL5-TXkwz65dNJM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chery_kimo_a1_1.3_mt_2008_100_000_km_8644845835",
+      "source": "Avito",
+      "title": "Chery Kimo (A1) 1.3 MT, 2008, 100 000 км",
+      "price": 120000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chery kimo a1 1 3 mt 2008 100 000 км",
+        "price": 120000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8644845835",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:42.948331+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618792163": {
+      "message_id": 4242,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2006, 140 000 км\\n💰 Цена: 105,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2006_140_000_km_8618792163",
+      "photo_url": "https://80.img.avito.st/image/1/1.RsNjzra46ipVeWgnY7tIsRNu6Czdb2g8VWLoKNNn4iDV.iae78fL14OQU0ZYx5l7kKS8GxnJ34IECR29M9-XkS54",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2006_140_000_km_8618792163",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2006, 140 000 км",
+      "price": 105000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2006 140 000 км",
+        "price": 105000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 140000
+      },
+      "canonical_key": "listing:avito:8618792163",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:44.815174+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642797836": {
+      "message_id": 4244,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2009, 174 379 км\\n💰 Цена: 50,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2009_174_379_km_8642797836",
+      "photo_url": "https://b40.img.avito.st/image/1/1.iH2D8ra4JJS1RaaZn8TdDfNSJpI9U6aCtV4mljNbLJ41.WQRXkmgJp4RWzNKgGVhp9YvcrWoeX0I2VF_K_s_cRO8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2009_174_379_km_8642797836",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2009, 174 379 км",
+      "price": 50000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2009 174 379 км",
+        "price": 50000,
+        "location": "челябинск",
+        "year": 2009,
+        "mileage": 174379
+      },
+      "canonical_key": "listing:avito:8642797836",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:51.624633+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538788030": {
+      "message_id": 4246,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2006, 215 000 км\\n💰 Цена: 83,900 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2006_215_000_km_8538788030",
+      "photo_url": "https://60.img.avito.st/image/1/1.-GOHVLa4VIqx49aH-wPuOvX0Vow59dacsfhWiDf9XIAx.rxYmQnQF0rnRQ8jmnjP30yg0EqjNbKruv2BbjDjNeng",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2006_215_000_km_8538788030",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2006, 215 000 км",
+      "price": 83900,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2006 215 000 км",
+        "price": 83900,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 215000
+      },
+      "canonical_key": "listing:avito:8538788030",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:53.505601+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|274873908.html": {
+      "message_id": 4248,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer, 2006 2.0 MT Intense 2.0 л (135 л.с.) , бензин , механика , передний , 150 000 км 160 000 ₽ без оценки\\n💰 Цена: 160,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/lancer/274873908.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/4QxgL428HFfKlyH_fdOXYhou3CEiNubUjpl80pDGKldXbyO5AxU9smtK6jLJOzh6OnASsr0xVVn38BNk/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer/274873908.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer, 2006 2.0 MT Intense 2.0 л (135 л.с.) , бензин , механика , передний , 150 000 км 160 000 ₽ без оценки",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer 2006 2 0 mt intense 2 0 л 135 л с бензин механика передний 150 000 км 160 000 без оценки",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:274873908",
+      "mode": "200k",
+      "sent_at": "2026-12-25T18:47:57.463509+00:00",
       "unavailable_checks": 0
     }
   },
