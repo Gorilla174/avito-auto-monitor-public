@@ -3945,7 +3945,13 @@
     "200k|712985517.html",
     "200k|listing:drom:712985517",
     "200k|481138090.html",
-    "200k|listing:drom:481138090"
+    "200k|listing:drom:481138090",
+    "200k|avito:8528355770",
+    "200k|avito:8598536172",
+    "200k|avito:8618973552",
+    "200k|listing:avito:8528355770",
+    "200k|listing:avito:8598536172",
+    "200k|listing:avito:8618973552"
   ],
   "messages": {
     "avito:8497548831": {
@@ -46008,6 +46014,84 @@
       "canonical_key": "listing:drom:481138090",
       "mode": "200k",
       "sent_at": "2026-12-25T10:37:22.790635+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618973552": {
+      "message_id": 4121,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 2000, 190 000 км\\n💰 Цена: 95,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/vaz_lada_21099_1.5_mt_2000_190_000_km_8618973552",
+      "photo_url": "https://60.img.avito.st/image/1/1._s_ed7a4UibowNArrgC6qa7XUCBg1tAw6NtQJG7eWixo.74j4a9oWrRCDfJq56bEMwKEIbPNP7JS32ixdcktUZXM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_21099_1.5_mt_2000_190_000_km_8618973552",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 2000, 190 000 км",
+      "price": 95000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 2000 190 000 км",
+        "price": 95000,
+        "location": "кыштым",
+        "year": 2000,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:avito:8618973552",
+      "mode": "200k",
+      "sent_at": "2026-12-25T10:47:55.379112+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528355770": {
+      "message_id": 4123,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2011, 146 000 км\\n💰 Цена: 177,000 ₽\\n📍 Сатка\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/satka/avtomobili/vaz_lada_kalina_1.6_mt_2011_146_000_km_8528355770",
+      "photo_url": "https://c70.img.avito.st/image/1/1.__RlC7a4Ux1TvNEQF3jnkBWrURvbqtELU6dRH9WiWxfT.Dg1j2FQRShU9_fsW3vmqpqsiQgyU5SKFXe8Ko0Yaeb8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/satka/avtomobili/vaz_lada_kalina_1.6_mt_2011_146_000_km_8528355770",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2011, 146 000 км",
+      "price": 177000,
+      "location": "Сатка",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2011 146 000 км",
+        "price": 177000,
+        "location": "сатка",
+        "year": 2011,
+        "mileage": 146000
+      },
+      "canonical_key": "listing:avito:8528355770",
+      "mode": "200k",
+      "sent_at": "2026-12-25T10:47:59.195363+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598536172": {
+      "message_id": 4125,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 206 000 км\\n💰 Цена: 80,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_206_000_km_8598536172",
+      "photo_url": "https://c80.img.avito.st/image/1/1.AesiSba4rQIU_i8PLDlvj1LprwSc6C8UFOWvAJLgpQiU.uLqtwPNqOQQwjhnb19U3FKWqT7Kzhzjj8PrqJROweNY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_206_000_km_8598536172",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 206 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 206 000 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 206000
+      },
+      "canonical_key": "listing:avito:8598536172",
+      "mode": "200k",
+      "sent_at": "2026-12-25T10:48:02.277839+00:00",
       "unavailable_checks": 0
     }
   },
