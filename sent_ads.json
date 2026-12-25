@@ -3943,7 +3943,9 @@
     "200k|listing:avito:8642180135",
     "200k|listing:avito:8703240571",
     "200k|712985517.html",
-    "200k|listing:drom:712985517"
+    "200k|listing:drom:712985517",
+    "200k|481138090.html",
+    "200k|listing:drom:481138090"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45980,6 +45982,32 @@
       "canonical_key": "listing:drom:712985517",
       "mode": "200k",
       "sent_at": "2026-12-25T09:12:42.737873+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|481138090.html": {
+      "message_id": 4119,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2007\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/481138090.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/EJaXxcBslb7unqyUBAgH2RYIQKrrePvME78qEyurGBqewY-zpgmL-suM-m0a1wlHh6yOeDRkGjSGarzm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/481138090.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2007",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2007",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:481138090",
+      "mode": "200k",
+      "sent_at": "2026-12-25T10:37:22.790635+00:00",
       "unavailable_checks": 0
     }
   },
