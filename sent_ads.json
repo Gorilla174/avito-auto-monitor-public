@@ -3941,7 +3941,9 @@
     "200k|listing:avito:8601025506",
     "200k|listing:avito:8601316910",
     "200k|listing:avito:8642180135",
-    "200k|listing:avito:8703240571"
+    "200k|listing:avito:8703240571",
+    "200k|712985517.html",
+    "200k|listing:drom:712985517"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45952,6 +45954,32 @@
       "canonical_key": "listing:avito:8601316910",
       "mode": "200k",
       "sent_at": "2026-12-25T08:47:45.341695+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|712985517.html": {
+      "message_id": 4117,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan AD, 2002 1.3 л (87 л.с.) , бензин , АКПП , передний , 220 000 км 130 000 ₽ отличная цена Челябинск 6 минут назад\\n💰 Цена: 130,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/adwagon/712985517.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Csda66wR4-g-X_3aTXmdBj3iIJytVY3U0FoOr7wRQH5gJRR048V3mW4wSAeAKT6RmW5KpVyMcbWDRP9u/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/adwagon/712985517.html",
+      "source": "Drom",
+      "title": "Nissan AD, 2002 1.3 л (87 л.с.) , бензин , АКПП , передний , 220 000 км 130 000 ₽ отличная цена Челябинск 6 минут назад",
+      "price": 130000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan ad 2002 1 3 л 87 л с бензин акпп передний 220 000 км 130 000 отличная цена челябинск 6 минут назад",
+        "price": 130000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:drom:712985517",
+      "mode": "200k",
+      "sent_at": "2026-12-25T09:12:42.737873+00:00",
       "unavailable_checks": 0
     }
   },
