@@ -3899,7 +3899,11 @@
     "200k|230200952.html",
     "200k|listing:drom:230200952",
     "200k|906638472.html",
-    "200k|listing:drom:906638472"
+    "200k|listing:drom:906638472",
+    "200k|avito:8526112243",
+    "200k|avito:8642129949",
+    "200k|listing:avito:8526112243",
+    "200k|listing:avito:8642129949"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45364,6 +45368,58 @@
       "canonical_key": "listing:drom:906638472",
       "mode": "200k",
       "sent_at": "2026-12-25T04:18:04.461115+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526112243": {
+      "message_id": 4075,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent 1.5 MT, 2006, 175 000 км\\n💰 Цена: 175,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2006_175_000_km_8526112243",
+      "photo_url": "https://c90.img.avito.st/image/1/1.6oflu7a4Rm7TDMRjvfSB8JcbRGhbGsR40xdEbFUSTmRT.UPdeSpj9ylIHkfCmihVd8X9_CAid-8N0FY40JgAamCk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2006_175_000_km_8526112243",
+      "source": "Avito",
+      "title": "Hyundai Accent 1.5 MT, 2006, 175 000 км",
+      "price": 175000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "hyundai accent 1 5 mt 2006 175 000 км",
+        "price": 175000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 175000
+      },
+      "canonical_key": "listing:avito:8526112243",
+      "mode": "200k",
+      "sent_at": "2026-12-25T04:47:23.480383+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642129949": {
+      "message_id": 4077,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus 1.8 MT, 2007, 290 000 км\\n💰 Цена: 195,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.8_mt_2007_290_000_km_8642129949",
+      "photo_url": "https://c80.img.avito.st/image/1/1.6QHQera4RejmzcfljmHjaaDaR-5u28f-5tZH6mDTTeJm.mCVF6egtfuVeIuunYEm_s9rs6lcJKgaiA5SKPi___Vg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.8_mt_2007_290_000_km_8642129949",
+      "source": "Avito",
+      "title": "Ford Focus 1.8 MT, 2007, 290 000 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ford focus 1 8 mt 2007 290 000 км",
+        "price": 195000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 290000
+      },
+      "canonical_key": "listing:avito:8642129949",
+      "mode": "200k",
+      "sent_at": "2026-12-25T04:47:25.817528+00:00",
       "unavailable_checks": 0
     }
   },
