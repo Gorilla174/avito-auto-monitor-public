@@ -3895,7 +3895,9 @@
     "200k|avito:8500531377",
     "200k|listing:avito:8500531377",
     "200k|890818441.html",
-    "200k|listing:drom:890818441"
+    "200k|listing:drom:890818441",
+    "200k|230200952.html",
+    "200k|listing:drom:230200952"
   ],
   "messages": {
     "avito:8497548831": {
@@ -45308,6 +45310,32 @@
       "canonical_key": "listing:drom:890818441",
       "mode": "200k",
       "sent_at": "2026-12-25T03:37:22.415529+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|230200952.html": {
+      "message_id": 4070,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Vectra, 1996 1.6 л (100 л.с.) , бензин , механика , передний , 250 000 км 145 000 ₽ нормальная цена Челябинск 2 мин\\n💰 Цена: 145,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/vectra/230200952.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/puRaykT7kfBcyT3wceBhhyrduDoIEo1BvgHKhRVnWV_22V5TgohqZ4inRe3wmUhJKczlymXfbxwLMa1V/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/vectra/230200952.html",
+      "source": "Drom",
+      "title": "Opel Vectra, 1996 1.6 л (100 л.с.) , бензин , механика , передний , 250 000 км 145 000 ₽ нормальная цена Челябинск 2 мин",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel vectra 1996 1 6 л 100 л с бензин механика передний 250 000 км 145 000 нормальная цена челябинск 2 мин",
+        "price": 145000,
+        "location": "chelyabinsk",
+        "year": 1996,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:230200952",
+      "mode": "200k",
+      "sent_at": "2026-12-25T04:12:51.835148+00:00",
       "unavailable_checks": 0
     }
   },
