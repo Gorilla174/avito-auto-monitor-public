@@ -4079,7 +4079,13 @@
     "200k|480791564.html",
     "200k|listing:drom:480791564",
     "200k|674460039.html",
-    "200k|listing:drom:674460039"
+    "200k|listing:drom:674460039",
+    "200k|avito:8529191565",
+    "200k|avito:8618889696",
+    "200k|avito:8703773660",
+    "200k|listing:avito:8529191565",
+    "200k|listing:avito:8618889696",
+    "200k|listing:avito:8703773660"
   ],
   "messages": {
     "avito:8497548831": {
@@ -47884,6 +47890,84 @@
       "canonical_key": "listing:drom:674460039",
       "mode": "200k",
       "sent_at": "2026-12-25T19:28:11.901571+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8529191565": {
+      "message_id": 4256,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2008, 61 000 км\\n💰 Цена: 158,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2107_1.6_mt_2008_61_000_km_8529191565",
+      "photo_url": "https://c80.img.avito.st/image/1/1.kdtcAra4PTJqtb8_clDlqyyiPzTio78kaq4_MOyrNTjq.9NykrjdIATFtPrqzdiyLJ01WjnQpwjak33eGS5s4Y-4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2107_1.6_mt_2008_61_000_km_8529191565",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2008, 61 000 км",
+      "price": 158000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2008 61 000 км",
+        "price": 158000,
+        "location": "миасс",
+        "year": 2008,
+        "mileage": 61000
+      },
+      "canonical_key": "listing:avito:8529191565",
+      "mode": "200k",
+      "sent_at": "2026-12-25T20:47:27.793732+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703773660": {
+      "message_id": 4258,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2006, 274 556 км\\n💰 Цена: 99,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_274_556_km_8703773660",
+      "photo_url": "https://b00.img.avito.st/image/1/1._6sYlLa4U0IuI9FPap-atRE0UUSmNdFULjhRQKg9W0iu.afxEzzijYcNkEVrutSxGRYaTvAcCG7Nfk2F6l-VvH_M?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2006_274_556_km_8703773660",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 274 556 км",
+      "price": 99000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 274 556 км",
+        "price": 99000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 274556
+      },
+      "canonical_key": "listing:avito:8703773660",
+      "mode": "200k",
+      "sent_at": "2026-12-25T20:47:34.810550+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618889696": {
+      "message_id": 4260,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 180 000 км\\n💰 Цена: 89,900 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_180_000_km_8618889696",
+      "photo_url": "https://b10.img.avito.st/image/1/1.kyQMB7a4P806sL3AJiXHUnynPcuypr3bOqs9z7yuN8e6.HpW3XJ2iBqFjGN0gDt8TE8hBq40U1nH0kSmi18yCSPU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_180_000_km_8618889696",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 180 000 км",
+      "price": 89900,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 180 000 км",
+        "price": 89900,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8618889696",
+      "mode": "200k",
+      "sent_at": "2026-12-25T20:47:37.131291+00:00",
       "unavailable_checks": 0
     }
   },
