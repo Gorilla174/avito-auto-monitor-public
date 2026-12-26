@@ -4261,7 +4261,17 @@
     "200k|157737589.html",
     "200k|listing:drom:157737589",
     "200k|avito:8488209286",
-    "200k|listing:avito:8488209286"
+    "200k|listing:avito:8488209286",
+    "200k|103245072.html",
+    "200k|158652663.html",
+    "200k|167782636.html",
+    "200k|177827636.html",
+    "200k|305243480.html",
+    "200k|listing:drom:103245072",
+    "200k|listing:drom:158652663",
+    "200k|listing:drom:167782636",
+    "200k|listing:drom:177827636",
+    "200k|listing:drom:305243480"
   ],
   "messages": {
     "avito:8497548831": {
@@ -50432,6 +50442,136 @@
       "canonical_key": "listing:avito:8488209286",
       "mode": "200k",
       "sent_at": "2026-12-26T20:47:22.485963+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|305243480.html": {
+      "message_id": 4440,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 195 000 ₽ отличная цена Чел\\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lifan/smily/305243480.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/O13hN8fAHt7kWJ8APPiuSxlvr_pCIJKbLPABsxAFcDqThtIE_q83LFBcJf5yY8-D53nqIWUFF6fFe3ry/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lifan/smily/305243480.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 195 000 ₽ отличная цена Чел",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2007 1 4 л 77 л с бензин механика передний 153 000 км только на дроме 195 000 отличная цена чел",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 153000
+      },
+      "canonical_key": "listing:drom:305243480",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:17:55.369754+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|177827636.html": {
+      "message_id": 4442,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Escape, 2001 3.0 л (203 л.с.) , бензин , АКПП , 4WD , 255 596 км только на Дроме 200 000 ₽ без оценки Челябинск 2 м\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/escape/177827636.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/4kJmwolOSjgGNvQdgfAzsFcC-TXqmsaJTg8Vh1fbM3d15t91sRqxbj8eIa-kOVZ_fYH33VmiBFpDSCos/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/escape/177827636.html",
+      "source": "Drom",
+      "title": "Ford Escape, 2001 3.0 л (203 л.с.) , бензин , АКПП , 4WD , 255 596 км только на Дроме 200 000 ₽ без оценки Челябинск 2 м",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford escape 2001 3 0 л 203 л с бензин акпп 4wd 255 596 км только на дроме 200 000 без оценки челябинск 2 м",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 255596
+      },
+      "canonical_key": "listing:drom:177827636",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:17:58.365040+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|167782636.html": {
+      "message_id": 4444,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2011 1.6 MT 11186-33-046 Люкс 1.6 л (98 л.с.) , бензин , механика , передний , 251 000 км 200 000 ₽ отлична\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/167782636.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/QaTGtpQkTO3SaSEA1MLkpWRSaACumCnxnzIgUemkjxFqGNDy2NeaPzzArZ1lekHdDjqRK4RM5lYqvwO0/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/167782636.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.6 MT 11186-33-046 Люкс 1.6 л (98 л.с.) , бензин , механика , передний , 251 000 км 200 000 ₽ отлична",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 6 mt 11186 33 046 люкс 1 6 л 98 л с бензин механика передний 251 000 км 200 000 отлична",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 251000
+      },
+      "canonical_key": "listing:drom:167782636",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:18:01.693470+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|158652663.html": {
+      "message_id": 4446,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Pontiac Vibe, 2004 1.8 MT AWD Base 1.8 л (123 л.с.) , бензин , АКПП , 4WD , 190 000 км только на Дроме 175 000 ₽ без оце\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/pontiac/vibe/158652663.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/SzLPmRL8kOH0YD8yp47qqERLcxcbcfPY7WAVVcdLMH_XaavkovBUXSDiGJ0OXwo2gF6HA6UJ5poqKtR7/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/pontiac/vibe/158652663.html",
+      "source": "Drom",
+      "title": "Pontiac Vibe, 2004 1.8 MT AWD Base 1.8 л (123 л.с.) , бензин , АКПП , 4WD , 190 000 км только на Дроме 175 000 ₽ без оце",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "pontiac vibe 2004 1 8 mt awd base 1 8 л 123 л с бензин акпп 4wd 190 000 км только на дроме 175 000 без оце",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:drom:158652663",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:18:04.961432+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|103245072.html": {
+      "message_id": 4448,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Galant, 2001 2.4 GDI AT 2.4 л (144 л.с.) , бензин , АКПП , передний , 350 000 км только на Дроме 175 000 ₽ бе\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/galant/103245072.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/B1bTidhsH6EgdAImCWByOL-jQk9zEnrMaFDFRyyw7Momzyd78AHIYMIch2LT4gVnIJWFQhyzcA_DDA71/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/galant/103245072.html",
+      "source": "Drom",
+      "title": "Mitsubishi Galant, 2001 2.4 GDI AT 2.4 л (144 л.с.) , бензин , АКПП , передний , 350 000 км только на Дроме 175 000 ₽ бе",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi galant 2001 2 4 gdi at 2 4 л 144 л с бензин акпп передний 350 000 км только на дроме 175 000 бе",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:drom:103245072",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:18:09.270148+00:00",
       "unavailable_checks": 0
     }
   },
