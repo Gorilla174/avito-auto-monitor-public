@@ -4141,7 +4141,13 @@
     "200k|664860077.html",
     "200k|710779523.html",
     "200k|listing:drom:664860077",
-    "200k|listing:drom:710779523"
+    "200k|listing:drom:710779523",
+    "200k|avito:8541897844",
+    "200k|avito:8645618937",
+    "200k|avito:8685264556",
+    "200k|listing:avito:8541897844",
+    "200k|listing:avito:8645618937",
+    "200k|listing:avito:8685264556"
   ],
   "messages": {
     "avito:8497548831": {
@@ -48752,6 +48758,84 @@
       "canonical_key": "listing:drom:664860077",
       "mode": "200k",
       "sent_at": "2026-12-26T05:47:30.766827+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8541897844": {
+      "message_id": 4319,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan 1.4 MT, 2012, 276 929 км\\n💰 Цена: 159,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2012_276_929_km_8541897844",
+      "photo_url": "https://b00.img.avito.st/image/1/1.5V6wRba4SbeG8su69mKEEMDlS7EO5MuhhulLtQDsQb0G.G22McK6ZWtXxKNW58_diPXYBjUOzuMX_ppoMgoK0834?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2012_276_929_km_8541897844",
+      "source": "Avito",
+      "title": "Renault Logan 1.4 MT, 2012, 276 929 км",
+      "price": 159000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "renault logan 1 4 mt 2012 276 929 км",
+        "price": 159000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 276929
+      },
+      "canonical_key": "listing:avito:8541897844",
+      "mode": "200k",
+      "sent_at": "2026-12-26T06:48:05.346719+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645618937": {
+      "message_id": 4321,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 248 600 км\\n💰 Цена: 139,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2008_248_600_km_8645618937",
+      "photo_url": "https://50.img.avito.st/image/1/1.nj1t5ra4MtRbUbDZXaSjdB1GMNLTR7DCW0ow1t1POt7b.5Yn5XWfO9bNV6fwd8FJyL6ktI2j_b5EPQ8aeeAUvACY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2008_248_600_km_8645618937",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 248 600 км",
+      "price": 139000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 248 600 км",
+        "price": 139000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 248600
+      },
+      "canonical_key": "listing:avito:8645618937",
+      "mode": "200k",
+      "sent_at": "2026-12-26T06:48:07.486717+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685264556": {
+      "message_id": 4323,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2106 1.3 MT, 1981, 100 000 км\\n💰 Цена: 66,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2106_1.3_mt_1981_100_000_km_8685264556",
+      "photo_url": "https://b10.img.avito.st/image/1/1.yFGplra4ZLifIea1tbHsG9k2Zr4XN-aunzpmuhk_bLIf.bdf08L2VWjryU803BX-KCTp-OHx6jfHAGJD2yQCqx0c?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2106_1.3_mt_1981_100_000_km_8685264556",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2106 1.3 MT, 1981, 100 000 км",
+      "price": 66000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2106 1 3 mt 1981 100 000 км",
+        "price": 66000,
+        "location": "екатеринбург",
+        "year": 1981,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8685264556",
+      "mode": "200k",
+      "sent_at": "2026-12-26T06:48:10.201418+00:00",
       "unavailable_checks": 0
     }
   },
