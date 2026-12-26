@@ -4333,7 +4333,9 @@
     "200k|avito:8642056185",
     "200k|listing:avito:8598391833",
     "200k|listing:avito:8618802124",
-    "200k|listing:avito:8642056185"
+    "200k|listing:avito:8642056185",
+    "200k|511430290.html",
+    "200k|listing:drom:511430290"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51440,6 +51442,32 @@
       "canonical_key": "listing:avito:8618802124",
       "mode": "200k",
       "sent_at": "2026-12-26T22:47:48.574255+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|511430290.html": {
+      "message_id": 4512,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2008 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 213 437 км 200 000 ₽ высокая цена Челяб\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/511430290.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/k40noBv8kg-TX1kEencaQAwMxw7YkPmT-BxQoJk-6jleMifFN4GH1fqKoVFjgZGYoxtTx_FqzXMLa4H2/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/511430290.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2008 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 213 437 км 200 000 ₽ высокая цена Челяб",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2008 1 5 mt sx 1 5 л 86 л с бензин механика передний 213 437 км 200 000 высокая цена челяб",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 213437
+      },
+      "canonical_key": "listing:drom:511430290",
+      "mode": "200k",
+      "sent_at": "2026-12-26T23:27:28.621870+00:00",
       "unavailable_checks": 0
     }
   },
