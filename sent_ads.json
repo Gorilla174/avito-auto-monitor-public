@@ -4249,7 +4249,11 @@
     "200k|listing:avito:8618997133",
     "200k|listing:avito:8649598835",
     "200k|158754795.html",
-    "200k|listing:drom:158754795"
+    "200k|listing:drom:158754795",
+    "200k|avito:8507018577",
+    "200k|avito:8642965361",
+    "200k|listing:avito:8507018577",
+    "200k|listing:avito:8642965361"
   ],
   "messages": {
     "avito:8497548831": {
@@ -50264,6 +50268,58 @@
       "canonical_key": "listing:drom:158754795",
       "mode": "200k",
       "sent_at": "2026-12-26T16:57:20.878369+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642965361": {
+      "message_id": 4428,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Subaru Forester 2.0 AT, 1999, 234 000 км\\n💰 Цена: 189,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/subaru_forester_2.0_at_1999_234_000_km_8642965361",
+      "photo_url": "https://b20.img.avito.st/image/1/1.z0Q8lra4Y60KIeGgLqmAHEw2YauCN-G7Cjphr4w_a6eK.ak8eW3dTifiyUZhVYAiq2N48Xt0e_NM5ra9NBmkJCsY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/subaru_forester_2.0_at_1999_234_000_km_8642965361",
+      "source": "Avito",
+      "title": "Subaru Forester 2.0 AT, 1999, 234 000 км",
+      "price": 189000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "subaru forester 2 0 at 1999 234 000 км",
+        "price": 189000,
+        "location": "челябинск",
+        "year": 1999,
+        "mileage": 234000
+      },
+      "canonical_key": "listing:avito:8642965361",
+      "mode": "200k",
+      "sent_at": "2026-12-26T18:47:31.124910+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8507018577": {
+      "message_id": 4430,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2005, 219 000 км\\n💰 Цена: 160,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2005_219_000_km_8507018577",
+      "photo_url": "https://b10.img.avito.st/image/1/1.imgL3La4JoE9a6SME-asM3t8JIe1faSXPXAkg7t1Lou9.CEAzMbtHi6iXhWVNuElLZDmKU3DktTCGvRU6SmhcsmQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2005_219_000_km_8507018577",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2005, 219 000 км",
+      "price": 160000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2005 219 000 км",
+        "price": 160000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 219000
+      },
+      "canonical_key": "listing:avito:8507018577",
+      "mode": "200k",
+      "sent_at": "2026-12-26T18:47:37.659685+00:00",
       "unavailable_checks": 0
     }
   },
