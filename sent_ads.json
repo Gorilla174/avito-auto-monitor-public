@@ -4327,7 +4327,13 @@
     "200k|listing:drom:862792725",
     "200k|listing:drom:902814801",
     "200k|listing:drom:907365535",
-    "200k|listing:drom:920726636"
+    "200k|listing:drom:920726636",
+    "200k|avito:8598391833",
+    "200k|avito:8618802124",
+    "200k|avito:8642056185",
+    "200k|listing:avito:8598391833",
+    "200k|listing:avito:8618802124",
+    "200k|listing:avito:8642056185"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51356,6 +51362,84 @@
       "canonical_key": "listing:drom:832883273",
       "mode": "200k",
       "sent_at": "2026-12-26T21:32:53.504729+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642056185": {
+      "message_id": 4506,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2011, 160 000 км\\n💰 Цена: 163,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2011_160_000_km_8642056185",
+      "photo_url": "https://30.img.avito.st/image/1/1.Ds1hHra4oiRXqSApcVIAkhG-oCLfvyAyV7KgJtG3qi7X.ZLndUjN_Vjo2y2-7x9F5-9dXxVOGY8FQKdd93y68Npw?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2011_160_000_km_8642056185",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2011, 160 000 км",
+      "price": 163000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2011 160 000 км",
+        "price": 163000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 160000
+      },
+      "canonical_key": "listing:avito:8642056185",
+      "mode": "200k",
+      "sent_at": "2026-12-26T22:47:43.679463+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598391833": {
+      "message_id": 4508,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 260 000 км\\n💰 Цена: 100,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_260_000_km_8598391833",
+      "photo_url": "https://40.img.avito.st/image/1/1.M71sWLa4n1Ra7x1ZBlQB5Bz4nVLS-R1CWvSdVtzxl17a.PybDY94ecG7sRSOa-9L-mMOApnQhOnqIVOpmBmf3FA8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_260_000_km_8598391833",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 260 000 км",
+      "price": 100000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 260 000 км",
+        "price": 100000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:avito:8598391833",
+      "mode": "200k",
+      "sent_at": "2026-12-26T22:47:45.831496+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618802124": {
+      "message_id": 4510,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Demio 1.5 AT, 2003, 250 000 км\\n💰 Цена: 89,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mazda_demio_1.5_at_2003_250_000_km_8618802124",
+      "photo_url": "https://10.img.avito.st/image/1/1.tiuaira4GsKsPZjP-viwDegqGMQkK5jUrCYYwCojEsgs.RIr5odFsvKz7av56upbA_WrW5q8xFPteRqdM9kVKaN4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_demio_1.5_at_2003_250_000_km_8618802124",
+      "source": "Avito",
+      "title": "Mazda Demio 1.5 AT, 2003, 250 000 км",
+      "price": 89000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda demio 1 5 at 2003 250 000 км",
+        "price": 89000,
+        "location": "екатеринбург",
+        "year": 2003,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8618802124",
+      "mode": "200k",
+      "sent_at": "2026-12-26T22:47:48.574255+00:00",
       "unavailable_checks": 0
     }
   },
