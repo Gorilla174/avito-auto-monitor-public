@@ -4203,7 +4203,9 @@
     "200k|800798155.html",
     "200k|878937966.html",
     "200k|listing:drom:800798155",
-    "200k|listing:drom:878937966"
+    "200k|listing:drom:878937966",
+    "200k|755720654.html",
+    "200k|listing:drom:755720654"
   ],
   "messages": {
     "avito:8497548831": {
@@ -49620,6 +49622,32 @@
       "canonical_key": "listing:drom:800798155",
       "mode": "200k",
       "sent_at": "2026-12-26T12:22:52.357181+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|755720654.html": {
+      "message_id": 4382,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2105, 2006 1.6 MT 21054-30 1.6 л (72 л.с.) , бензин , механика , задний , 100 000 км только на Дроме 120 000 ₽ норм\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2105/755720654.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/dKVTu5Wg4zbtWNEz15Pt4G9Aahb5TEMVX42BKG9fu1l0Wu4kD59WoxWQIYeqxuVgc6MdeW1LW5veNJ-9/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/755720654.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2006 1.6 MT 21054-30 1.6 л (72 л.с.) , бензин , механика , задний , 100 000 км только на Дроме 120 000 ₽ норм",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2006 1 6 mt 21054 30 1 6 л 72 л с бензин механика задний 100 000 км только на дроме 120 000 норм",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:755720654",
+      "mode": "200k",
+      "sent_at": "2026-12-26T12:42:36.828361+00:00",
       "unavailable_checks": 0
     }
   },
