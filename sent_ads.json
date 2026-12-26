@@ -4315,7 +4315,19 @@
     "200k|listing:drom:701064481",
     "200k|listing:drom:709060297",
     "200k|listing:drom:733129024",
-    "200k|listing:drom:741376036"
+    "200k|listing:drom:741376036",
+    "200k|832883273.html",
+    "200k|848788898.html",
+    "200k|862792725.html",
+    "200k|902814801.html",
+    "200k|907365535.html",
+    "200k|920726636.html",
+    "200k|listing:drom:832883273",
+    "200k|listing:drom:848788898",
+    "200k|listing:drom:862792725",
+    "200k|listing:drom:902814801",
+    "200k|listing:drom:907365535",
+    "200k|listing:drom:920726636"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51188,6 +51200,162 @@
       "canonical_key": "listing:drom:543226514",
       "mode": "200k",
       "sent_at": "2026-12-26T21:28:04.219018+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|920726636.html": {
+      "message_id": 4494,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2113 Самара, 2013 1.6 MT Стандарт 21134-26-000 1.6 л (98 л.с.) , бензин , механика , передний , 175 000 км только н\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2113/920726636.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/_SidgrRihMmCZAd-l_iMRSEOpN8PrTCL8MB7veFmSKyWd8VvcnLY8gI7pJrf6jS5UO1o2LcOVUbNe58I/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2113/920726636.html",
+      "source": "Drom",
+      "title": "Лада 2113 Самара, 2013 1.6 MT Стандарт 21134-26-000 1.6 л (98 л.с.) , бензин , механика , передний , 175 000 км только н",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2113 самара 2013 1 6 mt стандарт 21134 26 000 1 6 л 98 л с бензин механика передний 175 000 км только н",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2013,
+        "mileage": 175000
+      },
+      "canonical_key": "listing:drom:920726636",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:31.919105+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|907365535.html": {
+      "message_id": 4496,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2006 1.6i MT 21104 1.6 л (89 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 85 000 ₽ без о\\n💰 Цена: 85,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/907365535.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/aXHxGqx8Hdm2pBd-msqcQDPd7LUCaK1RKDcuCphwWxniZUkXRUmeqMUQ7WAU4Bqhln8o7Y2FOK_BTEjS/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/907365535.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2006 1.6i MT 21104 1.6 л (89 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 85 000 ₽ без о",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2006 1 6i mt 21104 1 6 л 89 л с бензин механика передний 200 000 км только на дроме 85 000 без о",
+        "price": 85000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:907365535",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:35.833519+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|902814801.html": {
+      "message_id": 4498,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Town Ace, 2008 1.5 л (97 л.с.) , бензин , механика , задний , 300 000 км только на Дроме 170 000 ₽ без оценки Чел\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/town_ace/902814801.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/vkVob42nc7IEL4QzupRHcn7YBAyxmI4blh1fqaPc_04JO6-McC8tKDXMUgyOdAE5GYjxkoLWK3KH1_0L/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/town_ace/902814801.html",
+      "source": "Drom",
+      "title": "Toyota Town Ace, 2008 1.5 л (97 л.с.) , бензин , механика , задний , 300 000 км только на Дроме 170 000 ₽ без оценки Чел",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota town ace 2008 1 5 л 97 л с бензин механика задний 300 000 км только на дроме 170 000 без оценки чел",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:902814801",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:39.983485+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|862792725.html": {
+      "message_id": 4500,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2111, 1999 1.5 MT Норма 1.5 л (72 л.с.) , бензин , механика , передний , 222 000 км только на Дроме 100 000 ₽ норма\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2111/862792725.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Fc9qh8eGEm6p-Vot1kEJRJvt5fKtIviSF0RujR44TwUISH9xiQwBdZna7IShPNJXeFt_QCZuRsbuZGlB/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2111/862792725.html",
+      "source": "Drom",
+      "title": "Лада 2111, 1999 1.5 MT Норма 1.5 л (72 л.с.) , бензин , механика , передний , 222 000 км только на Дроме 100 000 ₽ норма",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2111 1999 1 5 mt норма 1 5 л 72 л с бензин механика передний 222 000 км только на дроме 100 000 норма",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 222000
+      },
+      "canonical_key": "listing:drom:862792725",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:44.369533+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|848788898.html": {
+      "message_id": 4502,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus, 2003 1.8 MT Finesse 1.8 л (115 л.с.) , бензин , механика , передний , 342 000 км только на Дроме 160 000 ₽ б\\n💰 Цена: 160,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/848788898.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/PHbilr_0gA2caf80C_lHtIxwsOrExuf1itqARfCYvamkz3IhmAR_BtT5k4YpNihM_Kzz4UPewjUTazBp/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/848788898.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2003 1.8 MT Finesse 1.8 л (115 л.с.) , бензин , механика , передний , 342 000 км только на Дроме 160 000 ₽ б",
+      "price": 160000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2003 1 8 mt finesse 1 8 л 115 л с бензин механика передний 342 000 км только на дроме 160 000 б",
+        "price": 160000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 342000
+      },
+      "canonical_key": "listing:drom:848788898",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:49.404447+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|832883273.html": {
+      "message_id": 4504,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus, 2003 1.6 MT Base 1.6 л (100 л.с.) , бензин , механика , передний , 517 км только на Дроме 180 000 ₽ без оцен\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/ford/focus/832883273.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/1zhMFdLspKT4ktJ1Y_-uIp_OI1K-974KhHWpLZ_W0qZxYP85F-FtD88PtxxjgDcFq_Slqe1K1LLC4O52/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/ford/focus/832883273.html",
+      "source": "Drom",
+      "title": "Ford Focus, 2003 1.6 MT Base 1.6 л (100 л.с.) , бензин , механика , передний , 517 км только на Дроме 180 000 ₽ без оцен",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "ford focus 2003 1 6 mt base 1 6 л 100 л с бензин механика передний 517 км только на дроме 180 000 без оцен",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:832883273",
+      "mode": "200k",
+      "sent_at": "2026-12-26T21:32:53.504729+00:00",
       "unavailable_checks": 0
     }
   },
