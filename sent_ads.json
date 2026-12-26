@@ -4253,7 +4253,9 @@
     "200k|avito:8507018577",
     "200k|avito:8642965361",
     "200k|listing:avito:8507018577",
-    "200k|listing:avito:8642965361"
+    "200k|listing:avito:8642965361",
+    "200k|listing:telegram:atvochelyabinsk:40394",
+    "200k|tg:AtvoChelyabinsk/40394"
   ],
   "messages": {
     "avito:8497548831": {
@@ -50320,6 +50322,32 @@
       "canonical_key": "listing:avito:8507018577",
       "mode": "200k",
       "sent_at": "2026-12-26T18:47:37.659685+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/40394": {
+      "message_id": 4432,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАЮ ВАЗ 2111 🚗 📅 Год: 2001 📍 г. Касли ⚠️ СОСТОЯНИЕ: • Полный ход, не считая свечей — их нужно п\\n💰 Цена: 42,000 ₽\\n📍 Касли — 91 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАЮ ВАЗ 2111 🚗 📅 Год: 2001 📍 г. Касли ⚠️ СОСТОЯНИЕ: • Полный ход, не считая свечей — их нужно поменять • ⚠️ Без АКБ • ⚠️ По кузову нужно поработать, либо как «поджопник» • Салон опрятный, печка дует • Без лишних вопросов: приехали, забрали, уехали 📄 Документы чистые: ПТС, СТС ━━━━━━━━━━━━━━━━━━ 💰 Цена: 42 000 ₽ 📞 Тел: +7 908 079-61-47 💬 ЛС: vk.com/write453184012 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/40394",
+      "photo_url": "https://cdn4.telesco.pe/file/UqmFpwYVZCZfaPu-APR-GBcCTfvxjIQgaccEu26s_gFHkci2ZYxH9Y_N0SrYM-9Z-v-QsG_h9Eo5nlRnAQnrOtlTwaTvI67rgpM8gzobF87H1VEtnFdaXPxKGo25dLX8dZauGduSH0YBRskQ6qyU_md0jlpCTx42-jlzMXHFpN-4jxFbZGu27dWPn1iGsJrw_d4TK9z1STjELY_GMBwVFKsxk_h3PdgGJop5oGUNEg5Pw2y1JoxtuQKOOg-8fdmUbxxkN1PJQ2z3d2UrDYe4toIE7PBHy_WDFm1iLWps3nQmV5QKKl8iVrQKPcFTEE5Jll7GXYy0djJBMca4A3Isdg.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/40394",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАЮ ВАЗ 2111 🚗 📅 Год: 2001 📍 г. Касли ⚠️ СОСТОЯНИЕ: • Полный ход, не считая свечей — их нужно п",
+      "price": 42000,
+      "location": "Касли",
+      "fingerprint": {
+        "title": "продаю ваз 2111 год 2001 г касли состояние полный ход не считая свечей их нужно п",
+        "price": 42000,
+        "location": "касли",
+        "year": 2001,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:40394",
+      "mode": "200k",
+      "sent_at": "2026-12-26T18:58:05.256394+00:00",
       "unavailable_checks": 0
     }
   },
