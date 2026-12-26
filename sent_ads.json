@@ -4195,7 +4195,11 @@
     "200k|listing:avito:8548660645",
     "200k|listing:avito:8591746679",
     "200k|listing:avito:8601456378",
-    "200k|listing:avito:8618439339"
+    "200k|listing:avito:8618439339",
+    "200k|777643025.html",
+    "200k|823499124.html",
+    "200k|listing:drom:777643025",
+    "200k|listing:drom:823499124"
   ],
   "messages": {
     "avito:8497548831": {
@@ -49508,6 +49512,58 @@
       "canonical_key": "listing:avito:8476253051",
       "mode": "200k",
       "sent_at": "2026-12-26T10:48:07.986719+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|777643025.html": {
+      "message_id": 4373,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 382 855 км 65 000 ₽ без оценки Сатурн, ав\\n💰 Цена: 65,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/777643025.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/kJ-stHCGUw5PJU3m_OnvupqonTI8Gwlvru3_BpdqGQde_vmhYfPgUlE9EDs5GSFoUbovQQUpsU4vR_YU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/777643025.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.5i MT 21102 1.5 л (78 л.с.) , бензин , механика , передний , 382 855 км 65 000 ₽ без оценки Сатурн, ав",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 5i mt 21102 1 5 л 78 л с бензин механика передний 382 855 км 65 000 без оценки сатурн ав",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 382855
+      },
+      "canonical_key": "listing:drom:777643025",
+      "mode": "200k",
+      "sent_at": "2026-12-26T11:02:54.620346+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|823499124.html": {
+      "message_id": 4375,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2010 1.6 л (80 л.с.) , бензин , механика , передний , 150 000 км 165 000 ₽ Челябинск 5 минут назад\\n💰 Цена: 165,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/823499124.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/siMO11hAuCppGAM8yL3oMNB6f4QnrhzLVULFa14_qmfH6ixeueLDBPLkYOQP_LYMBDSwUYbijvFZbese/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/823499124.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2010 1.6 л (80 л.с.) , бензин , механика , передний , 150 000 км 165 000 ₽ Челябинск 5 минут назад",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2010 1 6 л 80 л с бензин механика передний 150 000 км 165 000 челябинск 5 минут назад",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:823499124",
+      "mode": "200k",
+      "sent_at": "2026-12-26T11:02:58.174338+00:00",
       "unavailable_checks": 0
     }
   },
