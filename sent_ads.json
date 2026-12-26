@@ -4259,7 +4259,9 @@
     "200k|136499612.html",
     "200k|listing:drom:136499612",
     "200k|157737589.html",
-    "200k|listing:drom:157737589"
+    "200k|listing:drom:157737589",
+    "200k|avito:8488209286",
+    "200k|listing:avito:8488209286"
   ],
   "messages": {
     "avito:8497548831": {
@@ -50404,6 +50406,32 @@
       "canonical_key": "listing:drom:157737589",
       "mode": "200k",
       "sent_at": "2026-12-26T20:12:43.356867+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8488209286": {
+      "message_id": 4438,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer Cedia 1.8 AT, 2001, 390 000 км\\n💰 Цена: 200,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/mitsubishi_lancer_cedia_1.8_at_2001_390_000_km_8488209286",
+      "photo_url": "https://b00.img.avito.st/image/1/1.mTJvyLa4NdtZf7fWUdbjbR9oN93RabfNWWQ32d9hPdHZ.DT8Y8cHXVo--j-eCgjNoBPajXFDiR8KzKG55wMV8jFg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/mitsubishi_lancer_cedia_1.8_at_2001_390_000_km_8488209286",
+      "source": "Avito",
+      "title": "Mitsubishi Lancer Cedia 1.8 AT, 2001, 390 000 км",
+      "price": 200000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 1 8 at 2001 390 000 км",
+        "price": 200000,
+        "location": "троицк",
+        "year": 2001,
+        "mileage": 390000
+      },
+      "canonical_key": "listing:avito:8488209286",
+      "mode": "200k",
+      "sent_at": "2026-12-26T20:47:22.485963+00:00",
       "unavailable_checks": 0
     }
   },
