@@ -4133,7 +4133,9 @@
     "200k|listing:drom:817379954",
     "200k|listing:drom:819737102",
     "200k|listing:drom:826020484",
-    "200k|listing:drom:923271789"
+    "200k|listing:drom:923271789",
+    "200k|143110494.html",
+    "200k|listing:drom:143110494"
   ],
   "messages": {
     "avito:8497548831": {
@@ -48640,6 +48642,32 @@
       "canonical_key": "listing:drom:799042449",
       "mode": "200k",
       "sent_at": "2026-12-25T21:32:48.343753+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|143110494.html": {
+      "message_id": 4310,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Peugeot 206, 2007 1.4 MT XR 1.4 л (75 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 77 000 ₽ без оце\\n💰 Цена: 77,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/peugeot/206/143110494.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/oiYRRG3kboV4BMlHqkrWxeqpYnraP37RDdsNniRsNb574pN3MATk-NlMjORVyFZdDZE1C8HIVXA9Zcn4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/206/143110494.html",
+      "source": "Drom",
+      "title": "Peugeot 206, 2007 1.4 MT XR 1.4 л (75 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 77 000 ₽ без оце",
+      "price": 77000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 206 2007 1 4 mt xr 1 4 л 75 л с бензин механика передний 200 000 км только на дроме 77 000 без оце",
+        "price": 77000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:143110494",
+      "mode": "200k",
+      "sent_at": "2026-12-26T01:32:31.567994+00:00",
       "unavailable_checks": 0
     }
   },
