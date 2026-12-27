@@ -373,4 +373,5 @@
     $("api-key").value = apiKey;
     connect();
   }
+  if (customerToken) refreshAccount();
 })();
