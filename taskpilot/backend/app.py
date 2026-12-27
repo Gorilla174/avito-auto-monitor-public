@@ -25,6 +25,7 @@ from tenant_auth import (
     accept_workspace_invite, change_workspace_member_role, remove_workspace_member
 )
 from workflow_planner import build_plan
+from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, list_task_runs)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -36,6 +37,7 @@ from telegram_bot import start_polling, stop_polling
 from command_bridge import start_command_bridge, stop_command_bridge
 STOP_EVENT = threading.Event()
 WORKER_THREAD: threading.Thread | None = None
+CUSTOMER_WORKER_THREAD: threading.Thread | None = None
 DB_LOCK = threading.Lock()
 MIN_INTERVAL_MINUTES = 15
 MAX_INTERVAL_MINUTES = 43200
@@ -112,6 +114,7 @@ def init_db() -> None:
             CREATE INDEX IF NOT EXISTS workspace_tasks_scope_idx
             ON workspace_tasks(workspace_id, created_at DESC)
         """)
+        init_customer_runtime_db(conn)
         conn.commit()
 
 
