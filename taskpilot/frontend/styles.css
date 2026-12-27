@@ -79,3 +79,15 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .task-run-list p{margin:0;font-size:12px;color:var(--muted)}
 .task-run-success{color:var(--green)!important}
 .task-run-failed{color:var(--red)!important}
+
+.webhook-panel{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#0d1726;margin:12px 0}
+.webhook-panel[hidden]{display:none}
+.webhook-panel h3{margin:0;font-size:16px}
+.webhook-form{display:grid;grid-template-columns:1fr auto;gap:8px}
+.webhook-list{display:grid;gap:8px}
+.webhook-row{display:grid;gap:7px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.webhook-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.webhook-row small{color:var(--muted)}
+.webhook-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+#webhook-curl{white-space:pre-wrap;overflow-wrap:anywhere;background:#09111d;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;color:#cbd5ff}
+@media(max-width:600px){.webhook-form{grid-template-columns:1fr}.webhook-form button{width:100%}}
