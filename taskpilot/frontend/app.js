@@ -388,6 +388,7 @@
       $("webhook-panel").hidden = true;
       $("workflow-panel").hidden = true;
       $("connections-panel").hidden = true;
+      $("audit-panel").hidden = true;
       $("logout-btn").hidden = true;
     }
   }
