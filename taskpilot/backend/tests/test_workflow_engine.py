@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from workflow_engine import (
     init_workflow_db, validate_workflow, condition_matches, render_message,
-    create_workflow, get_workflow, set_workflow_status, record_run, finish_run, list_runs
+    create_workflow, get_workflow, set_workflow_status, record_run, finish_run, list_runs, claim_due_workflows
 )
 
 
@@ -51,6 +51,30 @@ class WorkflowEngineTests(unittest.TestCase):
     def test_safe_template(self):
         self.assertEqual(render_message("Привет {{lead.name}} {{missing}}", {"lead":{"name":"Анна"}}),
                          "Привет Анна ")
+
+    def test_schedule_trigger_is_claimed_once(self):
+        scheduled = {
+            "trigger": {"type": "schedule", "interval_minutes": 15},
+            "conditions": [],
+            "actions": [{"type": "log", "message": "scheduled"}]
+        }
+        item = create_workflow(self.conn, "w1", "u1", "Периодический отчёт", "", scheduled, self.now)
+        self.assertTrue(set_workflow_status(self.conn, "w1", item["id"], "active", self.now))
+        self.assertEqual(claim_due_workflows(self.conn, self.now, limit=10), [])
+        due = claim_due_workflows(self.conn, self.now.replace(minute=(self.now.minute + 15) % 60), limit=10)
+        # Use a guaranteed future timestamp for the next poll.
+        if not due:
+            from datetime import timedelta
+            due = claim_due_workflows(self.conn, self.now + timedelta(minutes=16), limit=10)
+        self.assertEqual(due, [{"workflow_id": item["id"], "workspace_id": "w1"}])
+        from datetime import timedelta
+        self.assertEqual(claim_due_workflows(self.conn, self.now + timedelta(minutes=17), limit=10), [])
+
+    def test_schedule_interval_bounds(self):
+        bad = {"trigger": {"type": "schedule", "interval_minutes": 5}, "conditions": [],
+               "actions": [{"type": "log", "message": "x"}]}
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", bad)
 
     def test_activate_and_run_history(self):
         item = create_workflow(self.conn, "w1", "u1", "Новая заявка", "", self.config, self.now)
