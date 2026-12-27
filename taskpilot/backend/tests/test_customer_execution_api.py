@@ -67,9 +67,8 @@ class CustomerExecutionApiTests(unittest.TestCase):
     def test_pairing_code_cannot_be_reused(self):
         pairing = taskpilot.customer_telegram_pairing(self.workspace_id, self.user)
         taskpilot.handle_customer_telegram_connect(pairing["code"], 555111)
-        with self.assertRaises(HTTPException) as invalid:
+        with self.assertRaises(ValueError):
             taskpilot.handle_customer_telegram_connect(pairing["code"], 555222)
-        self.assertEqual(invalid.exception.status_code, 400)
 
     def test_other_workspace_cannot_activate_task_or_read_runs(self):
         with self.assertRaises(HTTPException) as activate:
