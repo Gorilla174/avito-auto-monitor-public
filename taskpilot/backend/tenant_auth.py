@@ -1,7 +1,8 @@
 """Development foundation for TaskPilot customer identities and workspaces.
 
-This module deliberately does not expose customer task execution. Customer task
-APIs must be tenant-scoped before they are enabled for external users.
+Customer automation configuration is stored separately from legacy operator
+tasks. This module owns identity and membership primitives; execution remains
+disabled for customer-owned configurations until a tenant-aware worker exists.
 """
 from __future__ import annotations
 
