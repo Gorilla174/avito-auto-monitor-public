@@ -77,6 +77,14 @@ class CustomerWebhookApiTests(unittest.TestCase):
         self.assertEqual(duplicate["status"], "duplicate")
         self.assertEqual(len(self.deliveries), 1)
 
+    def test_payload_over_16_kb_is_rejected(self):
+        with self.assertRaises(HTTPException) as oversized:
+            asyncio.run(taskpilot.receive_customer_webhook(
+                self.hook["id"], make_request({"blob": "x" * 17000}),
+                "Bearer " + self.hook["secret"], None
+            ))
+        self.assertEqual(oversized.exception.status_code, 413)
+
     def test_wrong_webhook_secret_is_rejected(self):
         with self.assertRaises(HTTPException) as denied:
             asyncio.run(taskpilot.receive_customer_webhook(
