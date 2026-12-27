@@ -63,6 +63,18 @@ class CustomerRuntimeTests(unittest.TestCase):
                 self.conn, pairing["code"], 123456, self.now
             )
 
+    def test_new_pairing_code_invalidates_previous_code(self):
+        first = create_pairing_code(
+            self.conn, self.workspace_id, self.owner["user_id"], self.now
+        )
+        second = create_pairing_code(
+            self.conn, self.workspace_id, self.owner["user_id"], self.now
+        )
+        self.assertEqual(len(second["code"]), 16)
+        with self.assertRaises(ValueError):
+            consume_pairing_code(self.conn, first["code"], 123456, self.now)
+        consume_pairing_code(self.conn, second["code"], 123456, self.now)
+
     def test_expired_pairing_code_is_rejected(self):
         pairing = create_pairing_code(
             self.conn, self.workspace_id, self.owner["user_id"], self.now
