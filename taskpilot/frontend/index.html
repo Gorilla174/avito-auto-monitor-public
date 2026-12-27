@@ -86,6 +86,33 @@
             <button id="copy-webhook-config-btn" class="small-btn" type="button">Скопировать настройки</button>
           </div>
         </section>
+        <section id="workflow-panel" class="webhook-panel" hidden>
+          <div><p class="eyebrow">УНИВЕРСАЛЬНЫЙ КОНСТРУКТОР</p><h3>Сценарии автоматизации</h3></div>
+          <p class="muted">Собери цепочку из триггера, условий и действий. Сначала сохрани черновик и проверь его тестовыми данными. Пока доступны webhook и ручной запуск, условия JSON и действия Telegram/журнал.</p>
+          <form id="workflow-form" class="form-grid">
+            <label>Название сценария<input id="workflow-name" minlength="2" maxlength="80" required placeholder="Например: Уведомлять о важных заявках"></label>
+            <label>Когда запускать
+              <select id="workflow-trigger"><option value="webhook">Когда приходит событие webhook</option><option value="manual">По ручному запуску</option></select>
+            </label>
+            <label>Условия (JSON-массив, можно оставить пустым)
+              <textarea id="workflow-conditions" rows="3" placeholder='[{"path":"lead.score","op":"gte","value":50}]'>[]</textarea>
+            </label>
+            <label>Действие
+              <select id="workflow-action"><option value="telegram_message">Отправить сообщение в Telegram</option><option value="log">Записать в журнал</option></select>
+            </label>
+            <label>Текст действия (для Telegram можно использовать {{lead.name}})
+              <textarea id="workflow-message" rows="3" required maxlength="1000" placeholder="Новая заявка: {{lead.name}}"></textarea>
+            </label>
+            <div class="form-footer"><p class="muted">Поддерживаются безопасные переменные вида {{lead.name}}. Код и произвольные команды не выполняются.</p><button id="workflow-create-btn" class="button secondary" type="submit">Сохранить черновик</button></div>
+          </form>
+          <div class="invite-result">
+            <label>Тестовые данные (JSON)
+              <textarea id="workflow-test-payload" rows="3">{"lead":{"name":"Тестовая заявка","score":75}}</textarea>
+            </label>
+            <p class="muted">Проверка не отправляет сообщения — она показывает, какие действия будут выполнены.</p>
+          </div>
+          <div id="workflow-list" class="webhook-list"></div>
+        </section>
         <section id="team-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
           <div id="team-members" class="team-members"></div>
