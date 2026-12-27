@@ -120,6 +120,35 @@
           </div>
           <div id="workflow-list" class="webhook-list"></div>
         </section>
+        <section id="connections-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">ПОДКЛЮЧЕНИЯ СЕРВИСОВ</p><h3>Интеграции компании</h3></div></div>
+          <p class="muted">Секреты шифруются на сервере и не показываются повторно. Создавать, менять и удалять подключения могут владелец и администратор.</p>
+          <form id="connection-form" class="invite-form">
+            <h4>Добавить подключение</h4>
+            <label>Тип сервиса
+              <select id="connection-provider">
+                <option value="smtp">Почта SMTP</option>
+                <option value="http_bearer">Внешний HTTPS API (Bearer)</option>
+              </select>
+            </label>
+            <label>Название подключения<input id="connection-name" required minlength="2" maxlength="80" placeholder="Например, Основная почта"></label>
+            <div id="connection-smtp-fields">
+              <label>SMTP-сервер<input id="connection-smtp-host" maxlength="253" placeholder="smtp.example.com"></label>
+              <label>Порт<input id="connection-smtp-port" type="number" min="1" max="65535" value="587"></label>
+              <label>Email отправителя<input id="connection-smtp-sender" type="email" maxlength="254" placeholder="robot@example.com"></label>
+              <label>Логин<input id="connection-smtp-user" autocomplete="off"></label>
+              <label>Пароль приложения<input id="connection-smtp-pass" type="password" autocomplete="new-password"></label>
+            </div>
+            <div id="connection-http-fields" hidden>
+              <label>HTTPS API URL<input id="connection-http-url" type="url" placeholder="https://api.example.com"></label>
+              <label>Bearer-токен<input id="connection-http-token" type="password" autocomplete="new-password"></label>
+            </div>
+            <button id="connection-create-btn" class="button secondary" type="submit">Сохранить подключение</button>
+          </form>
+          <div id="connections-list" class="webhook-list"></div>
+          <p id="connections-status" class="status-text" role="status"></p>
+          <p class="muted">Пока сохраняются и изолируются реквизиты подключения. Реальная отправка почты и внешние API-вызовы будут включены после сетевых проверок и тестирования провайдеров.</p>
+        </section>
         <section id="team-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
           <div id="team-members" class="team-members"></div>
