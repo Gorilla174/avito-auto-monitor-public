@@ -1,0 +1,206 @@
+"""Durable SQLite queue for tenant workflow execution.
+
+Delivery semantics are at-least-once: a worker crash after an external side effect
+but before acknowledgement can cause a retry. Consumers should use provider
+idempotency keys where supported.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import uuid
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+MAX_ATTEMPTS = 5
+LEASE_SECONDS = 120
+BASE_RETRY_SECONDS = 5
+MAX_RETRY_SECONDS = 900
+MAX_PAYLOAD_BYTES = 16_384
+
+
+def _stamp(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat()
+
+
+def init_queue_db(conn: sqlite3.Connection) -> None:
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS workflow_jobs (
+            id TEXT PRIMARY KEY,
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+            workflow_id TEXT NOT NULL REFERENCES workspace_workflows(id) ON DELETE CASCADE,
+            trigger_type TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            dedupe_key TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK(status IN ('pending','running','succeeded','dead')),
+            attempts INTEGER NOT NULL DEFAULT 0,
+            max_attempts INTEGER NOT NULL DEFAULT 5,
+            available_at TEXT NOT NULL,
+            locked_until TEXT,
+            last_error TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            finished_at TEXT,
+            UNIQUE(workspace_id, dedupe_key)
+        );
+        CREATE INDEX IF NOT EXISTS workflow_jobs_due_idx
+            ON workflow_jobs(status, available_at, locked_until);
+        CREATE INDEX IF NOT EXISTS workflow_jobs_scope_idx
+            ON workflow_jobs(workspace_id, workflow_id, created_at DESC);
+    """)
+    conn.commit()
+
+
+def enqueue_job(
+    conn: sqlite3.Connection,
+    workspace_id: str,
+    workflow_id: str,
+    trigger_type: str,
+    payload: dict[str, Any],
+    dedupe_key: str,
+    now: datetime,
+) -> dict[str, Any]:
+    if trigger_type not in {"manual", "webhook", "schedule"}:
+        raise ValueError("Unsupported workflow trigger.")
+    if not isinstance(payload, dict):
+        raise ValueError("Workflow payload must be an object.")
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str)
+    if len(encoded.encode("utf-8")) > MAX_PAYLOAD_BYTES:
+        raise ValueError("Workflow payload exceeds queue limit.")
+    if not isinstance(dedupe_key, str) or not 1 <= len(dedupe_key) <= 200:
+        raise ValueError("Invalid idempotency key.")
+    stamp = _stamp(now)
+    job_id = str(uuid.uuid4())
+    conn.execute(
+        """INSERT INTO workflow_jobs
+           (id,workspace_id,workflow_id,trigger_type,payload_json,dedupe_key,
+            status,attempts,max_attempts,available_at,created_at,updated_at)
+           VALUES(?,?,?,?,?,?,'pending',0,?,?,?,?)
+           ON CONFLICT(workspace_id,dedupe_key) DO NOTHING""",
+        (job_id, workspace_id, workflow_id, trigger_type, encoded, dedupe_key,
+         MAX_ATTEMPTS, stamp, stamp, stamp),
+    )
+    row = conn.execute(
+        "SELECT id,status,attempts,available_at FROM workflow_jobs WHERE workspace_id=? AND dedupe_key=?",
+        (workspace_id, dedupe_key),
+    ).fetchone()
+    conn.commit()
+    return dict(row)
+
+
+def enqueue_due_schedules(conn: sqlite3.Connection, now: datetime, limit: int = 50) -> int:
+    """Atomically enqueue due schedules and advance their next occurrence."""
+    stamp = _stamp(now)
+    conn.execute("BEGIN IMMEDIATE")
+    rows = conn.execute(
+        """SELECT id,workspace_id,config_json,next_run_at
+           FROM workspace_workflows
+           WHERE status='active' AND trigger_type='schedule'
+             AND next_run_at IS NOT NULL AND next_run_at<=?
+           ORDER BY next_run_at LIMIT ?""",
+        (stamp, max(1, min(int(limit), 200))),
+    ).fetchall()
+    count = 0
+    for row in rows:
+        config = json.loads(row["config_json"])
+        interval = int(config["trigger"]["interval_minutes"])
+        scheduled_for = row["next_run_at"]
+        job_id = str(uuid.uuid4())
+        cursor = conn.execute(
+            """INSERT INTO workflow_jobs
+               (id,workspace_id,workflow_id,trigger_type,payload_json,dedupe_key,
+                status,attempts,max_attempts,available_at,created_at,updated_at)
+               VALUES(?,?,?,'schedule','{}',?,'pending',0,?,?,?,?,?) 
+               ON CONFLICT(workspace_id,dedupe_key) DO NOTHING""",
+            (job_id, row["workspace_id"], row["id"], f"schedule:{row['id']}:{scheduled_for}",
+             MAX_ATTEMPTS, stamp, stamp, stamp),
+        )
+        count += max(cursor.rowcount, 0)
+        next_run = _stamp(now + timedelta(minutes=interval))
+        conn.execute(
+            """UPDATE workspace_workflows SET next_run_at=?,updated_at=?
+               WHERE id=? AND status='active' AND next_run_at=?""",
+            (next_run, stamp, row["id"], scheduled_for),
+        )
+    conn.commit()
+    return count
+
+
+def claim_jobs(conn: sqlite3.Connection, now: datetime, limit: int = 10) -> list[dict[str, Any]]:
+    """Claim ready jobs and reclaim expired worker leases atomically."""
+    stamp = _stamp(now)
+    lease = _stamp(now + timedelta(seconds=LEASE_SECONDS))
+    conn.execute("BEGIN IMMEDIATE")
+    rows = conn.execute(
+        """SELECT id FROM workflow_jobs
+           WHERE attempts < max_attempts AND (
+             (status='pending' AND available_at<=?) OR
+             (status='running' AND locked_until IS NOT NULL AND locked_until<=?)
+           )
+           ORDER BY available_at,created_at LIMIT ?""",
+        (stamp, stamp, max(1, min(int(limit), 100))),
+    ).fetchall()
+    claimed: list[dict[str, Any]] = []
+    for row in rows:
+        job_id = row["id"]
+        conn.execute(
+            """UPDATE workflow_jobs SET status='running',attempts=attempts+1,
+               locked_until=?,updated_at=? WHERE id=?""",
+            (lease, stamp, job_id),
+        )
+        item = conn.execute("SELECT * FROM workflow_jobs WHERE id=?", (job_id,)).fetchone()
+        data = dict(item)
+        data["payload"] = json.loads(data.pop("payload_json"))
+        claimed.append(data)
+    conn.commit()
+    return claimed
+
+
+def complete_job(conn: sqlite3.Connection, job_id: str, now: datetime) -> bool:
+    cursor = conn.execute(
+        """UPDATE workflow_jobs SET status='succeeded',locked_until=NULL,
+           last_error=NULL,updated_at=?,finished_at=?
+           WHERE id=? AND status='running'""",
+        (_stamp(now), _stamp(now), job_id),
+    )
+    conn.commit()
+    return cursor.rowcount == 1
+
+
+def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: datetime) -> dict[str, Any] | None:
+    row = conn.execute(
+        "SELECT attempts,max_attempts FROM workflow_jobs WHERE id=? AND status='running'",
+        (job_id,),
+    ).fetchone()
+    if not row:
+        return None
+    attempts, maximum = int(row["attempts"]), int(row["max_attempts"])
+    safe_error = "".join(ch for ch in str(error_code) if ch.isalnum() or ch in "_-")[:80] or "ExecutionError"
+    if attempts >= maximum:
+        status = "dead"
+        available_at = _stamp(now)
+        finished_at = _stamp(now)
+    else:
+        status = "pending"
+        delay = min(BASE_RETRY_SECONDS * (2 ** max(0, attempts - 1)), MAX_RETRY_SECONDS)
+        available_at = _stamp(now + timedelta(seconds=delay))
+        finished_at = None
+    conn.execute(
+        """UPDATE workflow_jobs SET status=?,available_at=?,locked_until=NULL,
+           last_error=?,updated_at=?,finished_at=? WHERE id=?""",
+        (status, available_at, safe_error, _stamp(now), finished_at, job_id),
+    )
+    conn.commit()
+    return {"status": status, "attempts": attempts, "available_at": available_at}
+
+
+def list_jobs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str, limit: int = 50) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        """SELECT id,trigger_type,status,attempts,max_attempts,available_at,
+                  last_error,created_at,updated_at,finished_at
+           FROM workflow_jobs WHERE workspace_id=? AND workflow_id=?
+           ORDER BY created_at DESC LIMIT ?""",
+        (workspace_id, workflow_id, max(1, min(int(limit), 100))),
+    ).fetchall()
+    return [dict(row) for row in rows]
