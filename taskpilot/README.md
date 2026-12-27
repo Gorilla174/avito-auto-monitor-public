@@ -8,6 +8,7 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 - Protected API for listing, creating, pausing, resuming, running, and deleting tasks.
 - SQLite persistence for tasks and execution history.
 - A real scheduled task: recurring Telegram reminder/notification.
+- Separate Telegram bot polling for /start and /help; it displays the chat_id needed for notification setup.
 - Background scheduler in the API process.
 - Bearer API-key protection for all task endpoints.
 
@@ -25,13 +26,13 @@ The existing Avito monitor is deliberately left untouched. Its parsers will late
 
 Requires Python 3.11+.
 
-1. Create a Telegram bot with BotFather and obtain the destination chat ID.
+1. Create a separate Telegram bot with BotFather. Start it in Telegram and copy the chat_id shown by /start.
 2. Set environment variables:
 
 ```bash
 export TASKPILOT_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-export TELEGRAM_BOT_TOKEN="..."
-export TELEGRAM_CHAT_ID="..."
+export TASKPILOT_BOT_TOKEN="..."
+export TASKPILOT_CHAT_ID="..."
 ```
 
 3. Install and start:
