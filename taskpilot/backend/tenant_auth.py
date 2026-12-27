@@ -52,6 +52,12 @@ def init_auth_db(conn: sqlite3.Connection) -> None:
             ON workspace_memberships(user_id, workspace_id);
         CREATE INDEX IF NOT EXISTS auth_sessions_user_idx
             ON auth_sessions(user_id, expires_at);
+        CREATE TABLE IF NOT EXISTS auth_login_attempts (
+            email TEXT PRIMARY KEY COLLATE NOCASE,
+            failures INTEGER NOT NULL,
+            window_started_at TEXT NOT NULL,
+            blocked_until TEXT
+        );
         CREATE TABLE IF NOT EXISTS workspace_invites (
             id TEXT PRIMARY KEY,
             workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
@@ -139,17 +145,49 @@ def register_user(conn: sqlite3.Connection, email: str, password: str, workspace
             "token_type": "bearer", "expires_in": SESSION_HOURS * 3600}
 
 
+LOGIN_FAILURE_LIMIT = 5
+LOGIN_FAILURE_WINDOW_MINUTES = 15
+
+
 def login_user(conn: sqlite3.Connection, email: str, password: str) -> dict[str, Any]:
     email = _normalise_email(email)
+    now = _now()
+    now_text = _iso(now)
+    attempts = conn.execute(
+        "SELECT failures, window_started_at, blocked_until FROM auth_login_attempts WHERE email=?",
+        (email,)
+    ).fetchone()
+    if attempts and attempts["blocked_until"] and attempts["blocked_until"] > now_text:
+        raise ValueError("Слишком много неудачных попыток. Попробуй снова через 15 минут.")
+
     row = conn.execute(
         "SELECT id,email,password_salt,password_hash,disabled FROM auth_users WHERE email = ?",
         (email,)
     ).fetchone()
-    if not row or row["disabled"]:
+    valid = False
+    if row and not row["disabled"]:
+        candidate = _password_hash(password, row["password_salt"])
+        valid = hmac.compare_digest(candidate, row["password_hash"])
+    if not valid:
+        if attempts and now - datetime.fromisoformat(attempts["window_started_at"]) < timedelta(minutes=LOGIN_FAILURE_WINDOW_MINUTES):
+            failures = attempts["failures"] + 1
+            window_start = attempts["window_started_at"]
+        else:
+            failures = 1
+            window_start = now_text
+        blocked_until = _iso(now + timedelta(minutes=LOGIN_FAILURE_WINDOW_MINUTES)) if failures >= LOGIN_FAILURE_LIMIT else None
+        conn.execute(
+            """INSERT INTO auth_login_attempts(email,failures,window_started_at,blocked_until)
+               VALUES(?,?,?,?)
+               ON CONFLICT(email) DO UPDATE SET
+                 failures=excluded.failures,
+                 window_started_at=excluded.window_started_at,
+                 blocked_until=excluded.blocked_until""",
+            (email, failures, window_start, blocked_until)
+        )
+        conn.commit()
         raise ValueError("Неверный email или пароль.")
-    candidate = _password_hash(password, row["password_salt"])
-    if not hmac.compare_digest(candidate, row["password_hash"]):
-        raise ValueError("Неверный email или пароль.")
+    conn.execute("DELETE FROM auth_login_attempts WHERE email=?", (email,))
     token = _new_session(conn, row["id"])
     conn.commit()
     return {"user_id": row["id"], "email": row["email"], "access_token": token,
