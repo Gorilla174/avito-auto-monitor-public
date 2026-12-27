@@ -1,0 +1,349 @@
+from __future__ import annotations
+
+import hmac
+import json
+import os
+import sqlite3
+import threading
+import time
+import urllib.parse
+import urllib.request
+import uuid
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, field_validator
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+FRONTEND_DIR = BASE_DIR / "frontend"
+DB_PATH = Path(os.getenv("TASKPILOT_DB", str(BASE_DIR / "taskpilot.sqlite3")))
+API_KEY = os.getenv("TASKPILOT_API_KEY", "")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+STOP_EVENT = threading.Event()
+WORKER_THREAD: threading.Thread | None = None
+DB_LOCK = threading.Lock()
+MIN_INTERVAL_MINUTES = 15
+MAX_INTERVAL_MINUTES = 43200
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso(value: datetime) -> str:
+    return value.isoformat()
+
+
+def connect() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=20)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db() -> None:
+    with connect() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS tasks (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                task_type TEXT NOT NULL,
+                message TEXT NOT NULL,
+                interval_minutes INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'active',
+                next_run_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                last_run_at TEXT
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS task_runs (
+                id TEXT PRIMARY KEY,
+                task_id TEXT NOT NULL,
+                started_at TEXT NOT NULL,
+                finished_at TEXT,
+                status TEXT NOT NULL,
+                result TEXT,
+                error TEXT,
+                FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
+            )
+        """)
+        conn.commit()
+
+
+def require_api_key(authorization: str | None = Header(default=None)) -> None:
+    if not API_KEY:
+        raise HTTPException(status_code=503, detail="Server API key is not configured")
+    supplied = (authorization or "").removeprefix("Bearer ").strip()
+    if not hmac.compare_digest(supplied, API_KEY):
+        raise HTTPException(status_code=401, detail="Invalid API key")
+
+
+class TaskCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    task_type: str = Field(default="telegram_reminder")
+    message: str = Field(min_length=1, max_length=1500)
+    interval_minutes: int = Field(ge=MIN_INTERVAL_MINUTES, le=MAX_INTERVAL_MINUTES)
+
+    @field_validator("task_type")
+    @classmethod
+    def only_supported_type(cls, value: str) -> str:
+        if value != "telegram_reminder":
+            raise ValueError("This task type is not executable in MVP 0.1")
+        return value
+
+    @field_validator("name", "message")
+    @classmethod
+    def trim_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Value cannot be empty")
+        return value
+
+
+def task_dict(row: sqlite3.Row) -> dict[str, Any]:
+    return {key: row[key] for key in row.keys()}
+
+
+def telegram_send(message: str) -> None:
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        raise RuntimeError("Telegram is not configured on the server")
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = urllib.parse.urlencode({
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": message
+    }).encode()
+    request = urllib.request.Request(url, data=payload, method="POST")
+    with urllib.request.urlopen(request, timeout=15) as response:
+        body = json.loads(response.read().decode("utf-8"))
+    if not body.get("ok"):
+        raise RuntimeError("Telegram rejected the message")
+
+
+def execute_task(task_id: str) -> None:
+    with DB_LOCK:
+        with connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM tasks WHERE id = ? AND status = 'active'",
+                (task_id,)
+            ).fetchone()
+            if row is None:
+                return
+            started = now_utc()
+            run_id = str(uuid.uuid4())
+            conn.execute(
+                """INSERT INTO task_runs
+                   (id, task_id, started_at, status)
+                   VALUES (?, ?, ?, 'running')""",
+                (run_id, task_id, iso(started))
+            )
+            next_run = iso(started + timedelta(minutes=row["interval_minutes"]))
+            conn.execute(
+                "UPDATE tasks SET last_run_at = ?, next_run_at = ? WHERE id = ?",
+                (iso(started), next_run, task_id)
+            )
+            conn.commit()
+
+    status = "success"
+    result = "Notification delivered"
+    error = None
+    try:
+        telegram_send(f"🔔 TaskPilot\n{row['name']}\n\n{row['message']}")
+    except Exception as exc:
+        status = "failed"
+        result = "Notification was not delivered"
+        error = type(exc).__name__
+
+    with DB_LOCK:
+        with connect() as conn:
+            conn.execute(
+                """UPDATE task_runs
+                   SET finished_at = ?, status = ?, result = ?, error = ?
+                   WHERE id = ?""",
+                (iso(now_utc()), status, result, error, run_id)
+            )
+            conn.commit()
+
+
+def scheduler_loop() -> None:
+    while not STOP_EVENT.is_set():
+        try:
+            due: list[str] = []
+            with DB_LOCK:
+                with connect() as conn:
+                    rows = conn.execute(
+                        """SELECT id FROM tasks
+                           WHERE status = 'active' AND next_run_at <= ?
+                           ORDER BY next_run_at LIMIT 10""",
+                        (iso(now_utc()),)
+                    ).fetchall()
+                    due = [row["id"] for row in rows]
+            for task_id in due:
+                if STOP_EVENT.is_set():
+                    break
+                execute_task(task_id)
+        except Exception:
+            # Keep the scheduler alive; detailed logging is added with observability.
+            pass
+        STOP_EVENT.wait(5)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    global WORKER_THREAD
+    init_db()
+    STOP_EVENT.clear()
+    WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
+    WORKER_THREAD.start()
+    yield
+    STOP_EVENT.set()
+    if WORKER_THREAD:
+        WORKER_THREAD.join(timeout=3)
+
+
+app = FastAPI(
+    title="TaskPilot API",
+    version="0.1.0",
+    docs_url=None,
+    redoc_url=None,
+    lifespan=lifespan
+)
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "version": "0.1.0"}
+
+
+@app.get("/api/catalog", dependencies=[Depends(require_api_key)])
+def catalog() -> list[dict[str, Any]]:
+    return [
+        {
+            "id": "telegram_reminder",
+            "title": "Регулярное уведомление",
+            "description": "Отправляет заданное сообщение в Telegram по расписанию.",
+            "status": "available",
+            "minimum_interval_minutes": MIN_INTERVAL_MINUTES
+        },
+        {
+            "id": "rss_monitor",
+            "title": "Мониторинг RSS и новостей",
+            "description": "Находит новые публикации и присылает сводку.",
+            "status": "planned"
+        },
+        {
+            "id": "vehicle_monitor",
+            "title": "Мониторинг автомобилей",
+            "description": "Поиск объявлений по фильтрам с использованием наработок Avito/Drom.",
+            "status": "planned"
+        },
+        {
+            "id": "competitor_monitor",
+            "title": "Мониторинг конкурентов",
+            "description": "Отслеживание изменений предложений и цен.",
+            "status": "planned"
+        },
+        {
+            "id": "document_report",
+            "title": "Анализ документов",
+            "description": "Извлечение данных и подготовка отчётов.",
+            "status": "planned"
+        }
+    ]
+
+
+@app.get("/api/tasks", dependencies=[Depends(require_api_key)])
+def list_tasks() -> list[dict[str, Any]]:
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM tasks ORDER BY created_at DESC"
+        ).fetchall()
+    return [task_dict(row) for row in rows]
+
+
+@app.post("/api/tasks", dependencies=[Depends(require_api_key)], status_code=201)
+def create_task(payload: TaskCreate) -> dict[str, Any]:
+    task_id = str(uuid.uuid4())
+    created = now_utc()
+    next_run = created + timedelta(minutes=payload.interval_minutes)
+    with connect() as conn:
+        conn.execute(
+            """INSERT INTO tasks
+               (id, name, task_type, message, interval_minutes,
+                status, next_run_at, created_at)
+               VALUES (?, ?, ?, ?, ?, 'active', ?, ?)""",
+            (
+                task_id, payload.name, payload.task_type, payload.message,
+                payload.interval_minutes, iso(next_run), iso(created)
+            )
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+    return task_dict(row)
+
+
+@app.post("/api/tasks/{task_id}/run", dependencies=[Depends(require_api_key)])
+def run_task(task_id: str) -> dict[str, str]:
+    execute_task(task_id)
+    return {"status": "accepted", "message": "Task execution was attempted"}
+
+
+@app.post("/api/tasks/{task_id}/pause", dependencies=[Depends(require_api_key)])
+def pause_task(task_id: str) -> dict[str, str]:
+    with connect() as conn:
+        cur = conn.execute(
+            "UPDATE tasks SET status = 'paused' WHERE id = ?", (task_id,)
+        )
+        conn.commit()
+    if cur.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return {"status": "paused"}
+
+
+@app.post("/api/tasks/{task_id}/resume", dependencies=[Depends(require_api_key)])
+def resume_task(task_id: str) -> dict[str, str]:
+    with connect() as conn:
+        cur = conn.execute(
+            """UPDATE tasks SET status = 'active', next_run_at = ?
+               WHERE id = ?""",
+            (iso(now_utc() + timedelta(minutes=MIN_INTERVAL_MINUTES)), task_id)
+        )
+        conn.commit()
+    if cur.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return {"status": "active"}
+
+
+@app.delete("/api/tasks/{task_id}", dependencies=[Depends(require_api_key)])
+def delete_task(task_id: str) -> dict[str, str]:
+    with connect() as conn:
+        cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        conn.commit()
+    if cur.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return {"status": "deleted"}
+
+
+@app.get("/api/tasks/{task_id}/runs", dependencies=[Depends(require_api_key)])
+def task_runs(task_id: str) -> list[dict[str, Any]]:
+    with connect() as conn:
+        rows = conn.execute(
+            """SELECT * FROM task_runs WHERE task_id = ?
+               ORDER BY started_at DESC LIMIT 50""",
+            (task_id,)
+        ).fetchall()
+    return [task_dict(row) for row in rows]
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
