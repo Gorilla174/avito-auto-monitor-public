@@ -47,6 +47,14 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertEqual(len(runs), 1)
         self.assertEqual(runs[0]["status"], "success")
 
+    def test_catalog_command_shows_available_and_planned_items(self):
+        result = taskpilot.handle_github_command("/catalog")
+        self.assertIn("КАТАЛОГ TASKPILOT", result)
+        self.assertIn("Регулярные напоминания", result)
+        self.assertIn("Доступно сейчас", result)
+        self.assertIn("В разработке", result)
+        self.assertIn("Остальные сценарии пока показаны как планы", result)
+
     def test_github_command_help_is_allowlisted(self):
         result = taskpilot.handle_github_command("/help")
         self.assertIn("/reminder", result)
