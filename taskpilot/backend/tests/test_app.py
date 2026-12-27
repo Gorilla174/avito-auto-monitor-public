@@ -83,6 +83,13 @@ class TaskPilotMvpTests(unittest.TestCase):
                 interval_minutes=60
             )
 
+    def test_public_start_does_not_claim_legacy_operator_chat(self):
+        update = {"message": {"chat": {"id": 987654, "type": "private"}, "text": "/start"}}
+        with patch.object(telegram_bot, "_save_chat_id") as save, patch.object(telegram_bot, "_reply") as reply:
+            telegram_bot._handle_update("test-token", update)
+        save.assert_not_called()
+        self.assertIn("/connect КОД", reply.call_args.args[2])
+
     def test_telegram_help_includes_catalog_and_honest_availability(self):
         update = {
             "message": {
