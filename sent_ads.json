@@ -4349,7 +4349,13 @@
     "200k|646659339.html",
     "200k|listing:drom:646659339",
     "200k|893487450.html",
-    "200k|listing:drom:893487450"
+    "200k|listing:drom:893487450",
+    "200k|115982761.html",
+    "200k|avito:8488375789",
+    "200k|avito:8538811563",
+    "200k|listing:avito:8488375789",
+    "200k|listing:avito:8538811563",
+    "200k|listing:drom:115982761"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51664,6 +51670,84 @@
       "canonical_key": "listing:drom:893487450",
       "mode": "200k",
       "sent_at": "2026-12-27T08:17:28.339092+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8488375789": {
+      "message_id": 4529,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2007, 230 000 км\\n💰 Цена: 150,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_kalina_1.6_mt_2007_230_000_km_8488375789",
+      "photo_url": "https://c60.img.avito.st/image/1/1.ywo2mba4Z-MALuXuLMrMXkY5ZeWIOOX1ADVl4YYwb-mA.S3ljiVqC3rEvJHsn6ZOVShfY0Xi6uzd3l-hpq8thxTw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_kalina_1.6_mt_2007_230_000_km_8488375789",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 230 000 км",
+      "price": 150000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 230 000 км",
+        "price": 150000,
+        "location": "златоуст",
+        "year": 2007,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8488375789",
+      "mode": "200k",
+      "sent_at": "2026-12-27T08:47:32.236115+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538811563": {
+      "message_id": 4531,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.6 MT, 2007, 182 000 км\\n💰 Цена: 130,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.6_mt_2007_182_000_km_8538811563",
+      "photo_url": "https://30.img.avito.st/image/1/1.5VEMZba4Sbg60su1SlK4AHzFS76yxMuuOslLurzMQbK6.3G7MrbYww_n42g6XEAuCbJd04NaFoWonIJSfvDUWASw?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2110_1.6_mt_2007_182_000_km_8538811563",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2007, 182 000 км",
+      "price": 130000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2007 182 000 км",
+        "price": 130000,
+        "location": "копейск",
+        "year": 2007,
+        "mileage": 182000
+      },
+      "canonical_key": "listing:avito:8538811563",
+      "mode": "200k",
+      "sent_at": "2026-12-27T08:47:36.640120+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|115982761.html": {
+      "message_id": 4533,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2004 1.5 л (75 л.с.) , бензин , механика , передний , 200 000 км 47 000 ₽ без оценки Челябинск 9 минут наз\\n💰 Цена: 47,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/115982761.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/RTYhxc5AjIeizLmZd8HhAMbm10rAVfJI_X4-l_LhelttgEVslpGMdFMXXWlChSaky1LiheWkit8MjawQ/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/115982761.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2004 1.5 л (75 л.с.) , бензин , механика , передний , 200 000 км 47 000 ₽ без оценки Челябинск 9 минут наз",
+      "price": 47000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2004 1 5 л 75 л с бензин механика передний 200 000 км 47 000 без оценки челябинск 9 минут наз",
+        "price": 47000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:115982761",
+      "mode": "200k",
+      "sent_at": "2026-12-27T08:47:40.464009+00:00",
       "unavailable_checks": 0
     }
   },
