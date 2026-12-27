@@ -24,6 +24,7 @@ from tenant_auth import (
     list_user_workspaces, create_workspace, create_workspace_invite,
     accept_workspace_invite, change_workspace_member_role, remove_workspace_member
 )
+from workflow_planner import build_plan
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -377,6 +378,10 @@ class WorkspaceMemberRoleRequest(BaseModel):
     role: str = Field(min_length=3, max_length=16)
 
 
+class TaskPlanRequest(BaseModel):
+    request: str = Field(min_length=10, max_length=2000)
+
+
 
 
 def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
@@ -640,6 +645,19 @@ def customer_delete_task(
         )
         conn.commit()
     return {"status": "deleted"}
+
+
+@app.post("/api/workspaces/{workspace_id}/plan")
+def customer_plan_task(
+    workspace_id: str,
+    payload: TaskPlanRequest,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    """Create a safe, non-executing workflow proposal for the current workspace."""
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+    return build_plan(payload.request)
 
 
 @app.get("/api/customer/catalog")
