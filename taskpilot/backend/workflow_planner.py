@@ -144,7 +144,8 @@ def build_plan(request: str) -> dict[str, Any]:
         "matched_capability": matched_id,
         "title": capability["title"],
         "summary": "Подходящий тип автоматизации найден. Подготовлен черновик конфигурации регулярного напоминания.",
-        "available_now": True,
+        "available_now": False,
+        "draft_available": True,
         "questions": questions,
         "config": config,
         "notice": "Черновик можно сохранить в рабочем пространстве. Сохранение не запускает выполнение: клиентский исполнитель ещё не подключён."
