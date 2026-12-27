@@ -66,6 +66,68 @@ class TenantAuthTests(unittest.TestCase):
         self.assertEqual(len(second_ids), 1)
         self.assertTrue(first_ids.isdisjoint(second_ids))
 
+    def test_invite_is_single_use_and_email_bound(self):
+        from tenant_auth import create_workspace_invite, accept_workspace_invite
+        owner = register_user(self.conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
+        invited = register_user(self.conn, "worker@example.com", "correct-horse-battery-2", "Worker space")
+        invite = create_workspace_invite(
+            self.conn, owner["workspace_id"], owner["user_id"], "worker@example.com", "member"
+        )
+        accepted = accept_workspace_invite(self.conn, invite["token"], invited["user_id"])
+        self.assertEqual(accepted["workspace_id"], owner["workspace_id"])
+        self.assertEqual(
+            [w["role"] for w in list_user_workspaces(self.conn, invited["user_id"])].count("member"), 1
+        )
+        with self.assertRaises(ValueError):
+            accept_workspace_invite(self.conn, invite["token"], invited["user_id"])
+
+    def test_invite_cannot_be_accepted_by_another_email(self):
+        from tenant_auth import create_workspace_invite, accept_workspace_invite
+        owner = register_user(self.conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
+        other = register_user(self.conn, "other@example.com", "correct-horse-battery-2", "Beta")
+        invite = create_workspace_invite(
+            self.conn, owner["workspace_id"], owner["user_id"], "expected@example.com", "viewer"
+        )
+        with self.assertRaises(ValueError):
+            accept_workspace_invite(self.conn, invite["token"], other["user_id"])
+
+    def test_admin_cannot_promote_another_member_to_admin(self):
+        from tenant_auth import create_workspace_invite
+        owner = register_user(self.conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
+        admin = register_user(self.conn, "admin@example.com", "correct-horse-battery-2", "Beta")
+        self.conn.execute(
+            "INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
+            (owner["workspace_id"], admin["user_id"], "admin", "2026-01-01T00:00:00+00:00")
+        )
+        self.conn.commit()
+        with self.assertRaises(PermissionError):
+            create_workspace_invite(
+                self.conn, owner["workspace_id"], admin["user_id"], "new@example.com", "admin"
+            )
+
+    def test_only_owner_can_change_roles_or_remove_members(self):
+        from tenant_auth import change_workspace_member_role, remove_workspace_member
+        owner = register_user(self.conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
+        worker = register_user(self.conn, "worker@example.com", "correct-horse-battery-2", "Beta")
+        self.conn.execute(
+            "INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
+            (owner["workspace_id"], worker["user_id"], "member", "2026-01-01T00:00:00+00:00")
+        )
+        self.conn.commit()
+        with self.assertRaises(PermissionError):
+            change_workspace_member_role(
+                self.conn, owner["workspace_id"], worker["user_id"], owner["user_id"], "viewer"
+            )
+        change_workspace_member_role(
+            self.conn, owner["workspace_id"], owner["user_id"], worker["user_id"], "viewer"
+        )
+        self.assertEqual(
+            next(w for w in list_user_workspaces(self.conn, worker["user_id"])
+                 if w["id"] == owner["workspace_id"])["role"], "viewer"
+        )
+        remove_workspace_member(self.conn, owner["workspace_id"], owner["user_id"], worker["user_id"])
+        self.assertNotIn(owner["workspace_id"], {w["id"] for w in list_user_workspaces(self.conn, worker["user_id"])})
+
     def test_customer_tasks_are_isolated_between_workspaces(self):
         import app as taskpilot
         from fastapi import HTTPException
