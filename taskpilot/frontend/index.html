@@ -109,6 +109,25 @@
       <article class="catalog-card skeleton"></article>
     </section>
 
+
+    <section class="section-head">
+      <div><p class="eyebrow">КОНСТРУКТОР РЕШЕНИЙ</p><h2>Какую задачу решить?</h2></div>
+      <span class="muted">Первый прототип</span>
+    </section>
+    <section class="panel builder-panel">
+      <p class="muted">Опиши своими словами, что должна делать система. TaskPilot подберёт зарегистрированный тип автоматизации, покажет ограничения и подготовит черновик настройки.</p>
+      <form id="planner-form" class="form-grid">
+        <label for="planner-request">Задача компании
+          <textarea id="planner-request" minlength="10" maxlength="2000" required placeholder="Например: напоминай каждый день в 9 утра проверить новые заявки и отправляй сообщение в Telegram."></textarea>
+        </label>
+        <div class="form-footer">
+          <p class="muted">Пока работает безопасный разбор по правилам. Новые типы автоматизаций будут добавляться после реализации и тестирования.</p>
+          <button id="planner-submit" class="button primary" type="submit">Разобрать задачу</button>
+        </div>
+      </form>
+      <div id="planner-result" class="planner-result" hidden aria-live="polite"></div>
+    </section>
+
     <section class="section-head">
       <div><p class="eyebrow">ВАШИ ПРОЦЕССЫ</p><h2>Мои задачи</h2></div>
       <button id="refresh-btn" class="button secondary">Обновить</button>
