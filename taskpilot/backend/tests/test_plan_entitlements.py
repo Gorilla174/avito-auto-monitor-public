@@ -42,6 +42,15 @@ class PlanEntitlementsTests(unittest.TestCase):
         self.assertEqual(result["usage"]["active_workflows"], 1)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["usage"]["workflows"], 1)
 
+    def test_canceled_paid_plan_falls_back_to_free_limits(self):
+        self.conn.execute(
+            "INSERT INTO workspace_subscriptions(workspace_id,plan_id,status) VALUES ('w1','business','canceled')"
+        )
+        result = workspace_entitlements(self.conn, "w1")
+        self.assertEqual(result["plan_id"], "free")
+        self.assertEqual(result["limits"]["workflows"], 3)
+        self.assertEqual(result["subscription_status"], "canceled")
+
     def test_capacity_allows_below_limit_and_rejects_at_limit(self):
         for index in range(3):
             self.conn.execute(
