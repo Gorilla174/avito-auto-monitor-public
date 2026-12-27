@@ -657,7 +657,7 @@ def auth_register(payload: RegisterRequest, response: Response) -> dict[str, str
             revoke_session(conn, created["access_token"])
             token = issue_email_token(conn, created["user_id"], "verify")
             user_email = created["email"]
-        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        base = (os.getenv("TASKPILOT_PUBLIC_URL") or os.getenv("APP_URL") or "https://taskpilot-ai.fadehost.app").rstrip("/")
         if not base.startswith("https://"):
             raise HTTPException(status_code=503, detail="Для подтверждения email не настроен публичный HTTPS-адрес приложения.")
         send_account_email(user_email, "Подтверждение email TaskPilot",
@@ -695,7 +695,7 @@ def auth_verification_resend(payload: EmailOnlyRequest) -> dict[str, str]:
         else:
             token = recipient = None
     if token:
-        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        base = (os.getenv("TASKPILOT_PUBLIC_URL") or os.getenv("APP_URL") or "https://taskpilot-ai.fadehost.app").rstrip("/")
         if not base.startswith("https://"):
             raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
         try:
@@ -716,7 +716,7 @@ def auth_password_reset_request(payload: EmailOnlyRequest) -> dict[str, str]:
         else:
             token = recipient = None
     if token:
-        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        base = (os.getenv("TASKPILOT_PUBLIC_URL") or os.getenv("APP_URL") or "https://taskpilot-ai.fadehost.app").rstrip("/")
         if not base.startswith("https://"):
             raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
         try:
