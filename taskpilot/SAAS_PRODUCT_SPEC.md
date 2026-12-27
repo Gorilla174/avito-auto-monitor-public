@@ -120,3 +120,15 @@ The customer API now has a separate `workspace_tasks` table and workspace-scoped
 The team API now supports workspace member listing, one-time invitations with a 72-hour expiry, invitation acceptance bound to the invited email, owner-only role changes/removal, and owner/admin invitation creation (only owners can invite administrators). Invitation tokens are returned once to the creator for manual sharing; no email is sent. Tests cover single-use acceptance, email mismatch, admin privilege boundaries, owner-only role changes and removal.
 
 Important limitations: email ownership verification, password reset, CSRF/session-cookie hardening, email delivery, invitation revocation, production-grade audit logging, IP-based abuse throttling, and customer task execution are not implemented. Login now temporarily blocks an email after five failed attempts within a 15-minute window; this is only a basic control and not a substitute for edge-level/IP-based rate limiting. Since email verification is not implemented, invite tokens are a development workflow and do not prove control of the invited mailbox. Existing operator task endpoints still use the legacy API-key guard and remain separate. The new account and configuration APIs are development-only; do not enable public signups or accept payments until the remaining security and operational controls are complete.
+
+
+## Implementation progress — natural-language workflow planning
+
+A first workspace-scoped planning slice is implemented on the development branch:
+- POST /api/workspaces/{workspace_id}/plan requires an authenticated user and verifies workspace membership.
+- workflow_planner.py matches plain-language requests against a finite registry of capability IDs.
+- The response is a typed proposal: ready, planned, or needs_details, with questions, notices, and an optional validated draft configuration.
+- Only the existing reminder capability can produce a draft. Competitor monitoring, lead workflows, orders, documents, reports, and other catalog ideas remain planned.
+- The UI can save a ready reminder draft into the current workspace, but saving does not execute it.
+
+This is a deterministic rules-based prototype, not a connected language model. The next AI stage must use an approved provider, validate structured output against the registered capability schemas, and never execute model-generated code. Tenant-aware execution and notification routing are still release blockers.
