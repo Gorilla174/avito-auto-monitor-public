@@ -1039,6 +1039,15 @@ def customer_workflow_runs(workspace_id: str, workflow_id: str,
         return list_runs(conn, workspace_id, workflow_id)
 
 
+@app.get("/api/workspaces/{workspace_id}/workflows/{workflow_id}/jobs")
+def customer_workflow_jobs(workspace_id: str, workflow_id: str,
+                           user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]) or not get_workflow(conn, workspace_id, workflow_id):
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        return list_jobs(conn, workspace_id, workflow_id)
+
+
 @app.get("/api/workspaces/{workspace_id}/connections")
 def customer_connections_list(
     workspace_id: str,
