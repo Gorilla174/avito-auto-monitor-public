@@ -27,6 +27,7 @@ API_KEY = os.getenv("TASKPILOT_API_KEY", "")
 TELEGRAM_TOKEN = os.getenv("TASKPILOT_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TASKPILOT_CHAT_ID", "")
 from telegram_bot import start_polling, stop_polling
+from command_bridge import start_command_bridge, stop_command_bridge
 STOP_EVENT = threading.Event()
 WORKER_THREAD: threading.Thread | None = None
 DB_LOCK = threading.Lock()
@@ -183,6 +184,68 @@ def execute_task(task_id: str) -> None:
             conn.commit()
 
 
+def handle_github_command(command: str) -> str:
+    """Strict allowlist for commands received from the public GitHub issue."""
+    import shlex
+
+    raw = command.strip()
+    if raw == "/help":
+        return (
+            "Доступные команды:\n"
+            "/status — состояние TaskPilot\n"
+            "/tasks — список задач\n"
+            "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать регулярное Telegram-уведомление (15–43200 минут)\n"
+            "/pause ID — приостановить задачу\n"
+            "/resume ID — возобновить задачу\n\n"
+            "Удаление, произвольный код и управление сервером отключены."
+        )
+    if raw == "/status":
+        with db() as conn:
+            total = conn.execute("SELECT COUNT(*) FROM tasks").fetchone()[0]
+            active = conn.execute("SELECT COUNT(*) FROM tasks WHERE status='active'").fetchone()[0]
+        return f"API: работает\nЗадач: {total}\nАктивных: {active}"
+    if raw == "/tasks":
+        with db() as conn:
+            rows = conn.execute(
+                "SELECT id, name, interval_minutes, status FROM tasks ORDER BY created_at DESC LIMIT 20"
+            ).fetchall()
+        if not rows:
+            return "Задач пока нет."
+        return "\n\n".join(
+            f"{row['name']} — {row['status']}, каждые {row['interval_minutes']} мин.\nID: {row['id']}"
+            for row in rows
+        )
+    if raw.startswith("/reminder "):
+        payload_text = raw[len("/reminder "):]
+        parts = [part.strip() for part in payload_text.split("|", 2)]
+        if len(parts) != 3 or not parts[0].isdigit():
+            return "Формат: /reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ"
+        minutes = int(parts[0])
+        if not MIN_INTERVAL_MINUTES <= minutes <= MAX_INTERVAL_MINUTES:
+            return f"Интервал должен быть от {MIN_INTERVAL_MINUTES} до {MAX_INTERVAL_MINUTES} минут."
+        payload = TaskCreate(
+            name=parts[1],
+            task_type="telegram_reminder",
+            message=parts[2],
+            interval_minutes=minutes,
+        )
+        created = create_task(payload)
+        return f"Задача создана: {created['name']}\nИнтервал: {minutes} мин.\nID: {created['id']}"
+    if raw.startswith("/pause ") or raw.startswith("/resume "):
+        try:
+            parts = shlex.split(raw)
+        except ValueError:
+            return "Не удалось разобрать команду. Проверь ID задачи."
+        if len(parts) != 2:
+            return "Укажи ID задачи после команды."
+        task_id = parts[1]
+        if parts[0] == "/pause":
+            result = pause_task(task_id)
+        else:
+            result = resume_task(task_id)
+        return f"Задача {task_id}: {result['status']}."
+    return "Неизвестная команда. Напиши /help."
+
 def scheduler_loop() -> None:
     while not STOP_EVENT.is_set():
         try:
@@ -215,7 +278,9 @@ async def lifespan(_: FastAPI):
     WORKER_THREAD.start()
     if TELEGRAM_TOKEN:
         start_polling(TELEGRAM_TOKEN)
+    start_command_bridge(handle_github_command)
     yield
+    stop_command_bridge()
     stop_polling()
     STOP_EVENT.set()
     if WORKER_THREAD:
