@@ -12,6 +12,8 @@ class CustomerExecutionApiTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.original_db = taskpilot.DB_PATH
+        self.original_token = taskpilot.TELEGRAM_TOKEN
+        taskpilot.TELEGRAM_TOKEN = "test-token"
         taskpilot.DB_PATH = Path(self.temp_dir.name) / "customer-api.sqlite3"
         taskpilot.init_db()
         with taskpilot.db() as conn:
@@ -33,6 +35,7 @@ class CustomerExecutionApiTests(unittest.TestCase):
 
     def tearDown(self):
         taskpilot.DB_PATH = self.original_db
+        taskpilot.TELEGRAM_TOKEN = self.original_token
         self.temp_dir.cleanup()
 
     def test_company_must_connect_telegram_before_activation(self):
