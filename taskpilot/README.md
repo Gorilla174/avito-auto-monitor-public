@@ -217,15 +217,13 @@ The customer account flow now uses opaque server-side sessions in an HttpOnly, S
 
 Email verification and password reset use cryptographically random, single-use tokens stored only as SHA-256 hashes, with 30-minute expiry. Password reset uses the existing scrypt password hash, revokes every active session, and consumes outstanding account tokens. Verification is required before login and customer API access.
 
-System email requires explicit deployment configuration:
-- TASKPILOT_PUBLIC_URL — public HTTPS origin, for example https://app.example.com.
-- TASKPILOT_AUTH_SMTP_HOST
-- TASKPILOT_AUTH_SMTP_PORT — only 465 (implicit TLS) or 587 (STARTTLS).
-- TASKPILOT_AUTH_SMTP_USER
-- TASKPILOT_AUTH_SMTP_PASSWORD
-- TASKPILOT_AUTH_EMAIL_FROM
+System email uses the Brevo transactional email API over HTTPS:
+- TASKPILOT_BREVO_API_KEY — Brevo API key; store only as a FadeHost secret.
+- TASKPILOT_AUTH_EMAIL_FROM — sender address verified in Brevo.
+- TASKPILOT_AUTH_EMAIL_FROM_NAME — optional sender display name (defaults to TaskPilot AI).
+- TASKPILOT_PUBLIC_URL — public HTTPS origin; FadeHost APP_URL is used automatically, with the TaskPilot URL as a fallback.
 
-SMTP delivery validates public DNS answers, pins the connection to a validated address, and verifies the TLS certificate against the configured hostname. Keep SMTP credentials only in the hosting provider's secret environment settings.
+The mailer sends only to the fixed Brevo API hostname over port 443, resolves and validates public DNS addresses, pins the TCP connection to one validated address, and verifies TLS for api.brevo.com. Redirects are not followed, request/response sizes are bounded, and provider response bodies and credentials are not exposed in errors. Do not put the API key in Git or send it in chat.
 
 Persistent IP throttling is enforced in SQLite: auth routes have a 10-request/60-second per-IP window; other API routes have 60 requests/60 seconds. Login also retains the per-email failure throttle. If the app is behind a reverse proxy, configure TASKPILOT_TRUSTED_PROXIES with the exact proxy IPs or CIDRs; forwarded IP headers are ignored from untrusted peers. Do not trust arbitrary X-Forwarded-For values.
 
@@ -240,14 +238,12 @@ After deployment, sign in as the workspace owner and open /api/account/runtime-c
 
 FadeHost app environment variables are managed in Apps → taskpilot-ai → Settings → Environment variables. Saving changes restarts the app. FadeHost documents /data as persistent across deploys/restarts and /data/app as the repository checkout replaced on deploy. It also documents that cookies should be host-only (no Domain attribute); TaskPilot follows this.
 
-Account email configuration needs a real sender/provider:
-- TASKPILOT_AUTH_SMTP_HOST
-- TASKPILOT_AUTH_SMTP_PORT (465 or 587 only)
-- TASKPILOT_AUTH_SMTP_USER
-- TASKPILOT_AUTH_SMTP_PASSWORD
-- TASKPILOT_AUTH_EMAIL_FROM
+Account email configuration uses Brevo's HTTPS API, so FadeHost SMTP ports are not needed:
+- TASKPILOT_BREVO_API_KEY — create an API key in Brevo and add it as a secret environment variable.
+- TASKPILOT_AUTH_EMAIL_FROM — sender address verified in Brevo.
+- TASKPILOT_AUTH_EMAIL_FROM_NAME — optional display name; defaults to TaskPilot AI.
 - TASKPILOT_PUBLIC_URL is optional on FadeHost: APP_URL is used automatically, with https://taskpilot-ai.fadehost.app as a fallback.
 
-FadeHost's current app-hosting documentation says outbound provider mail on ports 465/587 is available on paid app plans; the free app firewall does not include those ports. Port 25 is closed. If the TaskPilot app is on the free plan, SMTP cannot be enabled there without changing plan/firewall availability. On a paid plan with a restricted outbound firewall, allow TCP 465 and/or 587 to the chosen provider. Do not put SMTP credentials in Git or send them in chat.
+In Brevo, register and verify the sender/domain before sending transactional messages. Then in FadeHost open Apps → taskpilot-ai → Settings → Environment variables and add the three variables above; saving environment variables restarts the app. The API key is sent only in the HTTPS api-key header to https://api.brevo.com/v3/smtp/email. Keep it only in FadeHost secrets; never put it in Git or chat. This path uses outbound HTTPS port 443, not SMTP ports 465/587.
 
 Do not mark deployment complete until /api/account/runtime-check reports cookie_session_authenticated=true, cookie_secure=true, database_on_persistent_volume=true, sqlite_integrity=ok, sqlite_write_check=ok, and the proxy peer has been verified/configured. A second deploy/restart smoke test is still needed to prove the database survives a real redeploy.
