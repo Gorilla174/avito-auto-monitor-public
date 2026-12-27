@@ -77,6 +77,37 @@ class CustomerWebhookApiTests(unittest.TestCase):
         self.assertEqual(duplicate["status"], "duplicate")
         self.assertEqual(len(self.deliveries), 1)
 
+    def test_configured_filter_and_template_control_notifications(self):
+        taskpilot.customer_webhook_update(
+            self.workspace_id, self.hook["id"],
+            taskpilot.WebhookConfigRequest(
+                filters={"event.type": "lead.created"},
+                message_template="Новая заявка: {{lead.name}} · {{lead.phone}}"
+            ), self.user
+        )
+        result = asyncio.run(taskpilot.receive_customer_webhook(
+            self.hook["id"],
+            make_request({"event": {"type": "lead.created"}, "lead": {"name": "Иван", "phone": "+7000"}}),
+            "Bearer " + self.hook["secret"], "lead-1"
+        ))
+        self.assertEqual(result["status"], "delivered")
+        self.assertEqual(self.deliveries[0][1], "Новая заявка: Иван · +7000")
+
+    def test_non_matching_event_is_logged_without_telegram_delivery(self):
+        taskpilot.customer_webhook_update(
+            self.workspace_id, self.hook["id"],
+            taskpilot.WebhookConfigRequest(filters={"event.type": "lead.created"}, message_template="{{payload}}"),
+            self.user
+        )
+        result = asyncio.run(taskpilot.receive_customer_webhook(
+            self.hook["id"], make_request({"event": {"type": "order.created"}}),
+            "Bearer " + self.hook["secret"], "order-1"
+        ))
+        self.assertEqual(result["status"], "filtered")
+        self.assertEqual(self.deliveries, [])
+        events = taskpilot.customer_webhook_event_list(self.workspace_id, self.hook["id"], self.user)
+        self.assertEqual(events[0]["outcome"], "filtered")
+
     def test_payload_over_16_kb_is_rejected(self):
         with self.assertRaises(HTTPException) as oversized:
             asyncio.run(taskpilot.receive_customer_webhook(
