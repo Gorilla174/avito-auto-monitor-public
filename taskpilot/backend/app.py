@@ -19,7 +19,11 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
-from tenant_auth import (init_auth_db, register_user, login_user, get_session_user, revoke_session, list_user_workspaces, create_workspace)
+from tenant_auth import (
+    init_auth_db, register_user, login_user, get_session_user, revoke_session,
+    list_user_workspaces, create_workspace, create_workspace_invite,
+    accept_workspace_invite, change_workspace_member_role, remove_workspace_member
+)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -360,6 +364,21 @@ class WorkspaceCreate(BaseModel):
     name: str = Field(min_length=2, max_length=80)
 
 
+class WorkspaceInviteRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    role: str = Field(default="member")
+
+
+class WorkspaceInviteAccept(BaseModel):
+    token: str = Field(min_length=20, max_length=256)
+
+
+class WorkspaceMemberRoleRequest(BaseModel):
+    role: str = Field(min_length=3, max_length=16)
+
+
+
+
 def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     supplied = (authorization or "").removeprefix("Bearer ").strip()
     if not supplied:
@@ -420,6 +439,87 @@ def auth_create_workspace(
             return create_workspace(conn, user["id"], payload.name)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/workspaces/{workspace_id}/members")
+def workspace_members(
+    workspace_id: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        rows = conn.execute(
+            """SELECT u.id, u.email, m.role, m.created_at
+               FROM workspace_memberships m JOIN auth_users u ON u.id=m.user_id
+               WHERE m.workspace_id=? ORDER BY m.created_at""",
+            (workspace_id,)
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+@app.post("/api/workspaces/{workspace_id}/invites", status_code=201)
+def workspace_invite(
+    workspace_id: str,
+    payload: WorkspaceInviteRequest,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    try:
+        with db() as conn:
+            return create_workspace_invite(conn, workspace_id, user["id"], payload.email, payload.role)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="Не удалось создать приглашение.") from exc
+
+
+@app.post("/api/workspaces/invites/accept")
+def workspace_invite_accept(
+    payload: WorkspaceInviteAccept,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    try:
+        with db() as conn:
+            return accept_workspace_invite(conn, payload.token, user["id"])
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="Приглашение уже использовано или участник уже добавлен.") from exc
+
+
+@app.patch("/api/workspaces/{workspace_id}/members/{target_user_id}")
+def workspace_member_role(
+    workspace_id: str,
+    target_user_id: str,
+    payload: WorkspaceMemberRoleRequest,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, str]:
+    try:
+        with db() as conn:
+            change_workspace_member_role(conn, workspace_id, user["id"], target_user_id, payload.role)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"status": "updated"}
+
+
+@app.delete("/api/workspaces/{workspace_id}/members/{target_user_id}")
+def workspace_member_remove(
+    workspace_id: str,
+    target_user_id: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, str]:
+    try:
+        with db() as conn:
+            remove_workspace_member(conn, workspace_id, user["id"], target_user_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"status": "removed"}
 
 
 def _workspace_role(conn: sqlite3.Connection, workspace_id: str, user_id: str) -> str | None:
