@@ -4545,7 +4545,9 @@
     "200k|listing:drom:925091174",
     "200k|listing:drom:925766664",
     "200k|listing:drom:932744904",
-    "200k|listing:drom:941910353"
+    "200k|listing:drom:941910353",
+    "200k|148097396.html",
+    "200k|listing:drom:148097396"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54408,6 +54410,32 @@
       "canonical_key": "listing:drom:855242010",
       "mode": "200k",
       "sent_at": "2026-12-27T21:33:22.814603+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|148097396.html": {
+      "message_id": 4725,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2008 1.4 л (88 л.с.) , бензин , механика , передний , 176 195 км 180 000 ₽ хорошая цена УТЦ АВТО Челябинск \\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/148097396.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/EpfO8k4bBu_gDfyeclmhaeGdIYTaIT7njvaRnI5PGsfC5bB46lZINxlkUKDz7uAURHd4Fc9l766LQskE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/148097396.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2008 1.4 л (88 л.с.) , бензин , механика , передний , 176 195 км 180 000 ₽ хорошая цена УТЦ АВТО Челябинск ",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2008 1 4 л 88 л с бензин механика передний 176 195 км 180 000 хорошая цена утц авто челябинск",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 176195
+      },
+      "canonical_key": "listing:drom:148097396",
+      "mode": "200k",
+      "sent_at": "2026-12-27T21:37:45.996237+00:00",
       "unavailable_checks": 0
     }
   },
