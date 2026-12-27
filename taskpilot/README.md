@@ -232,3 +232,22 @@ Persistent IP throttling is enforced in SQLite: auth routes have a 10-request/60
 The workspace audit trail now includes member invitations, accepted invitations, role changes/removals, workflow changes, and integration connection changes. Details are allowlisted metadata only; secrets and payload bodies are dropped. Owners and admins can view the log in the dashboard. The log is application-level metadata history, not an externally immutable compliance ledger.
 
 Before enabling public registration, provision the SMTP secrets and trusted proxy ranges, confirm FadeHost's HTTPS cookie behavior and persistent database storage, run the complete CI suite against the final branch head, and perform a deployment smoke test. Multi-replica rate limiting still requires a shared production datastore (for example PostgreSQL/Redis); SQLite is single-instance only. Do not call this release production-ready until those deployment checks pass.
+## FadeHost runtime hardening
+
+When /data exists, TaskPilot stores SQLite at /data/storage/taskpilot.sqlite3 instead of the deploy-reset /data/app checkout. On first startup, if the durable database is absent, the app copies the previous SQLite database with SQLite's online backup API and runs PRAGMA quick_check before using it. TASKPILOT_DATA_DIR may point to another directory inside /data; it is rejected if it points into /data/app. TASKPILOT_DB can override the file path only when it remains in the persistent volume.
+
+After deployment, sign in as the workspace owner and open /api/account/runtime-check. It reports whether the current session was authenticated through the cookie, Secure/host-only cookie settings, the immediate proxy peer IP, whether that peer is in TASKPILOT_TRUSTED_PROXIES, the effective client IP, SQLite integrity, and a write test in the database directory. This is an authenticated owner-only diagnostic. Use the exact immediate proxy peer IP as the trusted proxy entry only after confirming it belongs to FadeHost; if the address is dynamic, ask FadeHost support for its stable proxy CIDR rather than trusting broad private ranges or arbitrary X-Forwarded-For values.
+
+FadeHost app environment variables are managed in Apps → taskpilot-ai → Settings → Environment variables. Saving changes restarts the app. FadeHost documents /data as persistent across deploys/restarts and /data/app as the repository checkout replaced on deploy. It also documents that cookies should be host-only (no Domain attribute); TaskPilot follows this.
+
+Account email configuration needs a real sender/provider:
+- TASKPILOT_AUTH_SMTP_HOST
+- TASKPILOT_AUTH_SMTP_PORT (465 or 587 only)
+- TASKPILOT_AUTH_SMTP_USER
+- TASKPILOT_AUTH_SMTP_PASSWORD
+- TASKPILOT_AUTH_EMAIL_FROM
+- TASKPILOT_PUBLIC_URL is optional on FadeHost: APP_URL is used automatically, with https://taskpilot-ai.fadehost.app as a fallback.
+
+FadeHost's current app-hosting documentation says outbound provider mail on ports 465/587 is available on paid app plans; the free app firewall does not include those ports. Port 25 is closed. If the TaskPilot app is on the free plan, SMTP cannot be enabled there without changing plan/firewall availability. On a paid plan with a restricted outbound firewall, allow TCP 465 and/or 587 to the chosen provider. Do not put SMTP credentials in Git or send them in chat.
+
+Do not mark deployment complete until /api/account/runtime-check reports cookie_session_authenticated=true, cookie_secure=true, database_on_persistent_volume=true, sqlite_integrity=ok, sqlite_write_check=ok, and the proxy peer has been verified/configured. A second deploy/restart smoke test is still needed to prove the database survives a real redeploy.
