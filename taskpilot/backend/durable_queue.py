@@ -111,7 +111,7 @@ def enqueue_due_schedules(conn: sqlite3.Connection, now: datetime, limit: int = 
             """INSERT INTO workflow_jobs
                (id,workspace_id,workflow_id,trigger_type,payload_json,dedupe_key,
                 status,attempts,max_attempts,available_at,created_at,updated_at)
-               VALUES(?,?,?,'schedule','{}',?,'pending',0,?,?,?,?,?) 
+               VALUES(?,?,?,'schedule','{}',?,'pending',0,?,?,?,?) 
                ON CONFLICT(workspace_id,dedupe_key) DO NOTHING""",
             (job_id, row["workspace_id"], row["id"], f"schedule:{row['id']}:{scheduled_for}",
              MAX_ATTEMPTS, stamp, stamp, stamp),
