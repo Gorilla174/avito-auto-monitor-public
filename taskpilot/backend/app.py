@@ -663,7 +663,11 @@ def customer_plan_task(
 @app.get("/api/customer/catalog")
 def customer_catalog(user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
     """Catalog available to authenticated customer accounts."""
-    return catalog()
+    items = catalog()
+    for item in items:
+        if item["id"] == "telegram_reminder":
+            item["status"] = "draftable"
+    return items
 
 
 @app.get("/api/health")
