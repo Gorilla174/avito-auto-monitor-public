@@ -90,6 +90,32 @@
       </article>`).join("");
   }
 
+  async function loadTeam() {
+    const panel = $("team-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    if (!workspace) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const members = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/members");
+    const isOwner = workspace.role === "owner";
+    const canInvite = isOwner || workspace.role === "admin";
+    $("invite-form").hidden = !canInvite;
+    $("invite-role").querySelector('option[value="admin"]').hidden = !isOwner;
+    $("team-members").innerHTML = members.map(member => `
+      <div class="team-member">
+        <div><strong>${escapeHtml(member.email)}</strong><span>${escapeHtml(member.role)}</span></div>
+        ${isOwner && member.role !== "owner" ? `
+          <div class="team-actions">
+            <select data-member-role="${member.id}">
+              <option value="admin" ${member.role === "admin" ? "selected" : ""}>Администратор</option>
+              <option value="member" ${member.role === "member" ? "selected" : ""}>Сотрудник</option>
+              <option value="viewer" ${member.role === "viewer" ? "selected" : ""}>Наблюдатель</option>
+            </select>
+            <button class="small-btn" data-member-remove="${member.id}" type="button">Удалить</button>
+          </div>` : ""}
+      </div>`).join("");
+  }
+
   async function loadCustomerTasks() {
     if (!customerToken || !activeWorkspaceId) {
       $("tasks").innerHTML = '<p class="muted">Войди в аккаунт и выбери рабочее пространство.</p>';
@@ -159,6 +185,7 @@
       $("workspace-list").innerHTML = "";
       $("workspace-picker-wrap").hidden = true;
       $("workspace-form").hidden = true;
+      $("team-panel").hidden = true;
       $("logout-btn").hidden = true;
       return;
     }
@@ -184,6 +211,7 @@
       $("logout-btn").hidden = false;
       await loadCatalog();
       await loadCustomerTasks();
+      await loadTeam();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -264,8 +292,73 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadCustomerTasks(); }
+    try { await loadCustomerTasks(); await loadTeam(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
+  });
+
+  $("invite-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("invite-form").querySelector("button");
+    button.disabled = true;
+    try {
+      const invite = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/invites", {
+        method: "POST",
+        body: JSON.stringify({email: $("invite-email").value, role: $("invite-role").value})
+      });
+      $("invite-token").textContent = invite.token;
+      $("invite-result").hidden = false;
+      $("invite-form").reset();
+      await loadTeam();
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
+  $("copy-invite-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("invite-token").textContent);
+      $("copy-invite-btn").textContent = "Скопировано";
+    } catch (_) {
+      $("copy-invite-btn").textContent = "Выдели токен и скопируй вручную";
+    }
+  });
+
+  $("accept-invite-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("accept-invite-form").querySelector("button");
+    button.disabled = true;
+    try {
+      await customerApi("/api/workspaces/invites/accept", {
+        method: "POST",
+        body: JSON.stringify({token: $("accept-invite-token").value.trim()})
+      });
+      $("accept-invite-form").reset();
+      await refreshAccount();
+      setStatus($("account-status"), "Ты присоединился к рабочему пространству.", "ok");
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
+  $("team-members").addEventListener("change", async event => {
+    const select = event.target.closest("select[data-member-role]");
+    if (!select) return;
+    select.disabled = true;
+    try {
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/members/" + encodeURIComponent(select.dataset.memberRole), {
+        method: "PATCH", body: JSON.stringify({role: select.value})
+      });
+      await loadTeam();
+    } catch (error) { setStatus($("account-status"), error.message, "error"); await loadTeam(); }
+  });
+
+  $("team-members").addEventListener("click", async event => {
+    const button = event.target.closest("button[data-member-remove]");
+    if (!button || !confirm("Удалить участника из рабочего пространства?")) return;
+    button.disabled = true;
+    try {
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/members/" + encodeURIComponent(button.dataset.memberRemove), {method: "DELETE"});
+      await loadTeam();
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
   });
 
   $("logout-btn").addEventListener("click", async () => {
