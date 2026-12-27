@@ -64,6 +64,28 @@ All endpoints except `GET /api/health` require:
 - `DELETE /api/tasks/{id}`
 - `GET /api/tasks/{id}/runs`
 
+## Public GitHub command bridge
+
+The optional command bridge polls a dedicated public issue and accepts commands only from the exact GitHub login configured in `TASKPILOT_GITHUB_COMMAND_OWNER`. On its first start it records the latest existing comment ID, so historical comments are not executed. Later comments from other authors are ignored.
+
+Configure these additional FadeHost environment variables:
+
+- `TASKPILOT_GITHUB_TOKEN` — a GitHub token with Issues read/write access to this repository; used only to publish command results.
+- `TASKPILOT_GITHUB_REPO` — `Gorilla174/avito-auto-monitor-public`.
+- `TASKPILOT_GITHUB_ISSUE` — `19`.
+- `TASKPILOT_GITHUB_COMMAND_OWNER` — your exact GitHub login, currently `Gorilla174`.
+
+Supported commands in Issue #19:
+
+- `/help`
+- `/status`
+- `/tasks`
+- `/reminder 60 | Daily report | Send the daily report`
+- `/pause TASK_ID`
+- `/resume TASK_ID`
+
+Do not post secrets or personal data in the public issue. Arbitrary shell/code, task deletion, server restart, and environment-variable changes are not supported. The bridge is disabled unless `TASKPILOT_GITHUB_TOKEN` is configured.
+
 ## Important security boundary
 
 This is a single-operator development MVP, not a public multi-customer service. Do not expose it directly to the internet or give customers the shared API key. Before public launch we must add real user authentication, per-tenant authorization, secret encryption, rate limits, audit logs, a durable queue, and isolated workers.
