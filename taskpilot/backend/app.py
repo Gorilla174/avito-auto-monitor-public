@@ -28,6 +28,7 @@ from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from integration_registry import public_registry, execute_registered_action
+from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -120,6 +121,7 @@ def init_db() -> None:
         init_customer_runtime_db(conn)
         init_webhook_db(conn)
         init_workflow_db(conn)
+        init_connection_db(conn)
         conn.commit()
 
 
@@ -449,6 +451,18 @@ class WebhookCreateRequest(BaseModel):
 class WebhookConfigRequest(BaseModel):
     filters: dict[str, str] = Field(default_factory=dict)
     message_template: str = Field(min_length=1, max_length=1000)
+
+
+class IntegrationConnectionCreateRequest(BaseModel):
+    provider: str = Field(min_length=2, max_length=40)
+    name: str = Field(min_length=2, max_length=80)
+    config: dict[str, Any] = Field(default_factory=dict)
+    secrets: dict[str, Any] = Field(default_factory=dict)
+
+
+class IntegrationConnectionUpdateRequest(BaseModel):
+    config: dict[str, Any] = Field(default_factory=dict)
+    secrets: dict[str, Any] | None = None
 
 
 class WorkflowCreateRequest(BaseModel):
@@ -985,6 +999,85 @@ def customer_workflow_runs(workspace_id: str, workflow_id: str,
         if not _workspace_role(conn, workspace_id, user["id"]) or not get_workflow(conn, workspace_id, workflow_id):
             raise HTTPException(status_code=404, detail="Сценарий не найден.")
         return list_runs(conn, workspace_id, workflow_id)
+
+
+@app.get("/api/workspaces/{workspace_id}/connections")
+def customer_connections_list(
+    workspace_id: str,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        return list_connections(conn, workspace_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/connections", status_code=201)
+def customer_connections_create(
+    workspace_id: str,
+    payload: IntegrationConnectionCreateRequest,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Подключать сервисы может владелец или администратор.")
+        try:
+            return create_connection(
+                conn, workspace_id, user["id"], payload.provider, payload.name,
+                payload.config, payload.secrets,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except sqlite3.IntegrityError as exc:
+            raise HTTPException(status_code=409, detail="Подключение с таким именем уже существует.") from exc
+
+
+@app.patch("/api/workspaces/{workspace_id}/connections/{connection_id}")
+def customer_connections_update(
+    workspace_id: str,
+    connection_id: str,
+    payload: IntegrationConnectionUpdateRequest,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Подключение не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Изменять подключения может владелец или администратор.")
+        try:
+            result = update_connection(
+                conn, workspace_id, connection_id, payload.config, payload.secrets,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        if not result:
+            raise HTTPException(status_code=404, detail="Подключение не найдено.")
+        return result
+
+
+@app.delete("/api/workspaces/{workspace_id}/connections/{connection_id}")
+def customer_connections_delete(
+    workspace_id: str,
+    connection_id: str,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Подключение не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Удалять подключения может владелец или администратор.")
+        if not delete_connection(conn, workspace_id, connection_id):
+            raise HTTPException(status_code=404, detail="Подключение не найдено.")
+    return {"status": "deleted"}
 
 
 @app.get("/api/workspaces/{workspace_id}/webhooks")
