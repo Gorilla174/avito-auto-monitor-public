@@ -182,3 +182,21 @@ The dashboard now has a structured workflow editor and run controls; it is not y
 The universal workflow engine now uses a finite integration registry. The authenticated endpoint `GET /api/integrations/registry` supplies the builder with supported triggers and action metadata. Telegram delivery and internal logging are executable; email and outbound HTTP are explicitly marked planned/disabled. No arbitrary code or untrusted action parameters are executed. This is still a development prototype, not a production integration marketplace.
 
 The workflow builder supports matching all conditions (AND) or any condition (OR). The engine also supports text prefix/suffix, list membership, empty/not-empty, contains/not-contains, and numeric comparisons; these are validated before saving.
+
+
+## Integration connection vault (development)
+
+- Customer connections are scoped to a workspace and isolated by membership checks.
+- SMTP and HTTPS Bearer API connection profiles are currently supported for credential storage.
+- Secret fields are encrypted with Fernet; the database stores ciphertext only. The API never returns secret values.
+- Configure `TASKPILOT_ENCRYPTION_KEY` as a secret environment variable before creating connections. Generate a key with:
+
+  ```bash
+  python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+  ```
+
+  Keep a secure backup of this key outside the repository. Do not rotate or replace it without a credential re-encryption migration. If the key is lost, stored credentials cannot be recovered.
+- Routes: `GET/POST /api/workspaces/{workspace_id}/connections`, `PATCH/DELETE /api/workspaces/{workspace_id}/connections/{connection_id}`.
+- Only workspace owners/admins may create, update, or delete connections. All members may list safe metadata; secrets are never returned.
+- This is a credential vault, not a live connector runtime yet. Email and HTTP actions remain disabled. Before outbound calls, implement DNS/IP checks on every resolution, private/loopback/link-local/metadata blocking, redirect validation, egress policy, bounded response sizes/timeouts, audit logging, and provider-level tests.
+- For a local or deployed instance, the API returns HTTP 503 for connection creation until `TASKPILOT_ENCRYPTION_KEY` is configured.
