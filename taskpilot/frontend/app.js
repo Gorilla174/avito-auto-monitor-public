@@ -127,18 +127,26 @@
       $("tasks").innerHTML = '<p class="muted">В этом рабочем пространстве пока нет сохранённых автоматизаций.</p>';
       return;
     }
-    $("tasks").innerHTML = tasks.map(task => `
-      <article class="task-row">
+    $("tasks").innerHTML = tasks.map(task => {
+      const active = Boolean(task.execution_enabled);
+      const schedule = task.next_run_at ? " · следующее выполнение: " + new Date(task.next_run_at).toLocaleString() : "";
+      const lastRun = task.last_run_at ? " · последнее выполнение: " + new Date(task.last_run_at).toLocaleString() : "";
+      const state = active ? "Работает" : task.status === "paused" ? "На паузе" : "Сохранена, не запущена";
+      const failures = task.failure_count ? " · ошибок подряд: " + task.failure_count : "";
+      return `
+      <article class="task-row" data-task-card="${task.id}">
         <div>
           <h3>${escapeHtml(task.name)}</h3>
-          <div class="task-meta">${task.status === "paused" ? "На паузе" : "Настроена · исполнение пока отключено"} · Telegram-напоминание · интервал ${task.interval_minutes} мин</div>
+          <div class="task-meta">${state} · Telegram-напоминание · интервал ${task.interval_minutes} мин${schedule}${lastRun}${failures}</div>
           <div class="task-meta">${escapeHtml(task.message)}</div>
         </div>
         <div class="task-actions">
-          <button class="small-btn" data-customer-action="${task.status === "paused" ? "resume" : "pause"}" data-id="${task.id}">${task.status === "paused" ? "Возобновить" : "Пауза"}</button>
+          <button class="small-btn" data-customer-action="${active ? "pause" : "activate"}" data-id="${task.id}">${active ? "Пауза" : "Запустить"}</button>
+          <button class="small-btn" data-customer-action="runs" data-id="${task.id}">История</button>
           <button class="small-btn" data-customer-action="delete" data-id="${task.id}">Удалить</button>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
   }
 
   async function loadTasks() {
@@ -487,13 +495,34 @@
       const id = customerButton.dataset.id;
       customerButton.disabled = true;
       try {
-        if (action === "delete" && !confirm("Удалить конфигурацию автоматизации?")) return;
         const path = "/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks/" + encodeURIComponent(id);
-        if (action === "pause" || action === "resume") {
-          await customerApi(path + "?status=" + (action === "pause" ? "paused" : "configured"), {method: "PATCH"});
+        if (action === "delete") {
+          if (!confirm("Удалить автоматизацию и её историю?")) return;
+          await customerApi(path, {method: "DELETE"});
+          await loadCustomerTasks();
+        } else if (action === "activate") {
+          await customerApi(path + "/activate", {method: "POST"});
+          await loadCustomerTasks();
+        } else if (action === "pause") {
+          await customerApi(path + "/pause", {method: "POST"});
+          await loadCustomerTasks();
+        } else if (action === "runs") {
+          const existing = customerButton.closest(".task-row").querySelector(".task-run-list");
+          if (existing) { existing.remove(); customerButton.textContent = "История"; }
+          else {
+            const runs = await customerApi(path + "/runs");
+            const block = document.createElement("div");
+            block.className = "task-run-list";
+            block.innerHTML = runs.length ? runs.map(run => {
+              const when = new Date(run.started_at).toLocaleString();
+              const label = run.status === "success" ? "Отправлено" : run.status === "failed" ? "Ошибка" : "Выполняется";
+              const className = run.status === "success" ? "task-run-success" : run.status === "failed" ? "task-run-failed" : "";
+              return "<p class='" + className + "'>" + escapeHtml(when) + " · " + label + (run.error ? " · " + escapeHtml(run.error) : "") + "</p>";
+            }).join("") : "<p>Запусков пока нет.</p>";
+            customerButton.closest(".task-row").appendChild(block);
+            customerButton.textContent = "Скрыть историю";
+          }
         }
-        if (action === "delete") await customerApi(path, {method: "DELETE"});
-        await loadCustomerTasks();
       } catch (error) { alert(error.message); }
       finally { customerButton.disabled = false; }
       return;
