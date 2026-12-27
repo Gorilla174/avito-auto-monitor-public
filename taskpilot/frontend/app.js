@@ -152,6 +152,30 @@
         <div class="webhook-row-actions"><button class="small-btn" data-webhook-events="${item.id}" type="button">Журнал событий</button>${canManage && item.enabled ? `<button class="small-btn" data-webhook-revoke="${item.id}" type="button">Отключить</button>` : ""}</div>
       </article>`).join("") : '<p class="muted">Webhook-интеграции пока не созданы.</p>';
   }
+  async function loadWorkflows() {
+    const panel = $("workflow-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    const canManage = workspace && ["owner", "admin", "member"].includes(workspace.role);
+    $("workflow-form").hidden = !canManage;
+    const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows");
+    $("workflow-list").innerHTML = items.length ? items.map(item => {
+      const trigger = item.trigger_type === "webhook" ? "Входящий webhook" : "Ручной запуск";
+      const actions = item.config.actions.map(action => action.type === "telegram_message" ? "Telegram" : "Журнал").join(" → ");
+      const buttons = [];
+      if (canManage && item.status !== "active") buttons.push('<button class="small-btn" data-workflow-action="activate" data-id="' + item.id + '" type="button">Активировать</button>');
+      if (canManage && item.status === "active") buttons.push('<button class="small-btn" data-workflow-action="pause" data-id="' + item.id + '" type="button">Пауза</button>');
+      buttons.push('<button class="small-btn" data-workflow-action="test" data-id="' + item.id + '" type="button">Проверить</button>');
+      if (item.trigger_type === "manual" && item.status === "active") buttons.push('<button class="small-btn" data-workflow-action="run" data-id="' + item.id + '" type="button">Запустить</button>');
+      buttons.push('<button class="small-btn" data-workflow-action="runs" data-id="' + item.id + '" type="button">История</button>');
+      return '<article class="webhook-row" data-workflow-row="' + item.id + '">' +
+        '<div class="webhook-row-head"><strong>' + escapeHtml(item.name) + '</strong><small>' + escapeHtml(item.status) + ' · v' + item.version + '</small></div>' +
+        '<small>' + escapeHtml(trigger) + ' · ' + escapeHtml(actions) + ' · условий: ' + item.config.conditions.length + '</small>' +
+        '<div class="webhook-row-actions">' + buttons.join("") + '</div></article>';
+    }).join("") : '<p class="muted">Сценарии ещё не созданы. Добавь первый выше.</p>';
+  }
+
   async function loadCustomerTasks() {
     if (!customerToken || !activeWorkspaceId) {
       $("tasks").innerHTML = '<p class="muted">Войди в аккаунт и выбери рабочее пространство.</p>';
@@ -233,6 +257,7 @@
       $("team-panel").hidden = true;
       $("telegram-panel").hidden = true;
       $("webhook-panel").hidden = true;
+      $("workflow-panel").hidden = true;
       $("logout-btn").hidden = true;
       return;
     }
@@ -261,6 +286,7 @@
       await loadTeam();
       await loadTelegramConnection();
       await loadWebhooks();
+      await loadWorkflows();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -393,7 +419,7 @@
       $("webhook-curl").textContent = curl;
       $("webhook-created").hidden = false;
       $("webhook-form").reset();
-      await loadWebhooks();
+      await loadWebhooks(); await loadWorkflows();
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
     finally { button.disabled = false; }
   });
@@ -442,6 +468,63 @@
       }
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
+  $("workflow-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("workflow-create-btn");
+    button.disabled = true;
+    try {
+      let conditions;
+      try { conditions = JSON.parse($("workflow-conditions").value || "[]"); }
+      catch (_) { throw new Error("Условия должны быть корректным JSON-массивом."); }
+      if (!Array.isArray(conditions)) throw new Error("Условия должны быть JSON-массивом.");
+      const config = {
+        trigger: {type: $("workflow-trigger").value},
+        conditions,
+        actions: [{type: $("workflow-action").value, message: $("workflow-message").value}]
+      };
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows", {
+        method: "POST",
+        body: JSON.stringify({name: $("workflow-name").value, config})
+      });
+      $("workflow-form").reset();
+      $("workflow-conditions").value = "[]";
+      await loadWorkflows();
+      setStatus($("account-status"), "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
+  $("workflow-list").addEventListener("click", async event => {
+    const button = event.target.closest("button[data-workflow-action]");
+    if (!button) return;
+    const action = button.dataset.workflowAction, id = button.dataset.id;
+    button.disabled = true;
+    const base = "/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows/" + encodeURIComponent(id);
+    try {
+      if (action === "activate" || action === "pause") {
+        await customerApi(base, {method: "PATCH", body: JSON.stringify({status: action === "activate" ? "active" : "paused"})});
+        await loadWorkflows();
+      } else if (action === "test" || action === "run") {
+        let payload;
+        try { payload = JSON.parse($("workflow-test-payload").value || "{}"); }
+        catch (_) { throw new Error("Тестовые данные должны быть корректным JSON."); }
+        if (!payload || Array.isArray(payload) || typeof payload !== "object") throw new Error("Тестовые данные должны быть JSON-объектом.");
+        const result = await customerApi(base + (action === "test" ? "/test" : "/run"), {method: "POST", body: JSON.stringify(payload)});
+        alert(action === "test" ? "Результат проверки: " + result.status + ". Сообщения не отправлялись." : "Результат запуска: " + result.status);
+      } else if (action === "runs") {
+        const existing = button.closest(".webhook-row").querySelector(".task-run-list");
+        if (existing) { existing.remove(); button.textContent = "История"; return; }
+        const runs = await customerApi(base + "/runs");
+        const block = document.createElement("div");
+        block.className = "task-run-list";
+        block.innerHTML = runs.length ? runs.map(run => "<p>" + escapeHtml(new Date(run.started_at).toLocaleString()) + " · " + escapeHtml(run.status) + (run.error ? " · " + escapeHtml(run.error) : "") + "</p>").join("") : "<p>Запусков пока нет.</p>";
+        button.closest(".webhook-row").appendChild(block);
+        button.textContent = "Скрыть историю";
+      }
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
   $("invite-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("invite-form").querySelector("button");
