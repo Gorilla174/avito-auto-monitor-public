@@ -54,13 +54,13 @@ class CustomerRuntimeTests(unittest.TestCase):
             self.conn, self.workspace_id, self.owner["user_id"], self.now
         )
         result = consume_pairing_code(
-            self.conn, pairing["code"].lower(), 123456, self.owner["user_id"], self.now
+            self.conn, pairing["code"].lower(), 123456, self.now
         )
         self.assertEqual(result["workspace_id"], self.workspace_id)
         self.assertTrue(telegram_connection_status(self.conn, self.workspace_id)["connected"])
         with self.assertRaises(ValueError):
             consume_pairing_code(
-                self.conn, pairing["code"], 123456, self.owner["user_id"], self.now
+                self.conn, pairing["code"], 123456, self.now
             )
 
     def test_expired_pairing_code_is_rejected(self):
@@ -79,7 +79,7 @@ class CustomerRuntimeTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             consume_pairing_code(
-                self.conn, pairing["code"], -123456, self.owner["user_id"], self.now
+                self.conn, pairing["code"], -123456, self.now
             )
 
     def test_due_task_is_claimed_only_after_telegram_connected(self):
