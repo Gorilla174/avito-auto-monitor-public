@@ -86,40 +86,90 @@ def _interval_minutes(text: str) -> int | None:
         minutes = amount * 1440
     return minutes if 15 <= minutes <= 43200 else None
 
+def _score_capability(capability_id: str, capability: dict[str, Any], normalized: str) -> tuple[int, list[str]]:
+    matches = [
+        keyword.replace("ё", "е")
+        for keyword in capability["keywords"]
+        if keyword.replace("ё", "е") in normalized
+    ]
+    score = sum(min(len(keyword), 28) for keyword in matches)
+    if capability_id == "telegram_reminder":
+        if "напомин" in normalized or "напомни" in normalized:
+            score += 18
+        if _interval_minutes(normalized) is not None or "каждый день" in normalized:
+            score += 10
+    elif capability_id == "customer_followup":
+        if "клиент" in normalized and any(word in normalized for word in ("напомин", "связ", "перезвон")):
+            score += 24
+    elif capability_id == "webhook_notifications":
+        if any(word in normalized for word in ("webhook", "вебхук", "crm", "api")):
+            score += 22
+    elif capability_id == "competitor_monitor" and "конкурент" in normalized:
+        score += 18
+    elif capability_id == "document_intake" and any(word in normalized for word in ("документ", "счет", "акт")):
+        score += 15
+    return score, matches
+
+
 def build_plan(request: str) -> dict[str, Any]:
-    """Match a request to a registered capability and return a safe draft."""
+    """Rank registered capabilities and return a safe, typed proposal."""
     clean = " ".join(request.strip().split())
     normalized = clean.casefold().replace("ё", "е")
-    matched_id = None
+    ranked = []
     for capability_id, capability in CAPABILITIES.items():
-        if any(keyword.replace("ё", "е") in normalized for keyword in capability["keywords"]):
-            matched_id = capability_id
-            break
+        score, matches = _score_capability(capability_id, capability, normalized)
+        if score:
+            ranked.append((score, capability_id, matches))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
 
-    if not matched_id:
+    if not ranked:
         return {
-            "planner": "rules_v1",
+            "planner": "rules_v2",
             "status": "needs_details",
             "matched_capability": None,
+            "confidence": "none",
             "title": "Нужно уточнить задачу",
-            "summary": "Пока не удалось уверенно сопоставить запрос с зарегистрированным типом автоматизации.",
+            "summary": "Пока не удалось сопоставить запрос с готовым типом автоматизации.",
             "available_now": False,
             "questions": [
                 "Какой результат должна получать компания?",
-                "Откуда TaskPilot должен брать данные?",
-                "Как часто или при каком событии нужно выполнять действие?"
+                "Из какого сервиса или источника брать данные?",
+                "Что должно запускать процесс и куда отправлять результат?"
             ],
             "config": None,
-            "notice": "Это предварительный разбор по правилам, а не ответ языковой модели."
+            "notice": "Это безопасный разбор по правилам, а не ответ подключённой языковой модели."
+        }
+
+    best_score, matched_id, matched_keywords = ranked[0]
+    if len(ranked) > 1 and ranked[1][0] >= best_score - 2:
+        alternatives = [CAPABILITIES[item[1]]["title"] for item in ranked[:3]]
+        return {
+            "planner": "rules_v2",
+            "status": "needs_details",
+            "matched_capability": None,
+            "confidence": "low",
+            "title": "Нужно уточнить тип автоматизации",
+            "summary": "В запросе есть признаки нескольких разных процессов. Не буду выбирать сценарий наугад.",
+            "available_now": False,
+            "questions": [
+                "Что именно нужно автоматизировать: " + "; ".join(alternatives) + "?",
+                "Какой сервис является источником данных?",
+                "Какой результат должен получить сотрудник?"
+            ],
+            "config": None,
+            "notice": "После уточнения TaskPilot повторно проверит запрос по реестру доступных возможностей."
         }
 
     capability = CAPABILITIES[matched_id]
+    confidence = "high" if best_score >= 20 and (len(ranked) == 1 or best_score - ranked[1][0] >= 5) else "medium"
     available = capability["status"] == "available"
     if not available:
         return {
-            "planner": "rules_v1",
+            "planner": "rules_v2",
             "status": "planned",
             "matched_capability": matched_id,
+            "matched_keywords": matched_keywords,
+            "confidence": confidence,
             "title": capability["title"],
             "summary": "Запрос похож на эту задачу. Такой тип решения предусмотрен в каталоге, но его исполнитель и подключения ещё не реализованы.",
             "available_now": False,
@@ -137,6 +187,8 @@ def build_plan(request: str) -> dict[str, Any]:
             "planner": "rules_v1",
             "status": "ready",
             "matched_capability": matched_id,
+            "matched_keywords": matched_keywords,
+            "confidence": confidence,
             "title": capability["title"],
             "summary": "TaskPilot может принимать события из CRM, форм и других сервисов через защищённый webhook и отправлять их в Telegram компании.",
             "available_now": True,
@@ -159,7 +211,7 @@ def build_plan(request: str) -> dict[str, Any]:
     questions = []
     if interval is None:
         questions.append("Как часто повторять напоминание? Сейчас в черновике установлено один раз в сутки.")
-    questions.append("Уведомления клиентских автоматизаций пока не подключены к Telegram. Перед запуском потребуется безопасно привязать канал компании.")
+    questions.append("Перед активацией привяжи Telegram-чат компании и проверь тестовую доставку.")
     return {
         "planner": "rules_v1",
         "status": "ready",
