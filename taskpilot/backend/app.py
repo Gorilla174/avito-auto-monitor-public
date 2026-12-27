@@ -434,6 +434,10 @@ class TaskPlanRequest(BaseModel):
     request: str = Field(min_length=10, max_length=2000)
 
 
+class WebhookCreateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+
+
 
 
 def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
@@ -782,6 +786,95 @@ def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = D
         if not conn.execute("SELECT 1 FROM workspace_tasks WHERE id=? AND workspace_id=?", (task_id, workspace_id)).fetchone():
             raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
         return list_task_runs(conn, workspace_id, task_id)
+
+@app.get("/api/workspaces/{workspace_id}/webhooks")
+def customer_webhook_list(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        return list_webhooks(conn, workspace_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/webhooks", status_code=201)
+def customer_webhook_create(workspace_id: str, payload: WebhookCreateRequest, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Создавать интеграции может владелец или администратор.")
+        result = create_webhook(conn, workspace_id, user["id"], payload.name, now_utc())
+    return result
+
+
+@app.delete("/api/workspaces/{workspace_id}/webhooks/{webhook_id}")
+def customer_webhook_revoke(workspace_id: str, webhook_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Отключать интеграции может владелец или администратор.")
+        if not disable_webhook(conn, workspace_id, webhook_id):
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+    return {"status": "revoked"}
+
+
+@app.get("/api/workspaces/{workspace_id}/webhooks/{webhook_id}/events")
+def customer_webhook_event_list(workspace_id: str, webhook_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+        if not conn.execute("SELECT 1 FROM workspace_webhooks WHERE id=? AND workspace_id=?", (webhook_id, workspace_id)).fetchone():
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+        return list_webhook_events(conn, workspace_id, webhook_id)
+
+
+@app.post("/api/inbound/{webhook_id}")
+async def receive_customer_webhook(
+    webhook_id: str, request: Request,
+    authorization: str | None = Header(default=None),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")
+) -> dict[str, Any]:
+    raw = await request.body()
+    if len(raw) > 16384:
+        raise HTTPException(status_code=413, detail="Размер события превышает 16 КБ.")
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=400, detail="Ожидается корректный JSON.") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Корневой JSON должен быть объектом.")
+    if idempotency_key and (len(idempotency_key) > 128 or any(ord(ch) < 32 for ch in idempotency_key)):
+        raise HTTPException(status_code=422, detail="Некорректный Idempotency-Key.")
+    secret = (authorization or "").removeprefix("Bearer ").strip()
+    with db() as conn:
+        webhook = get_webhook_for_auth(conn, webhook_id, secret)
+        if not webhook:
+            raise HTTPException(status_code=401, detail="Неверный ключ или webhook отключён.")
+        destination = conn.execute("SELECT chat_id FROM workspace_telegram_destinations WHERE workspace_id=?", (webhook["workspace_id"],)).fetchone()
+        if not destination:
+            raise HTTPException(status_code=409, detail="Сначала подключи Telegram компании в кабинете TaskPilot.")
+        preview = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
+        try:
+            event_id, duplicate = reserve_webhook_event(conn, webhook, idempotency_key, preview, now_utc())
+        except ValueError as exc:
+            raise HTTPException(status_code=429, detail=str(exc)) from exc
+        if duplicate:
+            return {"status": "duplicate", "delivered": False}
+    message = "📨 TaskPilot · " + webhook["name"] + "\\n\\n" + preview
+    if len(message) > 3800:
+        message = message[:3790] + "… [событие сокращено]"
+    try:
+        telegram_send_to_chat(destination["chat_id"], message)
+    except Exception as exc:
+        logging.exception("Inbound customer webhook delivery failed")
+        with db() as conn:
+            finish_webhook_event(conn, event_id, False, type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Событие принято, но уведомление не доставлено. Повтори запрос с тем же Idempotency-Key.") from exc
+    with db() as conn:
+        finish_webhook_event(conn, event_id, True)
+    return {"status": "delivered", "event_id": event_id}
 @app.post("/api/workspaces/{workspace_id}/plan")
 def customer_plan_task(
     workspace_id: str,
