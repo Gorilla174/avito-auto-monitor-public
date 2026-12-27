@@ -122,6 +122,10 @@ def reserve_webhook_event(
     preview: str, now: datetime
 ) -> tuple[str | None, bool]:
     now_text = now.isoformat()
+    conn.execute("BEGIN IMMEDIATE")
+    if recent_event_count(conn, webhook["id"], now) >= MAX_EVENTS_PER_MINUTE:
+        conn.rollback()
+        raise ValueError("Превышен лимит входящих событий. Повтори запрос позже.")
     if idempotency_key:
         existing = conn.execute(
             """SELECT id,status FROM workspace_webhook_events
