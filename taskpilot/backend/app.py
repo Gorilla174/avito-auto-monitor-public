@@ -774,11 +774,15 @@ def account_runtime_check(
         if not any(item.get("role") == "owner" for item in workspaces):
             raise HTTPException(status_code=403, detail="Проверка доступна владельцу рабочего пространства.")
         integrity = conn.execute("PRAGMA quick_check").fetchone()
-        conn.execute("CREATE TABLE IF NOT EXISTS _runtime_storage_probe (id INTEGER PRIMARY KEY, checked_at TEXT NOT NULL)")
-        conn.execute("INSERT INTO _runtime_storage_probe(checked_at) VALUES (?)", (now_utc().isoformat(),))
-        conn.execute("DELETE FROM _runtime_storage_probe WHERE id NOT IN (SELECT id FROM _runtime_storage_probe ORDER BY id DESC LIMIT 1)")
-        conn.commit()
-        storage_ok = bool(conn.execute("SELECT COUNT(*) FROM _runtime_storage_probe").fetchone()[0])
+        probe = DB_PATH.parent / (".taskpilot-write-check-" + secrets.token_hex(8))
+        try:
+            with probe.open("x", encoding="utf-8") as handle:
+                handle.write("ok")
+                handle.flush()
+                os.fsync(handle.fileno())
+            storage_ok = probe.read_text(encoding="utf-8") == "ok"
+        finally:
+            probe.unlink(missing_ok=True)
     peer = request.client.host if request.client else "unknown"
     forwarded = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
     return {
