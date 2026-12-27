@@ -1003,7 +1003,6 @@ def customer_workflow_test(workspace_id: str, workflow_id: str,
 
 
 @app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run", status_code=202)
-@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run", status_code=202)
 def customer_workflow_run(workspace_id: str, workflow_id: str,
                           payload: dict[str, Any] = {},
                           idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
