@@ -36,7 +36,7 @@ The AI coordinator is an assistant for configuring registered automations. It is
 
 ## Initial automation scope
 
-Only recurring Telegram reminders are executable in the current development MVP. Other catalog entries must remain visibly marked as planned until implemented, tested, and enabled by an operator. Initial candidates for the next releases are lead notifications, deadline tracking, daily digests, RSS monitoring, and customer follow-up.
+The current development MVP has two working building blocks: tenant-scoped recurring Telegram reminders and inbound webhook event notifications routed to a company's Telegram chat. Other catalog entries must remain visibly marked as planned until their source connectors, handlers, permissions, and tests are implemented.
 
 ## Subscription model
 
@@ -57,7 +57,7 @@ Exact prices, quotas, trial length, payment provider, taxes, and refund rules mu
 - Passwords use a modern password-hashing function with per-password salt; sessions are revocable, expiring, and stored securely.
 - Email verification, login throttling, password reset, CSRF protection for cookie sessions, secure cookies, and origin checks are required.
 - Integration credentials are encrypted at rest with a managed key; plaintext secrets never appear in logs, errors, analytics, or audit metadata.
-- Webhooks are signature-verified and idempotent.
+- Production webhooks must use signature verification, replay protection, idempotency, rate limits, and secret rotation. The current development connector uses a high-entropy bearer secret plus idempotency and basic rate limiting; it is not production-hardened.
 - Task execution is tenant-scoped and isolated; workers must not trust tenant IDs supplied by clients.
 - Audit events cover authentication, membership, integrations, billing changes, and workflow lifecycle actions.
 - Provide data export and deletion flows and publish privacy/terms/support information before public launch.
@@ -115,11 +115,11 @@ The development branch now contains an initial identity/workspace foundation:
 - owner membership on workspace creation;
 - unit tests for registration, login, invalid passwords, duplicate emails, session revocation, and cross-user workspace listing.
 
-The customer API now has a separate `workspace_tasks` table and workspace-scoped endpoints to create, list, pause/resume (configured/paused state only), and delete automation configurations. Every operation checks current workspace membership; viewers are read-only, and members can modify only tasks they created. Cross-workspace task IDs return not found. These records are configuration-only: they are deliberately not consumed by the legacy scheduler and do not send customer notifications yet.
+The customer API has a separate `workspace_tasks` table and workspace-scoped endpoints to create, list, activate, pause, inspect run history, and delete automation configurations. Every operation checks current workspace membership; viewers are read-only, and members can modify only tasks they created. Cross-workspace task IDs return not found. Customer reminders are executed by a separate tenant-aware in-process worker and use a workspace-specific Telegram destination; they never use the legacy operator chat ID.
 
 The team API now supports workspace member listing, one-time invitations with a 72-hour expiry, invitation acceptance bound to the invited email, owner-only role changes/removal, and owner/admin invitation creation (only owners can invite administrators). Invitation tokens are returned once to the creator for manual sharing; no email is sent. Tests cover single-use acceptance, email mismatch, admin privilege boundaries, owner-only role changes and removal.
 
-Important limitations: email ownership verification, password reset, CSRF/session-cookie hardening, email delivery, invitation revocation, production-grade audit logging, IP-based abuse throttling, and customer task execution are not implemented. Login now temporarily blocks an email after five failed attempts within a 15-minute window; this is only a basic control and not a substitute for edge-level/IP-based rate limiting. Since email verification is not implemented, invite tokens are a development workflow and do not prove control of the invited mailbox. Existing operator task endpoints still use the legacy API-key guard and remain separate. The new account and configuration APIs are development-only; do not enable public signups or accept payments until the remaining security and operational controls are complete.
+Important limitations: email ownership verification, password reset, CSRF/session-cookie hardening, email delivery, invitation revocation, production-grade audit logging, IP-based abuse throttling, durable execution queues, and production-grade webhook signature verification are not implemented. Login now temporarily blocks an email after five failed attempts within a 15-minute window; this is only a basic control and not a substitute for edge-level/IP-based rate limiting. Since email verification is not implemented, invite tokens are a development workflow and do not prove control of the invited mailbox. Existing operator task endpoints still use the legacy API-key guard and remain separate. The new account and configuration APIs are development-only; do not enable public signups or accept payments until the remaining security and operational controls are complete.
 
 
 ## Implementation progress — natural-language workflow planning
@@ -132,3 +132,22 @@ A first workspace-scoped planning slice is implemented on the development branch
 - The UI can save a ready reminder draft into the current workspace, but saving does not execute it.
 
 This is a deterministic rules-based prototype, not a connected language model. The next AI stage must use an approved provider, validate structured output against the registered capability schemas, and never execute model-generated code. Tenant-aware execution and notification routing are still release blockers.
+
+## Implementation progress — tenant-aware execution and inbound events
+
+Customer Telegram delivery is now separated from the legacy operator bot:
+- Each workspace can generate a one-time pairing code; only its hash is stored and it expires after 10 minutes.
+- The Telegram bot accepts /connect CODE only in a private chat and binds the chat to the workspace that created the code.
+- A workspace can have one current Telegram destination. Disconnecting it pauses all its customer reminders.
+- Owners/admins can activate and pause customer reminders; members can manage only their own configurations; viewers remain read-only.
+- A separate worker claims due reminders transactionally, records workspace-scoped run history, retries delivery failures after 5 and 10 minutes, and pauses a reminder after three consecutive failures.
+
+An inbound webhook connector is also implemented:
+- Workspace owners/admins can create and revoke endpoints. A high-entropy secret is returned once; only its SHA-256 hash is stored.
+- External services send JSON objects to POST /api/inbound/{webhook_id} with Authorization: Bearer <secret>.
+- Request bodies are limited to 16 KB; per-endpoint rate is limited to 30 events per minute.
+- Optional Idempotency-Key suppresses duplicate deliveries and permits retry after a failed delivery.
+- The integration sends the event summary to the workspace Telegram destination and records a short event preview, status, and error type.
+- The dashboard lists integrations, displays the secret only at creation, provides a sample curl request, and shows the event log.
+
+These are development-grade capabilities. The worker runs in-process on SQLite, so only one app replica is supported; a crash after a run is claimed may miss that run. The webhook currently uses bearer-secret authentication rather than HMAC request signatures. PostgreSQL, durable queue/workers, secret rotation, HMAC signatures, audit logs, email verification, password reset, and production abuse controls remain release blockers.
