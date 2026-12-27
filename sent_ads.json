@@ -4343,7 +4343,9 @@
     "200k|avito:8631021154",
     "200k|listing:avito:8631021154",
     "200k|572698671.html",
-    "200k|listing:drom:572698671"
+    "200k|listing:drom:572698671",
+    "200k|avito:8476632261",
+    "200k|listing:avito:8476632261"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51580,6 +51582,32 @@
       "canonical_key": "listing:drom:572698671",
       "mode": "200k",
       "sent_at": "2026-12-27T05:27:18.152702+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476632261": {
+      "message_id": 4523,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2101 1.3 MT, 1980, 160 650 км\\n💰 Цена: 85,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1980_160_650_km_8476632261",
+      "photo_url": "https://60.img.avito.st/image/1/1.yAPTVra4ZOrl4ebnz12jXaP2Zuxt9-b85fpm6GP_bOBl.7rSxH_42fUxJbcuN7J5jQwr6G-jHSu9Bzd7-UQHCZSo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1980_160_650_km_8476632261",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.3 MT, 1980, 160 650 км",
+      "price": 85000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 3 mt 1980 160 650 км",
+        "price": 85000,
+        "location": "челябинск",
+        "year": 1980,
+        "mileage": 160650
+      },
+      "canonical_key": "listing:avito:8476632261",
+      "mode": "200k",
+      "sent_at": "2026-12-27T06:47:59.870790+00:00",
       "unavailable_checks": 0
     }
   },
