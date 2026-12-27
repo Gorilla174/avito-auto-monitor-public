@@ -180,3 +180,5 @@ The dashboard now has a structured workflow editor and run controls; it is not y
 ## Workflow engine and integrations
 
 The universal workflow engine now uses a finite integration registry. The authenticated endpoint `GET /api/integrations/registry` supplies the builder with supported triggers and action metadata. Telegram delivery and internal logging are executable; email and outbound HTTP are explicitly marked planned/disabled. No arbitrary code or untrusted action parameters are executed. This is still a development prototype, not a production integration marketplace.
+
+The workflow builder supports matching all conditions (AND) or any condition (OR). The engine also supports text prefix/suffix, list membership, empty/not-empty, contains/not-contains, and numeric comparisons; these are validated before saving.
