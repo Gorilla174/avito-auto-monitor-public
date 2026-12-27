@@ -4473,7 +4473,9 @@
     "200k|listing:avito:8705202182",
     "200k|listing:drom:105333672",
     "200k|263929657.html",
-    "200k|listing:drom:263929657"
+    "200k|listing:drom:263929657",
+    "200k|251202208.html",
+    "200k|listing:drom:251202208"
   ],
   "messages": {
     "avito:8497548831": {
@@ -53400,6 +53402,32 @@
       "canonical_key": "listing:drom:263929657",
       "mode": "200k",
       "sent_at": "2026-12-27T19:03:31.137437+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|251202208.html": {
+      "message_id": 4653,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Honda Accord, 1994 1.8 л (125 л.с.) , бензин , АКПП , передний , 500 000 км 80 000 ₽ без оценки Челябинск 4 минуты назад\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/honda/accord/251202208.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/lXTU6_oVEKox7aPT2F_ZqkHweaEhbBiDHyQhYw0LPAfHsKS5rOUicRAka7Kl7bEvd_SHZmZHm1hIyClY/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/honda/accord/251202208.html",
+      "source": "Drom",
+      "title": "Honda Accord, 1994 1.8 л (125 л.с.) , бензин , АКПП , передний , 500 000 км 80 000 ₽ без оценки Челябинск 4 минуты назад",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "honda accord 1994 1 8 л 125 л с бензин акпп передний 500 000 км 80 000 без оценки челябинск 4 минуты назад",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 1994,
+        "mileage": 500000
+      },
+      "canonical_key": "listing:drom:251202208",
+      "mode": "200k",
+      "sent_at": "2026-12-27T19:07:58.600744+00:00",
       "unavailable_checks": 0
     }
   },
