@@ -12,6 +12,10 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 - Background scheduler in the API process.
 - Bearer API-key protection for all task endpoints.
 
+## Commercial SaaS direction
+
+TaskPilot is being developed as a universal, multi-tenant business automation SaaS with customer workspaces, team roles, a template catalog, usage limits, and recurring subscriptions. The product baseline, security release blockers, and phased delivery plan are documented in [SAAS_PRODUCT_SPEC.md](SAAS_PRODUCT_SPEC.md). This direction does not mean those capabilities are already implemented: the current service remains a single-operator development prototype and must not be offered to paying customers yet.
+
 ## Not implemented yet
 
 - Multi-tenant accounts, registration, billing, and customer self-service bot onboarding.
