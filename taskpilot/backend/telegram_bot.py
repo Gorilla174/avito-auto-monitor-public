@@ -46,7 +46,19 @@ def _api(token: str, method: str, data: dict[str, Any] | None = None) -> dict[st
 
 
 def _reply(token: str, chat_id: int, text: str) -> None:
-    _api(token, "sendMessage", {"chat_id": str(chat_id), "text": text})
+    keyboard = {
+        "keyboard": [
+            [{"text": "📚 Каталог"}, {"text": "📊 Статус"}],
+            [{"text": "📋 Мои задачи"}, {"text": "❓ Помощь"}],
+        ],
+        "resize_keyboard": True,
+        "is_persistent": True,
+    }
+    _api(token, "sendMessage", {
+        "chat_id": str(chat_id),
+        "text": text,
+        "reply_markup": json.dumps(keyboard, ensure_ascii=False),
+    })
 
 
 def _handle_update(token: str, update: dict[str, Any]) -> None:
@@ -55,7 +67,16 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
         return
     chat_id = message["chat"].get("id")
     text = (message.get("text") or "").strip()
-    if not chat_id or not text.startswith("/"):
+    if not chat_id or not text:
+        return
+    button_commands = {
+        "📚 Каталог": "/catalog",
+        "📊 Статус": "/status",
+        "📋 Мои задачи": "/tasks",
+        "❓ Помощь": "/help",
+    }
+    text = button_commands.get(text, text)
+    if not text.startswith("/"):
         return
     command = text.split()[0].split("@")[0].lower()
     if command == "/start":
@@ -67,6 +88,7 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             f"Ваш Telegram chat_id: {chat_id}\n\n"
             "Ваш чат зарегистрирован для уведомлений TaskPilot.\n\n"
             "Доступные команды:\n"
+            "/catalog — каталог автоматизаций\n"
             "/status — состояние сервиса\n"
             "/tasks — список задач\n"
             "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание\n"
