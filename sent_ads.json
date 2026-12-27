@@ -4411,7 +4411,31 @@
     "200k|listing:avito:8567931318",
     "200k|listing:avito:8591753474",
     "200k|557211065.html",
-    "200k|listing:drom:557211065"
+    "200k|listing:drom:557211065",
+    "200k|avito:8526071347",
+    "200k|avito:8528991111",
+    "200k|avito:8548326905",
+    "200k|avito:8548592075",
+    "200k|avito:8551496266",
+    "200k|avito:8565261146",
+    "200k|avito:8568810752",
+    "200k|avito:8591147977",
+    "200k|avito:8601120588",
+    "200k|avito:8642459003",
+    "200k|avito:8643376055",
+    "200k|avito:8672556648",
+    "200k|listing:avito:8526071347",
+    "200k|listing:avito:8528991111",
+    "200k|listing:avito:8548326905",
+    "200k|listing:avito:8548592075",
+    "200k|listing:avito:8551496266",
+    "200k|listing:avito:8565261146",
+    "200k|listing:avito:8568810752",
+    "200k|listing:avito:8591147977",
+    "200k|listing:avito:8601120588",
+    "200k|listing:avito:8642459003",
+    "200k|listing:avito:8643376055",
+    "200k|listing:avito:8672556648"
   ],
   "messages": {
     "avito:8497548831": {
@@ -52532,6 +52556,318 @@
       "canonical_key": "listing:drom:557211065",
       "mode": "200k",
       "sent_at": "2026-12-27T12:57:21.635236+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548326905": {
+      "message_id": 4591,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.6 MT, 2009, 139 256 км\\n💰 Цена: 90,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2009_139_256_km_8548326905",
+      "photo_url": "https://30.img.avito.st/image/1/1.fgpmGLa40uNQr1DuFklGJRa40OXYuVD1ULTQ4dax2unQ.Iop7EAJUyruyFNnz9FNfBsmbehYRC0dnH1JKZu6wdyU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2009_139_256_km_8548326905",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2009, 139 256 км",
+      "price": 90000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2009 139 256 км",
+        "price": 90000,
+        "location": "екатеринбург",
+        "year": 2009,
+        "mileage": 139256
+      },
+      "canonical_key": "listing:avito:8548326905",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:29.253655+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8601120588": {
+      "message_id": 4593,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent 1.5 MT, 2004, 10 000 км\\n💰 Цена: 199,999 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2004_10_000_km_8601120588",
+      "photo_url": "https://c50.img.avito.st/image/1/1.gta9Ara4Lj-LtawytRi1-c2iLDkDo6wpi64sPQ2rJjUL.uNg-hS7arsN33Jy5pn8UB81IgJeiSYy8vxWygVdGmf8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2004_10_000_km_8601120588",
+      "source": "Avito",
+      "title": "Hyundai Accent 1.5 MT, 2004, 10 000 км",
+      "price": 199999,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "hyundai accent 1 5 mt 2004 10 000 км",
+        "price": 199999,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 10000
+      },
+      "canonical_key": "listing:avito:8601120588",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:33.917961+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528991111": {
+      "message_id": 4595,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2007, 149 300 км\\n💰 Цена: 137,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_149_300_km_8528991111",
+      "photo_url": "https://80.img.avito.st/image/1/1.QQsvlba47eIZIm_vIfQ1PF017-SRNG_0GTnv4J885eiZ.fgEuVGgcnpbciZi95nmxPstlcsMT-BIyIBz1ObMjkb0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_kalina_1.6_mt_2007_149_300_km_8528991111",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 149 300 км",
+      "price": 137000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 149 300 км",
+        "price": 137000,
+        "location": "снежинск",
+        "year": 2007,
+        "mileage": 149300
+      },
+      "canonical_key": "listing:avito:8528991111",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:36.786004+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568810752": {
+      "message_id": 4597,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 195 130 км\\n💰 Цена: 130,000 ₽\\n📍 Коркино\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/korkino/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_195_130_km_8568810752",
+      "photo_url": "https://c80.img.avito.st/image/1/1.EN53OLa4vDdBjz46W1xEigeYvjHJmT4hQZS-NceRtD3B.iDDO2JPyIK5OMFVPkOLxwSXuOt5UKZvw-XXNplCmJ9U",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/korkino/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_195_130_km_8568810752",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 195 130 км",
+      "price": 130000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2003 195 130 км",
+        "price": 130000,
+        "location": "коркино",
+        "year": 2003,
+        "mileage": 195130
+      },
+      "canonical_key": "listing:avito:8568810752",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:39.602138+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526071347": {
+      "message_id": 4599,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 200 000 км\\n💰 Цена: 155,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_200_000_km_8526071347",
+      "photo_url": "https://40.img.avito.st/image/1/1.Th87c7a44vYNxGD7KxINNEvT4PCF0mDgDd_g9Iva6vyN.qThHPUPfJ6LWw0pI-ak_wrr9wl_A4eM0Ao2Xd_0Kgs4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_200_000_km_8526071347",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 200 000 км",
+      "price": 155000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 200 000 км",
+        "price": 155000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8526071347",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:41.340938+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591147977": {
+      "message_id": 4601,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2003, 200 100 км\\n💰 Цена: 125,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.5_mt_2003_200_100_km_8591147977",
+      "photo_url": "https://b00.img.avito.st/image/1/1.-bfe2La4VV7ob9dToO-rnK54V1hgeddI6HRXXG5xXVRo.0NGWV1Ra8gEsAbA4tdY0ZyoAj-MLi1xLvQmR9oj_yCI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.5_mt_2003_200_100_km_8591147977",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2003, 200 100 км",
+      "price": 125000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2003 200 100 км",
+        "price": 125000,
+        "location": "златоуст",
+        "year": 2003,
+        "mileage": 200100
+      },
+      "canonical_key": "listing:avito:8591147977",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:48.041801+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642459003": {
+      "message_id": 4603,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 173 000 км\\n💰 Цена: 180,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_173_000_km_8642459003",
+      "photo_url": "https://30.img.avito.st/image/1/1.ZuIVdLa4ygsjw0gGVS1MtmXUyA2r1UgdI9jICaXdwgGj.N4CUih36Ed207xRiKkrYuLa2Ff3T6tAyvjiRlxLIgw4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_173_000_km_8642459003",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 173 000 км",
+      "price": 180000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 173 000 км",
+        "price": 180000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 173000
+      },
+      "canonical_key": "listing:avito:8642459003",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:49.795436+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643376055": {
+      "message_id": 4605,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus 1.8 MT, 2007, 318 000 км\\n💰 Цена: 165,666 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.8_mt_2007_318_000_km_8643376055",
+      "photo_url": "https://b10.img.avito.st/image/1/1.LSDIJra4gcn-kQPEnk4BD7iGg892hwPf_oqDy3iPicN-.zA41RzH1sHEna9B5B1ME3kmNkspcwL8yjLhAxg8b4Z8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/ford_focus_1.8_mt_2007_318_000_km_8643376055",
+      "source": "Avito",
+      "title": "Ford Focus 1.8 MT, 2007, 318 000 км",
+      "price": 165666,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ford focus 1 8 mt 2007 318 000 км",
+        "price": 165666,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 318000
+      },
+      "canonical_key": "listing:avito:8643376055",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:53.018045+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551496266": {
+      "message_id": 4607,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2007, 125 428 км\\n💰 Цена: 115,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_125_428_km_8551496266",
+      "photo_url": "https://30.img.avito.st/image/1/1.bed47ba4wQ5OWkMDLpxE2gpNwwjGTEMYTkHDDMhEyQTO.r660oITb5Uge2y-o7rwsCTJoHonicDjYbP_3uzseCyY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_125_428_km_8551496266",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 125 428 км",
+      "price": 115000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 125 428 км",
+        "price": 115000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 125428
+      },
+      "canonical_key": "listing:avito:8551496266",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:47:58.399652+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565261146": {
+      "message_id": 4609,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 300 000 км\\n💰 Цена: 80,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_300_000_km_8565261146",
+      "photo_url": "https://30.img.avito.st/image/1/1.AYg1y7a4rWEDfC9sO4deoEVrr2eLai93A2evY4VipWuD.WhFgaoPgZzXMLJRaIth8yLzW7AUayeS9WJKe0sa81go?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2007_300_000_km_8565261146",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 300 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 300 000 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8565261146",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:48:02.786829+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672556648": {
+      "message_id": 4611,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2006, 274 085 км\\n💰 Цена: 78,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2006_274_085_km_8672556648",
+      "photo_url": "https://b20.img.avito.st/image/1/1.mbGXy7a4NVihfLdVqZXcnudrN14pardOoWc3WidiPVIh.Y-M-k3CrhYKUcFDH0M3-GOLH2Wy8XhI2txHyGJBqEtU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2006_274_085_km_8672556648",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2006, 274 085 км",
+      "price": 78000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2006 274 085 км",
+        "price": 78000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 274085
+      },
+      "canonical_key": "listing:avito:8672556648",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:48:05.535167+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548592075": {
+      "message_id": 4613,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2001, 240 000 км\\n💰 Цена: 85,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2001_240_000_km_8548592075",
+      "photo_url": "https://b10.img.avito.st/image/1/1.yWiSyLa4ZYGkf-eMjL-cPOJoZ4csaeeXpGRngyJhbYsk.MslWIrlNYcE0uCxxS15X1bVcCwDbi91rl5AFGkV9pO0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2001_240_000_km_8548592075",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2001, 240 000 км",
+      "price": 85000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2001 240 000 км",
+        "price": 85000,
+        "location": "снежинск",
+        "year": 2001,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:avito:8548592075",
+      "mode": "200k",
+      "sent_at": "2026-12-27T14:48:07.821855+00:00",
       "unavailable_checks": 0
     }
   },
