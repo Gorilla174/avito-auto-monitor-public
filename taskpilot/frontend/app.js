@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   let apiKey = sessionStorage.getItem("taskpilot_api_key") || "";
-  let customerToken = sessionStorage.getItem("taskpilot_customer_token") || "";
+  let customerToken = "cookie-session";
   const icons = {
     telegram_reminder: "🔔", webhook_notifications: "🔗", lead_notifications: "📥",
     lead_followup: "⏱️", customer_followup: "🤝",
@@ -318,52 +318,38 @@
   }
 
 
+  function csrfToken() {
+    const match = document.cookie.match(/(?:^|; )taskpilot_csrf=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
   async function customerApi(path, options = {}) {
-    const response = await fetch(path, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(customerToken ? {"Authorization": "Bearer " + customerToken} : {}),
-        ...(options.headers || {})
-      }
-    });
+    const method = (options.method || "GET").toUpperCase();
+    const headers = {
+      "Content-Type": "application/json",
+      ...(method !== "GET" && method !== "HEAD" ? {"X-CSRF-Token": csrfToken()} : {}),
+      ...(options.headers || {})
+    };
+    const response = await fetch(path, {...options, credentials:"same-origin", headers});
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.detail || "Ошибка запроса: " + response.status);
     return data;
   }
 
   async function refreshAccount() {
-    if (!customerToken) {
-      $("account-status").textContent = "Вы не вошли в аккаунт.";
-      $("workspace-list").innerHTML = "";
-      $("workspace-picker-wrap").hidden = true;
-      $("workspace-form").hidden = true;
-      $("team-panel").hidden = true;
-      $("telegram-panel").hidden = true;
-      $("webhook-panel").hidden = true;
-      $("workflow-panel").hidden = true;
-      $("connections-panel").hidden = true;
-      $("logout-btn").hidden = true;
-      return;
-    }
     try {
       const me = await customerApi("/api/auth/me");
       const workspaces = await customerApi("/api/workspaces");
       customerWorkspaces = workspaces;
-      if (!customerWorkspaces.some(item => item.id === activeWorkspaceId)) {
-        activeWorkspaceId = customerWorkspaces[0]?.id || "";
-      }
+      if (!customerWorkspaces.some(item => item.id === activeWorkspaceId)) activeWorkspaceId = customerWorkspaces[0]?.id || "";
       if (activeWorkspaceId) sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
       else sessionStorage.removeItem("taskpilot_workspace_id");
       $("account-status").textContent = "Вы вошли как " + me.email;
       $("workspace-list").innerHTML = workspaces.map(workspace => `
-        <div class="workspace-card">
-          <div><strong>${escapeHtml(workspace.name)}</strong><span>${escapeHtml(workspace.role)}</span></div>
-        </div>`).join("") || '<p class="muted">Рабочих пространств пока нет.</p>';
+        <div class="workspace-card"><div><strong>${escapeHtml(workspace.name)}</strong><span>${escapeHtml(workspace.role)}</span></div></div>`).join("") || '<p class="muted">Рабочих пространств пока нет.</p>';
       $("workspace-picker-wrap").hidden = !workspaces.length;
       $("workspace-picker").innerHTML = workspaces.map(workspace =>
-        `<option value="${escapeHtml(workspace.id)}" ${workspace.id === activeWorkspaceId ? "selected" : ""}>${escapeHtml(workspace.name)} · ${escapeHtml(workspace.role)}</option>`
-      ).join("");
+        `<option value="${escapeHtml(workspace.id)}" ${workspace.id === activeWorkspaceId ? "selected" : ""}>${escapeHtml(workspace.name)} · ${escapeHtml(workspace.role)}</option>`).join("");
       $("workspace-form").hidden = false;
       $("logout-btn").hidden = false;
       await loadCatalog();
@@ -375,10 +361,15 @@
       await loadConnections();
     } catch (error) {
       customerToken = "";
-      sessionStorage.removeItem("taskpilot_customer_token");
-      $("account-status").textContent = error.message;
+      $("account-status").textContent = "Вы не вошли в аккаунт. " + error.message;
       $("workspace-list").innerHTML = "";
+      $("workspace-picker-wrap").hidden = true;
       $("workspace-form").hidden = true;
+      $("team-panel").hidden = true;
+      $("telegram-panel").hidden = true;
+      $("webhook-panel").hidden = true;
+      $("workflow-panel").hidden = true;
+      $("connections-panel").hidden = true;
       $("logout-btn").hidden = true;
     }
   }
@@ -388,7 +379,7 @@
     const button = $("register-form").querySelector("button");
     button.disabled = true;
     try {
-      const result = await customerApi("/api/auth/register", {
+      await customerApi("/api/auth/register", {
         method: "POST",
         body: JSON.stringify({
           email: $("register-email").value,
@@ -396,10 +387,8 @@
           workspace_name: $("register-workspace").value
         })
       });
-      customerToken = result.access_token;
-      sessionStorage.setItem("taskpilot_customer_token", customerToken);
       $("register-form").reset();
-      await refreshAccount();
+      $("account-status").textContent = "Аккаунт создан. Проверь почту и подтверди email, затем войди.";
     } catch (error) {
       $("account-status").textContent = error.message;
     } finally {
@@ -412,15 +401,14 @@
     const button = $("login-form").querySelector("button");
     button.disabled = true;
     try {
-      const result = await customerApi("/api/auth/login", {
+      await customerApi("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({
           email: $("login-email").value,
           password: $("login-password").value
         })
       });
-      customerToken = result.access_token;
-      sessionStorage.setItem("taskpilot_customer_token", customerToken);
+      customerToken = "cookie-session";
       $("login-form").reset();
       await refreshAccount();
     } catch (error) {
@@ -948,5 +936,20 @@
     $("api-key").value = apiKey;
     connect();
   }
-  if (customerToken) refreshAccount();
+  customerToken = "cookie-session";
+  const authParams = new URLSearchParams(location.search);
+  const verifyToken = authParams.get("verify_token");
+  const resetToken = authParams.get("reset_token");
+  if (verifyToken) {
+    customerApi("/api/auth/verify", {method:"POST",body:JSON.stringify({token:verifyToken})})
+      .then(() => { history.replaceState({}, "", location.pathname); $("account-status").textContent = "Email подтверждён. Теперь войди."; })
+      .catch(error => $("account-status").textContent = error.message);
+  }
+  if (resetToken) {
+    const newPassword = prompt("Новый пароль (минимум 12 символов):");
+    if (newPassword) customerApi("/api/auth/password-reset/confirm", {method:"POST",body:JSON.stringify({token:resetToken,password:newPassword})})
+      .then(() => { history.replaceState({}, "", location.pathname); $("account-status").textContent = "Пароль изменён. Войди снова."; })
+      .catch(error => $("account-status").textContent = error.message);
+  }
+  refreshAccount();
 })();
