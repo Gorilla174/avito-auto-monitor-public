@@ -116,6 +116,23 @@
     }).join("") : '<p class="muted">Подключения пока не добавлены.</p>';
   }
 
+  async function loadAuditLog() {
+    const panel = $("audit-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    if (!workspace || !["owner", "admin"].includes(workspace.role)) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const events = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/audit?limit=100");
+    $("audit-events").innerHTML = events.length ? events.map(event => {
+      const details = Object.entries(event.details || {}).map(([key,value]) => escapeHtml(key) + ": " + escapeHtml(String(value))).join(" · ");
+      return '<article class="webhook-row"><div class="webhook-row-head"><strong>' + escapeHtml(event.event_type) +
+        '</strong><small>' + escapeHtml(new Date(event.created_at).toLocaleString()) + '</small></div>' +
+        '<small>' + escapeHtml(event.actor_email || "Удалённый пользователь") + ' · ' + escapeHtml(event.resource_type) +
+        (event.resource_id ? " · " + escapeHtml(event.resource_id) : "") + '</small>' +
+        (details ? '<small>' + details + '</small>' : '') + '</article>';
+    }).join("") : '<p class="muted">Событий пока нет.</p>';
+  }
+
   function toggleConnectionProvider() {
     const smtp = $("connection-provider").value === "smtp";
     $("connection-smtp-fields").hidden = !smtp;
@@ -359,6 +376,7 @@
       await loadWebhooks();
       await loadWorkflows();
       await loadConnections();
+      await loadAuditLog();
     } catch (error) {
       customerToken = "";
       $("account-status").textContent = "Вы не вошли в аккаунт. " + error.message;
@@ -765,6 +783,10 @@
       await loadTeam();
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
     finally { button.disabled = false; }
+  });
+
+  $("audit-refresh-btn").addEventListener("click", async () => {
+    try { await loadAuditLog(); } catch (error) { $("audit-events").textContent = error.message; }
   });
 
   $("logout-btn").addEventListener("click", async () => {
