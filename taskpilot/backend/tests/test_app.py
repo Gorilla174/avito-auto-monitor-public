@@ -111,5 +111,56 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertIn("остальные сценарии каталога пока в разработке", help_text.lower())
 
 
+    def _create_customer(self, email, workspace):
+        from tenant_auth import register_user
+        with taskpilot.db() as conn:
+            return register_user(conn, email, "correct-horse-battery-123", workspace)
+
+    def test_workspace_plan_is_private_and_defaults_to_free(self):
+        first = self._create_customer("owner1@example.com", "Alpha")
+        second = self._create_customer("owner2@example.com", "Beta")
+        plan = taskpilot.customer_workspace_plan(first["workspace_id"], {"id": first["user_id"]})
+        self.assertEqual(plan["plan_id"], "free")
+        self.assertFalse(plan["billing_enabled"])
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_workspace_plan(second["workspace_id"], {"id": first["user_id"]})
+        self.assertEqual(denied.exception.status_code, 404)
+
+    def test_customer_task_access_is_isolated_between_workspaces(self):
+        first = self._create_customer("owner1@example.com", "Alpha")
+        second = self._create_customer("owner2@example.com", "Beta")
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_list_tasks(second["workspace_id"], {"id": first["user_id"]})
+        self.assertEqual(denied.exception.status_code, 404)
+
+    def test_free_plan_limits_reminder_creation(self):
+        customer = self._create_customer("quota@example.com", "Quota")
+        payload = taskpilot.TaskCreate(
+            name="Daily reminder", task_type="telegram_reminder",
+            message="Review new requests", interval_minutes=60
+        )
+        for _ in range(3):
+            taskpilot.customer_create_task(customer["workspace_id"], payload, {"id": customer["user_id"]})
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_create_task(customer["workspace_id"], payload, {"id": customer["user_id"]})
+        self.assertEqual(denied.exception.status_code, 409)
+
+    def test_free_plan_limits_workflow_creation(self):
+        customer = self._create_customer("workflow-quota@example.com", "Workflow quota")
+        payload = taskpilot.WorkflowCreateRequest(
+            name="Test workflow",
+            config={
+                "trigger": {"type": "manual"},
+                "conditions": [],
+                "actions": [{"type": "log", "message": "Test"}],
+            },
+        )
+        for _ in range(3):
+            taskpilot.customer_workflow_create(customer["workspace_id"], payload, {"id": customer["user_id"]})
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_workflow_create(customer["workspace_id"], payload, {"id": customer["user_id"]})
+        self.assertEqual(denied.exception.status_code, 409)
+
+
 if __name__ == "__main__":
     unittest.main()
