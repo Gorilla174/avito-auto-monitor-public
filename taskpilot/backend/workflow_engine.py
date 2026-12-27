@@ -8,9 +8,11 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-TRIGGERS = {"manual", "webhook", "schedule"}
+from integration_registry import ACTION_REGISTRY, TRIGGER_REGISTRY, validate_registered_action
+
+TRIGGERS = set(TRIGGER_REGISTRY)
 CONDITION_OPS = {"eq", "ne", "exists", "gt", "gte", "lt", "lte", "contains"}
-ACTIONS = {"telegram_message", "log"}
+ACTIONS = {key for key, value in ACTION_REGISTRY.items() if value.get("available")}
 PLACEHOLDER = re.compile(r"{{\s*([a-zA-Z0-9_.-]{1,120})\s*}}")
 MAX_STEPS = 20
 
@@ -98,19 +100,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         normalized_conditions.append({"path": path, "op": op, "value": item.get("value")})
     normalized_actions = []
     for item in actions:
-        if not isinstance(item, dict) or set(item) - {"type", "message"}:
-            raise ValueError("Некорректное действие.")
-        action_type = item.get("type")
-        if not isinstance(action_type, str) or action_type not in ACTIONS:
-            raise ValueError("Действие не зарегистрировано в TaskPilot.")
-        message = item.get("message", "")
-        if action_type == "telegram_message" and (
-            not isinstance(message, str) or not 1 <= len(message) <= 1000
-        ):
-            raise ValueError("Текст Telegram-сообщения должен содержать 1–1000 символов.")
-        if action_type == "log":
-            message = str(message)[:500]
-        normalized_actions.append({"type": action_type, "message": message})
+        normalized_actions.append(validate_registered_action(item))
     normalized_trigger = {"type": trigger["type"]}
     if trigger["type"] == "schedule":
         if set(trigger) - {"type", "interval_minutes"}:
