@@ -4391,7 +4391,9 @@
     "200k|listing:avito:8619788138",
     "200k|listing:avito:8705465798",
     "200k|941315508.html",
-    "200k|listing:drom:941315508"
+    "200k|listing:drom:941315508",
+    "200k|listing:telegram:atvochelyabinsk:40429",
+    "200k|tg:AtvoChelyabinsk/40429"
   ],
   "messages": {
     "avito:8497548831": {
@@ -52252,6 +52254,32 @@
       "canonical_key": "listing:drom:941315508",
       "mode": "200k",
       "sent_at": "2026-12-27T11:42:47.215607+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/40429": {
+      "message_id": 4571,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАМ ВАЗ 2114, 2008 г. 🚗 📍 Город: Челябинск 📌 Торг строго у капота ✅ СОСТОЯНИЕ: • Мотор хороший \\n💰 Цена: 97 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАМ ВАЗ 2114, 2008 г. 🚗 📍 Город: Челябинск 📌 Торг строго у капота ✅ СОСТОЯНИЕ: • Мотор хороший • Коробка не вылетает • Ходовка в норме • Печка работает • Резина — зимняя и летняя • Документы чистые 📊 ХАРАКТЕРИСТИКИ: • Два стеклоподъемника • Подогрев сидений • Подогрев заднего стекла • Музыкальная система • Сигналка 📄 Доставка при договорённости ━━━━━━━━━━━━━━━━━━ 💰 Цена: 97 ₽ (торг) 📞 Тел: +7 903 089-00-05 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/40429",
+      "photo_url": "https://cdn4.telesco.pe/file/UqmFpwYVZCZfaPu-APR-GBcCTfvxjIQgaccEu26s_gFHkci2ZYxH9Y_N0SrYM-9Z-v-QsG_h9Eo5nlRnAQnrOtlTwaTvI67rgpM8gzobF87H1VEtnFdaXPxKGo25dLX8dZauGduSH0YBRskQ6qyU_md0jlpCTx42-jlzMXHFpN-4jxFbZGu27dWPn1iGsJrw_d4TK9z1STjELY_GMBwVFKsxk_h3PdgGJop5oGUNEg5Pw2y1JoxtuQKOOg-8fdmUbxxkN1PJQ2z3d2UrDYe4toIE7PBHy_WDFm1iLWps3nQmV5QKKl8iVrQKPcFTEE5Jll7GXYy0djJBMca4A3Isdg.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/40429",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2114, 2008 г. 🚗 📍 Город: Челябинск 📌 Торг строго у капота ✅ СОСТОЯНИЕ: • Мотор хороший ",
+      "price": 97,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продам ваз 2114 2008 г город челябинск торг строго у капота состояние мотор хороший",
+        "price": 97,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:40429",
+      "mode": "200k",
+      "sent_at": "2026-12-27T12:37:28.011184+00:00",
       "unavailable_checks": 0
     }
   },
