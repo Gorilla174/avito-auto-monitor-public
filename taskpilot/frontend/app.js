@@ -134,6 +134,10 @@
     }
   });
 
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
+
   if (apiKey) {
     $("api-key").value = apiKey;
     connect();
