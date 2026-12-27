@@ -169,4 +169,4 @@ The customer API now supports reusable, workspace-scoped workflows built from re
 - Webhook events are dispatched to active webhook-triggered workflows after the existing webhook notification path succeeds.
 - Every workflow is validated against a finite registry. Unknown keys, unsupported triggers/actions, oversized step lists, and arbitrary code are rejected.
 
-This is the first engine slice, not yet a visual drag-and-drop builder. Scheduled triggers, outbound HTTP actions, branching/loops, durable queues, and editing/version rollback are not implemented. Workflow execution is synchronous inside the API process and inherits the current single-instance SQLite limitations. Do not expose it as a production service yet.
+The dashboard now has a structured workflow editor and run controls; it is not yet a visual drag-and-drop canvas. Scheduled triggers, outbound HTTP actions, branching/loops, durable queues, and editing/version rollback are not implemented. Workflow execution is synchronous inside the API process and inherits the current single-instance SQLite limitations. Do not expose it as a production service yet.
