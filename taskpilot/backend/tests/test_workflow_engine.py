@@ -48,6 +48,32 @@ class WorkflowEngineTests(unittest.TestCase):
         self.assertFalse(condition_matches(payload, [{"path":"lead.phone","op":"exists"}]))
         self.assertFalse(condition_matches(payload, [{"path":"lead.score","op":"gt","value":"bad"}]))
 
+    def test_condition_modes_and_extended_operators(self):
+        payload = {"lead": {"status": "new", "name": "Alex", "tags": ["vip"], "email": ""}}
+        conditions = [
+            {"path": "lead.status", "op": "eq", "value": "qualified"},
+            {"path": "lead.tags", "op": "contains", "value": "vip"},
+        ]
+        self.assertFalse(condition_matches(payload, conditions, "all"))
+        self.assertTrue(condition_matches(payload, conditions, "any"))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.name", "op": "starts_with", "value": "Al"}]))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.name", "op": "ends_with", "value": "ex"}]))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.status", "op": "in", "value": ["new", "open"]}]))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.tags", "op": "not_contains", "value": "blocked"}]))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.email", "op": "is_empty"}]))
+        self.assertTrue(condition_matches(payload, [{"path": "lead.name", "op": "not_empty"}]))
+        self.assertTrue(condition_matches(payload, [], "any"))
+
+    def test_condition_mode_validation(self):
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {**self.config, "condition_mode": "xor"})
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {
+                "trigger": {"type": "manual"}, "conditions": [
+                    {"path": "lead.status", "op": "in", "value": "new"}
+                ], "actions": [{"type": "log", "message": "ok"}]
+            })
+
     def test_safe_template(self):
         self.assertEqual(render_message("Привет {{lead.name}} {{missing}}", {"lead":{"name":"Анна"}}),
                          "Привет Анна ")
