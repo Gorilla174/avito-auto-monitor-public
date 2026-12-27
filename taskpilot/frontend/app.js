@@ -60,7 +60,9 @@
   }
 
   async function loadCatalog() {
-    catalogItems = await api("/api/catalog");
+    catalogItems = customerToken
+      ? await customerApi("/api/customer/catalog")
+      : await api("/api/catalog");
     const categories = ["Все", ...new Set(catalogItems.map(item => item.category))];
     $("catalog-filters").innerHTML = categories.map(category => `
       <button type="button" class="filter-btn ${category === "Все" ? "active" : ""}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>
@@ -180,6 +182,7 @@
       ).join("");
       $("workspace-form").hidden = false;
       $("logout-btn").hidden = false;
+      await loadCatalog();
       await loadCustomerTasks();
     } catch (error) {
       customerToken = "";
