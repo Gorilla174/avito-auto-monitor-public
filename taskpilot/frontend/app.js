@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   let apiKey = sessionStorage.getItem("taskpilot_api_key") || "";
+  sessionStorage.removeItem("taskpilot_customer_token"); // discard bearer tokens from the previous prototype
   let customerToken = "cookie-session";
   const icons = {
     telegram_reminder: "🔔", webhook_notifications: "🔗", lead_notifications: "📥",
