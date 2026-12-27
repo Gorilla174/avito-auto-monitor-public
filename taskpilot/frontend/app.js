@@ -478,7 +478,7 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); await loadConnections(); }
+    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); await loadConnections(); await loadAuditLog(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
 
