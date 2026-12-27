@@ -25,14 +25,22 @@ ACTION_REGISTRY: dict[str, dict[str, Any]] = {
     "email_send": {
         "title": "Отправить электронное письмо",
         "provider": "email",
-        "available": False,
-        "reason": "SMTP-транспорт с TLS и закреплением проверенного IP готов; подключение к workflow-исполнителю и проверки с реальным SMTP-сервером ещё впереди.",
+        "available": True,
+        "fields": {
+            "connection_id": {"type": "string", "required": True, "max_length": 64},
+            "recipients": {"type": "string", "required": True, "max_length": 2000},
+            "subject": {"type": "string", "required": True, "max_length": 200},
+            "body": {"type": "string", "required": True, "max_length": 12000},
+        },
     },
     "http_request": {
         "title": "Вызвать внешний HTTPS API",
         "provider": "http",
-        "available": False,
-        "reason": "Проверка DNS/IP и перенаправлений подготовлена, но закрепление IP при TLS-соединении, ограничения запросов и безопасный исполнитель ещё не реализованы.",
+        "available": True,
+        "fields": {
+            "connection_id": {"type": "string", "required": True, "max_length": 64},
+            "path": {"type": "string", "required": True, "max_length": 1024},
+        },
     },
 }
 
@@ -78,6 +86,7 @@ def execute_registered_action(
     destination: str | None,
     render: Callable[[str, dict[str, Any]], str],
     send_telegram: Callable[[str, str], None],
+    execute_integration: Callable[[dict[str, Any], dict[str, Any], bool], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Execute one validated action using injected provider capabilities."""
     action_type = action["type"]
@@ -91,4 +100,8 @@ def execute_registered_action(
             raise RuntimeError("Telegram компании не подключён")
         send_telegram(destination, message)
         return {"type": action_type, "status": "sent"}
+    if action_type in {"email_send", "http_request"}:
+        if execute_integration is None:
+            raise RuntimeError("Для внешнего подключения отсутствует исполнитель")
+        return execute_integration(action, payload, dry_run)
     raise RuntimeError("Для действия отсутствует исполнитель")
