@@ -122,7 +122,7 @@ class CustomerRuntimeTests(unittest.TestCase):
             self.conn, self.workspace_id, self.owner["user_id"], self.now
         )
         consume_pairing_code(
-            self.conn, pairing["code"], 123456, self.owner["user_id"], self.now
+            self.conn, pairing["code"], 123456, self.now
         )
         set_task_enabled(
             self.conn, self.workspace_id, "task-1", True, self.now, 15
