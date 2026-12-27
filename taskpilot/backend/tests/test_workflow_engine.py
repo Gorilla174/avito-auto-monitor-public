@@ -68,6 +68,8 @@ class WorkflowEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_workflow("Проверка", {**self.config, "condition_mode": "xor"})
         with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {**self.config, "condition_mode": []})
+        with self.assertRaises(ValueError):
             validate_workflow("Проверка", {
                 "trigger": {"type": "manual"}, "conditions": [
                     {"path": "lead.status", "op": "in", "value": "new"}
