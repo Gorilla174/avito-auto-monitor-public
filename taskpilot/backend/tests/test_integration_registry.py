@@ -12,15 +12,14 @@ class IntegrationRegistryTests(unittest.TestCase):
         actions = {item["type"]: item for item in registry["actions"]}
         self.assertTrue(actions["telegram_message"]["available"])
         self.assertTrue(actions["log"]["available"])
-        self.assertFalse(actions["email_send"]["available"])
-        self.assertFalse(actions["http_request"]["available"])
+        self.assertTrue(actions["email_send"]["available"])
+        self.assertTrue(actions["http_request"]["available"])
         self.assertNotIn("executor", actions["telegram_message"])
 
     def test_unavailable_and_unknown_actions_are_rejected(self):
         for action in (
-            {"type": "email_send", "message": "hello"},
-            {"type": "http_request", "url": "https://example.com"},
             {"type": "python", "code": "print(1)"},
+            {"type": "http_request", "connection_id": "x", "path": "events", "method": "DELETE"},
         ):
             with self.subTest(action=action), self.assertRaises(ValueError):
                 validate_registered_action(action)
@@ -55,6 +54,39 @@ class IntegrationRegistryTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "sent")
         self.assertEqual(calls, [("workspace-chat", "Hello")])
+
+
+    def test_external_action_schemas_are_bounded_and_registered(self):
+        email = validate_registered_action({
+            "type": "email_send", "connection_id": "smtp-connection",
+            "recipients": "a@example.com", "subject": "Hello", "body": "Body",
+        })
+        http = validate_registered_action({
+            "type": "http_request", "connection_id": "api-connection", "path": "v1/events",
+        })
+        self.assertEqual(email["type"], "email_send")
+        self.assertEqual(http["type"], "http_request")
+        with self.assertRaises(ValueError):
+            validate_registered_action({
+                "type": "http_request", "connection_id": "api-connection",
+                "path": "events", "headers": {"Authorization": "x"},
+            })
+
+    def test_external_action_uses_injected_workspace_executor(self):
+        action = validate_registered_action({
+            "type": "http_request", "connection_id": "api-connection", "path": "events",
+        })
+        calls = []
+        result = execute_registered_action(
+            action, {"event": "created"}, dry_run=True, destination=None,
+            render=lambda template, payload: template,
+            send_telegram=lambda chat, message: None,
+            execute_integration=lambda item, payload, dry_run: calls.append(
+                (item, payload, dry_run)
+            ) or {"type": item["type"], "status": "would_send"},
+        )
+        self.assertEqual(result["status"], "would_send")
+        self.assertEqual(calls, [(action, {"event": "created"}, True)])
 
     def test_missing_telegram_connection_fails_closed(self):
         action = validate_registered_action({"type": "telegram_message", "message": "Hello"})
