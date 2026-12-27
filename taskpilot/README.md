@@ -170,3 +170,8 @@ The customer API now supports reusable, workspace-scoped workflows built from re
 - Every workflow is validated against a finite registry. Unknown keys, unsupported triggers/actions, oversized step lists, and arbitrary code are rejected.
 
 The dashboard now has a structured workflow editor and run controls; it is not yet a visual drag-and-drop canvas. Scheduled triggers, outbound HTTP actions, branching/loops, durable queues, and editing/version rollback are not implemented. Workflow execution is synchronous inside the API process and inherits the current single-instance SQLite limitations. Do not expose it as a production service yet.
+
+
+### Расписание как универсальный триггер
+
+Добавлен третий триггер — расписание с интервалом от 15 минут до 30 дней. Активные сценарии подхватывает отдельный цикл customer worker; время следующего запуска фиксируется в базе до передачи на исполнение, чтобы уменьшить риск повторного захвата. Это пока SQLite + один экземпляр приложения: для production потребуется распределённая блокировка и надёжная очередь задач.
