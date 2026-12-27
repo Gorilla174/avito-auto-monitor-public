@@ -125,13 +125,13 @@ def _normalise(
             pass
         else:
             raise ValueError("Для SMTP укажи доменное имя сервера, а не IP-адрес.")
-        if not isinstance(port, int) or isinstance(port, bool) or not 1 <= port <= 65535:
-            raise ValueError("Порт SMTP должен быть от 1 до 65535.")
+        if not isinstance(port, int) or isinstance(port, bool) or port not in (465, 587):
+            raise ValueError("Поддерживаются только защищённые SMTP-порты 465 и 587.")
         if (not isinstance(sender, str) or len(sender) > 254 or sender.count("@") != 1
                 or any(ord(char) < 33 or ord(char) > 126 for char in sender)):
             raise ValueError("Укажи корректный адрес отправителя.")
-        if not isinstance(use_tls, bool):
-            raise ValueError("Параметр use_tls должен быть логическим.")
+        if use_tls is not True:
+            raise ValueError("Для SMTP обязательно включение TLS.")
         clean_config = {"host": host, "port": port, "sender_email": sender.strip(), "use_tls": use_tls}
     else:
         raw_url = config.get("base_url")
