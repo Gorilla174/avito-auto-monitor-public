@@ -22,3 +22,20 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .filter-btn.active{background:#243b5a;border-color:#5276a5}
 .catalog-workflow{font-size:.9rem;opacity:.82}
 .catalog-requirements{font-size:.82rem;opacity:.72}
+
+
+.account-panel{display:grid;gap:18px}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.account-form{display:grid;align-content:start;gap:11px;padding:17px;border:1px solid var(--line);border-radius:13px;background:#0d1726}
+.account-form h3{margin:0 0 3px;font-size:16px}
+.account-form label{display:grid;gap:6px;color:#c5d0df;font-size:13px}
+.account-form .button{width:100%;margin-top:3px}
+.account-state{display:grid;gap:10px;padding:15px;border:1px solid var(--line);border-radius:13px}
+.workspace-list{display:grid;gap:8px}
+.workspace-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.workspace-card div{display:grid;gap:3px}
+.workspace-card span,.workspace-card small{color:var(--muted);font-size:11px}
+.workspace-card small{overflow-wrap:anywhere}
+.workspace-create{display:flex;gap:9px}
+.workspace-create[hidden]{display:none}
+@media(max-width:650px){.account-grid{grid-template-columns:1fr}.workspace-create{flex-direction:column}.workspace-create .button{width:100%}}
