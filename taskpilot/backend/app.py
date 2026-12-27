@@ -874,7 +874,8 @@ def _execute_workspace_integration(workspace_id: str, action: dict[str, Any],
 
 
 def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
-                                   dry_run: bool = False, only_workflow_id: str | None = None) -> list[dict[str, Any]]:
+                                   dry_run: bool = False, only_workflow_id: str | None = None,
+                                   raise_on_failure: bool = False) -> list[dict[str, Any]]:
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
         rows = conn.execute(
@@ -923,6 +924,8 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                 with db() as conn:
                     finish_run(conn, run_id, "failed", planned, type(exc).__name__, now_utc())
             outcomes.append({"workflow_id": row["id"], "status": "failed", "error": type(exc).__name__})
+            if raise_on_failure:
+                raise RuntimeError(type(exc).__name__) from exc
     return outcomes
 
 
