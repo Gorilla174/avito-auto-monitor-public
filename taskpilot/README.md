@@ -75,7 +75,7 @@ Configure these FadeHost environment variables:
 - `TASKPILOT_GITHUB_REPO` — `Gorilla174/avito-auto-monitor-public`.
 - `TASKPILOT_GITHUB_ISSUE` — `19`.
 - `TASKPILOT_GITHUB_COMMAND_OWNER` — your exact GitHub login, currently `Gorilla174`.
-- `TASKPILOT_CHAT_ID` — your private Telegram chat ID (required for command replies and scheduled notifications).
+Send `/start` to the TaskPilot Telegram bot once after deployment. The bot stores your chat ID in the app's SQLite database automatically; no manual chat-ID environment variable is required.
 
 Supported commands in Issue #19:
 
