@@ -70,6 +70,22 @@
             <button id="copy-telegram-pair-btn" class="small-btn" type="button">Скопировать команду</button>
           </div>
         </section>
+        <section id="webhook-panel" class="webhook-panel" hidden>
+          <div><p class="eyebrow">ИНТЕГРАЦИИ</p><h3>Входящие события из CRM и других сервисов</h3></div>
+          <p class="muted">Создай защищённый адрес для внешней системы. Когда CRM отправит JSON-событие, TaskPilot перешлёт его в Telegram компании.</p>
+          <form id="webhook-form" class="webhook-form">
+            <input id="webhook-name" minlength="2" maxlength="80" required placeholder="Например: Заявки из CRM">
+            <button id="webhook-create-btn" class="button secondary" type="submit">Создать webhook</button>
+          </form>
+          <div id="webhook-list" class="webhook-list"></div>
+          <div id="webhook-created" class="invite-result" hidden>
+            <p class="muted">Секрет показывается только один раз. Сохрани его в настройках внешней системы.</p>
+            <strong>Адрес</strong><code id="webhook-endpoint"></code>
+            <strong>Ключ</strong><code id="webhook-auth"></code>
+            <strong>Пример запроса</strong><pre id="webhook-curl"></pre>
+            <button id="copy-webhook-config-btn" class="small-btn" type="button">Скопировать настройки</button>
+          </div>
+        </section>
         <section id="team-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
           <div id="team-members" class="team-members"></div>
