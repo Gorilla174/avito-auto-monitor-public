@@ -599,8 +599,11 @@ def customer_list_tasks(
         if not _workspace_role(conn, workspace_id, user["id"]):
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
         rows = conn.execute(
-            """SELECT * FROM workspace_tasks
-               WHERE workspace_id = ? ORDER BY created_at DESC""",
+            """SELECT t.*, COALESCE(r.enabled,0) AS execution_enabled,
+                      r.next_run_at, r.last_run_at, COALESCE(r.failure_count,0) AS failure_count
+               FROM workspace_tasks t
+               LEFT JOIN workspace_task_runtime r ON r.task_id=t.id AND r.workspace_id=t.workspace_id
+               WHERE t.workspace_id = ? ORDER BY t.created_at DESC""",
             (workspace_id,)
         ).fetchall()
     return [_customer_task_dict(row) for row in rows]
@@ -697,6 +700,82 @@ def customer_delete_task(
     return {"status": "deleted"}
 
 
+
+@app.get("/api/workspaces/{workspace_id}/telegram")
+def customer_telegram_status(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        return telegram_connection_status(conn, workspace_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/telegram/pairing")
+def customer_telegram_pairing(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Подключать каналы компании может владелец или администратор.")
+        return create_pairing_code(conn, workspace_id, user["id"], now_utc())
+
+
+@app.delete("/api/workspaces/{workspace_id}/telegram")
+def customer_telegram_disconnect(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Отключать канал компании может владелец или администратор.")
+        disconnect_telegram(conn, workspace_id)
+    return {"status": "disconnected"}
+
+
+@app.post("/api/workspaces/{workspace_id}/tasks/{task_id}/activate")
+def customer_activate_task(workspace_id: str, task_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        task = conn.execute("SELECT * FROM workspace_tasks WHERE id=? AND workspace_id=?", (task_id, workspace_id)).fetchone()
+        if not task:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if role == "viewer" or (role == "member" and task["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для запуска автоматизации.")
+        if task["task_type"] != "telegram_reminder":
+            raise HTTPException(status_code=422, detail="Для этого типа автоматизации ещё нет исполнителя.")
+        if not telegram_connection_status(conn, workspace_id)["connected"]:
+            raise HTTPException(status_code=409, detail="Сначала подключи Telegram компании.")
+        conn.execute("UPDATE workspace_tasks SET status='configured' WHERE id=? AND workspace_id=?", (task_id, workspace_id))
+        set_task_enabled(conn, workspace_id, task_id, True, now_utc(), task["interval_minutes"])
+        return {"status": "active", "next_run_at": task_runtime_state(conn, workspace_id, task_id)["next_run_at"]}
+
+
+@app.post("/api/workspaces/{workspace_id}/tasks/{task_id}/pause")
+def customer_pause_task(workspace_id: str, task_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        task = conn.execute("SELECT * FROM workspace_tasks WHERE id=? AND workspace_id=?", (task_id, workspace_id)).fetchone()
+        if not task:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if role == "viewer" or (role == "member" and task["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для приостановки автоматизации.")
+        conn.execute("UPDATE workspace_tasks SET status='paused' WHERE id=? AND workspace_id=?", (task_id, workspace_id))
+        set_task_enabled(conn, workspace_id, task_id, False, now_utc(), task["interval_minutes"])
+    return {"status": "paused"}
+
+
+@app.get("/api/workspaces/{workspace_id}/tasks/{task_id}/runs")
+def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if not conn.execute("SELECT 1 FROM workspace_tasks WHERE id=? AND workspace_id=?", (task_id, workspace_id)).fetchone():
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        return list_task_runs(conn, workspace_id, task_id)
 @app.post("/api/workspaces/{workspace_id}/plan")
 def customer_plan_task(
     workspace_id: str,
