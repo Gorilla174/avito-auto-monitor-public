@@ -84,7 +84,8 @@ class IntegrationActionExecutorTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
     def test_rejects_absolute_or_traversal_api_paths(self):
-        for path in ("https://evil.example/x", "../admin", "events?x=1", "//evil.example/x"):
+        for path in ("https://evil.example/x", "../admin", "events?x=1", "//evil.example/x",
+                     "%2e%2e/admin", "events%00/admin", "events%0d%0aHeader:value"):
             with self.subTest(path=path):
                 with self.assertRaises(ValueError):
                     self.execute({"type":"http_request","connection_id":self.http["id"],"path":path})
