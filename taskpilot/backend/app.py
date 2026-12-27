@@ -15,8 +15,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
+from auth_security import (init_security_db, issue_email_token, consume_email_token, mark_email_verified, email_is_verified, reset_password, consume_ip_request)
+from auth_mailer import send_account_email
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from tenant_auth import (
@@ -103,6 +105,7 @@ def init_db() -> None:
             )
         """)
         init_auth_db(conn)
+        init_security_db(conn)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS workspace_tasks (
                 id TEXT PRIMARY KEY,
@@ -428,6 +431,55 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+SESSION_COOKIE = "taskpilot_session"
+CSRF_COOKIE = "taskpilot_csrf"
+COOKIE_SECURE = os.getenv("TASKPILOT_COOKIE_SECURE", "true").lower() == "true"
+TRUSTED_PROXIES = {item.strip() for item in os.getenv("TASKPILOT_TRUSTED_PROXIES", "").split(",") if item.strip()}
+
+def _client_ip(request: Request) -> str:
+    peer = request.client.host if request.client else "unknown"
+    if peer in TRUSTED_PROXIES:
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if forwarded:
+            return forwarded
+    return peer
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    path = request.url.path
+    if path.startswith("/api/"):
+        ip = _client_ip(request)
+        route_class = "auth" if path.startswith("/api/auth/") else "api"
+        with db() as conn:
+            allowed, retry = consume_ip_request(conn, ip, route_class)
+        if not allowed:
+            return Response("Too many requests", status_code=429,
+                            headers={"Retry-After": str(max(1, retry)), "Cache-Control": "no-store"})
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and request.cookies.get(SESSION_COOKIE):
+            cookie_csrf = request.cookies.get(CSRF_COOKIE, "")
+            header_csrf = request.headers.get("x-csrf-token", "")
+            if not cookie_csrf or not header_csrf or not hmac.compare_digest(cookie_csrf, header_csrf):
+                return Response("CSRF validation failed", status_code=403,
+                                headers={"Cache-Control": "no-store"})
+    response = await call_next(request)
+    if path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+def _set_customer_cookies(response: Response, token: str) -> None:
+    csrf = secrets.token_urlsafe(32)
+    response.set_cookie(SESSION_COOKIE, token, max_age=12*60*60, httponly=True,
+                        secure=COOKIE_SECURE, samesite="lax", path="/")
+    response.set_cookie(CSRF_COOKIE, csrf, max_age=12*60*60, httponly=False,
+                        secure=COOKIE_SECURE, samesite="lax", path="/")
+
+def _clear_customer_cookies(response: Response) -> None:
+    response.delete_cookie(SESSION_COOKIE, path="/", secure=COOKIE_SECURE, httponly=True, samesite="lax")
+    response.delete_cookie(CSRF_COOKIE, path="/", secure=COOKIE_SECURE, httponly=False, samesite="lax")
+
 
 
 class RegisterRequest(BaseModel):
@@ -495,42 +547,141 @@ class WorkflowStatusRequest(BaseModel):
 
 
 
-def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
-    supplied = (authorization or "").removeprefix("Bearer ").strip()
+def require_customer_user(request: Request) -> dict[str, Any]:
+    supplied = request.cookies.get(SESSION_COOKIE, "")
     if not supplied:
         raise HTTPException(status_code=401, detail="Требуется вход в аккаунт.")
     with db() as conn:
         user = get_session_user(conn, supplied)
+        if user and not email_is_verified(conn, user["id"]):
+            user = None
     if not user:
-        raise HTTPException(status_code=401, detail="Сессия недействительна или истекла. Войди снова.")
+        raise HTTPException(status_code=401, detail="Сессия недействительна, email не подтверждён или срок сессии истёк.")
     return user
 
 
-@app.post("/api/auth/register", status_code=201)
-def auth_register(payload: RegisterRequest) -> dict[str, Any]:
+class EmailTokenRequest(BaseModel):
+    token: str = Field(min_length=20, max_length=256)
+
+class EmailOnlyRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+
+class PasswordResetRequest(BaseModel):
+    token: str = Field(min_length=20, max_length=256)
+    password: str = Field(min_length=12, max_length=256)
+
+
+@app.post("/api/auth/register", status_code=202)
+def auth_register(payload: RegisterRequest, response: Response) -> dict[str, str]:
     try:
         with db() as conn:
-            return register_user(conn, payload.email, payload.password, payload.workspace_name)
+            created = register_user(conn, payload.email, payload.password, payload.workspace_name)
+            revoke_session(conn, created["access_token"])
+            token = issue_email_token(conn, created["user_id"], "verify")
+            user_email = created["email"]
+        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        if not base.startswith("https://"):
+            raise HTTPException(status_code=503, detail="Для подтверждения email не настроен публичный HTTPS-адрес приложения.")
+        send_account_email(user_email, "Подтверждение email TaskPilot",
+            "Чтобы подтвердить адрес, откройте ссылку и подтвердите действие в приложении:\n"
+            + base + "/?verify_token=" + urllib.parse.quote(token, safe=""))
+        return {"status":"verification_required","message":"Письмо для подтверждения адреса отправлено."}
+    except HTTPException:
+        raise
+    except RuntimeError as exc:
+        logging.error("Account verification email unavailable: %s", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Не настроена отправка системной почты. Обратитесь к администратору.") from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except sqlite3.IntegrityError as exc:
         raise HTTPException(status_code=409, detail="Аккаунт с таким email уже существует.") from exc
 
 
+@app.post("/api/auth/verify")
+def auth_verify(payload: EmailTokenRequest) -> dict[str, str]:
+    with db() as conn:
+        user_id = consume_email_token(conn, payload.token, "verify")
+        if not user_id:
+            raise HTTPException(status_code=400, detail="Ссылка подтверждения недействительна или истекла.")
+        mark_email_verified(conn, user_id)
+    return {"status":"verified","message":"Email подтверждён. Теперь можно войти."}
+
+
+@app.post("/api/auth/verification/resend")
+def auth_verification_resend(payload: EmailOnlyRequest) -> dict[str, str]:
+    with db() as conn:
+        row = conn.execute("SELECT id,email,email_verified_at FROM auth_users WHERE email=? COLLATE NOCASE", (payload.email.strip(),)).fetchone()
+        if row and not row["email_verified_at"]:
+            token = issue_email_token(conn, row["id"], "verify")
+            recipient = row["email"]
+        else:
+            token = recipient = None
+    if token:
+        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        if not base.startswith("https://"):
+            raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
+        try:
+            send_account_email(recipient, "Подтверждение email TaskPilot",
+                "Подтвердите адрес в приложении: " + base + "/?verify_token=" + urllib.parse.quote(token, safe=""))
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail="Системная почта временно недоступна.") from exc
+    return {"status":"accepted","message":"Если аккаунт существует и не подтверждён, письмо отправлено."}
+
+
+@app.post("/api/auth/password-reset/request")
+def auth_password_reset_request(payload: EmailOnlyRequest) -> dict[str, str]:
+    with db() as conn:
+        row = conn.execute("SELECT id,email FROM auth_users WHERE email=? COLLATE NOCASE AND disabled=0", (payload.email.strip(),)).fetchone()
+        if row:
+            token = issue_email_token(conn, row["id"], "reset")
+            recipient = row["email"]
+        else:
+            token = recipient = None
+    if token:
+        base = os.getenv("TASKPILOT_PUBLIC_URL", "").rstrip("/")
+        if not base.startswith("https://"):
+            raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
+        try:
+            send_account_email(recipient, "Сброс пароля TaskPilot",
+                "Для сброса пароля откройте приложение: " + base + "/?reset_token=" + urllib.parse.quote(token, safe=""))
+        except RuntimeError as exc:
+            logging.error("Password reset email unavailable: %s", type(exc).__name__)
+            raise HTTPException(status_code=503, detail="Системная почта временно недоступна.") from exc
+    return {"status":"accepted","message":"Если аккаунт существует, письмо для сброса пароля отправлено."}
+
+
+@app.post("/api/auth/password-reset/confirm")
+def auth_password_reset_confirm(payload: PasswordResetRequest) -> dict[str, str]:
+    with db() as conn:
+        user_id = consume_email_token(conn, payload.token, "reset")
+        if not user_id:
+            raise HTTPException(status_code=400, detail="Ссылка сброса недействительна или истекла.")
+        reset_password(conn, user_id, payload.password)
+    return {"status":"password_reset","message":"Пароль изменён. Войдите снова."}
+
+
 @app.post("/api/auth/login")
-def auth_login(payload: LoginRequest) -> dict[str, Any]:
+def auth_login(payload: LoginRequest, response: Response) -> dict[str, str]:
     try:
         with db() as conn:
-            return login_user(conn, payload.email, payload.password)
+            result = login_user(conn, payload.email, payload.password)
+            if not email_is_verified(conn, result["user_id"]):
+                revoke_session(conn, result["access_token"])
+                raise HTTPException(status_code=403, detail="Сначала подтверди email. При необходимости запроси письмо повторно.")
+        _set_customer_cookies(response, result["access_token"])
+        return {"status":"authenticated","email":result["email"]}
+    except HTTPException:
+        raise
     except ValueError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
 
 
-@app.post("/api/auth/logout", dependencies=[Depends(require_customer_user)])
-def auth_logout(authorization: str | None = Header(default=None)) -> dict[str, str]:
-    supplied = (authorization or "").removeprefix("Bearer ").strip()
+@app.post("/api/auth/logout")
+def auth_logout(request: Request, response: Response, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    supplied = request.cookies.get(SESSION_COOKIE, "")
     with db() as conn:
         revoke_session(conn, supplied)
+    _clear_customer_cookies(response)
     return {"status": "logged_out"}
 
 
@@ -598,7 +749,11 @@ def workspace_invite(
 ) -> dict[str, Any]:
     try:
         with db() as conn:
-            return create_workspace_invite(conn, workspace_id, user["id"], payload.email, payload.role)
+            result = create_workspace_invite(conn, workspace_id, user["id"], payload.email, payload.role)
+            write_audit_event(conn, workspace_id, user["id"], "member.invited", "member", None,
+                              {"role": payload.role})
+            conn.commit()
+            return result
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
@@ -631,6 +786,9 @@ def workspace_member_role(
     try:
         with db() as conn:
             change_workspace_member_role(conn, workspace_id, user["id"], target_user_id, payload.role)
+            write_audit_event(conn, workspace_id, user["id"], "member.role_changed", "member", target_user_id,
+                              {"role": payload.role, "target_user_id": target_user_id})
+            conn.commit()
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
@@ -647,6 +805,9 @@ def workspace_member_remove(
     try:
         with db() as conn:
             remove_workspace_member(conn, workspace_id, user["id"], target_user_id)
+            write_audit_event(conn, workspace_id, user["id"], "member.removed", "member", target_user_id,
+                              {"target_user_id": target_user_id})
+            conn.commit()
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
