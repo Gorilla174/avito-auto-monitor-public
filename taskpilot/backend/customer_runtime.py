@@ -138,10 +138,12 @@ def telegram_connection_status(conn: sqlite3.Connection, workspace_id: str) -> d
 
 def disconnect_telegram(conn: sqlite3.Connection, workspace_id: str) -> None:
     conn.execute("DELETE FROM workspace_telegram_destinations WHERE workspace_id=?", (workspace_id,))
+    now_text = datetime.now(timezone.utc).isoformat()
     conn.execute(
-        "UPDATE workspace_task_runtime SET enabled=0, updated_at=? WHERE workspace_id=?",
-        (datetime.now(timezone.utc).isoformat(), workspace_id)
+        "UPDATE workspace_task_runtime SET enabled=0, next_run_at=NULL, updated_at=? WHERE workspace_id=?",
+        (now_text, workspace_id)
     )
+    conn.execute("UPDATE workspace_tasks SET status='paused' WHERE workspace_id=?", (workspace_id,))
     conn.commit()
 
 
