@@ -78,7 +78,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(config, dict) or set(config) - {"trigger", "conditions", "actions"}:
         raise ValueError("Конфигурация содержит неизвестные разделы.")
     trigger = config.get("trigger")
-    if not isinstance(trigger, dict) or trigger.get("type") not in TRIGGERS:
+    if not isinstance(trigger, dict) or not isinstance(trigger.get("type"), str) or trigger.get("type") not in TRIGGERS:
         raise ValueError("Поддерживается только триггер из зарегистрированного списка.")
     conditions = config.get("conditions", [])
     actions = config.get("actions", [])
@@ -93,7 +93,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         path, op = item.get("path"), item.get("op")
         if not isinstance(path, str) or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,120}", path):
             raise ValueError("Путь условия содержит недопустимые символы.")
-        if op not in CONDITION_OPS:
+        if not isinstance(op, str) or op not in CONDITION_OPS:
             raise ValueError("Оператор условия не поддерживается.")
         normalized_conditions.append({"path": path, "op": op, "value": item.get("value")})
     normalized_actions = []
@@ -101,7 +101,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(item, dict) or set(item) - {"type", "message"}:
             raise ValueError("Некорректное действие.")
         action_type = item.get("type")
-        if action_type not in ACTIONS:
+        if not isinstance(action_type, str) or action_type not in ACTIONS:
             raise ValueError("Действие не зарегистрировано в TaskPilot.")
         message = item.get("message", "")
         if action_type == "telegram_message" and (
@@ -113,6 +113,8 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         normalized_actions.append({"type": action_type, "message": message})
     normalized_trigger = {"type": trigger["type"]}
     if trigger["type"] == "schedule":
+        if set(trigger) - {"type", "interval_minutes"}:
+            raise ValueError("Расписание содержит неизвестные параметры.")
         interval = trigger.get("interval_minutes")
         if not isinstance(interval, int) or isinstance(interval, bool) or not 15 <= interval <= 43200:
             raise ValueError("Интервал расписания должен быть от 15 минут до 30 дней.")
