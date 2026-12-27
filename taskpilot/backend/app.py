@@ -860,7 +860,7 @@ def _execute_workspace_integration(workspace_id: str, action: dict[str, Any],
         )
 
 
-def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type:
+def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
                                    dry_run: bool = False, only_workflow_id: str | None = None) -> list[dict[str, Any]]:
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
