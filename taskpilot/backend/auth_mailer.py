@@ -48,16 +48,20 @@ def send_account_email(recipient: str, subject: str, body: str) -> None:
     message.set_content(body[:8000])
     context = ssl.create_default_context()
     if port == 465:
-        with smtplib.SMTP_SSL(timeout=8, context=context) as server:
-            server._host = host
-            server.connect(address, port)
-            server.sock = context.wrap_socket(server.sock, server_hostname=host)
+        class PinnedSMTPSSL(smtplib.SMTP_SSL):
+            def _get_socket(self, _host, _port, timeout):
+                raw = socket.create_connection((address, port), timeout)
+                return context.wrap_socket(raw, server_hostname=host)
+        with PinnedSMTPSSL(timeout=8, context=context) as server:
+            server.connect(host, port)
             server.login(username, password)
             server.send_message(message)
     else:
-        with smtplib.SMTP(timeout=8) as server:
-            server._host = host
-            server.connect(address, port)
+        class PinnedSMTP(smtplib.SMTP):
+            def _get_socket(self, _host, _port, timeout):
+                return socket.create_connection((address, port), timeout)
+        with PinnedSMTP(timeout=8) as server:
+            server.connect(host, port)
             server.ehlo()
             server.starttls(context=context)
             server.ehlo()
