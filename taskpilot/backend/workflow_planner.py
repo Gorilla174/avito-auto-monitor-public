@@ -184,7 +184,7 @@ def build_plan(request: str) -> dict[str, Any]:
 
     if matched_id == "webhook_notifications":
         return {
-            "planner": "rules_v1",
+            "planner": "rules_v2",
             "status": "ready",
             "matched_capability": matched_id,
             "matched_keywords": matched_keywords,
@@ -213,9 +213,11 @@ def build_plan(request: str) -> dict[str, Any]:
         questions.append("Как часто повторять напоминание? Сейчас в черновике установлено один раз в сутки.")
     questions.append("Перед активацией привяжи Telegram-чат компании и проверь тестовую доставку.")
     return {
-        "planner": "rules_v1",
+        "planner": "rules_v2",
         "status": "ready",
         "matched_capability": matched_id,
+        "matched_keywords": matched_keywords,
+        "confidence": confidence,
         "title": capability["title"],
         "summary": "Подходящий тип автоматизации найден. Подготовлен черновик конфигурации регулярного напоминания.",
         "available_now": True,
