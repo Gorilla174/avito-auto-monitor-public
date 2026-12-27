@@ -23,6 +23,11 @@ class TaskPilotMvpTests(unittest.TestCase):
         available = [item["id"] for item in items if item["status"] == "available"]
         self.assertEqual(available, ["telegram_reminder", "webhook_notifications"])
 
+    def test_customer_catalog_exposes_supported_features_as_available(self):
+        items = taskpilot.customer_catalog({"id": "customer"})
+        available = {item["id"] for item in items if item["status"] == "available"}
+        self.assertEqual(available, {"telegram_reminder", "webhook_notifications"})
+
     def test_catalog_contains_business_automation_roadmap(self):
         items = taskpilot.catalog()
         self.assertEqual(len(items), 12)
