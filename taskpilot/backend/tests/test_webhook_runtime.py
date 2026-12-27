@@ -6,7 +6,8 @@ from tenant_auth import init_auth_db, register_user
 from webhook_runtime import (
     init_webhook_db, create_webhook, get_webhook_for_auth, list_webhooks,
     disable_webhook, reserve_webhook_event, finish_webhook_event,
-    list_webhook_events, recent_event_count,
+    list_webhook_events, recent_event_count, update_webhook_config,
+    event_matches_filters, render_event_message,
 )
 
 
@@ -90,6 +91,31 @@ class WebhookRuntimeTests(unittest.TestCase):
             reserve_webhook_event(
                 self.conn, hook, "event-31", "{}", self.now + timedelta(seconds=30)
             )
+
+    def test_event_filters_and_message_template_are_configurable(self):
+        configured = update_webhook_config(
+            self.conn, self.owner["workspace_id"], self.webhook["id"],
+            {"event.type": "lead.created", "lead.status": "new"},
+            "Новая заявка: {{lead.name}} · {{lead.phone}}"
+        )
+        self.assertEqual(configured["filters"]["event.type"], "lead.created")
+        hook = get_webhook_for_auth(self.conn, self.webhook["id"], self.webhook["secret"])
+        payload = {"event": {"type": "lead.created"}, "lead": {"name": "Иван", "phone": "+7000"}}
+        self.assertTrue(event_matches_filters(payload, hook["filters"]))
+        self.assertFalse(event_matches_filters({"event": {"type": "order.created"}}, hook["filters"]))
+        self.assertEqual(render_event_message(hook["message_template"], hook["name"], payload), "Новая заявка: Иван · +7000")
+
+    def test_webhook_template_rejects_unsupported_placeholders(self):
+        with self.assertRaises(ValueError):
+            update_webhook_config(self.conn, self.owner["workspace_id"], self.webhook["id"], {}, "{{__import__.os}}")
+
+    def test_filtered_event_outcome_is_recorded(self):
+        hook = get_webhook_for_auth(self.conn, self.webhook["id"], self.webhook["secret"])
+        event_id, _ = reserve_webhook_event(self.conn, hook, "filtered-1", "{}", self.now)
+        finish_webhook_event(self.conn, event_id, True, outcome="filtered")
+        event = list_webhook_events(self.conn, self.owner["workspace_id"], self.webhook["id"])[0]
+        self.assertEqual(event["status"], "delivered")
+        self.assertEqual(event["outcome"], "filtered")
 
     def test_disabled_webhook_cannot_authenticate(self):
         self.assertTrue(disable_webhook(
