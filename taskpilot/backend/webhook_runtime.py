@@ -27,7 +27,9 @@ def init_webhook_db(conn: sqlite3.Connection) -> None:
             secret_hash TEXT NOT NULL,
             enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),
             created_at TEXT NOT NULL,
-            last_received_at TEXT
+            last_received_at TEXT,
+            filters_json TEXT NOT NULL DEFAULT '{}',
+            message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\\n\\n{{payload}}'
         );
         CREATE INDEX IF NOT EXISTS workspace_webhooks_scope_idx
             ON workspace_webhooks(workspace_id, created_at DESC);
@@ -39,6 +41,7 @@ def init_webhook_db(conn: sqlite3.Connection) -> None:
             idempotency_key TEXT,
             received_at TEXT NOT NULL,
             status TEXT NOT NULL CHECK(status IN ('processing','delivered','failed')),
+            outcome TEXT NOT NULL DEFAULT 'sent',
             preview TEXT NOT NULL,
             error TEXT,
             UNIQUE(webhook_id, idempotency_key)
@@ -48,6 +51,14 @@ def init_webhook_db(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS workspace_webhook_events_scope_idx
             ON workspace_webhook_events(workspace_id, webhook_id, received_at DESC);
     """)
+    webhook_columns = {row["name"] for row in conn.execute("PRAGMA table_info(workspace_webhooks)")}
+    if "filters_json" not in webhook_columns:
+        conn.execute("ALTER TABLE workspace_webhooks ADD COLUMN filters_json TEXT NOT NULL DEFAULT '{}'")
+    if "message_template" not in webhook_columns:
+        conn.execute("ALTER TABLE workspace_webhooks ADD COLUMN message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\\n\\n{{payload}}'")
+    event_columns = {row["name"] for row in conn.execute("PRAGMA table_info(workspace_webhook_events)")}
+    if "outcome" not in event_columns:
+        conn.execute("ALTER TABLE workspace_webhook_events ADD COLUMN outcome TEXT NOT NULL DEFAULT 'sent'")
     conn.commit()
 
 
@@ -72,32 +83,84 @@ def create_webhook(
         "endpoint": f"/api/inbound/{webhook_id}", "created_at": now_text,
     }
 
+def update_webhook_config(conn: sqlite3.Connection, workspace_id: str, webhook_id: str,
+                          filters: dict[str, str], message_template: str) -> dict[str, Any] | None:
+    import json, re
+    if len(filters) > 10:
+        raise ValueError("Можно задать не более 10 условий фильтра.")
+    for key, value in filters.items():
+        if not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+){0,3}", key):
+            raise ValueError("Поле фильтра должно быть путём JSON, например event.type.")
+        if not isinstance(value, str) or len(value) > 200:
+            raise ValueError("Значение фильтра должно быть строкой до 200 символов.")
+    if not 1 <= len(message_template) <= 1000:
+        raise ValueError("Шаблон сообщения должен содержать от 1 до 1000 символов.")
+    placeholders = re.findall(r"{{(.*?)}}", message_template)
+    if any(not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+){0,3}", item) for item in placeholders):
+        raise ValueError("В шаблоне допустимы только поля JSON в формате {{customer.name}}.")
+    cur = conn.execute("UPDATE workspace_webhooks SET filters_json=?,message_template=? WHERE id=? AND workspace_id=?",
+        (json.dumps(filters, ensure_ascii=False, sort_keys=True), message_template, webhook_id, workspace_id))
+    if cur.rowcount != 1:
+        return None
+    conn.commit()
+    return {"id": webhook_id, "filters": filters, "message_template": message_template}
+
+
+def event_matches_filters(payload: dict[str, Any], filters: dict[str, str]) -> bool:
+    for path, expected in filters.items():
+        current: Any = payload
+        for part in path.split("."):
+            current = current.get(part) if isinstance(current, dict) else None
+        if str(current) != expected:
+            return False
+    return True
+
+
+def render_event_message(template: str, webhook_name: str, payload: dict[str, Any]) -> str:
+    import json, re
+    def replace(match: Any) -> str:
+        key = match.group(1)
+        if key == "webhook_name": return webhook_name
+        if key == "payload": return json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
+        current: Any = payload
+        for part in key.split("."):
+            current = current.get(part) if isinstance(current, dict) else None
+        return "" if current is None else str(current)[:500]
+    return re.sub(r"{{(.*?)}}", replace, template)
+
 
 def list_webhooks(conn: sqlite3.Connection, workspace_id: str) -> list[dict[str, Any]]:
     rows = conn.execute(
         """SELECT w.id,w.name,w.enabled,w.created_at,w.last_received_at,
-                  COUNT(e.id) AS event_count
+                  w.filters_json,w.message_template,COUNT(e.id) AS event_count
            FROM workspace_webhooks w
            LEFT JOIN workspace_webhook_events e ON e.webhook_id=w.id
            WHERE w.workspace_id=?
            GROUP BY w.id ORDER BY w.created_at DESC""",
         (workspace_id,)
     ).fetchall()
-    return [{key: row[key] for key in row.keys()} for row in rows]
+    import json
+    return [{"id": row["id"], "name": row["name"], "enabled": row["enabled"],
+             "created_at": row["created_at"], "last_received_at": row["last_received_at"],
+             "filters": json.loads(row["filters_json"]), "message_template": row["message_template"],
+             "event_count": row["event_count"]} for row in rows]
 
 
 def get_webhook_for_auth(
     conn: sqlite3.Connection, webhook_id: str, secret: str
 ) -> dict[str, Any] | None:
     row = conn.execute(
-        """SELECT id,workspace_id,name,secret_hash,enabled
+        """SELECT id,workspace_id,name,secret_hash,enabled,filters_json,message_template
            FROM workspace_webhooks WHERE id=?""", (webhook_id,)
     ).fetchone()
     if not row or not row["enabled"]:
         return None
     if not hmac.compare_digest(row["secret_hash"], _secret_hash(secret)):
         return None
-    return {key: row[key] for key in row.keys()}
+    import json
+    result = {key: row[key] for key in row.keys()}
+    result["filters"] = json.loads(result.pop("filters_json"))
+    return result
 
 
 def disable_webhook(conn: sqlite3.Connection, workspace_id: str, webhook_id: str) -> bool:
@@ -164,12 +227,13 @@ def reserve_webhook_event(
 
 
 def finish_webhook_event(
-    conn: sqlite3.Connection, event_id: str, success: bool, error: str | None = None
+    conn: sqlite3.Connection, event_id: str, success: bool, error: str | None = None,
+    outcome: str = "sent"
 ) -> None:
     conn.execute(
-        """UPDATE workspace_webhook_events SET status=?,error=?
+        """UPDATE workspace_webhook_events SET status=?,outcome=?,error=?
            WHERE id=? AND status='processing'""",
-        ("delivered" if success else "failed", error[:80] if error else None, event_id)
+        ("delivered" if success else "failed", outcome, error[:80] if error else None, event_id)
     )
     conn.commit()
 
@@ -178,7 +242,7 @@ def list_webhook_events(
     conn: sqlite3.Connection, workspace_id: str, webhook_id: str, limit: int = 30
 ) -> list[dict[str, Any]]:
     rows = conn.execute(
-        """SELECT id,received_at,status,preview,error FROM workspace_webhook_events
+        """SELECT id,received_at,status,outcome,preview,error FROM workspace_webhook_events
            WHERE workspace_id=? AND webhook_id=?
            ORDER BY received_at DESC LIMIT ?""",
         (workspace_id, webhook_id, max(1, min(int(limit), 100)))
