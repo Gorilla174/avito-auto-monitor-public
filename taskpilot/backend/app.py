@@ -156,8 +156,8 @@ def task_dict(row: sqlite3.Row) -> dict[str, Any]:
 
 def telegram_send(message: str) -> None:
     chat_id = TELEGRAM_CHAT_ID
-    # /start stores the operator's chat ID locally, so no manual FadeHost
-    # environment-variable edit is needed after the bot is started once.
+    # Keep an existing legacy operator destination if present. Public /start
+    # no longer grants operator privileges; fresh deployments use TASKPILOT_CHAT_ID.
     try:
         with db() as conn:
             row = conn.execute(
@@ -168,7 +168,7 @@ def telegram_send(message: str) -> None:
     except sqlite3.OperationalError:
         pass
     if not TELEGRAM_TOKEN or not chat_id:
-        raise RuntimeError("Telegram is not configured: open the TaskPilot bot and send /start")
+        raise RuntimeError("Telegram is not configured: set TASKPILOT_CHAT_ID for the legacy operator destination")
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = urllib.parse.urlencode({
         "chat_id": chat_id,
