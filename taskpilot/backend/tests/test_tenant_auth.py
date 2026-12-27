@@ -76,8 +76,9 @@ class TenantAuthTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             taskpilot.DB_PATH = Path(temp_dir) / "tenant-tasks.sqlite3"
             taskpilot.init_db()
-            first = register_user(self.conn, "first@example.com", "correct-horse-battery-1", "Alpha")
-            second = register_user(self.conn, "second@example.com", "correct-horse-battery-2", "Beta")
+            with taskpilot.db() as conn:
+                first = register_user(conn, "first@example.com", "correct-horse-battery-1", "Alpha")
+                second = register_user(conn, "second@example.com", "correct-horse-battery-2", "Beta")
             alpha_id = first["workspace_id"]
             beta_id = second["workspace_id"]
             payload = taskpilot.TaskCreate(
@@ -106,21 +107,13 @@ class TenantAuthTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             taskpilot.DB_PATH = Path(temp_dir) / "viewer-tasks.sqlite3"
             taskpilot.init_db()
-            owner = register_user(self.conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
-            viewer = register_user(self.conn, "viewer@example.com", "correct-horse-battery-2", "Beta")
-            self.conn.execute(
-                "INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
-                (owner["workspace_id"], viewer["user_id"], "viewer", "2026-01-01T00:00:00+00:00")
-            )
-            self.conn.commit()
-            # Mirror the test membership into the application database.
             with taskpilot.db() as conn:
-                conn.execute("INSERT INTO auth_users(id,email,password_salt,password_hash,created_at) VALUES(?,?,?,?,?)",
-                             (viewer["user_id"], "viewer@example.com", b"salt", b"hash", "2026-01-01T00:00:00+00:00"))
-                conn.execute("INSERT INTO workspaces(id,name,created_at,created_by) VALUES(?,?,?,?)",
-                             (owner["workspace_id"], "Alpha", "2026-01-01T00:00:00+00:00", owner["user_id"]))
-                conn.execute("INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
-                             (owner["workspace_id"], viewer["user_id"], "viewer", "2026-01-01T00:00:00+00:00"))
+                owner = register_user(conn, "owner@example.com", "correct-horse-battery-1", "Alpha")
+                viewer = register_user(conn, "viewer@example.com", "correct-horse-battery-2", "Beta")
+                conn.execute(
+                    "INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
+                    (owner["workspace_id"], viewer["user_id"], "viewer", "2026-01-01T00:00:00+00:00")
+                )
                 conn.commit()
             payload = taskpilot.TaskCreate(name="Viewer attempt", message="No", interval_minutes=60)
             with self.assertRaises(HTTPException) as denied:
