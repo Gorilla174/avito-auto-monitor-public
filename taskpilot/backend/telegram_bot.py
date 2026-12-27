@@ -8,12 +8,13 @@ import threading
 import time
 import urllib.parse
 import urllib.request
-from typing import Any
+from typing import Any, Callable
 from pathlib import Path
 
 POLL_STOP = threading.Event()
 POLL_THREAD: threading.Thread | None = None
 POLL_TOKEN = ""
+COMMAND_HANDLER: Callable[[str], str] | None = None
 
 def _save_chat_id(chat_id: int) -> None:
     db_path = os.getenv(
@@ -64,20 +65,45 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             int(chat_id),
             "Привет! Это TaskPilot AI.\n\n"
             f"Ваш Telegram chat_id: {chat_id}\n\n"
-            "Сохраните этот ID в GitHub Secrets отдельным секретом "
-            "TASKPILOT_CHAT_ID. Токен бота хранится отдельно в TASKPILOT_BOT_TOKEN.\n"
-            "После настройки уведомления TaskPilot будут приходить сюда.\n\n"
-            "Команда /help — справка."
+            "Ваш чат зарегистрирован для уведомлений TaskPilot.\n\n"
+            "Доступные команды:\n"
+            "/status — состояние сервиса\n"
+            "/tasks — список задач\n"
+            "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание\n"
+            "/pause ID — приостановить задачу\n"
+            "/resume ID — возобновить задачу\n"
+            "/help — справка."
         )
     elif command == "/help":
         _reply(
             token,
             int(chat_id),
-            "TaskPilot AI — бот уведомлений для платформы автоматизации.\n"
-            "/start — показать chat_id и инструкцию подключения.\n"
-            "/help — эта справка.\n\n"
-            "Управление задачами будет добавляться в следующих версиях."
+            "TaskPilot AI — управление задачами и уведомлениями.\n"
+            "/status — состояние сервиса\n"
+            "/tasks — список задач\n"
+            "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание (от 15 минут)\n"
+            "/pause ID — приостановить задачу\n"
+            "/resume ID — возобновить задачу\n"
+            "/help — эта справка."
         )
+    elif COMMAND_HANDLER is not None:
+        db_path = os.getenv(
+            "TASKPILOT_DB",
+            str(Path(__file__).resolve().parents[1] / "taskpilot.sqlite3"),
+        )
+        with sqlite3.connect(db_path, timeout=20) as conn:
+            row = conn.execute(
+                "SELECT value FROM taskpilot_settings WHERE key='telegram_chat_id'"
+            ).fetchone()
+        if row and str(row[0]) == str(chat_id):
+            try:
+                result = COMMAND_HANDLER(text.split("@", 1)[0].strip())
+            except Exception:
+                logging.exception("TaskPilot Telegram command failed")
+                result = "Команда не выполнена из-за внутренней ошибки. Проверь журнал сервера."
+            _reply(token, int(chat_id), result)
+        else:
+            _reply(token, int(chat_id), "Этот чат не зарегистрирован как администратор TaskPilot. Напиши /start.")
 
 
 def _poll(token: str) -> None:
@@ -111,11 +137,12 @@ def _poll(token: str) -> None:
                 POLL_STOP.wait(5)
 
 
-def start_polling(token: str) -> None:
-    global POLL_THREAD, POLL_TOKEN
+def start_polling(token: str, command_handler: Callable[[str], str] | None = None) -> None:
+    global POLL_THREAD, POLL_TOKEN, COMMAND_HANDLER
     if POLL_THREAD and POLL_THREAD.is_alive():
         return
     POLL_TOKEN = token
+    COMMAND_HANDLER = command_handler
     POLL_STOP.clear()
     POLL_THREAD = threading.Thread(target=_poll, args=(token,), daemon=True, name="taskpilot-telegram")
     POLL_THREAD.start()
