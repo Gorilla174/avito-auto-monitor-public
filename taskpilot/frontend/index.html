@@ -97,6 +97,9 @@
             <label>Условия (JSON-массив, можно оставить пустым)
               <textarea id="workflow-conditions" rows="3" placeholder='[{"path":"lead.score","op":"gte","value":50}]'>[]</textarea>
             </label>
+            <label>Как проверять условия
+              <select id="workflow-condition-mode"><option value="all">Все условия должны совпасть (И)</option><option value="any">Достаточно одного совпадения (ИЛИ)</option></select>
+            </label>
             <label>Интервал расписания в минутах (от 15 до 43200)
               <input id="workflow-interval" type="number" min="15" max="43200" step="1" value="60">
             </label>
