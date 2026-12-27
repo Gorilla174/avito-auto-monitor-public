@@ -12,6 +12,8 @@
   };
   let catalogItems = [];
   let activeCategory = "Все";
+  let customerWorkspaces = [];
+  let activeWorkspaceId = sessionStorage.getItem("taskpilot_workspace_id") || "";
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -66,7 +68,7 @@
     renderCatalog();
   }
 
-  async function loadTasks() {
+  async function loadLegacyTasks() {
     const tasks = await api("/api/tasks");
     if (!tasks.length) {
       $("tasks").innerHTML = '<p class="muted">Пока нет задач. Создайте первую автоматизацию ниже.</p>';
@@ -84,6 +86,36 @@
           <button class="small-btn" data-action="delete" data-id="${task.id}">Удалить</button>
         </div>
       </article>`).join("");
+  }
+
+  async function loadCustomerTasks() {
+    if (!customerToken || !activeWorkspaceId) {
+      $("tasks").innerHTML = '<p class="muted">Войди в аккаунт и выбери рабочее пространство.</p>';
+      return;
+    }
+    const tasks = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks");
+    if (!tasks.length) {
+      $("tasks").innerHTML = '<p class="muted">В этом рабочем пространстве пока нет сохранённых автоматизаций.</p>';
+      return;
+    }
+    $("tasks").innerHTML = tasks.map(task => `
+      <article class="task-row">
+        <div>
+          <h3>${escapeHtml(task.name)}</h3>
+          <div class="task-meta">${task.status === "paused" ? "На паузе" : "Настроена · исполнение пока отключено"} · Telegram-напоминание · интервал ${task.interval_minutes} мин</div>
+          <div class="task-meta">${escapeHtml(task.message)}</div>
+        </div>
+        <div class="task-actions">
+          <button class="small-btn" data-customer-action="${task.status === "paused" ? "resume" : "pause"}" data-id="${task.id}">${task.status === "paused" ? "Возобновить" : "Пауза"}</button>
+          <button class="small-btn" data-customer-action="delete" data-id="${task.id}">Удалить</button>
+        </div>
+      </article>`).join("");
+  }
+
+  async function loadTasks() {
+    if (customerToken) return loadCustomerTasks();
+    if (apiKey) return loadLegacyTasks();
+    $("tasks").innerHTML = '<p class="muted">Войди в аккаунт, чтобы управлять автоматизациями компании.</p>';
   }
 
   async function connect() {
@@ -123,6 +155,7 @@
     if (!customerToken) {
       $("account-status").textContent = "Вы не вошли в аккаунт.";
       $("workspace-list").innerHTML = "";
+      $("workspace-picker-wrap").hidden = true;
       $("workspace-form").hidden = true;
       $("logout-btn").hidden = true;
       return;
@@ -130,14 +163,24 @@
     try {
       const me = await customerApi("/api/auth/me");
       const workspaces = await customerApi("/api/workspaces");
+      customerWorkspaces = workspaces;
+      if (!customerWorkspaces.some(item => item.id === activeWorkspaceId)) {
+        activeWorkspaceId = customerWorkspaces[0]?.id || "";
+      }
+      if (activeWorkspaceId) sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
+      else sessionStorage.removeItem("taskpilot_workspace_id");
       $("account-status").textContent = "Вы вошли как " + me.email;
       $("workspace-list").innerHTML = workspaces.map(workspace => `
         <div class="workspace-card">
           <div><strong>${escapeHtml(workspace.name)}</strong><span>${escapeHtml(workspace.role)}</span></div>
-          <small>${escapeHtml(workspace.id)}</small>
         </div>`).join("") || '<p class="muted">Рабочих пространств пока нет.</p>';
+      $("workspace-picker-wrap").hidden = !workspaces.length;
+      $("workspace-picker").innerHTML = workspaces.map(workspace =>
+        `<option value="${escapeHtml(workspace.id)}" ${workspace.id === activeWorkspaceId ? "selected" : ""}>${escapeHtml(workspace.name)} · ${escapeHtml(workspace.role)}</option>`
+      ).join("");
       $("workspace-form").hidden = false;
       $("logout-btn").hidden = false;
+      await loadCustomerTasks();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -200,10 +243,12 @@
     const button = $("workspace-form").querySelector("button");
     button.disabled = true;
     try {
-      await customerApi("/api/workspaces", {
+      const created = await customerApi("/api/workspaces", {
         method: "POST",
         body: JSON.stringify({name: $("workspace-name").value})
       });
+      activeWorkspaceId = created.id;
+      sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
       $("workspace-form").reset();
       await refreshAccount();
     } catch (error) {
@@ -213,12 +258,22 @@
     }
   });
 
+  $("workspace-picker").addEventListener("change", async event => {
+    activeWorkspaceId = event.target.value;
+    sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
+    try { await loadCustomerTasks(); }
+    catch (error) { setStatus($("account-status"), error.message, "error"); }
+  });
+
   $("logout-btn").addEventListener("click", async () => {
     try { await customerApi("/api/auth/logout", {method: "POST"}); }
     catch (_) {}
     customerToken = "";
+    activeWorkspaceId = "";
     sessionStorage.removeItem("taskpilot_customer_token");
+    sessionStorage.removeItem("taskpilot_workspace_id");
     await refreshAccount();
+    await loadTasks();
   });
 
   $("catalog-filters").addEventListener("click", event => {
@@ -236,24 +291,33 @@
 
   $("task-form").addEventListener("submit", async event => {
     event.preventDefault();
-    if (!apiKey) {
-      setStatus($("form-status"), "Сначала подключите рабочее пространство.", "error");
+    if (!customerToken && !apiKey) {
+      setStatus($("form-status"), "Сначала войдите в аккаунт.", "error");
+      return;
+    }
+    if (customerToken && !activeWorkspaceId) {
+      setStatus($("form-status"), "Сначала создайте или выберите рабочее пространство.", "error");
       return;
     }
     const button = $("task-form").querySelector("button[type=submit]");
     button.disabled = true;
     try {
-      await api("/api/tasks", {
-        method: "POST",
-        body: JSON.stringify({
-          name: $("task-name").value,
-          message: $("task-message").value,
-          interval_minutes: Number($("task-interval").value),
-          task_type: "telegram_reminder"
-        })
-      });
+      const payload = {
+        name: $("task-name").value,
+        message: $("task-message").value,
+        interval_minutes: Number($("task-interval").value),
+        task_type: "telegram_reminder"
+      };
+      if (customerToken) {
+        await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks", {
+          method: "POST", body: JSON.stringify(payload)
+        });
+        setStatus($("form-status"), "Конфигурация сохранена в рабочем пространстве. Автоматическое исполнение пока отключено.", "ok");
+      } else {
+        await api("/api/tasks", {method: "POST", body: JSON.stringify(payload)});
+        setStatus($("form-status"), "Задача создана в старом режиме разработчика.", "ok");
+      }
       $("task-form").reset();
-      setStatus($("form-status"), "Задача создана. Она появится в списке.", "ok");
       await loadTasks();
     } catch (error) {
       setStatus($("form-status"), error.message, "error");
@@ -263,6 +327,23 @@
   });
 
   $("tasks").addEventListener("click", async event => {
+    const customerButton = event.target.closest("button[data-customer-action]");
+    if (customerButton) {
+      const action = customerButton.dataset.customerAction;
+      const id = customerButton.dataset.id;
+      customerButton.disabled = true;
+      try {
+        if (action === "delete" && !confirm("Удалить конфигурацию автоматизации?")) return;
+        const path = "/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks/" + encodeURIComponent(id);
+        if (action === "pause" || action === "resume") {
+          await customerApi(path + "?status=" + (action === "pause" ? "paused" : "configured"), {method: "PATCH"});
+        }
+        if (action === "delete") await customerApi(path, {method: "DELETE"});
+        await loadCustomerTasks();
+      } catch (error) { alert(error.message); }
+      finally { customerButton.disabled = false; }
+      return;
+    }
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     const {action, id} = button.dataset;
