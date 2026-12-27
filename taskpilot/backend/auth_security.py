@@ -53,6 +53,8 @@ def issue_email_token(conn: sqlite3.Connection, user_id: str, purpose: str) -> s
     token = secrets.token_urlsafe(40)
     now = now_utc()
     ttl = TOKEN_TTL_MINUTES if purpose == "verify" else RESET_TTL_MINUTES
+    conn.execute("UPDATE auth_email_tokens SET consumed_at=? WHERE user_id=? AND purpose=? AND consumed_at IS NULL",
+                 (iso(now), user_id, purpose))
     conn.execute(
       "INSERT INTO auth_email_tokens(id,user_id,token_hash,purpose,expires_at,created_at) VALUES(?,?,?,?,?,?)",
       (secrets.token_hex(16), user_id, token_hash(token), purpose, iso(now+timedelta(minutes=ttl)), iso(now))
@@ -115,6 +117,7 @@ def consume_ip_request(conn: sqlite3.Connection, ip: str, route_class: str, now_
     window = AUTH_IP_MAX_REQUESTS if route_class == "auth" else IP_MAX_REQUESTS
     span = IP_WINDOW_SECONDS
     key = hashlib.sha256((route_class + "|" + ip).encode()).hexdigest()
+    conn.execute("BEGIN IMMEDIATE")
     row = conn.execute("SELECT window_start,request_count,blocked_until FROM api_ip_buckets WHERE bucket_key=?", (key,)).fetchone()
     if row and row["blocked_until"] and row["blocked_until"] > now:
         return False, row["blocked_until"] - now
