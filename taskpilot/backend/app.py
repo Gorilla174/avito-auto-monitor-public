@@ -585,7 +585,7 @@ def auth_register(payload: RegisterRequest, response: Response) -> dict[str, str
             raise HTTPException(status_code=503, detail="Для подтверждения email не настроен публичный HTTPS-адрес приложения.")
         send_account_email(user_email, "Подтверждение email TaskPilot",
             "Чтобы подтвердить адрес, откройте ссылку и подтвердите действие в приложении:\n"
-            + base + "/?verify_token=" + urllib.parse.quote(token, safe=""))
+            + base + "/#verify_token=" + urllib.parse.quote(token, safe=""))
         return {"status":"verification_required","message":"Письмо для подтверждения адреса отправлено."}
     except HTTPException:
         raise
@@ -623,7 +623,7 @@ def auth_verification_resend(payload: EmailOnlyRequest) -> dict[str, str]:
             raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
         try:
             send_account_email(recipient, "Подтверждение email TaskPilot",
-                "Подтвердите адрес в приложении: " + base + "/?verify_token=" + urllib.parse.quote(token, safe=""))
+                "Подтвердите адрес в приложении: " + base + "/#verify_token=" + urllib.parse.quote(token, safe=""))
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail="Системная почта временно недоступна.") from exc
     return {"status":"accepted","message":"Если аккаунт существует и не подтверждён, письмо отправлено."}
@@ -644,7 +644,7 @@ def auth_password_reset_request(payload: EmailOnlyRequest) -> dict[str, str]:
             raise HTTPException(status_code=503, detail="Не настроен публичный HTTPS-адрес.")
         try:
             send_account_email(recipient, "Сброс пароля TaskPilot",
-                "Для сброса пароля откройте приложение: " + base + "/?reset_token=" + urllib.parse.quote(token, safe=""))
+                "Для сброса пароля откройте приложение: " + base + "/#reset_token=" + urllib.parse.quote(token, safe=""))
         except RuntimeError as exc:
             logging.error("Password reset email unavailable: %s", type(exc).__name__)
             raise HTTPException(status_code=503, detail="Системная почта временно недоступна.") from exc
@@ -770,7 +770,11 @@ def workspace_invite_accept(
 ) -> dict[str, Any]:
     try:
         with db() as conn:
-            return accept_workspace_invite(conn, payload.token, user["id"])
+            result = accept_workspace_invite(conn, payload.token, user["id"])
+            write_audit_event(conn, result["workspace_id"], user["id"], "member.invite_accepted",
+                              "member", user["id"], {"role": result["role"]})
+            conn.commit()
+            return result
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except sqlite3.IntegrityError as exc:
