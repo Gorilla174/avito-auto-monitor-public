@@ -179,6 +179,12 @@
           </form>
           <p class="muted">Приглашения действуют 72 часа и принимаются один раз. Отправка email пока не подключена.</p>
         </section>
+        <section id="audit-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">БЕЗОПАСНОСТЬ</p><h3>Журнал действий компании</h3></div>
+            <button id="audit-refresh-btn" class="small-btn" type="button">Обновить</button></div>
+          <div id="audit-events" class="webhook-list"></div>
+          <p class="muted">Записываются изменения ролей, приглашения сотрудников, сценариев и подключений. Секреты и содержимое запросов не сохраняются.</p>
+        </section>
         <button id="logout-btn" class="small-btn" type="button" hidden>Выйти</button>
       </div>
       <p class="muted">Важно: это ранняя разработка. Не используй здесь пароль от других сервисов и не храни реальные данные клиентов.</p>
