@@ -143,6 +143,12 @@
       <article class="webhook-row" data-webhook-row="${item.id}">
         <div class="webhook-row-head"><strong>${escapeHtml(item.name)}</strong><small>${item.enabled ? "Активен" : "Отключён"} · событий: ${item.event_count}</small></div>
         <small>Создан: ${new Date(item.created_at).toLocaleString()}${item.last_received_at ? " · последнее событие: " + new Date(item.last_received_at).toLocaleString() : ""}</small>
+        <details class="webhook-config">
+          <summary>Условия и текст уведомления</summary>
+          <label>Фильтры JSON (например {"type":"lead.created"})<input data-webhook-filters value="${escapeHtml(JSON.stringify(item.filters || {}))}" ${canManage ? "" : "disabled"}></label>
+          <label>Шаблон сообщения<textarea data-webhook-template rows="3" ${canManage ? "" : "disabled"}>${escapeHtml(item.message_template || "📨 {{webhook_name}}\\n\\n{{payload}}")}</textarea></label>
+          ${canManage ? `<button class="small-btn" data-webhook-save="${item.id}" type="button">Сохранить настройки</button>` : ""}
+        </details>
         <div class="webhook-row-actions"><button class="small-btn" data-webhook-events="${item.id}" type="button">Журнал событий</button>${canManage && item.enabled ? `<button class="small-btn" data-webhook-revoke="${item.id}" type="button">Отключить</button>` : ""}</div>
       </article>`).join("") : '<p class="muted">Webhook-интеграции пока не созданы.</p>';
   }
@@ -401,17 +407,31 @@
   $("webhook-list").addEventListener("click", async event => {
     const eventsButton = event.target.closest("button[data-webhook-events]");
     const revokeButton = event.target.closest("button[data-webhook-revoke]");
-    const id = eventsButton?.dataset.webhookEvents || revokeButton?.dataset.webhookRevoke;
+    const saveButton = event.target.closest("button[data-webhook-save]");
+    const id = eventsButton?.dataset.webhookEvents || revokeButton?.dataset.webhookRevoke || saveButton?.dataset.webhookSave;
     if (!id) return;
     try {
-      if (eventsButton) {
+      if (saveButton) {
+        const row = saveButton.closest(".webhook-row");
+        let filters;
+        try { filters = JSON.parse(row.querySelector("[data-webhook-filters]").value || "{}"); }
+        catch (_) { throw new Error("Фильтры должны быть корректным JSON-объектом."); }
+        if (!filters || Array.isArray(filters) || typeof filters !== "object") throw new Error("Фильтры должны быть JSON-объектом.");
+        saveButton.disabled = true;
+        await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks/" + encodeURIComponent(id), {
+          method: "PATCH",
+          body: JSON.stringify({filters, message_template: row.querySelector("[data-webhook-template]").value})
+        });
+        await loadWebhooks();
+        setStatus($("account-status"), "Настройки webhook сохранены.", "ok");
+      } else if (eventsButton) {
         const row = eventsButton.closest(".webhook-row");
         const existing = row.querySelector(".task-run-list");
         if (existing) { existing.remove(); eventsButton.textContent = "Журнал событий"; return; }
         const events = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks/" + encodeURIComponent(id) + "/events");
         const block = document.createElement("div");
         block.className = "task-run-list";
-        block.innerHTML = events.length ? events.map(item => "<p>" + escapeHtml(new Date(item.received_at).toLocaleString()) + " · " + escapeHtml(item.status) + " · " + escapeHtml(item.preview) + (item.error ? " · " + escapeHtml(item.error) : "") + "</p>").join("") : "<p>Событий пока нет.</p>";
+        block.innerHTML = events.length ? events.map(item => "<p>" + escapeHtml(new Date(item.received_at).toLocaleString()) + " · " + escapeHtml(item.outcome === "filtered" ? "Отфильтровано" : item.status) + " · " + escapeHtml(item.preview) + (item.error ? " · " + escapeHtml(item.error) : "") + "</p>").join("") : "<p>Событий пока нет.</p>";
         row.appendChild(block);
         eventsButton.textContent = "Скрыть журнал";
       } else if (revokeButton) {
