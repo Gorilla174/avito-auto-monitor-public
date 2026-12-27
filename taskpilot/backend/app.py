@@ -24,8 +24,9 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
 DB_PATH = Path(os.getenv("TASKPILOT_DB", str(BASE_DIR / "taskpilot.sqlite3")))
 API_KEY = os.getenv("TASKPILOT_API_KEY", "")
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+TELEGRAM_TOKEN = os.getenv("TASKPILOT_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TASKPILOT_CHAT_ID", "")
+from telegram_bot import start_polling, stop_polling
 STOP_EVENT = threading.Event()
 WORKER_THREAD: threading.Thread | None = None
 DB_LOCK = threading.Lock()
@@ -212,7 +213,10 @@ async def lifespan(_: FastAPI):
     STOP_EVENT.clear()
     WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
     WORKER_THREAD.start()
+    if TELEGRAM_TOKEN:
+        start_polling(TELEGRAM_TOKEN)
     yield
+    stop_polling()
     STOP_EVENT.set()
     if WORKER_THREAD:
         WORKER_THREAD.join(timeout=3)
