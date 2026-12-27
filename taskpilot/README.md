@@ -210,3 +210,25 @@ The workflow builder supports matching all conditions (AND) or any condition (OR
 - Queue history is available through `GET /api/workspaces/{workspace_id}/workflows/{workflow_id}/jobs`.
 - Delivery is **at-least-once**, not exactly-once: a process crash after a provider accepts an external side effect but before queue acknowledgement can repeat that side effect. Use provider idempotency where supported.
 - This SQLite queue is durable only if the hosting platform provides persistent storage for the database file. It is designed for a single application replica; multi-instance production requires PostgreSQL plus a dedicated durable worker/queue service.
+
+## Account security hardening (draft implementation)
+
+The customer account flow now uses opaque server-side sessions in an HttpOnly, SameSite=Lax cookie; the session token is never exposed to JavaScript. Mutating requests carrying the session cookie require a matching double-submit CSRF token. Cookies are Secure by default; set TASKPILOT_COOKIE_SECURE=false only for local HTTP development.
+
+Email verification and password reset use cryptographically random, single-use tokens stored only as SHA-256 hashes, with 30-minute expiry. Password reset uses the existing scrypt password hash, revokes every active session, and consumes outstanding account tokens. Verification is required before login and customer API access.
+
+System email requires explicit deployment configuration:
+- TASKPILOT_PUBLIC_URL — public HTTPS origin, for example https://app.example.com.
+- TASKPILOT_AUTH_SMTP_HOST
+- TASKPILOT_AUTH_SMTP_PORT — only 465 (implicit TLS) or 587 (STARTTLS).
+- TASKPILOT_AUTH_SMTP_USER
+- TASKPILOT_AUTH_SMTP_PASSWORD
+- TASKPILOT_AUTH_EMAIL_FROM
+
+SMTP delivery validates public DNS answers, pins the connection to a validated address, and verifies the TLS certificate against the configured hostname. Keep SMTP credentials only in the hosting provider's secret environment settings.
+
+Persistent IP throttling is enforced in SQLite: auth routes have a 10-request/60-second per-IP window; other API routes have 60 requests/60 seconds. Login also retains the per-email failure throttle. If the app is behind a reverse proxy, configure TASKPILOT_TRUSTED_PROXIES with the exact proxy IPs or CIDRs; forwarded IP headers are ignored from untrusted peers. Do not trust arbitrary X-Forwarded-For values.
+
+The workspace audit trail now includes member invitations, accepted invitations, role changes/removals, workflow changes, and integration connection changes. Details are allowlisted metadata only; secrets and payload bodies are dropped. Owners and admins can view the log in the dashboard. The log is application-level metadata history, not an externally immutable compliance ledger.
+
+Before enabling public registration, provision the SMTP secrets and trusted proxy ranges, confirm FadeHost's HTTPS cookie behavior and persistent database storage, run the complete CI suite against the final branch head, and perform a deployment smoke test. Multi-replica rate limiting still requires a shared production datastore (for example PostgreSQL/Redis); SQLite is single-instance only. Do not call this release production-ready until those deployment checks pass.
