@@ -10,6 +10,11 @@ import re
 from typing import Any
 
 CAPABILITIES: dict[str, dict[str, Any]] = {
+    "customer_followup": {
+        "title": "Повторный контакт с клиентами",
+        "status": "planned",
+        "keywords": ("повторн контакт", "перезвон", "связаться с клиент", "напомнить клиент"),
+    },
     "telegram_reminder": {
         "title": "Регулярные напоминания",
         "status": "available",
@@ -24,11 +29,6 @@ CAPABILITIES: dict[str, dict[str, Any]] = {
         "title": "Контроль обработки заявок",
         "status": "planned",
         "keywords": ("контролировать заяв", "не отвеч", "ответ менеджер", "просроченн заяв"),
-    },
-    "customer_followup": {
-        "title": "Повторный контакт с клиентами",
-        "status": "planned",
-        "keywords": ("повторн контакт", "перезвон", "связаться с клиент", "напомнить клиент"),
     },
     "order_status": {
         "title": "Контроль заказов",
@@ -68,7 +68,7 @@ CAPABILITIES: dict[str, dict[str, Any]] = {
 }
 
 def _interval_minutes(text: str) -> int | None:
-    match = re.search(r"(?:кажд(?:ые|ый|ую)|через|раз в)\\s*(\\d{1,5})\\s*(минут\w*|мин\.?|час\w*|дн\w*|сут\w*)", text, re.IGNORECASE)
+    match = re.search(r"(?:кажд(?:ые|ый|ую)|через|раз в)\s*(\d{1,5})\s*(минут\w*|мин\.?|час\w*|дн\w*|сут\w*)", text, re.IGNORECASE)
     if not match:
         return None
     amount = int(match.group(1))
