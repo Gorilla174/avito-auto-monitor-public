@@ -46,10 +46,16 @@ DEFAULT_DATA_DIR = Path(os.getenv(
     "TASKPILOT_DATA_DIR",
     str(FADEHOST_DATA_ROOT / "storage" if FADEHOST_VOLUME_AVAILABLE else BASE_DIR)
 )).resolve()
-if FADEHOST_VOLUME_AVAILABLE and not DEFAULT_DATA_DIR.is_relative_to(FADEHOST_DATA_ROOT.resolve()):
+if FADEHOST_VOLUME_AVAILABLE and (
+    not DEFAULT_DATA_DIR.is_relative_to(FADEHOST_DATA_ROOT.resolve())
+    or DEFAULT_DATA_DIR.is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
+):
     raise RuntimeError("TASKPILOT_DATA_DIR must be inside FadeHost's persistent /data volume")
 CONFIGURED_DB_PATH = Path(os.getenv("TASKPILOT_DB", str(DEFAULT_DATA_DIR / "taskpilot.sqlite3")))
-if FADEHOST_VOLUME_AVAILABLE and not CONFIGURED_DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()):
+if FADEHOST_VOLUME_AVAILABLE and (
+    not CONFIGURED_DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve())
+    or CONFIGURED_DB_PATH.resolve().is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
+):
     # Older releases stored SQLite under /data/app (the deployable code checkout).
     # Move it using SQLite's backup API at startup, then keep using /data/storage.
     LEGACY_DB_PATH = CONFIGURED_DB_PATH if CONFIGURED_DB_PATH.is_absolute() else (Path.cwd() / CONFIGURED_DB_PATH)
