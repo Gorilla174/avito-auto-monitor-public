@@ -92,10 +92,13 @@
           <form id="workflow-form" class="form-grid">
             <label>Название сценария<input id="workflow-name" minlength="2" maxlength="80" required placeholder="Например: Уведомлять о важных заявках"></label>
             <label>Когда запускать
-              <select id="workflow-trigger"><option value="webhook">Когда приходит событие webhook</option><option value="manual">По ручному запуску</option></select>
+              <select id="workflow-trigger"><option value="webhook">Когда приходит событие webhook</option><option value="manual">По ручному запуску</option><option value="schedule">По расписанию</option></select>
             </label>
             <label>Условия (JSON-массив, можно оставить пустым)
               <textarea id="workflow-conditions" rows="3" placeholder='[{"path":"lead.score","op":"gte","value":50}]'>[]</textarea>
+            </label>
+            <label>Интервал расписания в минутах (от 15 до 43200)
+              <input id="workflow-interval" type="number" min="15" max="43200" step="1" value="60">
             </label>
             <label>Действие
               <select id="workflow-action"><option value="telegram_message">Отправить сообщение в Telegram</option><option value="log">Записать в журнал</option></select>
