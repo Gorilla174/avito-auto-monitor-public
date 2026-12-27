@@ -93,3 +93,22 @@ Do not post secrets or personal data in the public issue. Arbitrary shell/code, 
 This is a single-operator development MVP, not a public multi-customer service. Do not expose it directly to the internet or give customers the shared API key. Before public launch we must add real user authentication, per-tenant authorization, secret encryption, rate limits, audit logs, a durable queue, and isolated workers.
 
 Scheduled jobs run inside the API process. Run exactly one application worker/replica until the scheduler is moved to a separate worker with distributed locking.
+
+
+## Business automation catalog
+
+The dashboard catalog is grouped by business area and clearly separates implemented features from roadmap items.
+
+Currently executable:
+- **Recurring Telegram reminders** — create, schedule, pause, resume, run, and inspect run history.
+
+Planned integrations (not executable yet):
+- New lead notifications and lead-response follow-up.
+- Customer follow-up reminders.
+- Order status and deadline monitoring.
+- Daily management digest.
+- Incoming document extraction.
+- RSS/news and competitor monitoring.
+- Vehicle listing monitoring through a separate adapter.
+
+Roadmap cards describe intended workflows and required integrations. They must not be presented to customers as active features until the relevant connector, data model, permissions, and tests are implemented.
