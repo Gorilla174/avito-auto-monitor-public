@@ -171,3 +171,8 @@ These are development-grade capabilities. The worker runs in-process on SQLite, 
 ### Расписание как универсальный триггер
 
 Добавлен третий триггер — расписание с интервалом от 15 минут до 30 дней. Активные сценарии подхватывает отдельный цикл customer worker; время следующего запуска фиксируется в базе до передачи на исполнение, чтобы уменьшить риск повторного захвата. Это пока SQLite + один экземпляр приложения: для production потребуется распределённая блокировка и надёжная очередь задач.
+
+
+## Integration expansion sequence
+
+The workflow engine and integrations are being expanded before the full visual builder. A finite capability registry is now the source of truth for trigger/action metadata and validation. Executable actions are dispatched through provider adapters with injected workspace-scoped capabilities. Current actions: Telegram message and internal log. Planned but disabled: email delivery and outbound HTTPS requests. Email requires verified workspace connection ownership and encrypted credential storage; outbound HTTP requires strict SSRF/DNS/redirect controls, destination allowlists, and bounded timeouts/payloads. The visual builder must consume this registry rather than hard-code integration capabilities.
