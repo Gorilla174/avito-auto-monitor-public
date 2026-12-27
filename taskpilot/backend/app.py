@@ -26,6 +26,7 @@ from tenant_auth import (
 )
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
+from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status)
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -117,6 +118,7 @@ def init_db() -> None:
         """)
         init_customer_runtime_db(conn)
         init_webhook_db(conn)
+        init_workflow_db(conn)
         conn.commit()
 
 
@@ -441,6 +443,16 @@ class WebhookCreateRequest(BaseModel):
 class WebhookConfigRequest(BaseModel):
     filters: dict[str, str] = Field(default_factory=dict)
     message_template: str = Field(min_length=1, max_length=1000)
+
+
+class WorkflowCreateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    description: str = Field(default="", max_length=500)
+    config: dict[str, Any]
+
+
+class WorkflowStatusRequest(BaseModel):
+    status: str
 
 
 
@@ -818,6 +830,151 @@ def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = D
             raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
         return list_task_runs(conn, workspace_id, task_id)
 
+
+def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
+                                   dry_run: bool = False) -> list[dict[str, Any]]:
+    """Run only active workflows whose registered trigger and conditions match."""
+    with db() as conn:
+        rows = conn.execute(
+            "SELECT * FROM workspace_workflows WHERE workspace_id=? AND status='active' AND trigger_type=?",
+            (workspace_id, trigger_type)
+        ).fetchall()
+        destination = conn.execute(
+            "SELECT chat_id FROM workspace_telegram_destinations WHERE workspace_id=?",
+            (workspace_id,)
+        ).fetchone()
+        candidates = [dict(row) for row in rows]
+    outcomes = []
+    for row in candidates:
+        config = json.loads(row["config_json"])
+        if not condition_matches(payload, config["conditions"]):
+            outcomes.append({"workflow_id": row["id"], "status": "filtered"})
+            continue
+        planned = []
+        run_id = None
+        if not dry_run:
+            with db() as conn:
+                run_id = record_run(conn, workspace_id, row["id"], trigger_type, payload, now_utc())
+        try:
+            for action in config["actions"]:
+                if action["type"] == "log":
+                    planned.append({"type": "log", "status": "recorded", "message": action["message"]})
+                elif action["type"] == "telegram_message":
+                    message = render_message(action["message"], payload)
+                    if dry_run:
+                        planned.append({"type": "telegram_message", "status": "would_send", "message": message})
+                    else:
+                        if not destination:
+                            raise RuntimeError("Telegram компании не подключён")
+                        telegram_send_to_chat(destination["chat_id"], message)
+                        planned.append({"type": "telegram_message", "status": "sent"})
+            if run_id:
+                with db() as conn:
+                    finish_run(conn, run_id, "success", planned, None, now_utc())
+            outcomes.append({"workflow_id": row["id"], "status": "success" if not dry_run else "test", "actions": planned})
+        except Exception as exc:
+            logging.exception("Registered workflow execution failed")
+            if run_id:
+                with db() as conn:
+                    finish_run(conn, run_id, "failed", planned, type(exc).__name__, now_utc())
+            outcomes.append({"workflow_id": row["id"], "status": "failed", "error": type(exc).__name__})
+    return outcomes
+
+
+@app.get("/api/workspaces/{workspace_id}/workflows")
+def customer_workflow_list(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        return list_workflows(conn, workspace_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/workflows", status_code=201)
+def customer_workflow_create(workspace_id: str, payload: WorkflowCreateRequest,
+                             user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role == "viewer":
+            raise HTTPException(status_code=403, detail="Недостаточно прав для создания сценария.")
+        try:
+            return create_workflow(conn, workspace_id, user["id"], payload.name,
+                                   payload.description, payload.config, now_utc())
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.patch("/api/workspaces/{workspace_id}/workflows/{workflow_id}")
+def customer_workflow_status(workspace_id: str, workflow_id: str, payload: WorkflowStatusRequest,
+                             user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        workflow = get_workflow(conn, workspace_id, workflow_id)
+        if not role or not workflow:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для изменения сценария.")
+        if payload.status == "active" and workflow["trigger_type"] == "webhook":
+            if not conn.execute("SELECT 1 FROM workspace_webhooks WHERE workspace_id=? AND enabled=1 LIMIT 1", (workspace_id,)).fetchone():
+                raise HTTPException(status_code=409, detail="Сначала создай и включи входящий webhook.")
+        try:
+            changed = set_workflow_status(conn, workspace_id, workflow_id, payload.status, now_utc())
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if not changed:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+    return {"status": payload.status}
+
+
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/test")
+def customer_workflow_test(workspace_id: str, workflow_id: str,
+                           payload: dict[str, Any] = {},
+                           user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    if len(json.dumps(payload, ensure_ascii=False, default=str)) > 16000:
+        raise HTTPException(status_code=413, detail="Тестовые данные превышают 16 КБ.")
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        workflow = get_workflow(conn, workspace_id, workflow_id)
+        if not role or not workflow:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для проверки сценария.")
+        trigger_type = workflow["trigger_type"]
+    result = _dispatch_registered_workflows(workspace_id, payload, trigger_type, dry_run=True)
+    return next((item for item in result if item["workflow_id"] == workflow_id),
+                {"workflow_id": workflow_id, "status": "filtered", "actions": []})
+
+
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run")
+def customer_workflow_run(workspace_id: str, workflow_id: str,
+                          payload: dict[str, Any] = {},
+                          user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    if len(json.dumps(payload, ensure_ascii=False, default=str)) > 16000:
+        raise HTTPException(status_code=413, detail="Данные запуска превышают 16 КБ.")
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        workflow = get_workflow(conn, workspace_id, workflow_id)
+        if not role or not workflow:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для запуска сценария.")
+        if workflow["status"] != "active" or workflow["trigger_type"] != "manual":
+            raise HTTPException(status_code=409, detail="Ручной запуск доступен только активному сценарию с триггером manual.")
+    result = _dispatch_registered_workflows(workspace_id, payload, "manual", dry_run=False)
+    return next((item for item in result if item["workflow_id"] == workflow_id),
+                {"workflow_id": workflow_id, "status": "filtered"})
+
+
+@app.get("/api/workspaces/{workspace_id}/workflows/{workflow_id}/runs")
+def customer_workflow_runs(workspace_id: str, workflow_id: str,
+                           user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]) or not get_workflow(conn, workspace_id, workflow_id):
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        return list_runs(conn, workspace_id, workflow_id)
+
+
 @app.get("/api/workspaces/{workspace_id}/webhooks")
 def customer_webhook_list(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
     with db() as conn:
@@ -927,6 +1084,10 @@ async def receive_customer_webhook(
         with db() as conn:
             finish_webhook_event(conn, event_id, False, type(exc).__name__)
         raise HTTPException(status_code=502, detail="Событие принято, но уведомление не доставлено. Повтори запрос с тем же Idempotency-Key.") from exc
+    try:
+        _dispatch_registered_workflows(webhook["workspace_id"], payload, "webhook", dry_run=False)
+    except Exception:
+        logging.exception("Workflow event dispatch failed")
     with db() as conn:
         finish_webhook_event(conn, event_id, True)
     return {"status": "delivered", "event_id": event_id}
