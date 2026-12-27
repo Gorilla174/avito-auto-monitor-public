@@ -18,14 +18,15 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 
 TaskPilot is being developed as a universal, multi-tenant business automation SaaS with customer accounts, workspaces, team roles, a template catalog, tenant-scoped reminders, inbound webhooks, usage limits, and recurring subscriptions. The product baseline, security release blockers, and phased delivery plan are documented in [SAAS_PRODUCT_SPEC.md](SAAS_PRODUCT_SPEC.md). The current implementation is still a development prototype and must not be offered to paying customers yet.
 
-## Not implemented yet
+## Remaining work before a commercial launch
 
-- Email verification, password reset, production session hardening, and abuse controls.
+- Configure a supported transactional email provider and verified sender; verification and password-reset flows exist, but outbound email delivery is not configured in the current hosting environment.
 - Billing, payment-provider integration, usage metering, and plan entitlements.
-- A connected LLM provider for natural-language planning.
+- A connected LLM provider for natural-language planning; the current planner is deterministic and rules-based.
 - RSS, website, marketplace, document, and vehicle-monitor adapters.
-- PostgreSQL, distributed workers, a durable queue, and multi-instance scheduling.
-- Production deployment and end-to-end tests against a customer Telegram bot.
+- PostgreSQL and a dedicated distributed worker/scheduler architecture; the current durable queue and rate limits use SQLite and require a single application replica.
+- Production deployment validation, monitoring, backup/restore drills, and end-to-end tests against a customer Telegram bot.
+- Final security review, legal pages, customer support process, and data export/deletion workflows.
 
 The existing Avito monitor is deliberately left untouched. Its parsers will later be integrated behind a dedicated vehicle-monitor adapter after their inputs, rate limits, and per-customer isolation are reviewed.
 
