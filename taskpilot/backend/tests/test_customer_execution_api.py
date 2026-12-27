@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -63,6 +64,20 @@ class CustomerExecutionApiTests(unittest.TestCase):
         self.assertEqual(paused["status"], "paused")
         rows = taskpilot.customer_list_tasks(self.workspace_id, self.user)
         self.assertFalse(rows[0]["execution_enabled"])
+
+    def test_test_send_records_run_without_activating_schedule(self):
+        pairing = taskpilot.customer_telegram_pairing(self.workspace_id, self.user)
+        taskpilot.handle_customer_telegram_connect(pairing["code"], 555111)
+        with patch.object(taskpilot, "telegram_send_to_chat") as send:
+            result = taskpilot.customer_test_task(
+                self.workspace_id, self.task["id"], self.user
+            )
+        self.assertEqual(result["status"], "sent")
+        send.assert_called_once()
+        rows = taskpilot.customer_list_tasks(self.workspace_id, self.user)
+        self.assertFalse(rows[0]["execution_enabled"])
+        runs = taskpilot.customer_task_runs(self.workspace_id, self.task["id"], self.user)
+        self.assertEqual(runs[0]["status"], "success")
 
     def test_pairing_code_cannot_be_reused(self):
         pairing = taskpilot.customer_telegram_pairing(self.workspace_id, self.user)
