@@ -68,12 +68,14 @@ All endpoints except `GET /api/health` require:
 
 The optional command bridge polls a dedicated public issue and accepts commands only from the exact GitHub login configured in `TASKPILOT_GITHUB_COMMAND_OWNER`. On its first start it records the latest existing comment ID, so historical comments are not executed. Later comments from other authors are ignored.
 
-Configure these additional FadeHost environment variables:
+The bridge reads public issue comments anonymously, so no GitHub token is required. Command results are sent to the configured TaskPilot Telegram chat.
 
-- `TASKPILOT_GITHUB_TOKEN` — a GitHub token with Issues read/write access to this repository; used only to publish command results.
+Configure these FadeHost environment variables:
+
 - `TASKPILOT_GITHUB_REPO` — `Gorilla174/avito-auto-monitor-public`.
 - `TASKPILOT_GITHUB_ISSUE` — `19`.
 - `TASKPILOT_GITHUB_COMMAND_OWNER` — your exact GitHub login, currently `Gorilla174`.
+- `TASKPILOT_CHAT_ID` — your private Telegram chat ID (required for command replies and scheduled notifications).
 
 Supported commands in Issue #19:
 
@@ -84,7 +86,7 @@ Supported commands in Issue #19:
 - `/pause TASK_ID`
 - `/resume TASK_ID`
 
-Do not post secrets or personal data in the public issue. Arbitrary shell/code, task deletion, server restart, and environment-variable changes are not supported. The bridge is disabled unless `TASKPILOT_GITHUB_TOKEN` is configured.
+Do not post secrets or personal data in the public issue. Arbitrary shell/code, task deletion, server restart, and environment-variable changes are not supported. The bridge uses GitHub's unauthenticated public API (polling about once every 70 seconds) and does not need a GitHub token. The TaskPilot Telegram bot token and chat ID must be configured on FadeHost to receive command results.
 
 ## Important security boundary
 
