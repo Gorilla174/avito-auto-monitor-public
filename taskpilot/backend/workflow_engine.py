@@ -89,7 +89,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(actions, list) or not 1 <= len(actions) <= MAX_STEPS:
         raise ValueError("Добавь от 1 до 20 действий.")
     condition_mode = config.get("condition_mode", "all")
-    if condition_mode not in {"all", "any"}:
+    if not isinstance(condition_mode, str) or condition_mode not in {"all", "any"}:
         raise ValueError("Логика условий должна быть all или any.")
     normalized_conditions = []
     for item in conditions:
@@ -194,7 +194,7 @@ def set_workflow_status(conn: sqlite3.Connection, workspace_id: str, workflow_id
 
 def condition_matches(payload: dict[str, Any], conditions: list[dict[str, Any]],
                       mode: str = "all") -> bool:
-    if mode not in {"all", "any"}:
+    if not isinstance(mode, str) or mode not in {"all", "any"}:
         return False
     if not conditions:
         return True
