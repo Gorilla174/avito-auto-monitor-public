@@ -28,7 +28,7 @@ def _save_chat_id(chat_id: int) -> None:
         )
         conn.execute(
             "INSERT INTO taskpilot_settings(key,value) VALUES('telegram_chat_id',?) "
-            "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            "ON CONFLICT(key) DO NOTHING",
             (str(chat_id),),
         )
         conn.commit()
