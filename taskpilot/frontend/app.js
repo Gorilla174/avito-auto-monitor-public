@@ -955,7 +955,7 @@
     connect();
   }
   customerToken = "cookie-session";
-  const authParams = new URLSearchParams(location.search);
+  const authParams = new URLSearchParams(location.hash.replace(/^#/, ""));
   const verifyToken = authParams.get("verify_token");
   const resetToken = authParams.get("reset_token");
   if (verifyToken) {
