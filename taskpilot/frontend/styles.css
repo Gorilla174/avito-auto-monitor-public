@@ -39,3 +39,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .workspace-create{display:flex;gap:9px}
 .workspace-create[hidden]{display:none}
 @media(max-width:650px){.account-grid{grid-template-columns:1fr}.workspace-create{flex-direction:column}.workspace-create .button{width:100%}}
+
+#workspace-picker-wrap{display:grid;gap:7px;max-width:520px;color:#c5d0df;font-size:13px}
+#workspace-picker-wrap[hidden]{display:none}
