@@ -201,9 +201,25 @@ def handle_github_command(command: str) -> str:
     import shlex
 
     raw = command.strip()
+    if raw == "/catalog":
+        items = catalog()
+        lines = ["📚 КАТАЛОГ TASKPILOT", ""]
+        for index, item in enumerate(items, start=1):
+            status = "✅ Доступно сейчас" if item["status"] == "available" else "🛠 В разработке"
+            lines.append(f"{index}. {item['title']}")
+            lines.append(f"   {item['category']} · {status}")
+            lines.append(f"   {item['description']}")
+            if item.get("requirements"):
+                lines.append("   Нужно: " + ", ".join(item["requirements"]))
+            lines.append("")
+        lines.append("Чтобы создать доступное напоминание:")
+        lines.append("/reminder 60 | Название | Текст сообщения")
+        lines.append("Остальные сценарии пока показаны как планы и ещё не запускаются.")
+        return "\n".join(lines)
     if raw == "/help":
         return (
             "Доступные команды:\n"
+            "/catalog — каталог автоматизаций\n"
             "/status — состояние TaskPilot\n"
             "/tasks — список задач\n"
             "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать регулярное Telegram-уведомление (15–43200 минут)\n"
