@@ -38,6 +38,26 @@ class CookieSessionSecurityTests(unittest.TestCase):
         }
         return Request(scope)
 
+    def test_existing_sqlite_database_is_backed_up_into_persistent_path(self):
+        source = Path(self.temp.name) / "old" / "taskpilot.sqlite3"
+        source.parent.mkdir()
+        with sqlite3.connect(source) as conn:
+            conn.execute("CREATE TABLE preserved (value TEXT NOT NULL)")
+            conn.execute("INSERT INTO preserved VALUES ('existing-customer-data')")
+        target = Path(self.temp.name) / "persistent" / "taskpilot.sqlite3"
+        original_target, original_legacy = taskpilot.DB_PATH, taskpilot.LEGACY_DB_PATH
+        try:
+            taskpilot.DB_PATH = target
+            taskpilot.LEGACY_DB_PATH = source
+            taskpilot.prepare_persistent_database()
+            with sqlite3.connect(target) as conn:
+                self.assertEqual(conn.execute("SELECT value FROM preserved").fetchone()[0],
+                                 "existing-customer-data")
+                self.assertEqual(conn.execute("PRAGMA quick_check").fetchone()[0], "ok")
+        finally:
+            taskpilot.DB_PATH = original_target
+            taskpilot.LEGACY_DB_PATH = original_legacy
+
     def test_customer_session_is_read_only_from_httponly_cookie(self):
         with taskpilot.db() as conn:
             created = register_user(conn, "cookie@example.com", "correct-horse-battery-123", "Cookie Co")
