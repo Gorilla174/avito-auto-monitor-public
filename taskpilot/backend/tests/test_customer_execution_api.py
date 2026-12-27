@@ -71,10 +71,20 @@ class CustomerExecutionApiTests(unittest.TestCase):
             taskpilot, "execute_workspace_integration_action",
             return_value={"type": "email_send", "status": "sent", "recipients": 1},
         ) as execute:
-            result = taskpilot.customer_workflow_run(
+            queued = taskpilot.customer_workflow_run(
                 self.workspace_id, workflow["id"], {"lead": {"name": "Alex"}}, self.user
             )
-        self.assertEqual(result["status"], "success")
+            self.assertEqual(queued["status"], "pending")
+            with taskpilot.db() as conn:
+                jobs = taskpilot.claim_jobs(conn, taskpilot.now_utc(), limit=5)
+            self.assertEqual(len(jobs), 1)
+            outcomes = taskpilot._dispatch_registered_workflows(
+                self.workspace_id, jobs[0]["payload"], "manual",
+                only_workflow_id=workflow["id"], raise_on_failure=True
+            )
+            with taskpilot.db() as conn:
+                taskpilot.complete_job(conn, jobs[0]["id"], taskpilot.now_utc())
+        self.assertEqual(outcomes[0]["status"], "success")
         execute.assert_called_once()
         args = execute.call_args
         self.assertEqual(args.args[1], self.workspace_id)
