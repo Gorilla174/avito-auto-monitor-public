@@ -243,6 +243,15 @@ def create_manual_run(
     conn.commit()
     return run_id
 
+def finish_manual_run(conn: sqlite3.Connection, run_id: str, success: bool, error: str | None = None) -> None:
+    conn.execute(
+        "UPDATE workspace_task_runs SET finished_at=?,status=?,result=?,error=? WHERE id=? AND status='running'",
+        (datetime.now(timezone.utc).isoformat(), "success" if success else "failed",
+         "Тестовое уведомление отправлено." if success else "Тестовое уведомление не доставлено.",
+         error[:80] if error else None, run_id)
+    )
+    conn.commit()
+
 def finish_task_run(
     conn: sqlite3.Connection, run_id: str, task_id: str, success: bool,
     now: datetime, error: str | None = None
