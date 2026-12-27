@@ -19,6 +19,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
+from tenant_auth import (init_auth_db, register_user, login_user, get_session_user, revoke_session, list_user_workspaces, create_workspace)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -87,6 +88,7 @@ def init_db() -> None:
                 FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
             )
         """)
+        init_auth_db(conn)
         conn.commit()
 
 
@@ -322,6 +324,84 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan
 )
+
+
+
+class RegisterRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=12, max_length=256)
+    workspace_name: str = Field(min_length=2, max_length=80)
+
+
+class LoginRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class WorkspaceCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+
+
+def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    supplied = (authorization or "").removeprefix("Bearer ").strip()
+    if not supplied:
+        raise HTTPException(status_code=401, detail="Требуется вход в аккаунт.")
+    with db() as conn:
+        user = get_session_user(conn, supplied)
+    if not user:
+        raise HTTPException(status_code=401, detail="Сессия недействительна или истекла. Войди снова.")
+    return user
+
+
+@app.post("/api/auth/register", status_code=201)
+def auth_register(payload: RegisterRequest) -> dict[str, Any]:
+    try:
+        with db() as conn:
+            return register_user(conn, payload.email, payload.password, payload.workspace_name)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="Аккаунт с таким email уже существует.") from exc
+
+
+@app.post("/api/auth/login")
+def auth_login(payload: LoginRequest) -> dict[str, Any]:
+    try:
+        with db() as conn:
+            return login_user(conn, payload.email, payload.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/logout", dependencies=[Depends(require_customer_user)])
+def auth_logout(authorization: str | None = Header(default=None)) -> dict[str, str]:
+    supplied = (authorization or "").removeprefix("Bearer ").strip()
+    with db() as conn:
+        revoke_session(conn, supplied)
+    return {"status": "logged_out"}
+
+
+@app.get("/api/auth/me")
+def auth_me(user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    return user
+
+
+@app.get("/api/workspaces")
+def auth_workspaces(user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    with db() as conn:
+        return list_user_workspaces(conn, user["id"])
+
+
+@app.post("/api/workspaces", status_code=201)
+def auth_create_workspace(
+    payload: WorkspaceCreate,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    try:
+        with db() as conn:
+            return create_workspace(conn, user["id"], payload.name)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/health")
