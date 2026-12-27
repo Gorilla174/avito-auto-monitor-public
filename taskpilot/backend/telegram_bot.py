@@ -87,7 +87,7 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             int(chat_id),
             "Привет! Это TaskPilot AI.\n\n"
             f"Ваш Telegram chat_id: {chat_id}\n\n"
-            "Ваш чат зарегистрирован для уведомлений TaskPilot.\n\n"
+            "Чат активирован. Для привязки к компании создай код в кабинете и отправь /connect КОД.\n\n"
             "Доступные команды:\n"
             "/catalog — каталог автоматизаций\n"
             "/status — состояние сервиса\n"
@@ -95,6 +95,7 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание\n"
             "/pause ID — приостановить задачу\n"
             "/resume ID — возобновить задачу\n"
+            "/connect КОД — подключить компанию к этому личному чату\n"
             "/help — справка."
         )
     elif command == "/connect":
@@ -126,6 +127,7 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание (15–43200 минут)\n"
             "/pause ID — приостановить задачу\n"
             "/resume ID — возобновить задачу\n"
+            "/connect КОД — подключить компанию к этому личному чату\n"
             "/help — эта справка.\n\n"
             "Сейчас доступен запуск регулярных Telegram-напоминаний; остальные сценарии каталога пока в разработке."
         )
