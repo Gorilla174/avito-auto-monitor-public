@@ -15,6 +15,7 @@ POLL_STOP = threading.Event()
 POLL_THREAD: threading.Thread | None = None
 POLL_TOKEN = ""
 COMMAND_HANDLER: Callable[[str], str] | None = None
+CONNECT_HANDLER: Callable[[str, int], str] | None = None
 
 def _save_chat_id(chat_id: int) -> None:
     db_path = os.getenv(
@@ -96,6 +97,24 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             "/resume ID — возобновить задачу\n"
             "/help — справка."
         )
+    elif command == "/connect":
+        if message["chat"].get("type") != "private":
+            _reply(token, int(chat_id), "Подключение компании доступно только в личном чате с ботом.")
+        elif CONNECT_HANDLER is None:
+            _reply(token, int(chat_id), "Подключение компаний временно недоступно.")
+        else:
+            parts = text.split(maxsplit=1)
+            if len(parts) != 2:
+                _reply(token, int(chat_id), "Открой кабинет компании, создай код подключения и отправь: /connect КОД")
+            else:
+                try:
+                    result = CONNECT_HANDLER(parts[1].strip(), int(chat_id))
+                except ValueError as exc:
+                    result = str(exc)
+                except Exception:
+                    logging.exception("TaskPilot customer Telegram pairing failed")
+                    result = "Не удалось подключить чат. Попробуй создать новый код в кабинете."
+                _reply(token, int(chat_id), result)
     elif command == "/help":
         _reply(
             token,
@@ -161,12 +180,13 @@ def _poll(token: str) -> None:
                 POLL_STOP.wait(5)
 
 
-def start_polling(token: str, command_handler: Callable[[str], str] | None = None) -> None:
-    global POLL_THREAD, POLL_TOKEN, COMMAND_HANDLER
+def start_polling(token: str, command_handler: Callable[[str], str] | None = None, connect_handler: Callable[[str, int], str] | None = None) -> None:
+    global POLL_THREAD, POLL_TOKEN, COMMAND_HANDLER, CONNECT_HANDLER
     if POLL_THREAD and POLL_THREAD.is_alive():
         return
     POLL_TOKEN = token
     COMMAND_HANDLER = command_handler
+    CONNECT_HANDLER = connect_handler
     POLL_STOP.clear()
     POLL_THREAD = threading.Thread(target=_poll, args=(token,), daemon=True, name="taskpilot-telegram")
     POLL_THREAD.start()
