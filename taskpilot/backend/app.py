@@ -1018,7 +1018,7 @@ def customer_workflow_run(workspace_id: str, workflow_id: str,
             raise HTTPException(status_code=403, detail="Недостаточно прав для запуска сценария.")
         if workflow["status"] != "active" or workflow["trigger_type"] != "manual":
             raise HTTPException(status_code=409, detail="Ручной запуск доступен только активному сценарию с триггером manual.")
-    request_key = idempotency_key or str(uuid.uuid4())
+    request_key = idempotency_key if isinstance(idempotency_key, str) and idempotency_key else str(uuid.uuid4())
     try:
         with db() as conn:
             queued = enqueue_job(conn, workspace_id, workflow_id, "manual", payload,
