@@ -1,0 +1,33 @@
+import unittest
+
+from workflow_planner import build_plan
+
+
+class WorkflowPlannerTests(unittest.TestCase):
+    def test_reminder_request_builds_validated_config(self):
+        plan = build_plan("Напоминай каждые 2 часа проверить новые заявки")
+        self.assertEqual(plan["status"], "ready")
+        self.assertEqual(plan["config"]["task_type"], "telegram_reminder")
+        self.assertEqual(plan["config"]["interval_minutes"], 120)
+
+    def test_reminder_without_interval_uses_daily_draft_and_asks(self):
+        plan = build_plan("Напоминай проверить остатки на складе")
+        self.assertEqual(plan["status"], "ready")
+        self.assertEqual(plan["config"]["interval_minutes"], 1440)
+        self.assertTrue(plan["questions"])
+
+    def test_competitor_monitor_is_not_claimed_as_available(self):
+        plan = build_plan("Хочу мониторить цены конкурентов")
+        self.assertEqual(plan["status"], "planned")
+        self.assertEqual(plan["matched_capability"], "competitor_monitor")
+        self.assertIsNone(plan["config"])
+        self.assertFalse(plan["available_now"])
+
+    def test_unknown_request_asks_clarifying_questions(self):
+        plan = build_plan("Сделай что-нибудь полезное для бизнеса")
+        self.assertEqual(plan["status"], "needs_details")
+        self.assertIsNone(plan["matched_capability"])
+
+
+if __name__ == "__main__":
+    unittest.main()
