@@ -66,6 +66,17 @@ class WorkflowEngineTests(unittest.TestCase):
         self.assertEqual(due, [{"workflow_id": item["id"], "workspace_id": "w1"}])
         self.assertEqual(claim_due_workflows(self.conn, self.now + timedelta(minutes=17), limit=10), [])
 
+    def test_rejects_malformed_registry_types_and_unknown_schedule_fields(self):
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {"trigger": {"type": {}}, "conditions": [],
+                "actions": [{"type": "log", "message": "x"}]})
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {"trigger": {"type": "schedule", "interval_minutes": 60, "command": "x"},
+                "conditions": [], "actions": [{"type": "log", "message": "x"}]})
+        with self.assertRaises(ValueError):
+            validate_workflow("Проверка", {"trigger": {"type": "manual"}, "conditions": [],
+                "actions": [{"type": {}, "message": "x"}]})
+
     def test_schedule_interval_bounds(self):
         bad = {"trigger": {"type": "schedule", "interval_minutes": 5}, "conditions": [],
                "actions": [{"type": "log", "message": "x"}]}
