@@ -98,8 +98,9 @@ def workspace_entitlements(conn: sqlite3.Connection, workspace_id: str) -> dict[
         "SELECT plan_id,status,updated_at FROM workspace_subscriptions WHERE workspace_id=?",
         (workspace_id,),
     ).fetchone()
+    subscription_status = row["status"] if row else "active"
     plan_id = row["plan_id"] if row else "free"
-    if plan_id not in PLANS:
+    if plan_id not in PLANS or subscription_status not in {"active", "trialing"}:
         plan_id = "free"
     plan = PLANS[plan_id]
     usage = _usage(conn, workspace_id)
@@ -107,7 +108,7 @@ def workspace_entitlements(conn: sqlite3.Connection, workspace_id: str) -> dict[
     return {
         "plan_id": plan_id,
         "plan_title": plan["title"],
-        "subscription_status": row["status"] if row else "active",
+        "subscription_status": subscription_status,
         "billing_enabled": False,
         "updated_at": row["updated_at"] if row else None,
         "usage": usage,
