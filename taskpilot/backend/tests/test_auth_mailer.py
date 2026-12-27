@@ -7,10 +7,6 @@ from unittest.mock import patch
 import auth_mailer
 
 
-def public_dns(*args, **kwargs):
-    return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
-
-
 class FakeResponse:
     status = 201
     def read(self, size=-1):
@@ -72,9 +68,9 @@ class AuthMailerTests(unittest.TestCase):
 
     def test_header_injection_and_invalid_recipient_are_rejected(self):
         with self.assertRaises(auth_mailer.AuthEmailError):
-            auth_mailer.send_account_email("user@example.org", "Hi\\r\\nBcc: x@y.com", "Body")
+            auth_mailer.send_account_email("user@example.org", "Hi\r\nBcc: x@y.com", "Body")
         with self.assertRaises(auth_mailer.AuthEmailError):
-            auth_mailer.send_account_email("bad\\r\\nBcc:x@y.com", "Subject", "Body")
+            auth_mailer.send_account_email("bad\r\nBcc:x@y.com", "Subject", "Body")
 
     def test_oversized_body_is_rejected(self):
         with self.assertRaises(auth_mailer.AuthEmailError):
