@@ -9,6 +9,7 @@ import time
 import urllib.parse
 import urllib.request
 from typing import Any
+from pathlib import Path
 
 POLL_STOP = threading.Event()
 POLL_THREAD: threading.Thread | None = None
