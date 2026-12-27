@@ -14,6 +14,7 @@
   let activeCategory = "Все";
   let customerWorkspaces = [];
   let activeWorkspaceId = sessionStorage.getItem("taskpilot_workspace_id") || "";
+  let lastPlan = null;
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -383,6 +384,63 @@
   $("refresh-btn").addEventListener("click", async () => {
     try { await loadTasks(); }
     catch (error) { setStatus($("connection-status"), error.message, "error"); }
+  });
+
+  $("planner-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!customerToken || !activeWorkspaceId) {
+      setStatus($("account-status"), "Сначала войди в аккаунт и выбери рабочее пространство.", "error");
+      $("planner-result").hidden = false;
+      $("planner-result").textContent = "Для создания плана нужен аккаунт компании.";
+      return;
+    }
+    const button = $("planner-submit");
+    const result = $("planner-result");
+    button.disabled = true;
+    result.hidden = false;
+    result.textContent = "Разбираю задачу...";
+    lastPlan = null;
+    try {
+      const plan = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/plan", {
+        method: "POST",
+        body: JSON.stringify({request: $("planner-request").value})
+      });
+      lastPlan = plan;
+      const questions = (plan.questions || []).map(question => "<li>" + escapeHtml(question) + "</li>").join("");
+      const config = plan.config;
+      result.innerHTML = `
+        <div class="plan-heading"><strong>${escapeHtml(plan.title)}</strong><span class="tag ${plan.status === "ready" ? "" : "planned"}">${plan.status === "ready" ? "Черновик готов" : plan.status === "planned" ? "Пока не реализовано" : "Нужно уточнение"}</span></div>
+        <p>${escapeHtml(plan.summary)}</p>
+        ${questions ? "<h4>Что ещё нужно уточнить</h4><ul>" + questions + "</ul>" : ""}
+        <p class="planner-notice">${escapeHtml(plan.notice || "")}</p>
+        ${config ? "<div class='plan-config'><span>Тип: регулярное напоминание</span><span>Интервал: " + escapeHtml(String(config.interval_minutes)) + " мин.</span></div><button id='save-plan-btn' class='button secondary' type='button'>Сохранить черновик в компании</button>" : ""}
+      `;
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("planner-result").addEventListener("click", async event => {
+    const button = event.target.closest("#save-plan-btn");
+    if (!button || !lastPlan || !lastPlan.config) return;
+    button.disabled = true;
+    try {
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks", {
+        method: "POST",
+        body: JSON.stringify(lastPlan.config)
+      });
+      button.textContent = "Черновик сохранён";
+      const notice = document.createElement("p");
+      notice.className = "status-text ok";
+      notice.textContent = "Сохранено в рабочем пространстве. Автоматическое выполнение пока не включено.";
+      button.insertAdjacentElement("afterend", notice);
+      await loadCustomerTasks();
+    } catch (error) {
+      button.disabled = false;
+      alert(error.message);
+    }
   });
 
   $("task-form").addEventListener("submit", async event => {
