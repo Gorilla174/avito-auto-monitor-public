@@ -22,6 +22,13 @@ class TaskPilotMvpTests(unittest.TestCase):
         available = [item["id"] for item in items if item["status"] == "available"]
         self.assertEqual(available, ["telegram_reminder"])
 
+    def test_catalog_contains_business_automation_roadmap(self):
+        items = taskpilot.catalog()
+        self.assertEqual(len(items), 11)
+        self.assertEqual(sum(item["status"] == "available" for item in items), 1)
+        self.assertTrue(all(item.get("category") for item in items))
+        self.assertTrue(all(item.get("workflow") for item in items))
+
     def test_create_and_execute_reminder_records_success(self):
         payload = taskpilot.TaskCreate(
             name="Daily check",
