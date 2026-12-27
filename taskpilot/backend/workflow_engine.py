@@ -70,8 +70,8 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(config, dict) or set(config) - {"trigger", "conditions", "actions"}:
         raise ValueError("Конфигурация содержит неизвестные разделы.")
     trigger = config.get("trigger")
-    if not isinstance(trigger, dict) or trigger.get("type") not in TRIGGERS:
-        raise ValueError("Поддерживаются триггеры manual и webhook.")
+    if not isinstance(trigger, dict) or set(trigger) != {"type"} or trigger.get("type") not in TRIGGERS:
+        raise ValueError("Поддерживаются только зарегистрированные триггеры manual и webhook.")
     conditions = config.get("conditions", [])
     actions = config.get("actions", [])
     if not isinstance(conditions, list) or len(conditions) > MAX_STEPS:
