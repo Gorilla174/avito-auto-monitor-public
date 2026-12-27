@@ -27,6 +27,7 @@ from tenant_auth import (
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
+from durable_queue import init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs, complete_job, fail_job, list_jobs
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
 from integration_action_executor import execute_workspace_integration_action
@@ -122,6 +123,7 @@ def init_db() -> None:
         init_customer_runtime_db(conn)
         init_webhook_db(conn)
         init_workflow_db(conn)
+        init_queue_db(conn)
         init_connection_db(conn)
         conn.commit()
 
