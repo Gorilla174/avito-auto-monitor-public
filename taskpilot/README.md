@@ -8,7 +8,7 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 - Protected API for listing, creating, pausing, resuming, running, and deleting tasks.
 - SQLite persistence for tasks and execution history.
 - A real scheduled task: recurring Telegram reminder/notification.
-- Tenant-specific Telegram pairing and customer reminder execution, separate from the legacy operator chat.
+- Tenant-specific Telegram pairing and customer reminder execution, separate from the legacy operator chat; reminders can be test-sent before activation.
 - Inbound webhook notifications from CRM/forms/external systems with per-workspace secrets, idempotency, rate limits, and event history.
 - Separate Telegram bot polling for /start, /help, and one-time /connect pairing.
 - Background schedulers in the API process.
@@ -85,7 +85,7 @@ Configure these FadeHost environment variables:
 - `TASKPILOT_GITHUB_REPO` — `Gorilla174/avito-auto-monitor-public`.
 - `TASKPILOT_GITHUB_ISSUE` — `19`.
 - `TASKPILOT_GITHUB_COMMAND_OWNER` — your exact GitHub login, currently `Gorilla174`.
-Send `/start` to the TaskPilot Telegram bot once after deployment. The bot stores your chat ID in the app's SQLite database automatically; no manual chat-ID environment variable is required.
+For a fresh deployment, set `TASKPILOT_CHAT_ID` to the operator's private Telegram chat ID. Public `/start` never grants legacy operator privileges. Customer workspaces connect their own destination by generating a one-time code in the dashboard and sending `/connect CODE` to the bot.
 
 Supported commands in Issue #19:
 
@@ -110,8 +110,8 @@ Scheduled jobs run inside the API process. Run exactly one application worker/re
 The dashboard catalog is grouped by business area and clearly separates implemented features from roadmap items.
 
 Currently executable in the development prototype:
-- **Recurring Telegram reminders** — company-specific Telegram pairing, schedule, activation, pause, execution history, retry, and automatic pause after repeated delivery failures.
-- **Inbound webhook notifications** — create a per-workspace secret endpoint, accept JSON events from CRM/forms/external services, deliver to that workspace's Telegram chat, deduplicate requests with Idempotency-Key, and inspect the event log.
+- **Recurring Telegram reminders** — company-specific Telegram pairing, test delivery, schedule, activation, pause, execution history, retry, and automatic pause after repeated delivery failures.
+- **Inbound webhook notifications** — create a per-workspace secret endpoint, accept JSON events from CRM/forms/external services, apply exact-match JSON filters and safe message templates, deliver to that workspace's Telegram chat, deduplicate requests with Idempotency-Key, and inspect the event log.
 
 Planned integrations (not executable yet):
 - New lead notifications and lead-response follow-up.
