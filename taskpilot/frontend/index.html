@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="TaskPilot — каталог бизнес-автоматизаций и управление задачами">
+  <title>TaskPilot — AI для бизнеса</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>TaskPilot</span></a>
+    <span class="top-note">AI AUTOMATION</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ВАШ ЦИФРОВОЙ ПОМОЩНИК</p>
+        <h1>Поручайте рутину.<br><span>Занимайтесь бизнесом.</span></h1>
+        <p class="hero-copy">Выберите автоматизацию, настройте её один раз и получайте результат в Telegram.</p>
+      </div>
+      <div class="hero-orb" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="connect panel" id="connect-panel">
+      <div>
+        <h2>Подключение к рабочему пространству</h2>
+        <p class="muted">Для прототипа используется ключ администратора. Не передавайте его клиентам.</p>
+      </div>
+      <div class="connect-row">
+        <input id="api-key" type="password" placeholder="TASKPILOT_API_KEY" autocomplete="off">
+        <button id="connect-btn" class="button primary">Подключить</button>
+      </div>
+      <p id="connection-status" class="status-text">Не подключено</p>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">КАТАЛОГ</p><h2>Что поручим TaskPilot?</h2></div>
+      <span class="muted">MVP 0.1</span>
+    </section>
+    <section id="catalog" class="catalog-grid">
+      <article class="catalog-card skeleton"></article>
+      <article class="catalog-card skeleton"></article>
+      <article class="catalog-card skeleton"></article>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">ВАШИ ПРОЦЕССЫ</p><h2>Мои задачи</h2></div>
+      <button id="refresh-btn" class="button secondary">Обновить</button>
+    </section>
+    <section id="tasks" class="tasks panel">
+      <p class="muted">Подключите рабочее пространство, чтобы увидеть задачи.</p>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">ПЕРВЫЙ ШАБЛОН</p><h2>Создать задачу</h2></div>
+    </section>
+    <form id="task-form" class="panel form-grid">
+      <label>Название задачи<input id="task-name" maxlength="80" required placeholder="Например, ежедневный контроль"></label>
+      <label>Что отправлять в Telegram?<textarea id="task-message" maxlength="1500" required placeholder="Напоминание: проверить новые заявки и обновить отчёт."></textarea></label>
+      <label>Повторять каждые
+        <select id="task-interval">
+          <option value="60">1 час</option>
+          <option value="360">6 часов</option>
+          <option value="720">12 часов</option>
+          <option value="1440" selected>24 часа</option>
+          <option value="10080">7 дней</option>
+        </select>
+      </label>
+      <div class="form-footer">
+        <p class="muted">Первый запуск произойдёт по расписанию. Можно запустить задачу вручную из списка.</p>
+        <button class="button primary" type="submit">Создать задачу</button>
+      </div>
+      <p id="form-status" class="status-text" role="status"></p>
+    </form>
+
+    <footer><span>TaskPilot AI · Prototype 0.1</span><span>Создано для автоматизации бизнеса</span></footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
