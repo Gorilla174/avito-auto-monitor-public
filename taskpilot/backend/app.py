@@ -1005,8 +1005,8 @@ def customer_workflow_test(workspace_id: str, workflow_id: str,
 @app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run", status_code=202)
 def customer_workflow_run(workspace_id: str, workflow_id: str,
                           payload: dict[str, Any] = {},
-                          idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
-                          user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+                          user: dict[str, Any] = Depends(require_customer_user),
+                          idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")) -> dict[str, Any]:
     if len(json.dumps(payload, ensure_ascii=False, default=str)) > 16000:
         raise HTTPException(status_code=413, detail="Данные запуска превышают 16 КБ.")
     with db() as conn:
