@@ -29,6 +29,7 @@ from customer_runtime import (init_customer_runtime_db, create_pairing_code, con
 from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
+from integration_action_executor import execute_workspace_integration_action
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -851,7 +852,15 @@ def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = D
         return list_task_runs(conn, workspace_id, task_id)
 
 
-def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
+def _execute_workspace_integration(workspace_id: str, action: dict[str, Any],
+                                   payload: dict[str, Any], dry_run: bool) -> dict[str, Any]:
+    with db() as conn:
+        return execute_workspace_integration_action(
+            conn, workspace_id, action, payload, dry_run=dry_run, render=render_message
+        )
+
+
+def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type:
                                    dry_run: bool = False, only_workflow_id: str | None = None) -> list[dict[str, Any]]:
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
@@ -887,6 +896,9 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                     destination=destination["chat_id"] if destination else None,
                     render=render_message,
                     send_telegram=telegram_send_to_chat,
+                    execute_integration=lambda item, data, test: _execute_workspace_integration(
+                        workspace_id, item, data, test
+                    ),
                 ))
             if run_id:
                 with db() as conn:
