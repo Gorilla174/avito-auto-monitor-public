@@ -15,7 +15,7 @@ class PlanEntitlementsTests(unittest.TestCase):
             CREATE TABLE workspaces(id TEXT PRIMARY KEY);
             CREATE TABLE workspace_workflows(id TEXT, workspace_id TEXT, status TEXT);
             CREATE TABLE workspace_tasks(id TEXT, workspace_id TEXT);
-            CREATE TABLE workspace_connections(id TEXT, workspace_id TEXT);
+            CREATE TABLE workspace_integrations(id TEXT, workspace_id TEXT);
             CREATE TABLE workspace_memberships(workspace_id TEXT, user_id TEXT);
             INSERT INTO workspaces VALUES ('w1');
             INSERT INTO workspaces VALUES ('w2');
