@@ -14,13 +14,13 @@ from outbound_smtp import send_email
 def _safe_api_url(base_url: str, path: str) -> str:
     if not isinstance(path, str) or not path or len(path) > 1024:
         raise ValueError("Путь внешнего API некорректен.")
-    if any(ord(ch) < 32 or ch in "\\\\?#" for ch in path):
+    if any(ord(ch) < 32 or ch in "\\?#" for ch in path):
         raise ValueError("Путь внешнего API содержит запрещённые символы.")
     parsed = urlsplit(path)
     if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment:
         raise ValueError("Разрешён только относительный путь API без query и fragment.")
     decoded = unquote(parsed.path)
-    if any(part in {".", ".."} for part in decoded.split("/")) or "\\\\" in decoded:
+    if any(part in {".", ".."} for part in decoded.split("/")) or "\\" in decoded:
         raise ValueError("Путь API содержит запрещённый сегмент.")
     clean_path = parsed.path.lstrip("/")
     if not clean_path:
