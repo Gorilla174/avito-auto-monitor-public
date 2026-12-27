@@ -4409,7 +4409,9 @@
     "200k|listing:avito:8538341278",
     "200k|listing:avito:8538567313",
     "200k|listing:avito:8567931318",
-    "200k|listing:avito:8591753474"
+    "200k|listing:avito:8591753474",
+    "200k|557211065.html",
+    "200k|listing:drom:557211065"
   ],
   "messages": {
     "avito:8497548831": {
@@ -52504,6 +52506,32 @@
       "canonical_key": "listing:avito:8567931318",
       "mode": "200k",
       "sent_at": "2026-12-27T12:47:47.209911+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|557211065.html": {
+      "message_id": 4589,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Cobalt, 2012 1.5 л (106 л.с.) , бензин , механика , передний , 250 000 км 155 000 ₽ Челябинск 6 минут назад\\n💰 Цена: 155,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/cobalt/557211065.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/PquRCZYYxY0Z14Bj2xgwwBlSKizT0EwCs6hLxX2jVtvHSwD_UO36g1V1GP_odiLN5kJ00zu_WJgmMd7D/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/cobalt/557211065.html",
+      "source": "Drom",
+      "title": "Chevrolet Cobalt, 2012 1.5 л (106 л.с.) , бензин , механика , передний , 250 000 км 155 000 ₽ Челябинск 6 минут назад",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet cobalt 2012 1 5 л 106 л с бензин механика передний 250 000 км 155 000 челябинск 6 минут назад",
+        "price": 155000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:557211065",
+      "mode": "200k",
+      "sent_at": "2026-12-27T12:57:21.635236+00:00",
       "unavailable_checks": 0
     }
   },
