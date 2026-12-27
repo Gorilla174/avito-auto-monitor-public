@@ -153,3 +153,16 @@ An inbound webhook connector is also implemented:
 - The dashboard lists integrations, displays the secret only at creation, provides a sample curl request, lets owners/admins edit filters and templates, and shows the event log.
 
 These are development-grade capabilities. The worker runs in-process on SQLite, so only one app replica is supported; a crash after a run is claimed may miss that run. The webhook currently uses bearer-secret authentication rather than HMAC request signatures. PostgreSQL, durable queue/workers, secret rotation, HMAC signatures, audit logs, email verification, password reset, and production abuse controls remain release blockers.
+
+## Универсальный движок сценариев — первая реализация
+
+Единая модель сценария:
+- **Триггер:** входящий webhook или ручной запуск.
+- **Условия:** проверка вложенных полей JSON (eq, ne, exists, gt, gte, lt, lte, contains).
+- **Действия:** отправка сообщения в Telegram с безопасными переменными или запись результата в журнал.
+- **Состояния:** черновик → тест → активен/пауза.
+- **История:** отдельные записи запусков в пределах рабочего пространства.
+
+Все блоки выбираются из конечного реестра обработчиков; пользовательская конфигурация проходит серверную валидацию. Тестовый запуск не отправляет сообщения. События существующего webhook после его штатной обработки дополнительно передаются активным сценариям с триггером webhook.
+
+Это пока backend/API-слой. Визуальный конструктор, расписание как самостоятельный триггер, ветвления, циклы, исходящие HTTP-действия, версии с откатом и надёжная очередь — следующие этапы. До их реализации не рекламировать этот слой как полноценный production-конструктор.
