@@ -665,6 +665,8 @@ def customer_update_task(
                WHERE id = ? AND workspace_id = ?""",
             (status, task_id, workspace_id)
         )
+        if status == "paused":
+            set_task_enabled(conn, workspace_id, task_id, False, now_utc(), row["interval_minutes"])
         conn.commit()
         updated = conn.execute(
             "SELECT * FROM workspace_tasks WHERE id = ? AND workspace_id = ?",
@@ -711,6 +713,8 @@ def customer_telegram_status(workspace_id: str, user: dict[str, Any] = Depends(r
 
 @app.post("/api/workspaces/{workspace_id}/telegram/pairing")
 def customer_telegram_pairing(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    if not TELEGRAM_TOKEN:
+        raise HTTPException(status_code=503, detail="Telegram-бот пока не настроен на сервере.")
     with db() as conn:
         role = _workspace_role(conn, workspace_id, user["id"])
         if not role:
