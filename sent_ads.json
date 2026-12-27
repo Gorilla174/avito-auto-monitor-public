@@ -4337,7 +4337,9 @@
     "200k|511430290.html",
     "200k|listing:drom:511430290",
     "200k|avito:8631113319",
-    "200k|listing:avito:8631113319"
+    "200k|listing:avito:8631113319",
+    "200k|588939221.html",
+    "200k|listing:drom:588939221"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51496,6 +51498,32 @@
       "canonical_key": "listing:avito:8631113319",
       "mode": "200k",
       "sent_at": "2026-12-27T02:47:25.090793+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|588939221.html": {
+      "message_id": 4516,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2007 1.5 л (86 л.с.) , бензин , механика , передний , 246 000 км 101 000 ₽ отличная цена Челябинск 3 ми\\n💰 Цена: 101,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/588939221.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/tqy9GAMKwAU1gSYy6OnebuuU-PT2izHaNyCM0U9b63z8P94Kmdc4tuRcunhirAdVqISuHyxHST9HYP1f/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/588939221.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 л (86 л.с.) , бензин , механика , передний , 246 000 км 101 000 ₽ отличная цена Челябинск 3 ми",
+      "price": 101000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 л 86 л с бензин механика передний 246 000 км 101 000 отличная цена челябинск 3 ми",
+        "price": 101000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 246000
+      },
+      "canonical_key": "listing:drom:588939221",
+      "mode": "200k",
+      "sent_at": "2026-12-27T04:03:23.477604+00:00",
       "unavailable_checks": 0
     }
   },
