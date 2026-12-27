@@ -1000,9 +1000,11 @@ def customer_workflow_test(workspace_id: str, workflow_id: str,
                 {"workflow_id": workflow_id, "status": "filtered", "actions": []})
 
 
-@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run")
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run", status_code=202)
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/run", status_code=202)
 def customer_workflow_run(workspace_id: str, workflow_id: str,
                           payload: dict[str, Any] = {},
+                          idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
                           user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
     if len(json.dumps(payload, ensure_ascii=False, default=str)) > 16000:
         raise HTTPException(status_code=413, detail="Данные запуска превышают 16 КБ.")
@@ -1015,9 +1017,15 @@ def customer_workflow_run(workspace_id: str, workflow_id: str,
             raise HTTPException(status_code=403, detail="Недостаточно прав для запуска сценария.")
         if workflow["status"] != "active" or workflow["trigger_type"] != "manual":
             raise HTTPException(status_code=409, detail="Ручной запуск доступен только активному сценарию с триггером manual.")
-    result = _dispatch_registered_workflows(workspace_id, payload, "manual", dry_run=False, only_workflow_id=workflow_id)
-    return next((item for item in result if item["workflow_id"] == workflow_id),
-                {"workflow_id": workflow_id, "status": "filtered"})
+    request_key = idempotency_key or str(uuid.uuid4())
+    try:
+        with db() as conn:
+            queued = enqueue_job(conn, workspace_id, workflow_id, "manual", payload,
+                                 "manual:" + workflow_id + ":" + request_key, now_utc())
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"workflow_id": workflow_id, "job_id": queued["id"], "status": queued["status"],
+            "attempts": queued["attempts"]}
 
 
 @app.get("/api/workspaces/{workspace_id}/workflows/{workflow_id}/runs")
