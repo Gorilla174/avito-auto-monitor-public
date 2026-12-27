@@ -162,7 +162,7 @@ def set_task_enabled(
              next_run_at=excluded.next_run_at,
              failure_count=CASE WHEN excluded.enabled=1 THEN 0 ELSE workspace_task_runtime.failure_count END,
              updated_at=excluded.updated_at""",
-        (task_id, workspace_id, 1 if enabled else 0, next_run, now_text, now_text)
+        (task_id, workspace_id, 1 if enabled else 0, next_run, now_text)
     )
     conn.commit()
 
