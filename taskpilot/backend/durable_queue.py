@@ -168,7 +168,7 @@ def complete_job(conn: sqlite3.Connection, job_id: str, now: datetime) -> bool:
     return cursor.rowcount == 1
 
 
-def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: datetime) -> dict[str, Any] | None:
+def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: datetime, *, retryable: bool = True) -> dict[str, Any] | None:
     row = conn.execute(
         "SELECT attempts,max_attempts FROM workflow_jobs WHERE id=? AND status='running'",
         (job_id,),
@@ -177,7 +177,7 @@ def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: dateti
         return None
     attempts, maximum = int(row["attempts"]), int(row["max_attempts"])
     safe_error = "".join(ch for ch in str(error_code) if ch.isalnum() or ch in "_-")[:80] or "ExecutionError"
-    if attempts >= maximum:
+    if attempts >= maximum or not retryable:
         status = "dead"
         available_at = _stamp(now)
         finished_at = _stamp(now)
