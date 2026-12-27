@@ -158,3 +158,15 @@ This is an early single-process SQLite worker, not a durable distributed queue. 
 Workspace owners/admins can create and revoke inbound webhook integrations. The secret is returned once and only its SHA-256 hash is stored. External systems send JSON via HTTPS POST with Authorization: Bearer <secret>. Payloads are limited to 16 KB, each endpoint is limited to 30 events per minute, and an optional Idempotency-Key prevents duplicate delivery. Events are logged with a short preview, not the full payload. Delivery is sent to the Telegram destination paired to that workspace.
 
 Each webhook can now define exact-match JSON filters (for example `event.type=lead.created`) and a safe message template (for example `Новая заявка: {{lead.name}}`). Non-matching events are recorded as filtered and are not sent to Telegram. Templates support only JSON field placeholders; arbitrary code and template expressions are not evaluated. The current webhook uses a high-entropy bearer secret, not an HMAC signature. Do not treat it as a production integration until signature verification, secret rotation, audit controls, and operational hardening are complete.
+
+## Universal workflow engine — first development slice
+
+The customer API now supports reusable, workspace-scoped workflows built from registered blocks:
+- Triggers: inbound webhook events and explicit manual runs.
+- Conditions: nested JSON field checks using equals/not-equals, exists, numeric comparisons, and contains.
+- Actions: Telegram message with safe field placeholders, or an execution-log entry.
+- Lifecycle: create draft, dry-run test without sending messages, activate/pause, manual run, and per-workflow execution history.
+- Webhook events are dispatched to active webhook-triggered workflows after the existing webhook notification path succeeds.
+- Every workflow is validated against a finite registry. Unknown keys, unsupported triggers/actions, oversized step lists, and arbitrary code are rejected.
+
+This is the first engine slice, not yet a visual drag-and-drop builder. Scheduled triggers, outbound HTTP actions, branching/loops, durable queues, and editing/version rollback are not implemented. Workflow execution is synchronous inside the API process and inherits the current single-instance SQLite limitations. Do not expose it as a production service yet.
