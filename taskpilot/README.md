@@ -14,15 +14,16 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 
 ## Commercial SaaS direction
 
-TaskPilot is being developed as a universal, multi-tenant business automation SaaS with customer workspaces, team roles, a template catalog, usage limits, and recurring subscriptions. The product baseline, security release blockers, and phased delivery plan are documented in [SAAS_PRODUCT_SPEC.md](SAAS_PRODUCT_SPEC.md). This direction does not mean those capabilities are already implemented: the current service remains a single-operator development prototype and must not be offered to paying customers yet.
+TaskPilot is being developed as a universal, multi-tenant business automation SaaS with customer accounts, workspaces, team roles, a template catalog, tenant-scoped reminders, inbound webhooks, usage limits, and recurring subscriptions. The product baseline, security release blockers, and phased delivery plan are documented in [SAAS_PRODUCT_SPEC.md](SAAS_PRODUCT_SPEC.md). The current implementation is still a development prototype and must not be offered to paying customers yet.
 
 ## Not implemented yet
 
-- Multi-tenant accounts, registration, billing, and customer self-service bot onboarding.
-- LLM-based natural-language planning.
+- Email verification, password reset, production session hardening, and abuse controls.
+- Billing, payment-provider integration, usage metering, and plan entitlements.
+- A connected LLM provider for natural-language planning.
 - RSS, website, marketplace, document, and vehicle-monitor adapters.
-- Distributed workers, a durable queue, and multi-instance scheduling.
-- Production deployment and end-to-end tests against a real Telegram bot.
+- PostgreSQL, distributed workers, a durable queue, and multi-instance scheduling.
+- Production deployment and end-to-end tests against a customer Telegram bot.
 
 The existing Avito monitor is deliberately left untouched. Its parsers will later be integrated behind a dedicated vehicle-monitor adapter after their inputs, rate limits, and per-customer isolation are reviewed.
 
@@ -103,8 +104,9 @@ Scheduled jobs run inside the API process. Run exactly one application worker/re
 
 The dashboard catalog is grouped by business area and clearly separates implemented features from roadmap items.
 
-Currently executable:
-- **Recurring Telegram reminders** — create, schedule, pause, resume, run, and inspect run history.
+Currently executable in the development prototype:
+- **Recurring Telegram reminders** — company-specific Telegram pairing, schedule, activation, pause, execution history, retry, and automatic pause after repeated delivery failures.
+- **Inbound webhook notifications** — create a per-workspace secret endpoint, accept JSON events from CRM/forms/external services, deliver to that workspace's Telegram chat, deduplicate requests with Idempotency-Key, and inspect the event log.
 
 Planned integrations (not executable yet):
 - New lead notifications and lead-response follow-up.
@@ -133,3 +135,21 @@ The customer workspace now has a **Describe a task** panel. An authenticated use
 - saving a draft stores configuration only. It does not activate or execute a customer workflow.
 
 The planner never generates code and never invokes arbitrary tools. A future LLM adapter must produce the same validated plan contract and remain limited to registered handlers. Customer execution, tenant-specific Telegram destinations, and reliable workers remain unimplemented.
+
+## Tenant-aware customer execution — development slice
+
+Customer reminders are now executed by a separate in-process worker and never use the legacy operator chat ID:
+- A workspace owner/admin creates a one-time Telegram pairing code in the dashboard.
+- The company opens the TaskPilot bot in a private chat and sends /connect CODE.
+- The code is stored as a hash, expires after 10 minutes, and can be consumed once.
+- Each workspace has its own Telegram destination. Activating a reminder requires that destination.
+- The worker claims due tasks transactionally from SQLite, records run history, retries delivery failures with short backoff, and automatically disables a task after three consecutive failures.
+- Disconnecting Telegram pauses all reminders for that workspace.
+
+This is an early single-process SQLite worker, not a durable distributed queue. A process crash after a run is claimed may miss that run; use one application replica only until PostgreSQL and a durable worker/queue are implemented.
+
+## Inbound webhook connector — development slice
+
+Workspace owners/admins can create and revoke inbound webhook integrations. The secret is returned once and only its SHA-256 hash is stored. External systems send JSON via HTTPS POST with Authorization: Bearer <secret>. Payloads are limited to 16 KB, each endpoint is limited to 30 events per minute, and an optional Idempotency-Key prevents duplicate delivery. Events are logged with a short preview, not the full payload. Delivery is sent to the Telegram destination paired to that workspace.
+
+The current webhook uses a high-entropy bearer secret, not an HMAC signature. Do not treat it as a production integration until signature verification, secret rotation, audit controls, and operational hardening are complete.
