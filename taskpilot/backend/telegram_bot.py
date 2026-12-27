@@ -101,12 +101,14 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             token,
             int(chat_id),
             "TaskPilot AI — управление задачами и уведомлениями.\n"
+            "/catalog — каталог автоматизаций\n"
             "/status — состояние сервиса\n"
             "/tasks — список задач\n"
-            "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание (от 15 минут)\n"
+            "/reminder МИНУТЫ | НАЗВАНИЕ | ТЕКСТ — создать напоминание (15–43200 минут)\n"
             "/pause ID — приостановить задачу\n"
             "/resume ID — возобновить задачу\n"
-            "/help — эта справка."
+            "/help — эта справка.\n\n"
+            "Сейчас доступен запуск регулярных Telegram-напоминаний; остальные сценарии каталога пока в разработке."
         )
     elif COMMAND_HANDLER is not None:
         db_path = os.getenv(
