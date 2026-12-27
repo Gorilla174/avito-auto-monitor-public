@@ -199,3 +199,5 @@ The workflow builder now offers a visual condition editor for field paths, compa
 The rules-based planner has been upgraded to ranked capability matching with confidence metadata and ambiguity handling. When a request could mean multiple automation types, it asks for clarification rather than silently selecting one. This remains a deterministic rules engine, not a connected LLM; provider integration and structured-output validation are still future work.
 
 New automated tests cover quota accounting, workspace-scoped usage, free-plan limits, and cross-workspace API isolation. These changes do not constitute production certification; the full test suite and runtime release gates must pass before deployment.
+
+The catalog UI now supports combined text search across template names, descriptions, categories, workflows, and requirements, together with the existing category filters.
