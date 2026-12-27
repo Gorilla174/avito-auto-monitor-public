@@ -492,6 +492,7 @@ async def security_middleware(request: Request, call_next):
         response.headers["Pragma"] = "no-cache"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
     return response
 
 def _set_customer_cookies(response: Response, token: str) -> None:
@@ -775,8 +776,8 @@ def workspace_invite(
     try:
         with db() as conn:
             result = create_workspace_invite(conn, workspace_id, user["id"], payload.email, payload.role)
-            write_audit_event(conn, workspace_id, user["id"], "member.invited", "member", None,
-                              {"role": payload.role})
+            write_audit_event(conn, workspace_id, user["id"], "member.invited", "invite", result["invite_id"],
+                              {"role": payload.role, "target_email": payload.email})
             conn.commit()
             return result
     except PermissionError as exc:
