@@ -784,7 +784,12 @@ def account_runtime_check(
         finally:
             probe.unlink(missing_ok=True)
     peer = request.client.host if request.client else "unknown"
-    forwarded = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
+    forwarded = []
+    for part in request.headers.get("x-forwarded-for", "").split(",")[:10]:
+        try:
+            forwarded.append(ipaddress.ip_address(part.strip()).compressed)
+        except ValueError:
+            continue
     return {
         "cookie_session_authenticated": True,
         "cookie_secure": COOKIE_SECURE,
@@ -792,6 +797,7 @@ def account_runtime_check(
         "trusted_proxy_peer_ip": peer,
         "trusted_proxy_peer_configured": _is_trusted_proxy(peer),
         "forwarded_for_hops": len(forwarded),
+        "forwarded_for_chain": forwarded,
         "effective_client_ip": _client_ip(request),
         "database_path": str(DB_PATH),
         "database_on_persistent_volume": DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()) if FADEHOST_VOLUME_AVAILABLE else False,
