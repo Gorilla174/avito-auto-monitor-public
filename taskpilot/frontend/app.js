@@ -117,6 +117,19 @@
       </div>`).join("");
   }
 
+
+  async function loadTelegramConnection() {
+    const panel = $("telegram-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    const canManage = workspace && (workspace.role === "owner" || workspace.role === "admin");
+    $("telegram-pair-btn").hidden = !canManage;
+    const state = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/telegram");
+    $("telegram-status").textContent = state.connected ? "Telegram подключён. Уведомления этой компании будут приходить в привязанный личный чат." : "Telegram пока не подключён. Сначала привяжи личный чат компании.";
+    $("telegram-disconnect-btn").hidden = !state.connected || !canManage;
+    if (!state.connected) $("telegram-pair-result").hidden = true;
+  }
   async function loadCustomerTasks() {
     if (!customerToken || !activeWorkspaceId) {
       $("tasks").innerHTML = '<p class="muted">Войди в аккаунт и выбери рабочее пространство.</p>';
@@ -221,6 +234,7 @@
       await loadCatalog();
       await loadCustomerTasks();
       await loadTeam();
+      await loadTelegramConnection();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -301,10 +315,41 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadCustomerTasks(); await loadTeam(); }
+    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
 
+
+  $("telegram-pair-btn").addEventListener("click", async () => {
+    const button = $("telegram-pair-btn");
+    button.disabled = true;
+    try {
+      const pairing = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/telegram/pairing", {method: "POST"});
+      $("telegram-pair-command").textContent = "/connect " + pairing.code;
+      $("telegram-pair-result").hidden = false;
+      setStatus($("telegram-status"), "Код создан. Подключи Telegram в течение 10 минут.", "ok");
+    } catch (error) { setStatus($("telegram-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
+  $("copy-telegram-pair-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("telegram-pair-command").textContent);
+      $("copy-telegram-pair-btn").textContent = "Скопировано";
+    } catch (_) { $("copy-telegram-pair-btn").textContent = "Выдели команду и скопируй вручную"; }
+  });
+
+  $("telegram-disconnect-btn").addEventListener("click", async () => {
+    if (!confirm("Отключить Telegram? Все автоматизации компании будут приостановлены.")) return;
+    const button = $("telegram-disconnect-btn");
+    button.disabled = true;
+    try {
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/telegram", {method: "DELETE"});
+      await loadTelegramConnection();
+      await loadCustomerTasks();
+    } catch (error) { setStatus($("telegram-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
   $("invite-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("invite-form").querySelector("button");
