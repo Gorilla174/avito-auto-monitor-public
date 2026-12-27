@@ -121,3 +121,15 @@ Roadmap cards describe intended workflows and required integrations. They must n
 ## Workspace teams (development only)
 
 The customer workspace API supports listing members, creating 72-hour single-use invitation tokens, accepting invitations while signed in with the invited email address, and owner-managed role changes/removal. Owners and admins can invite members/viewers; only owners can invite admins or change/remove members. Invitation tokens must be shared manually: outbound email delivery is not configured. Email verification and production security controls remain outstanding, so this is not ready for public customer onboarding.
+
+
+## Natural-language workflow planner — first development slice
+
+The customer workspace now has a **Describe a task** panel. An authenticated user can submit a plain-language request to the workspace-scoped planning endpoint. The current planner is deterministic and rules-based (rules_v1), not an LLM:
+- it matches requests to registered capability IDs;
+- it returns clarifying questions for ambiguous requests;
+- it marks roadmap capabilities as planned and never pretends they can run;
+- for the currently registered reminder capability, it can create a configuration draft with a parsed interval;
+- saving a draft stores configuration only. It does not activate or execute a customer workflow.
+
+The planner never generates code and never invokes arbitrary tools. A future LLM adapter must produce the same validated plan contract and remain limited to registered handlers. Customer execution, tenant-specific Telegram destinations, and reliable workers remain unimplemented.
