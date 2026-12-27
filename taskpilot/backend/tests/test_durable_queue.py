@@ -55,6 +55,20 @@ class DurableQueueTests(unittest.TestCase):
         self.assertEqual(self.conn.execute("SELECT attempts FROM workflow_jobs").fetchone()[0], MAX_ATTEMPTS)
         self.assertEqual(self.conn.execute("SELECT last_error FROM workflow_jobs").fetchone()[0], "TimeoutError")
 
+    def test_second_worker_cannot_claim_an_unexpired_job(self):
+        enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:exclusive", self.now)
+        first = claim_jobs(self.conn, self.now, 1)
+        second = claim_jobs(self.conn, self.now + timedelta(seconds=10), 1)
+        self.assertEqual(len(first), 1)
+        self.assertEqual(second, [])
+
+    def test_permanent_error_goes_to_dead_letter_without_retry(self):
+        job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:permanent", self.now)
+        claim_jobs(self.conn, self.now, 1)
+        outcome = fail_job(self.conn, job["id"], "ValueError", self.now, retryable=False)
+        self.assertEqual(outcome["status"], "dead")
+        self.assertEqual(self.conn.execute("SELECT attempts FROM workflow_jobs").fetchone()[0], 1)
+
     def test_expired_lease_can_be_reclaimed_after_worker_crash(self):
         job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:4", self.now)
         first = claim_jobs(self.conn, self.now, 1)
