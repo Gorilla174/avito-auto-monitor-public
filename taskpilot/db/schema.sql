@@ -85,3 +85,62 @@ CREATE TABLE audit_events (
 CREATE INDEX tasks_due_idx ON tasks(status, next_run_at);
 CREATE INDEX task_runs_task_started_idx ON task_runs(task_id, started_at DESC);
 CREATE INDEX audit_events_tenant_created_idx ON audit_events(tenant_id, created_at DESC);
+
+-- Tenant-scoped Telegram destinations. The raw chat ID is a destination reference,
+-- not a bot token or provider credential.
+CREATE TABLE workspace_telegram_destinations (
+    tenant_id UUID PRIMARY KEY REFERENCES tenants(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    linked_by UUID NOT NULL REFERENCES users(id),
+    connected_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE workspace_telegram_pairings (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    created_by UUID NOT NULL REFERENCES users(id),
+    code_hash TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    expires_at TIMESTAMPTZ NOT NULL,
+    consumed_at TIMESTAMPTZ
+);
+
+CREATE TABLE task_runtime (
+    task_id UUID PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    next_run_at TIMESTAMPTZ,
+    last_run_at TIMESTAMPTZ,
+    failure_count INTEGER NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE webhook_integrations (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    created_by UUID NOT NULL REFERENCES users(id),
+    name TEXT NOT NULL,
+    secret_hash TEXT NOT NULL,
+    filters JSONB NOT NULL DEFAULT '{}',
+    message_template TEXT NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_received_at TIMESTAMPTZ
+);
+
+CREATE TABLE webhook_events (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    webhook_id UUID NOT NULL REFERENCES webhook_integrations(id) ON DELETE CASCADE,
+    idempotency_key TEXT,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    status TEXT NOT NULL,
+    outcome TEXT NOT NULL DEFAULT 'sent',
+    payload_preview TEXT NOT NULL,
+    error_code TEXT,
+    UNIQUE (webhook_id, idempotency_key)
+);
+
+CREATE INDEX task_runtime_due_idx ON task_runtime(enabled, next_run_at);
+CREATE INDEX webhook_events_rate_idx ON webhook_events(webhook_id, received_at);
+CREATE INDEX webhook_events_tenant_received_idx ON webhook_events(tenant_id, received_at DESC);
