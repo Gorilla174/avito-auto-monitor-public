@@ -81,7 +81,9 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
         return
     command = text.split()[0].split("@")[0].lower()
     if command == "/start":
-        _save_chat_id(int(chat_id))
+        # Public /start must never grant the legacy operator role. Existing
+        # operator binding is retained in SQLite; new deployments may set
+        # TASKPILOT_CHAT_ID explicitly.
         _reply(
             token,
             int(chat_id),
@@ -140,7 +142,8 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             row = conn.execute(
                 "SELECT value FROM taskpilot_settings WHERE key='telegram_chat_id'"
             ).fetchone()
-        if row and str(row[0]) == str(chat_id):
+        operator_chat_id = str(row[0]) if row else os.getenv("TASKPILOT_CHAT_ID", "")
+        if operator_chat_id and operator_chat_id == str(chat_id):
             try:
                 result = COMMAND_HANDLER(text.split("@", 1)[0].strip())
             except Exception:
