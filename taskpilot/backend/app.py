@@ -542,6 +542,12 @@ def customer_delete_task(
     return {"status": "deleted"}
 
 
+@app.get("/api/customer/catalog")
+def customer_catalog(user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
+    """Catalog available to authenticated customer accounts."""
+    return catalog()
+
+
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": "0.1.0"}
