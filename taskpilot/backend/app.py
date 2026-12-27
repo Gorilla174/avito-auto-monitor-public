@@ -289,7 +289,7 @@ async def lifespan(_: FastAPI):
     WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
     WORKER_THREAD.start()
     if TELEGRAM_TOKEN:
-        start_polling(TELEGRAM_TOKEN)
+        start_polling(TELEGRAM_TOKEN, handle_github_command)
     start_command_bridge(handle_github_command, telegram_send)
     yield
     stop_command_bridge()
