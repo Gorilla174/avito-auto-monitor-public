@@ -18,15 +18,15 @@ class TaskPilotMvpTests(unittest.TestCase):
         taskpilot.DB_PATH = self.original_db
         self.temp_dir.cleanup()
 
-    def test_catalog_marks_only_reminder_available(self):
+    def test_catalog_marks_supported_capabilities_available(self):
         items = taskpilot.catalog()
         available = [item["id"] for item in items if item["status"] == "available"]
-        self.assertEqual(available, ["telegram_reminder"])
+        self.assertEqual(available, ["telegram_reminder", "webhook_notifications"])
 
     def test_catalog_contains_business_automation_roadmap(self):
         items = taskpilot.catalog()
-        self.assertEqual(len(items), 11)
-        self.assertEqual(sum(item["status"] == "available" for item in items), 1)
+        self.assertEqual(len(items), 12)
+        self.assertEqual(sum(item["status"] == "available" for item in items), 2)
         self.assertTrue(all(item.get("category") for item in items))
         self.assertTrue(all(item.get("workflow") for item in items))
 
