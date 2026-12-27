@@ -260,11 +260,22 @@ def customer_scheduler_loop() -> None:
         try:
             with db() as conn:
                 due = claim_due_tasks(conn, now_utc(), limit=10)
-                due_workflows = claim_due_workflows(conn, now_utc(), limit=10)
-            for scheduled in due_workflows:
+                enqueue_due_schedules(conn, now_utc(), limit=50)
+                jobs = claim_jobs(conn, now_utc(), limit=10)
+            for job in jobs:
                 if STOP_EVENT.is_set():
                     break
-                _dispatch_registered_workflows(scheduled["workspace_id"], {}, "schedule", dry_run=False, only_workflow_id=scheduled["workflow_id"])
+                try:
+                    outcomes = _dispatch_registered_workflows(
+                        job["workspace_id"], job["payload"], job["trigger_type"],
+                        dry_run=False, only_workflow_id=job["workflow_id"], raise_on_failure=True
+                    )
+                    with db() as conn:
+                        complete_job(conn, job["id"], now_utc())
+                except Exception as exc:
+                    logging.warning("Queued workflow job failed: %s", type(exc).__name__)
+                    with db() as conn:
+                        fail_job(conn, job["id"], type(exc).__name__, now_utc())
             for task in due:
                 if STOP_EVENT.is_set():
                     break
@@ -1201,13 +1212,18 @@ async def receive_customer_webhook(
         with db() as conn:
             finish_webhook_event(conn, event_id, False, type(exc).__name__)
         raise HTTPException(status_code=502, detail="Событие принято, но уведомление не доставлено. Повтори запрос с тем же Idempotency-Key.") from exc
-    try:
-        _dispatch_registered_workflows(webhook["workspace_id"], payload, "webhook", dry_run=False)
-    except Exception:
-        logging.exception("Workflow event dispatch failed")
     with db() as conn:
+        workflows = conn.execute(
+            """SELECT id FROM workspace_workflows
+               WHERE workspace_id=? AND trigger_type='webhook' AND status='active'""",
+            (webhook["workspace_id"],)
+        ).fetchall()
+        for workflow in workflows:
+            enqueue_job(conn, webhook["workspace_id"], workflow["id"], "webhook", payload,
+                        "webhook:" + event_id + ":" + workflow["id"], now_utc())
         finish_webhook_event(conn, event_id, True)
-    return {"status": "delivered", "event_id": event_id}
+    return {"status": "delivered", "event_id": event_id,
+            "queued_workflows": len(workflows)}
 @app.post("/api/workspaces/{workspace_id}/plan")
 def customer_plan_task(
     workspace_id: str,
