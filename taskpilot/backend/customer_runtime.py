@@ -74,9 +74,14 @@ def init_customer_runtime_db(conn: sqlite3.Connection) -> None:
 def create_pairing_code(
     conn: sqlite3.Connection, workspace_id: str, user_id: str, now: datetime
 ) -> dict[str, Any]:
-    code = secrets.token_hex(4).upper()
+    code = secrets.token_hex(8).upper()
     created = now.isoformat()
     expires = (now + timedelta(minutes=PAIRING_TTL_MINUTES)).isoformat()
+    conn.execute(
+        """UPDATE workspace_telegram_pairings SET consumed_at=?
+           WHERE workspace_id=? AND consumed_at IS NULL""",
+        (created, workspace_id)
+    )
     conn.execute(
         """INSERT INTO workspace_telegram_pairings
            (id,workspace_id,created_by,code_hash,created_at,expires_at)
@@ -95,7 +100,7 @@ def create_pairing_code(
 def consume_pairing_code(
     conn: sqlite3.Connection, code: str, chat_id: int, now: datetime
 ) -> dict[str, str]:
-    if not code or len(code.strip()) != 8 or not code.strip().isalnum():
+    if not code or len(code.strip()) != 16 or not code.strip().isalnum():
         raise ValueError("Код подключения некорректен.")
     if int(chat_id) <= 0:
         raise ValueError("Подключить можно только личный Telegram-чат.")
