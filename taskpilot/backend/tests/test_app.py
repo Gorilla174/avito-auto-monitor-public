@@ -40,6 +40,24 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertEqual(len(runs), 1)
         self.assertEqual(runs[0]["status"], "success")
 
+    def test_github_command_help_is_allowlisted(self):
+        result = taskpilot.handle_github_command("/help")
+        self.assertIn("/reminder", result)
+        self.assertIn("/pause", result)
+
+    def test_github_command_creates_reminder(self):
+        result = taskpilot.handle_github_command(
+            "/reminder 60 | Daily report | Send the daily report"
+        )
+        self.assertIn("Задача создана", result)
+        with taskpilot.db() as conn:
+            count = conn.execute("SELECT COUNT(*) FROM tasks").fetchone()[0]
+        self.assertEqual(count, 1)
+
+    def test_github_command_rejects_unknown_commands(self):
+        result = taskpilot.handle_github_command("python os.system('rm -rf /')")
+        self.assertIn("Неизвестная команда", result)
+
     def test_unavailable_task_type_is_rejected(self):
         with self.assertRaises(ValueError):
             taskpilot.TaskCreate(
