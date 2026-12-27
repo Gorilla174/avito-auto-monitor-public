@@ -83,7 +83,7 @@ def _usage(conn: sqlite3.Connection, workspace_id: str) -> dict[str, int]:
         "workflows": ("workspace_workflows", "workspace_id=?"),
         "active_workflows": ("workspace_workflows", "workspace_id=? AND status='active'"),
         "reminders": ("workspace_tasks", "workspace_id=?"),
-        "connections": ("workspace_connections", "workspace_id=?"),
+        "connections": ("workspace_integrations", "workspace_id=?"),
         "members": ("workspace_memberships", "workspace_id=?"),
     }
     result: dict[str, int] = {}
