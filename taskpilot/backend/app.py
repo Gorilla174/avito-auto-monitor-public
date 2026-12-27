@@ -40,7 +40,23 @@ from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_con
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
-DB_PATH = Path(os.getenv("TASKPILOT_DB", str(BASE_DIR / "taskpilot.sqlite3")))
+FADEHOST_DATA_ROOT = Path("/data")
+FADEHOST_VOLUME_AVAILABLE = FADEHOST_DATA_ROOT.exists()
+DEFAULT_DATA_DIR = Path(os.getenv(
+    "TASKPILOT_DATA_DIR",
+    str(FADEHOST_DATA_ROOT / "storage" if FADEHOST_VOLUME_AVAILABLE else BASE_DIR)
+)).resolve()
+if FADEHOST_VOLUME_AVAILABLE and not DEFAULT_DATA_DIR.is_relative_to(FADEHOST_DATA_ROOT.resolve()):
+    raise RuntimeError("TASKPILOT_DATA_DIR must be inside FadeHost's persistent /data volume")
+CONFIGURED_DB_PATH = Path(os.getenv("TASKPILOT_DB", str(DEFAULT_DATA_DIR / "taskpilot.sqlite3")))
+if FADEHOST_VOLUME_AVAILABLE and not CONFIGURED_DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()):
+    # Older releases stored SQLite under /data/app (the deployable code checkout).
+    # Move it using SQLite's backup API at startup, then keep using /data/storage.
+    LEGACY_DB_PATH = CONFIGURED_DB_PATH if CONFIGURED_DB_PATH.is_absolute() else (Path.cwd() / CONFIGURED_DB_PATH)
+    DB_PATH = DEFAULT_DATA_DIR / "taskpilot.sqlite3"
+else:
+    LEGACY_DB_PATH = None
+    DB_PATH = CONFIGURED_DB_PATH
 API_KEY = os.getenv("TASKPILOT_API_KEY", "")
 TELEGRAM_TOKEN = os.getenv("TASKPILOT_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TASKPILOT_CHAT_ID", "")
@@ -60,6 +76,35 @@ def now_utc() -> datetime:
 
 def iso(value: datetime) -> str:
     return value.isoformat()
+
+
+def prepare_persistent_database() -> None:
+    """Move an existing app-checkout SQLite database into FadeHost's durable volume."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if DB_PATH.exists():
+        return
+    candidates = []
+    if LEGACY_DB_PATH is not None:
+        candidates.append(LEGACY_DB_PATH)
+    old_default = BASE_DIR / "taskpilot.sqlite3"
+    if old_default != DB_PATH:
+        candidates.append(old_default)
+    for source in candidates:
+        if source.exists() and source.is_file():
+            source_conn = sqlite3.connect(str(source), timeout=20)
+            target_conn = sqlite3.connect(str(DB_PATH), timeout=20)
+            try:
+                source_conn.backup(target_conn)
+                target_conn.commit()
+                check = target_conn.execute("PRAGMA quick_check").fetchone()
+                if not check or check[0] != "ok":
+                    target_conn.close()
+                    DB_PATH.unlink(missing_ok=True)
+                    raise RuntimeError("SQLite integrity check failed during persistent-volume migration")
+            finally:
+                source_conn.close()
+                target_conn.close()
+            break
 
 
 def connect() -> sqlite3.Connection:
@@ -406,6 +451,7 @@ def scheduler_loop() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global WORKER_THREAD, CUSTOMER_WORKER_THREAD
+    prepare_persistent_database()
     init_db()
     STOP_EVENT.clear()
     WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
@@ -709,6 +755,39 @@ def auth_logout(request: Request, response: Response, user: dict[str, Any] = Dep
         revoke_session(conn, supplied)
     _clear_customer_cookies(response)
     return {"status": "logged_out"}
+
+
+@app.get("/api/account/runtime-check")
+def account_runtime_check(
+    request: Request,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, Any]:
+    """Authenticated owner-only check of cookie, proxy and persistent SQLite runtime."""
+    with db() as conn:
+        workspaces = list_user_workspaces(conn, user["id"])
+        if not any(item.get("role") == "owner" for item in workspaces):
+            raise HTTPException(status_code=403, detail="Проверка доступна владельцу рабочего пространства.")
+        integrity = conn.execute("PRAGMA quick_check").fetchone()
+        conn.execute("CREATE TABLE IF NOT EXISTS _runtime_storage_probe (id INTEGER PRIMARY KEY, checked_at TEXT NOT NULL)")
+        conn.execute("INSERT INTO _runtime_storage_probe(checked_at) VALUES (?)", (now_utc().isoformat(),))
+        conn.execute("DELETE FROM _runtime_storage_probe WHERE id NOT IN (SELECT id FROM _runtime_storage_probe ORDER BY id DESC LIMIT 1)")
+        conn.commit()
+        storage_ok = bool(conn.execute("SELECT COUNT(*) FROM _runtime_storage_probe").fetchone()[0])
+    peer = request.client.host if request.client else "unknown"
+    forwarded = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
+    return {
+        "cookie_session_authenticated": True,
+        "cookie_secure": COOKIE_SECURE,
+        "cookie_host_only": True,
+        "trusted_proxy_peer_ip": peer,
+        "trusted_proxy_peer_configured": _is_trusted_proxy(peer),
+        "forwarded_for_hops": len(forwarded),
+        "effective_client_ip": _client_ip(request),
+        "database_path": str(DB_PATH),
+        "database_on_persistent_volume": DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()) if FADEHOST_VOLUME_AVAILABLE else False,
+        "sqlite_integrity": integrity[0] if integrity else "unknown",
+        "sqlite_write_check": "ok" if storage_ok else "failed",
+    }
 
 
 @app.get("/api/auth/me")
