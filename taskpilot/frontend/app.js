@@ -679,7 +679,9 @@
         catch (_) { throw new Error("Тестовые данные должны быть корректным JSON."); }
         if (!payload || Array.isArray(payload) || typeof payload !== "object") throw new Error("Тестовые данные должны быть JSON-объектом.");
         const result = await customerApi(base + (action === "test" ? "/test" : "/run"), {method: "POST", body: JSON.stringify(payload)});
-        alert(action === "test" ? "Результат проверки: " + result.status + ". Сообщения не отправлялись." : "Результат запуска: " + result.status);
+        alert(action === "test"
+          ? "Результат проверки: " + result.status + ". Сообщения не отправлялись."
+          : "Задание принято в очередь: " + result.status + ". ID: " + result.job_id + ". Выполнение происходит в фоне.");
       } else if (action === "runs") {
         const existing = button.closest(".webhook-row").querySelector(".task-run-list");
         if (existing) { existing.remove(); button.textContent = "История"; return; }
