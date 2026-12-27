@@ -37,6 +37,7 @@ from integration_connections import (init_connection_db, list_connections, creat
 from audit_log import init_audit_db, write_audit_event, list_audit_events
 from integration_action_executor import execute_workspace_integration_action
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
+from plan_entitlements import init_entitlements_db, workspace_entitlements, require_capacity, QuotaExceeded
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -183,6 +184,7 @@ def init_db() -> None:
         init_queue_db(conn)
         init_connection_db(conn)
         init_audit_db(conn)
+        init_entitlements_db(conn)
         conn.commit()
 
 
@@ -870,11 +872,14 @@ def workspace_invite(
 ) -> dict[str, Any]:
     try:
         with db() as conn:
+            require_capacity(conn, workspace_id, "members")
             result = create_workspace_invite(conn, workspace_id, user["id"], payload.email, payload.role)
             write_audit_event(conn, workspace_id, user["id"], "member.invited", "invite", result["invite_id"],
                               {"role": payload.role, "target_email": payload.email})
             conn.commit()
             return result
+    except QuotaExceeded as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
@@ -972,6 +977,14 @@ def customer_list_tasks(
     return [_customer_task_dict(row) for row in rows]
 
 
+@app.get("/api/workspaces/{workspace_id}/plan")
+def customer_workspace_plan(workspace_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        return workspace_entitlements(conn, workspace_id)
+
+
 @app.post("/api/workspaces/{workspace_id}/tasks", status_code=201)
 def customer_create_task(
     workspace_id: str,
@@ -985,6 +998,10 @@ def customer_create_task(
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
         if role == "viewer":
             raise HTTPException(status_code=403, detail="Недостаточно прав для создания автоматизаций.")
+        try:
+            require_capacity(conn, workspace_id, "reminders")
+        except QuotaExceeded as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         conn.execute(
             """INSERT INTO workspace_tasks
                (id, workspace_id, created_by, name, task_type, message,
@@ -1259,12 +1276,15 @@ def customer_workflow_create(workspace_id: str, payload: WorkflowCreateRequest,
         if role == "viewer":
             raise HTTPException(status_code=403, detail="Недостаточно прав для создания сценария.")
         try:
+            require_capacity(conn, workspace_id, "workflows")
             result = create_workflow(conn, workspace_id, user["id"], payload.name,
                                      payload.description, payload.config, now_utc())
             write_audit_event(conn, workspace_id, user["id"], "workflow.created",
                               "workflow", result["id"],
                               {"name": payload.name, "trigger_type": payload.config.get("trigger", {}).get("type", "unknown")})
             return result
+        except QuotaExceeded as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -1279,6 +1299,12 @@ def customer_workflow_status(workspace_id: str, workflow_id: str, payload: Workf
             raise HTTPException(status_code=404, detail="Сценарий не найден.")
         if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
             raise HTTPException(status_code=403, detail="Недостаточно прав для изменения сценария.")
+        if payload.status == "active":
+            try:
+                require_capacity(conn, workspace_id, "active_workflows")
+            except QuotaExceeded as exc:
+                if workflow["status"] != "active":
+                    raise HTTPException(status_code=409, detail=str(exc)) from exc
         if payload.status == "active" and workflow["trigger_type"] == "webhook":
             if not conn.execute("SELECT 1 FROM workspace_webhooks WHERE workspace_id=? AND enabled=1 LIMIT 1", (workspace_id,)).fetchone():
                 raise HTTPException(status_code=409, detail="Сначала создай и включи входящий webhook.")
@@ -1381,6 +1407,7 @@ def customer_connections_create(
         if role not in {"owner", "admin"}:
             raise HTTPException(status_code=403, detail="Подключать сервисы может владелец или администратор.")
         try:
+            require_capacity(conn, workspace_id, "connections")
             result = create_connection(
                 conn, workspace_id, user["id"], payload.provider, payload.name,
                 payload.config, payload.secrets,
@@ -1389,6 +1416,8 @@ def customer_connections_create(
                               "connection", result["id"],
                               {"provider": payload.provider, "name": payload.name})
             return result
+        except QuotaExceeded as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except RuntimeError as exc:
