@@ -61,6 +61,17 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
 
 def _poll(token: str) -> None:
     offset: int | None = None
+    # Long polling and webhooks are mutually exclusive in Telegram. Clear any
+    # stale webhook before starting this single polling worker.
+    while not POLL_STOP.is_set():
+        try:
+            _api(token, "deleteWebhook", {"drop_pending_updates": "false"})
+            identity = _api(token, "getMe").get("result", {})
+            logging.info("TaskPilot Telegram connected as @%s", identity.get("username", "unknown"))
+            break
+        except Exception:
+            logging.exception("TaskPilot Telegram startup check failed")
+            POLL_STOP.wait(10)
     while not POLL_STOP.is_set():
         try:
             params: dict[str, Any] = {"timeout": 25, "allowed_updates": json.dumps(["message"])}
