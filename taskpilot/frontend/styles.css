@@ -69,3 +69,13 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .planner-result ul{margin:0;padding-left:20px;color:var(--muted);font-size:12px;display:grid;gap:6px}
 .planner-notice{border-left:3px solid #7386c8;padding-left:10px}
 .plan-config{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#c5d0df}
+
+.telegram-panel{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#0d1726;margin:12px 0}
+.telegram-panel[hidden]{display:none}
+.telegram-panel h3{margin:0;font-size:16px}
+.telegram-actions{display:flex;gap:8px;flex-wrap:wrap}
+.telegram-panel code{font-size:16px;letter-spacing:.5px;overflow-wrap:anywhere;color:#cbd5ff}
+.task-run-list{grid-column:1/-1;display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#0d1726}
+.task-run-list p{margin:0;font-size:12px;color:var(--muted)}
+.task-run-success{color:var(--green)!important}
+.task-run-failed{color:var(--red)!important}
