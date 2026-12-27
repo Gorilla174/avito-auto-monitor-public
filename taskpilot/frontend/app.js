@@ -145,7 +145,7 @@
         <small>Создан: ${new Date(item.created_at).toLocaleString()}${item.last_received_at ? " · последнее событие: " + new Date(item.last_received_at).toLocaleString() : ""}</small>
         <details class="webhook-config">
           <summary>Условия и текст уведомления</summary>
-          <label>Фильтры JSON (например {"type":"lead.created"})<input data-webhook-filters value="${escapeHtml(JSON.stringify(item.filters || {}))}" ${canManage ? "" : "disabled"}></label>
+          <label>Фильтры JSON (например {"event.type":"lead.created"})<input data-webhook-filters value="${escapeHtml(JSON.stringify(item.filters || {}))}" ${canManage ? "" : "disabled"}></label>
           <label>Шаблон сообщения<textarea data-webhook-template rows="3" ${canManage ? "" : "disabled"}>${escapeHtml(item.message_template || "📨 {{webhook_name}}\\n\\n{{payload}}")}</textarea></label>
           ${canManage ? `<button class="small-btn" data-webhook-save="${item.id}" type="button">Сохранить настройки</button>` : ""}
         </details>
