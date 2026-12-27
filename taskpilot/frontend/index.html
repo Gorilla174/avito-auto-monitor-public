@@ -56,6 +56,20 @@
           <input id="workspace-name" minlength="2" maxlength="80" required placeholder="Название нового рабочего пространства">
           <button class="button secondary" type="submit">Добавить</button>
         </form>
+        <section id="telegram-panel" class="telegram-panel" hidden>
+          <div><p class="eyebrow">КАНАЛ УВЕДОМЛЕНИЙ</p><h3>Telegram компании</h3></div>
+          <p id="telegram-status" class="muted">Проверяем подключение...</p>
+          <div class="telegram-actions">
+            <button id="telegram-pair-btn" class="button secondary" type="button">Создать код подключения</button>
+            <button id="telegram-disconnect-btn" class="small-btn" type="button" hidden>Отключить Telegram</button>
+          </div>
+          <div id="telegram-pair-result" class="invite-result" hidden>
+            <p class="muted">Открой <strong>@TaskPilotAI2026Bot</strong> в Telegram и отправь ему команду:</p>
+            <code id="telegram-pair-command"></code>
+            <p class="muted">Код действует 10 минут и используется один раз.</p>
+            <button id="copy-telegram-pair-btn" class="small-btn" type="button">Скопировать команду</button>
+          </div>
+        </section>
         <section id="team-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
           <div id="team-members" class="team-members"></div>
