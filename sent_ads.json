@@ -4363,7 +4363,33 @@
     "200k|834821814.html",
     "200k|listing:drom:834821814",
     "200k|359163539.html",
-    "200k|listing:drom:359163539"
+    "200k|listing:drom:359163539",
+    "200k|avito:8476466465",
+    "200k|avito:8492457461",
+    "200k|avito:8498470403",
+    "200k|avito:8498686851",
+    "200k|avito:8538148439",
+    "200k|avito:8541995774",
+    "200k|avito:8547868149",
+    "200k|avito:8548475505",
+    "200k|avito:8550790895",
+    "200k|avito:8551797323",
+    "200k|avito:8568335721",
+    "200k|avito:8619788138",
+    "200k|avito:8705465798",
+    "200k|listing:avito:8476466465",
+    "200k|listing:avito:8492457461",
+    "200k|listing:avito:8498470403",
+    "200k|listing:avito:8498686851",
+    "200k|listing:avito:8538148439",
+    "200k|listing:avito:8541995774",
+    "200k|listing:avito:8547868149",
+    "200k|listing:avito:8548475505",
+    "200k|listing:avito:8550790895",
+    "200k|listing:avito:8551797323",
+    "200k|listing:avito:8568335721",
+    "200k|listing:avito:8619788138",
+    "200k|listing:avito:8705465798"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51860,6 +51886,344 @@
       "canonical_key": "listing:drom:359163539",
       "mode": "200k",
       "sent_at": "2026-12-27T10:18:13.325986+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705465798": {
+      "message_id": 4543,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.6 MT, 2012, 227 000 км\\n💰 Цена: 195,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2012_227_000_km_8705465798",
+      "photo_url": "https://40.img.avito.st/image/1/1.glbF37a4Lr_zaKyyzaXbAbV_LLl7fqyp83MsvXV2JrVz.Fey6m3EwEeQ9OM1XTvND4WbADRpooCWOHl8sLP0ff3Q",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.6_mt_2012_227_000_km_8705465798",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.6 MT, 2012, 227 000 км",
+      "price": 195000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 6 mt 2012 227 000 км",
+        "price": 195000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 227000
+      },
+      "canonical_key": "listing:avito:8705465798",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:22.821289+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498470403": {
+      "message_id": 4545,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 245 218 км\\n💰 Цена: 115,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_245_218_km_8498470403",
+      "photo_url": "https://c90.img.avito.st/image/1/1.GSRez7a4tc1oeDfAYOcyDS5vt8vgbjfbaGO3z-5mvcfo.CGOqh43v9ess1-1j5jCW-TxqGhpQ8NA6FFxQlFbmQw4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_245_218_km_8498470403",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 245 218 км",
+      "price": 115000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 245 218 км",
+        "price": 115000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 245218
+      },
+      "canonical_key": "listing:avito:8498470403",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:25.604175+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492457461": {
+      "message_id": 4547,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ ГАЗель 3302 2.4 MT, 1999, 99 999 км\\n💰 Цена: 100,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/gaz_gazel_3302_2.4_mt_1999_99_999_km_8492457461",
+      "photo_url": "https://60.img.avito.st/image/1/1.uQAsG7a4FekarJfkUgn1V1y7F--Supf_GrcX65yyHeOa.pVUO61wyMSe4YHZgKcoqeO4kSD-8KzSyyNVXp77XoWk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/gaz_gazel_3302_2.4_mt_1999_99_999_km_8492457461",
+      "source": "Avito",
+      "title": "ГАЗ ГАЗель 3302 2.4 MT, 1999, 99 999 км",
+      "price": 100000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "газ газель 3302 2 4 mt 1999 99 999 км",
+        "price": 100000,
+        "location": "екатеринбург",
+        "year": 1999,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:avito:8492457461",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:27.398553+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551797323": {
+      "message_id": 4549,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 197 000 км\\n💰 Цена: 90,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_197_000_km_8551797323",
+      "photo_url": "https://90.img.avito.st/image/1/1.h5oXWba4K3Mh7ql-FW-JsWf5KXWp-KllIfUpcafwI3mh.-ljmQKs7i0FNEIhojqgD9SD1HmBo66gD5P9Vc3jszP0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2005_197_000_km_8551797323",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2005, 197 000 км",
+      "price": 90000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2005 197 000 км",
+        "price": 90000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 197000
+      },
+      "canonical_key": "listing:avito:8551797323",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:29.165264+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476466465": {
+      "message_id": 4551,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 300 000 км\\n💰 Цена: 110,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_300_000_km_8476466465",
+      "photo_url": "https://b00.img.avito.st/image/1/1.OpqTLra4lnOlmRR-6xpPz-OOlHUtjxRlpYKUcSOHnnkl.qX5SnBqkJwYHGoVs3SvuVaOag_GlI50h477ObbZZIGQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_300_000_km_8476466465",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 300 000 км",
+      "price": 110000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 300 000 км",
+        "price": 110000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8476466465",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:32.072745+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8498686851": {
+      "message_id": 4553,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2006, 211 477 км\\n💰 Цена: 160,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2006_211_477_km_8498686851",
+      "photo_url": "https://60.img.avito.st/image/1/1.sNTEF7a4HD3yoJ4wqGm5_7S3Hjt6tp4r8rseP3S-FDdy.l3tNr-aJ3LR9WmFaE6-lj3wbans17a2xR9SPGKsfUA4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2006_211_477_km_8498686851",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 211 477 км",
+      "price": 160000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 211 477 км",
+        "price": 160000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 211477
+      },
+      "canonical_key": "listing:avito:8498686851",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:33.810107+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8619788138": {
+      "message_id": 4555,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 174 000 км\\n💰 Цена: 173,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_174_000_km_8619788138",
+      "photo_url": "https://00.img.avito.st/image/1/1.Fj9htra4utZXATjbQbJfahEWuNDfFzjAVxq41NEfstzX.ZKwjq_CHtEuFWdMHoiL_PknYf_aHWSIyV6Ah4qnGbLw?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.5_mt_2005_174_000_km_8619788138",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2005, 174 000 км",
+      "price": 173000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2005 174 000 км",
+        "price": 173000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 174000
+      },
+      "canonical_key": "listing:avito:8619788138",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:36.265669+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568335721": {
+      "message_id": 4557,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2005, 271 928 км\\n💰 Цена: 99,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2005_271_928_km_8568335721",
+      "photo_url": "https://10.img.avito.st/image/1/1.h3wYz7a4K5UueKmYGrXSK2hvKZOmbqmDLmMpl6hmI5-u.oep6VSgcQHK19UeOfNpbQMMWzKV8ASwYEs6HY4B_pfE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2005_271_928_km_8568335721",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2005, 271 928 км",
+      "price": 99000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2005 271 928 км",
+        "price": 99000,
+        "location": "челябинск",
+        "year": 2005,
+        "mileage": 271928
+      },
+      "canonical_key": "listing:avito:8568335721",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:38.420774+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8538148439": {
+      "message_id": 4559,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer 1.3 MT, 2004, 348 484 км\\n💰 Цена: 179,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_1.3_mt_2004_348_484_km_8538148439",
+      "photo_url": "https://40.img.avito.st/image/1/1.eN-Akba41Da2JlY7_ORZ9vAx1jA-MFYgtj3WNDA43Dw2.xKhaYhAbKlXNCpTQyuJe7iLgt4HmzTE3M9SgirZDJv0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_1.3_mt_2004_348_484_km_8538148439",
+      "source": "Avito",
+      "title": "Mitsubishi Lancer 1.3 MT, 2004, 348 484 км",
+      "price": 179000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi lancer 1 3 mt 2004 348 484 км",
+        "price": 179000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 348484
+      },
+      "canonical_key": "listing:avito:8538148439",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:40.891979+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550790895": {
+      "message_id": 4561,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Geely MK 1.5 MT, 2012, 85 000 км\\n💰 Цена: 120,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/geely_mk_1.5_mt_2012_85_000_km_8550790895",
+      "photo_url": "https://80.img.avito.st/image/1/1.fgxS5ra40uVkUVDoIq82bCRG0OPsR1DzZErQ5-JP2u_k.P1Ao_NDCIxGcAgYvRKeoPWjQiEhd2wLKp8S9UUh3zMM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/geely_mk_1.5_mt_2012_85_000_km_8550790895",
+      "source": "Avito",
+      "title": "Geely MK 1.5 MT, 2012, 85 000 км",
+      "price": 120000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "geely mk 1 5 mt 2012 85 000 км",
+        "price": 120000,
+        "location": "екатеринбург",
+        "year": 2012,
+        "mileage": 85000
+      },
+      "canonical_key": "listing:avito:8550790895",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:42.689138+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8548475505": {
+      "message_id": 4563,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2011, 233 664 км\\n💰 Цена: 149,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2011_233_664_km_8548475505",
+      "photo_url": "https://b20.img.avito.st/image/1/1.3c0Psba4cSQ5BvMpOfaom38RcyKxEPMyOR1zJr8YeS65.VPm5WcONaHo4Juxjo62SRWxCselmx3_L3gFhBoWVjT4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2011_233_664_km_8548475505",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2011, 233 664 км",
+      "price": 149000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2011 233 664 км",
+        "price": 149000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 233664
+      },
+      "canonical_key": "listing:avito:8548475505",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:45.367246+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8541995774": {
+      "message_id": 4565,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 243 000 км\\n💰 Цена: 83,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_243_000_km_8541995774",
+      "photo_url": "https://c60.img.avito.st/image/1/1.lACx_7a4OOmHSLrkla2lV8FfOu8PXrr_h1M66wFWMOMH.6kfNY9aYOoHOSIUkdCKocKIyeWDVA1kRN6ZIsb3L49w",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chevrolet_lanos_1.5_mt_2008_243_000_km_8541995774",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 243 000 км",
+      "price": 83000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 243 000 км",
+        "price": 83000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 243000
+      },
+      "canonical_key": "listing:avito:8541995774",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:48.172851+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8547868149": {
+      "message_id": 4567,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2009, 240 000 км\\n💰 Цена: 110,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2009_240_000_km_8547868149",
+      "photo_url": "https://30.img.avito.st/image/1/1.G04MSra4t6c6_TWqNioVHnzqtaGy6zWxOua1pbzjv626.vsNSxW2Loqc5RoD6mPxkNKZCj5ePSiytXX7E0U7J9Lk?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2009_240_000_km_8547868149",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2009, 240 000 км",
+      "price": 110000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2009 240 000 км",
+        "price": 110000,
+        "location": "челябинск",
+        "year": 2009,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:avito:8547868149",
+      "mode": "200k",
+      "sent_at": "2026-12-27T10:47:52.406738+00:00",
       "unavailable_checks": 0
     }
   },
