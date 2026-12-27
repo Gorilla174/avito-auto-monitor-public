@@ -836,8 +836,10 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
         rows = conn.execute(
-            "SELECT * FROM workspace_workflows WHERE workspace_id=? AND status='active' AND trigger_type=?",
-            (workspace_id, trigger_type)
+            """SELECT * FROM workspace_workflows
+               WHERE workspace_id=? AND trigger_type=?
+                 AND (?=1 OR status='active')""",
+            (workspace_id, trigger_type, 1 if dry_run else 0)
         ).fetchall()
         destination = conn.execute(
             "SELECT chat_id FROM workspace_telegram_destinations WHERE workspace_id=?",
