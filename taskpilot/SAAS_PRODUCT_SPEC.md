@@ -36,7 +36,7 @@ The AI coordinator is an assistant for configuring registered automations. It is
 
 ## Initial automation scope
 
-The current development MVP has two working building blocks: tenant-scoped recurring Telegram reminders and inbound webhook event notifications routed to a company's Telegram chat. Other catalog entries must remain visibly marked as planned until their source connectors, handlers, permissions, and tests are implemented.
+The current development MVP supports tenant-scoped recurring Telegram reminders, inbound webhook notifications, and registered workflows with manual, webhook, and scheduled triggers. Workflow actions include Telegram messages, internal journal entries, and configured SMTP/HTTPS integrations. Other catalog entries must remain visibly marked as planned until their source connectors, handlers, permissions, and tests are implemented.
 
 ## Subscription model
 
@@ -157,15 +157,15 @@ These are development-grade capabilities. The worker runs in-process on SQLite, 
 ## Универсальный движок сценариев — первая реализация
 
 Единая модель сценария:
-- **Триггер:** входящий webhook или ручной запуск.
-- **Условия:** проверка вложенных полей JSON (eq, ne, exists, gt, gte, lt, lte, contains).
-- **Действия:** Telegram, журнал, отправка Email через SMTP и POST JSON в сохранённый HTTPS Bearer API. Внешние подключения выбираются только из хранилища текущей компании; произвольные URL, методы и заголовки не задаются в сценарии.
-- **Состояния:** черновик → тест → активен/пауза.
-- **История:** отдельные записи запусков в пределах рабочего пространства.
+- **Триггер:** входящий webhook, ручной запуск или расписание (15 минут — 30 дней).
+- **Условия:** проверка вложенных полей JSON с ограниченными операторами eq, ne, exists, gt, gte, lt, lte, contains, starts_with, ends_with, in, is_empty и not_empty; режим AND/OR.
+- **Действия:** Telegram, журнал, Email через сохранённое SMTP-подключение и POST JSON в сохранённое HTTPS Bearer API. Внешние подключения выбираются только из хранилища текущей компании; произвольные URL, методы и заголовки не задаются в сценарии.
+- **Состояния:** черновик → тестовый запуск без отправки → активен/пауза.
+- **История:** отдельные записи запусков и очереди в пределах рабочего пространства.
 
 Все блоки выбираются из конечного реестра обработчиков; пользовательская конфигурация проходит серверную валидацию. Тестовый запуск не отправляет сообщения. События существующего webhook после его штатной обработки дополнительно передаются активным сценариям с триггером webhook.
 
-Для настройки уже доступен структурированный редактор в кабинете; это ещё не визуальный drag-and-drop конструктор. Расписание как самостоятельный триггер, ветвления, циклы, исходящие HTTP-действия, версии с откатом и надёжная очередь — следующие этапы. До их реализации не рекламировать этот слой как полноценный production-конструктор.
+Для настройки доступен визуальный редактор условий и действий; это ещё не drag-and-drop конструктор. Ветвления, циклы, версии с откатом и распределённая очередь с межпроцессными блокировками остаются следующими этапами. SQLite-очередь и worker пока рассчитаны на один экземпляр приложения. До production-проверок не рекламировать этот слой как готовый промышленный конструктор.
 
 
 ### Расписание как универсальный триггер
@@ -175,7 +175,7 @@ These are development-grade capabilities. The worker runs in-process on SQLite, 
 
 ## Integration expansion sequence
 
-The workflow engine and integrations are being expanded before the full visual builder. A finite capability registry is now the source of truth for trigger/action metadata and validation. Executable actions are dispatched through provider adapters with injected workspace-scoped capabilities. Current actions: Telegram message and internal log. Planned but disabled: email delivery and outbound HTTPS requests. Email requires verified workspace connection ownership and encrypted credential storage; outbound HTTP requires strict SSRF/DNS/redirect controls, destination allowlists, and bounded timeouts/payloads. The visual builder must consume this registry rather than hard-code integration capabilities.
+The workflow engine and integrations are being expanded before the full visual builder. A finite capability registry is now the source of truth for trigger/action metadata and validation. Executable actions are dispatched through provider adapters with injected workspace-scoped capabilities. Current registered actions: Telegram message, internal log, email through a workspace-owned encrypted SMTP connection, and outbound HTTPS through a workspace-owned encrypted Bearer connection. The executor applies public-IP DNS checks, IP pinning, TLS hostname verification, redirect rejection, and bounded request/response sizes. Provider reachability, sender authentication, and production egress policy still require environment-specific validation. The visual builder consumes this registry rather than hard-coding integration capabilities.
 
 Condition evaluation supports explicit AND/OR mode and bounded operators for equality, existence/emptiness, contains/not-contains, starts/ends with, list membership, and numeric comparisons. This remains a deterministic rule engine; it does not evaluate user expressions or code.
 
