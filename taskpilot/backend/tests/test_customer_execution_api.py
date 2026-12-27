@@ -1,0 +1,100 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from fastapi import HTTPException
+
+import app as taskpilot
+from tenant_auth import register_user
+
+
+class CustomerExecutionApiTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.original_db = taskpilot.DB_PATH
+        taskpilot.DB_PATH = Path(self.temp_dir.name) / "customer-api.sqlite3"
+        taskpilot.init_db()
+        with taskpilot.db() as conn:
+            self.owner = register_user(
+                conn, "owner@example.com", "a-very-long-password-123", "Alpha"
+            )
+            self.other = register_user(
+                conn, "other@example.com", "another-long-password-456", "Beta"
+            )
+        self.workspace_id = self.owner["workspace_id"]
+        self.user = {"id": self.owner["user_id"]}
+        self.task = taskpilot.customer_create_task(
+            self.workspace_id,
+            taskpilot.TaskCreate(
+                name="Daily check", message="Check the inbox", interval_minutes=15
+            ),
+            self.user,
+        )
+
+    def tearDown(self):
+        taskpilot.DB_PATH = self.original_db
+        self.temp_dir.cleanup()
+
+    def test_company_must_connect_telegram_before_activation(self):
+        with self.assertRaises(HTTPException) as denied:
+            taskpilot.customer_activate_task(
+                self.workspace_id, self.task["id"], self.user
+            )
+        self.assertEqual(denied.exception.status_code, 409)
+
+    def test_pairing_activates_and_pauses_only_workspace_task(self):
+        pairing = taskpilot.customer_telegram_pairing(self.workspace_id, self.user)
+        connected = taskpilot.handle_customer_telegram_connect(pairing["code"], 555111)
+        self.assertIn("подключён", connected)
+        activated = taskpilot.customer_activate_task(
+            self.workspace_id, self.task["id"], self.user
+        )
+        self.assertEqual(activated["status"], "active")
+        rows = taskpilot.customer_list_tasks(self.workspace_id, self.user)
+        self.assertTrue(rows[0]["execution_enabled"])
+        self.assertEqual(rows[0]["next_run_at"], activated["next_run_at"])
+
+        paused = taskpilot.customer_pause_task(
+            self.workspace_id, self.task["id"], self.user
+        )
+        self.assertEqual(paused["status"], "paused")
+        rows = taskpilot.customer_list_tasks(self.workspace_id, self.user)
+        self.assertFalse(rows[0]["execution_enabled"])
+
+    def test_pairing_code_cannot_be_reused(self):
+        pairing = taskpilot.customer_telegram_pairing(self.workspace_id, self.user)
+        taskpilot.handle_customer_telegram_connect(pairing["code"], 555111)
+        with self.assertRaises(HTTPException) as invalid:
+            taskpilot.handle_customer_telegram_connect(pairing["code"], 555222)
+        self.assertEqual(invalid.exception.status_code, 400)
+
+    def test_other_workspace_cannot_activate_task_or_read_runs(self):
+        with self.assertRaises(HTTPException) as activate:
+            taskpilot.customer_activate_task(
+                self.other["workspace_id"], self.task["id"],
+                {"id": self.other["user_id"]}
+            )
+        self.assertEqual(activate.exception.status_code, 404)
+        with self.assertRaises(HTTPException) as runs:
+            taskpilot.customer_task_runs(
+                self.other["workspace_id"], self.task["id"],
+                {"id": self.other["user_id"]}
+            )
+        self.assertEqual(runs.exception.status_code, 404)
+
+    def test_viewer_cannot_create_telegram_pairing(self):
+        with taskpilot.db() as conn:
+            conn.execute(
+                "INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at) VALUES(?,?,?,?)",
+                (self.workspace_id, self.other["user_id"], "viewer", "2026-12-28T00:00:00+00:00")
+            )
+            conn.commit()
+        with self.assertRaises(HTTPException) as denied:
+            taskpilot.customer_telegram_pairing(
+                self.workspace_id, {"id": self.other["user_id"]}
+            )
+        self.assertEqual(denied.exception.status_code, 403)
+
+
+if __name__ == "__main__":
+    unittest.main()
