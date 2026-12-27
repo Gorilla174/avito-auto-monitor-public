@@ -37,6 +37,19 @@ class WorkflowPlannerTests(unittest.TestCase):
         self.assertEqual(plan["status"], "needs_details")
         self.assertIsNone(plan["matched_capability"])
 
+    def test_planner_ranks_intent_and_reports_confidence(self):
+        plan = build_plan("Напоминай каждые 2 часа проверить новые заявки")
+        self.assertEqual(plan["planner"], "rules_v2")
+        self.assertEqual(plan["matched_capability"], "telegram_reminder")
+        self.assertEqual(plan["confidence"], "high")
+        self.assertIn("напомина", " ".join(plan["matched_keywords"]))
+
+    def test_ambiguous_request_asks_before_selecting_a_workflow(self):
+        plan = build_plan("Контроль сроков и заказов")
+        self.assertEqual(plan["status"], "needs_details")
+        self.assertIsNone(plan["matched_capability"])
+        self.assertEqual(plan["confidence"], "low")
+
 
 if __name__ == "__main__":
     unittest.main()
