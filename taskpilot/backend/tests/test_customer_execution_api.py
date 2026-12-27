@@ -39,6 +39,79 @@ class CustomerExecutionApiTests(unittest.TestCase):
         taskpilot.TELEGRAM_TOKEN = self.original_token
         self.temp_dir.cleanup()
 
+
+    def _create_external_workflow(self):
+        return taskpilot.customer_workflow_create(
+            self.workspace_id,
+            taskpilot.WorkflowCreateRequest(
+                name="Notify by email",
+                description="Integration execution test",
+                config={
+                    "trigger": {"type": "manual"},
+                    "conditions": [],
+                    "actions": [{
+                        "type": "email_send",
+                        "connection_id": "workspace-smtp-connection",
+                        "recipients": "client@example.com",
+                        "subject": "New lead {{lead.name}}",
+                        "body": "Hello {{lead.name}}",
+                    }],
+                },
+            ),
+            self.user,
+        )
+
+    def test_external_workflow_run_uses_workspace_scoped_executor_and_records_result(self):
+        workflow = self._create_external_workflow()
+        taskpilot.customer_workflow_status(
+            self.workspace_id, workflow["id"],
+            taskpilot.WorkflowStatusRequest(status="active"), self.user,
+        )
+        with patch.object(
+            taskpilot, "execute_workspace_integration_action",
+            return_value={"type": "email_send", "status": "sent", "recipients": 1},
+        ) as execute:
+            result = taskpilot.customer_workflow_run(
+                self.workspace_id, workflow["id"], {"lead": {"name": "Alex"}}, self.user
+            )
+        self.assertEqual(result["status"], "success")
+        execute.assert_called_once()
+        args = execute.call_args
+        self.assertEqual(args.args[1], self.workspace_id)
+        self.assertEqual(args.args[2]["type"], "email_send")
+        self.assertFalse(args.kwargs["dry_run"])
+        history = taskpilot.customer_workflow_runs(self.workspace_id, workflow["id"], self.user)
+        self.assertEqual(history[0]["status"], "success")
+        self.assertEqual(history[0]["result"][0]["status"], "sent")
+
+    def test_external_workflow_dry_run_never_executes_delivery(self):
+        workflow = self._create_external_workflow()
+        with patch.object(
+            taskpilot, "execute_workspace_integration_action",
+            return_value={"type": "email_send", "status": "would_send", "recipients": 1},
+        ) as execute:
+            result = taskpilot.customer_workflow_test(
+                self.workspace_id, workflow["id"], {"lead": {"name": "Test"}}, self.user
+            )
+        self.assertEqual(result["status"], "test")
+        execute.assert_called_once()
+        self.assertTrue(execute.call_args.kwargs["dry_run"])
+        history = taskpilot.customer_workflow_runs(self.workspace_id, workflow["id"], self.user)
+        self.assertEqual(history, [])
+
+    def test_external_workflow_run_cannot_cross_workspace(self):
+        workflow = self._create_external_workflow()
+        taskpilot.customer_workflow_status(
+            self.workspace_id, workflow["id"],
+            taskpilot.WorkflowStatusRequest(status="active"), self.user,
+        )
+        with self.assertRaises(HTTPException) as denied:
+            taskpilot.customer_workflow_run(
+                self.other["workspace_id"], workflow["id"], {},
+                {"id": self.other["user_id"]},
+            )
+        self.assertEqual(denied.exception.status_code, 404)
+
     def test_company_must_connect_telegram_before_activation(self):
         with self.assertRaises(HTTPException) as denied:
             taskpilot.customer_activate_task(
