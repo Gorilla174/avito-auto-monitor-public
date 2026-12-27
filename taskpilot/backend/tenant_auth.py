@@ -52,6 +52,19 @@ def init_auth_db(conn: sqlite3.Connection) -> None:
             ON workspace_memberships(user_id, workspace_id);
         CREATE INDEX IF NOT EXISTS auth_sessions_user_idx
             ON auth_sessions(user_id, expires_at);
+        CREATE TABLE IF NOT EXISTS workspace_invites (
+            id TEXT PRIMARY KEY,
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+            email TEXT NOT NULL COLLATE NOCASE,
+            role TEXT NOT NULL CHECK(role IN ('admin','member','viewer')),
+            token_hash TEXT NOT NULL UNIQUE,
+            created_by TEXT NOT NULL REFERENCES auth_users(id),
+            created_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            accepted_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS workspace_invites_workspace_idx
+            ON workspace_invites(workspace_id, created_at DESC);
     """)
     conn.commit()
 
@@ -174,6 +187,134 @@ def list_user_workspaces(conn: sqlite3.Connection, user_id: str) -> list[dict[st
         ORDER BY w.created_at
     """, (user_id,)).fetchall()
     return [dict(row) for row in rows]
+
+
+
+
+INVITE_HOURS = 72
+WORKSPACE_ROLES = {"owner", "admin", "member", "viewer"}
+
+
+def create_workspace_invite(
+    conn: sqlite3.Connection, workspace_id: str, actor_id: str,
+    email: str, role: str
+) -> dict[str, Any]:
+    email = _normalise_email(email)
+    if role not in {"admin", "member", "viewer"}:
+        raise ValueError("Можно назначить роль admin, member или viewer.")
+    membership = conn.execute(
+        "SELECT role FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, actor_id)
+    ).fetchone()
+    if not membership or membership["role"] not in {"owner", "admin"}:
+        raise PermissionError("Только владелец или администратор может приглашать сотрудников.")
+    if role == "admin" and membership["role"] != "owner":
+        raise PermissionError("Назначать администраторов может только владелец.")
+    existing = conn.execute(
+        """SELECT 1 FROM workspace_memberships m
+           JOIN auth_users u ON u.id=m.user_id
+           WHERE m.workspace_id=? AND u.email=?""",
+        (workspace_id, email)
+    ).fetchone()
+    if existing:
+        raise ValueError("Этот пользователь уже состоит в рабочем пространстве.")
+    token = secrets.token_urlsafe(32)
+    now = _now()
+    invite_id = str(uuid.uuid4())
+    conn.execute(
+        """INSERT INTO workspace_invites
+           (id,workspace_id,email,role,token_hash,created_by,created_at,expires_at)
+           VALUES(?,?,?,?,?,?,?,?)""",
+        (invite_id, workspace_id, email, role,
+         hashlib.sha256(token.encode()).hexdigest(), actor_id,
+         _iso(now), _iso(now + timedelta(hours=INVITE_HOURS)))
+    )
+    conn.commit()
+    return {"invite_id": invite_id, "email": email, "role": role,
+            "token": token, "expires_at": _iso(now + timedelta(hours=INVITE_HOURS))}
+
+
+def accept_workspace_invite(
+    conn: sqlite3.Connection, token: str, user_id: str
+) -> dict[str, Any]:
+    if not token or len(token) > 256:
+        raise ValueError("Приглашение недействительно или истекло.")
+    user = conn.execute(
+        "SELECT email FROM auth_users WHERE id=? AND disabled=0", (user_id,)
+    ).fetchone()
+    if not user:
+        raise ValueError("Пользователь не найден.")
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    invite = conn.execute(
+        """SELECT * FROM workspace_invites
+           WHERE token_hash=? AND accepted_at IS NULL AND expires_at>?""",
+        (token_hash, _iso(_now()))
+    ).fetchone()
+    if not invite or invite["email"].lower() != user["email"].lower():
+        raise ValueError("Приглашение недействительно, истекло или предназначено другому email.")
+    conn.execute(
+        """INSERT INTO workspace_memberships(workspace_id,user_id,role,created_at)
+           VALUES(?,?,?,?)""",
+        (invite["workspace_id"], user_id, invite["role"], _iso(_now()))
+    )
+    conn.execute(
+        "UPDATE workspace_invites SET accepted_at=? WHERE id=? AND accepted_at IS NULL",
+        (_iso(_now()), invite["id"])
+    )
+    conn.commit()
+    return {"workspace_id": invite["workspace_id"], "role": invite["role"]}
+
+
+def change_workspace_member_role(
+    conn: sqlite3.Connection, workspace_id: str, actor_id: str,
+    target_user_id: str, new_role: str
+) -> None:
+    if new_role not in WORKSPACE_ROLES:
+        raise ValueError("Неизвестная роль.")
+    actor = conn.execute(
+        "SELECT role FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, actor_id)
+    ).fetchone()
+    target = conn.execute(
+        "SELECT role FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, target_user_id)
+    ).fetchone()
+    if not actor or actor["role"] != "owner":
+        raise PermissionError("Изменять роли участников может только владелец.")
+    if not target:
+        raise ValueError("Участник не найден.")
+    if target["role"] == "owner" or new_role == "owner":
+        raise ValueError("Роль владельца нельзя передать через эту операцию.")
+    conn.execute(
+        "UPDATE workspace_memberships SET role=? WHERE workspace_id=? AND user_id=?",
+        (new_role, workspace_id, target_user_id)
+    )
+    conn.commit()
+
+
+def remove_workspace_member(
+    conn: sqlite3.Connection, workspace_id: str, actor_id: str,
+    target_user_id: str
+) -> None:
+    actor = conn.execute(
+        "SELECT role FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, actor_id)
+    ).fetchone()
+    target = conn.execute(
+        "SELECT role FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, target_user_id)
+    ).fetchone()
+    if not actor or actor["role"] != "owner":
+        raise PermissionError("Удалять участников может только владелец.")
+    if not target:
+        raise ValueError("Участник не найден.")
+    if target["role"] == "owner" or actor_id == target_user_id:
+        raise ValueError("Нельзя удалить владельца рабочего пространства.")
+    conn.execute(
+        "DELETE FROM workspace_memberships WHERE workspace_id=? AND user_id=?",
+        (workspace_id, target_user_id)
+    )
+    conn.commit()
 
 
 def create_workspace(conn: sqlite3.Connection, user_id: str, name: str) -> dict[str, Any]:
