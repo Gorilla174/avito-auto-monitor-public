@@ -170,6 +170,7 @@
           <div class="task-meta">${escapeHtml(task.message)}</div>
         </div>
         <div class="task-actions">
+          <button class="small-btn" data-customer-action="test" data-id="${task.id}">Тест</button>
           <button class="small-btn" data-customer-action="${active ? "pause" : "activate"}" data-id="${task.id}">${active ? "Пауза" : "Запустить"}</button>
           <button class="small-btn" data-customer-action="runs" data-id="${task.id}">История</button>
           <button class="small-btn" data-customer-action="delete" data-id="${task.id}">Удалить</button>
@@ -615,6 +616,10 @@
         if (action === "delete") {
           if (!confirm("Удалить автоматизацию и её историю?")) return;
           await customerApi(path, {method: "DELETE"});
+          await loadCustomerTasks();
+        } else if (action === "test") {
+          await customerApi(path + "/test", {method: "POST"});
+          alert("Тестовое уведомление отправлено в Telegram компании.");
           await loadCustomerTasks();
         } else if (action === "activate") {
           await customerApi(path + "/activate", {method: "POST"});
