@@ -43,7 +43,9 @@
           <label>Email<input id="login-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.ru"></label>
           <label>Пароль<input id="login-password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Ваш пароль"></label>
           <button class="button secondary" type="submit">Войти</button>
-          <p class="muted">Тестовый вход. Подтверждение email и восстановление пароля ещё не подключены.</p>
+          <button id="resend-verification-btn" class="small-btn" type="button">Отправить письмо подтверждения повторно</button>
+          <button id="password-reset-btn" class="small-btn" type="button">Забыли пароль?</button>
+          <p class="muted">Вход доступен только после подтверждения email. Сессия хранится в защищённой HttpOnly cookie.</p>
         </form>
       </div>
       <div id="account-state" class="account-state">
