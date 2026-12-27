@@ -224,6 +224,49 @@ def execute_task(task_id: str) -> None:
             conn.commit()
 
 
+
+def telegram_send_to_chat(chat_id: str, message: str) -> None:
+    """Send a customer notification to its own workspace-linked Telegram chat."""
+    if not TELEGRAM_TOKEN:
+        raise RuntimeError("Telegram bot is not configured")
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = urllib.parse.urlencode({"chat_id": str(chat_id), "text": message}).encode()
+    request = urllib.request.Request(url, data=payload, method="POST")
+    with urllib.request.urlopen(request, timeout=15) as response:
+        body = json.loads(response.read().decode("utf-8"))
+    if not body.get("ok"):
+        raise RuntimeError("Telegram rejected the customer notification")
+
+
+def handle_customer_telegram_connect(code: str, chat_id: int) -> str:
+    with db() as conn:
+        result = consume_pairing_code(conn, code, chat_id, now_utc())
+        workspace = conn.execute("SELECT name FROM workspaces WHERE id=?", (result["workspace_id"],)).fetchone()
+    name = workspace["name"] if workspace else "рабочее пространство"
+    return f"Готово! Этот Telegram-чат подключён к компании «{name}». Теперь уведомления её автоматизаций будут приходить сюда."
+
+
+def customer_scheduler_loop() -> None:
+    """Poll and execute only enabled, registered tenant workflows."""
+    while not STOP_EVENT.is_set():
+        try:
+            with db() as conn:
+                due = claim_due_tasks(conn, now_utc(), limit=10)
+            for task in due:
+                if STOP_EVENT.is_set():
+                    break
+                try:
+                    message = "🔔 TaskPilot · " + task["name"] + "\n\n" + task["message"]
+                    telegram_send_to_chat(task["chat_id"], message)
+                    with db() as conn:
+                        finish_task_run(conn, task["run_id"], task["task_id"], True, now_utc())
+                except Exception as exc:
+                    logging.exception("Customer workflow delivery failed")
+                    with db() as conn:
+                        finish_task_run(conn, task["run_id"], task["task_id"], False, now_utc(), type(exc).__name__)
+        except Exception:
+            logging.exception("TaskPilot customer worker iteration failed")
+        STOP_EVENT.wait(5)
 def handle_github_command(command: str) -> str:
     """Strict allowlist for commands received from the public GitHub issue."""
     import shlex
@@ -327,13 +370,15 @@ def scheduler_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global WORKER_THREAD
+    global WORKER_THREAD, CUSTOMER_WORKER_THREAD
     init_db()
     STOP_EVENT.clear()
     WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
     WORKER_THREAD.start()
+    CUSTOMER_WORKER_THREAD = threading.Thread(target=customer_scheduler_loop, daemon=True, name="taskpilot-customer-worker")
+    CUSTOMER_WORKER_THREAD.start()
     if TELEGRAM_TOKEN:
-        start_polling(TELEGRAM_TOKEN, handle_github_command)
+        start_polling(TELEGRAM_TOKEN, handle_github_command, handle_customer_telegram_connect)
     start_command_bridge(handle_github_command, telegram_send)
     yield
     stop_command_bridge()
@@ -341,6 +386,8 @@ async def lifespan(_: FastAPI):
     STOP_EVENT.set()
     if WORKER_THREAD:
         WORKER_THREAD.join(timeout=3)
+    if CUSTOMER_WORKER_THREAD:
+        CUSTOMER_WORKER_THREAD.join(timeout=3)
 
 
 app = FastAPI(
