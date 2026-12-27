@@ -11,7 +11,7 @@ from typing import Any
 from integration_registry import ACTION_REGISTRY, TRIGGER_REGISTRY, validate_registered_action
 
 TRIGGERS = set(TRIGGER_REGISTRY)
-CONDITION_OPS = {"eq", "ne", "exists", "gt", "gte", "lt", "lte", "contains"}
+CONDITION_OPS = {"eq", "ne", "exists", "gt", "gte", "lt", "lte", "contains", "not_contains", "starts_with", "ends_with", "in", "is_empty", "not_empty"}
 ACTIONS = {key for key, value in ACTION_REGISTRY.items() if value.get("available")}
 PLACEHOLDER = re.compile(r"{{\s*([a-zA-Z0-9_.-]{1,120})\s*}}")
 MAX_STEPS = 20
@@ -77,7 +77,7 @@ def _path(data: Any, path: str) -> Any:
 def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(name, str) or not 2 <= len(name.strip()) <= 80:
         raise ValueError("Название сценария должно содержать от 2 до 80 символов.")
-    if not isinstance(config, dict) or set(config) - {"trigger", "conditions", "actions"}:
+    if not isinstance(config, dict) or set(config) - {"trigger", "conditions", "condition_mode", "actions"}:
         raise ValueError("Конфигурация содержит неизвестные разделы.")
     trigger = config.get("trigger")
     if not isinstance(trigger, dict) or not isinstance(trigger.get("type"), str) or trigger.get("type") not in TRIGGERS:
@@ -88,6 +88,9 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Слишком много условий.")
     if not isinstance(actions, list) or not 1 <= len(actions) <= MAX_STEPS:
         raise ValueError("Добавь от 1 до 20 действий.")
+    condition_mode = config.get("condition_mode", "all")
+    if condition_mode not in {"all", "any"}:
+        raise ValueError("Логика условий должна быть all или any.")
     normalized_conditions = []
     for item in conditions:
         if not isinstance(item, dict) or set(item) - {"path", "op", "value"}:
@@ -97,7 +100,12 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Путь условия содержит недопустимые символы.")
         if not isinstance(op, str) or op not in CONDITION_OPS:
             raise ValueError("Оператор условия не поддерживается.")
-        normalized_conditions.append({"path": path, "op": op, "value": item.get("value")})
+        value = item.get("value")
+        if op == "in" and (not isinstance(value, list) or len(value) > 50):
+            raise ValueError("Для оператора in нужен список не более чем из 50 значений.")
+        if op in {"starts_with", "ends_with"} and not isinstance(value, str):
+            raise ValueError("Для starts_with и ends_with нужно текстовое значение.")
+        normalized_conditions.append({"path": path, "op": op, "value": value})
     normalized_actions = []
     for item in actions:
         normalized_actions.append(validate_registered_action(item))
@@ -114,6 +122,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
     return {
         "trigger": normalized_trigger,
         "conditions": normalized_conditions,
+        "condition_mode": condition_mode,
         "actions": normalized_actions,
     }
 
@@ -183,15 +192,27 @@ def set_workflow_status(conn: sqlite3.Connection, workspace_id: str, workflow_id
     return cursor.rowcount == 1
 
 
-def condition_matches(payload: dict[str, Any], conditions: list[dict[str, Any]]) -> bool:
+def condition_matches(payload: dict[str, Any], conditions: list[dict[str, Any]],
+                      mode: str = "all") -> bool:
+    if mode not in {"all", "any"}:
+        return False
+    if not conditions:
+        return True
+    results = []
     for condition in conditions:
         actual = _path(payload, condition["path"])
         expected, op = condition.get("value"), condition["op"]
         try:
             if op == "exists": matched = actual is not None
+            elif op == "is_empty": matched = actual is None or actual == "" or actual == [] or actual == {}
+            elif op == "not_empty": matched = actual is not None and actual != "" and actual != [] and actual != {}
             elif op == "eq": matched = actual == expected
             elif op == "ne": matched = actual != expected
             elif op == "contains": matched = expected in actual
+            elif op == "not_contains": matched = expected not in actual
+            elif op == "starts_with": matched = isinstance(actual, str) and actual.startswith(expected)
+            elif op == "ends_with": matched = isinstance(actual, str) and actual.endswith(expected)
+            elif op == "in": matched = actual in expected
             elif op == "gt": matched = float(actual) > float(expected)
             elif op == "gte": matched = float(actual) >= float(expected)
             elif op == "lt": matched = float(actual) < float(expected)
@@ -199,9 +220,8 @@ def condition_matches(payload: dict[str, Any], conditions: list[dict[str, Any]])
             else: matched = False
         except (TypeError, ValueError):
             matched = False
-        if not matched:
-            return False
-    return True
+        results.append(matched)
+    return all(results) if mode == "all" else any(results)
 
 
 def render_message(template: str, payload: dict[str, Any]) -> str:
