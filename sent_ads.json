@@ -4347,7 +4347,9 @@
     "200k|avito:8476632261",
     "200k|listing:avito:8476632261",
     "200k|646659339.html",
-    "200k|listing:drom:646659339"
+    "200k|listing:drom:646659339",
+    "200k|893487450.html",
+    "200k|listing:drom:893487450"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51636,6 +51638,32 @@
       "canonical_key": "listing:drom:646659339",
       "mode": "200k",
       "sent_at": "2026-12-27T07:57:13.275196+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|893487450.html": {
+      "message_id": 4527,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 150 000 ₽ без оценки Челяби\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/893487450.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/O13hN8fAHt7kWJ8APPiuSxlvr_pCIJKbLPABsxAFcDqThtIE_q83LFBcJf5yY8-D53nqIWUFF6fFe3ry/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/893487450.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 150 000 ₽ без оценки Челяби",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2007 1 4 л 77 л с бензин механика передний 153 000 км только на дроме 150 000 без оценки челяби",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 153000
+      },
+      "canonical_key": "listing:drom:893487450",
+      "mode": "200k",
+      "sent_at": "2026-12-27T08:17:28.339092+00:00",
       "unavailable_checks": 0
     }
   },
