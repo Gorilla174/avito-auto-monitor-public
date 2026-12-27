@@ -232,6 +232,17 @@ def claim_due_tasks(
     return claimed
 
 
+def create_manual_run(
+    conn: sqlite3.Connection, workspace_id: str, task_id: str, now: datetime
+) -> str:
+    run_id = str(uuid.uuid4())
+    conn.execute(
+        "INSERT INTO workspace_task_runs (id,workspace_id,task_id,started_at,status) VALUES(?,?,?,?,?)",
+        (run_id, workspace_id, task_id, now.isoformat(), "running")
+    )
+    conn.commit()
+    return run_id
+
 def finish_task_run(
     conn: sqlite3.Connection, run_id: str, task_id: str, success: bool,
     now: datetime, error: str | None = None
