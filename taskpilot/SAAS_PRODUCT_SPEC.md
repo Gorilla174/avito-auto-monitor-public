@@ -128,8 +128,8 @@ A first workspace-scoped planning slice is implemented on the development branch
 - POST /api/workspaces/{workspace_id}/plan requires an authenticated user and verifies workspace membership.
 - workflow_planner.py matches plain-language requests against a finite registry of capability IDs.
 - The response is a typed proposal: ready, planned, or needs_details, with questions, notices, and an optional validated draft configuration.
-- Only the existing reminder capability can produce a draft. Competitor monitoring, lead workflows, orders, documents, reports, and other catalog ideas remain planned.
-- The UI can save a ready reminder draft into the current workspace, but saving does not execute it.
+- The reminder capability can produce a validated draft configuration. Competitor monitoring, orders, documents, reports, and other catalog ideas remain planned.
+- The UI can save a ready reminder draft into the current workspace; the owner must connect Telegram, test delivery, and explicitly activate it.
 
 This is a deterministic rules-based prototype, not a connected language model. The next AI stage must use an approved provider, validate structured output against the registered capability schemas, and never execute model-generated code. Tenant-aware reminder execution and workspace-specific notification routing now work in the development slice; production durability and hardening remain release blockers.
 
@@ -138,8 +138,8 @@ This is a deterministic rules-based prototype, not a connected language model. T
 Customer Telegram delivery is now separated from the legacy operator bot:
 - Each workspace can generate a one-time pairing code; only its hash is stored and it expires after 10 minutes.
 - The Telegram bot accepts /connect CODE only in a private chat and binds the chat to the workspace that created the code.
-- A workspace can have one current Telegram destination. Disconnecting it pauses all its customer reminders.
-- Owners/admins can activate and pause customer reminders; members can manage only their own configurations; viewers remain read-only.
+- A workspace can have one current Telegram destination. Pairing codes are 16 hexadecimal characters, one-time, hashed, and expire after 10 minutes; generating a new code invalidates earlier pending codes. Disconnecting Telegram pauses all its customer reminders.
+- Owners/admins can test, activate, and pause customer reminders; members can manage only their own configurations; viewers remain read-only.
 - A separate worker claims due reminders transactionally, records workspace-scoped run history, retries delivery failures after 5 and 10 minutes, and pauses a reminder after three consecutive failures.
 
 An inbound webhook connector is also implemented:
