@@ -500,6 +500,7 @@
       const config = {
         trigger,
         conditions,
+        condition_mode: $("workflow-condition-mode").value,
         actions: [{type: $("workflow-action").value, message: $("workflow-message").value}]
       };
       await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows", {
