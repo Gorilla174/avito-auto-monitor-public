@@ -103,3 +103,16 @@ Exact prices, quotas, trial length, payment provider, taxes, and refund rules mu
 ## Launch gate
 
 TaskPilot is not ready to accept public customers or payments until tenant isolation, authentication, secret protection, payment webhook verification, data lifecycle controls, operational monitoring, backup/restore, and end-to-end tests have passed. The existing MVP is a development prototype only.
+
+
+## Implementation progress — development branch
+
+The development branch now contains an initial identity/workspace foundation:
+- customer account registration and login endpoints;
+- scrypt password hashing with a random per-user salt;
+- opaque bearer sessions stored as SHA-256 token hashes, with 12-hour expiry and revocation;
+- workspace creation and membership-based workspace listing;
+- owner membership on workspace creation;
+- unit tests for registration, login, invalid passwords, duplicate emails, session revocation, and cross-user workspace listing.
+
+Important limitations: email ownership verification, password reset, rate limiting, CSRF/session-cookie hardening, invitation flows, team role administration, and tenant-scoped customer task CRUD are not implemented. Existing task endpoints still use the legacy operator API-key guard and are not customer APIs. The new account endpoints are a development foundation only; do not enable public signups or accept payments until the remaining security and tenant-isolation work is complete.
