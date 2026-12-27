@@ -15,6 +15,7 @@
   let customerWorkspaces = [];
   let activeWorkspaceId = sessionStorage.getItem("taskpilot_workspace_id") || "";
   let lastPlan = null;
+  let integrationRegistry = null;
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -152,10 +153,26 @@
         <div class="webhook-row-actions"><button class="small-btn" data-webhook-events="${item.id}" type="button">Журнал событий</button>${canManage && item.enabled ? `<button class="small-btn" data-webhook-revoke="${item.id}" type="button">Отключить</button>` : ""}</div>
       </article>`).join("") : '<p class="muted">Webhook-интеграции пока не созданы.</p>';
   }
+  async function loadIntegrationRegistry() {
+    if (!integrationRegistry) integrationRegistry = await customerApi("/api/integrations/registry");
+    const select = $("workflow-action");
+    const current = select.value;
+    const available = integrationRegistry.actions.filter(item => item.available);
+    select.innerHTML = available.map(item =>
+      '<option value="' + escapeHtml(item.type) + '">' + escapeHtml(item.title) + '</option>'
+    ).join("");
+    if (available.some(item => item.type === current)) select.value = current;
+    const planned = integrationRegistry.actions.filter(item => !item.available);
+    $("integration-roadmap").textContent = planned.length
+      ? "Следующие интеграции: " + planned.map(item => item.title + " — " + item.reason).join(" ")
+      : "";
+  }
+
   async function loadWorkflows() {
     const panel = $("workflow-panel");
     if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
     panel.hidden = false;
+    await loadIntegrationRegistry();
     const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
     const canManage = workspace && ["owner", "admin", "member"].includes(workspace.role);
     $("workflow-form").hidden = !canManage;
