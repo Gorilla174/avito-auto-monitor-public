@@ -26,7 +26,7 @@ from tenant_auth import (
 )
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
-from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status)
+from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -256,6 +256,11 @@ def customer_scheduler_loop() -> None:
         try:
             with db() as conn:
                 due = claim_due_tasks(conn, now_utc(), limit=10)
+                due_workflows = claim_due_workflows(conn, now_utc(), limit=10)
+            for scheduled in due_workflows:
+                if STOP_EVENT.is_set():
+                    break
+                _dispatch_registered_workflows(scheduled["workspace_id"], {}, "schedule", dry_run=False, only_workflow_id=scheduled["workflow_id"])
             for task in due:
                 if STOP_EVENT.is_set():
                     break
