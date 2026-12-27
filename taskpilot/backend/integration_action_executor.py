@@ -20,7 +20,9 @@ def _safe_api_url(base_url: str, path: str) -> str:
     if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment:
         raise ValueError("Разрешён только относительный путь API без query и fragment.")
     decoded = unquote(parsed.path)
-    if any(part in {".", ".."} for part in decoded.split("/")) or "\\" in decoded:
+    if (any(ord(ch) < 32 or ord(ch) == 127 for ch in decoded)
+            or any(part in {".", ".."} for part in decoded.split("/"))
+            or "\\" in decoded):
         raise ValueError("Путь API содержит запрещённый сегмент.")
     clean_path = parsed.path.lstrip("/")
     if not clean_path:
