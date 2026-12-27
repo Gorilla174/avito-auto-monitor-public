@@ -2,10 +2,15 @@
   const $ = (id) => document.getElementById(id);
   let apiKey = sessionStorage.getItem("taskpilot_api_key") || "";
   const icons = {
-    telegram_reminder: "🔔", rss_monitor: "📰",
-    vehicle_monitor: "🚗", competitor_monitor: "📊",
-    document_report: "📄"
+    telegram_reminder: "🔔", lead_notifications: "📥",
+    lead_followup: "⏱️", customer_followup: "🤝",
+    order_status: "📦", deadline_tracker: "📅",
+    daily_digest: "📊", document_intake: "📄",
+    rss_monitor: "📰", competitor_monitor: "🔎",
+    vehicle_monitor: "🚗"
   };
+  let catalogItems = [];
+  let activeCategory = "Все";
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -32,15 +37,32 @@
     }[ch]));
   }
 
-  async function loadCatalog() {
-    const items = await api("/api/catalog");
+  function renderCatalog() {
+    const items = activeCategory === "Все"
+      ? catalogItems
+      : catalogItems.filter(item => item.category === activeCategory);
     $("catalog").innerHTML = items.map(item => `
       <article class="catalog-card">
         <div class="catalog-icon">${icons[item.id] || "⚙️"}</div>
+        <p class="eyebrow">${escapeHtml(item.category)}</p>
         <h3>${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.description)}</p>
-        <span class="tag ${item.status === "planned" ? "planned" : ""}">${item.status === "available" ? "Доступно" : "В разработке"}</span>
+        <p class="catalog-workflow">${escapeHtml(item.workflow || "")}</p>
+        ${item.requirements ? `<p class="catalog-requirements">Потребуется: ${item.requirements.map(escapeHtml).join(", ")}</p>` : ""}
+        <span class="tag ${item.status === "planned" ? "planned" : ""}">${item.status === "available" ? "Можно использовать" : "В плане разработки"}</span>
       </article>`).join("");
+    document.querySelectorAll("[data-category]").forEach(button => {
+      button.classList.toggle("active", button.dataset.category === activeCategory);
+    });
+  }
+
+  async function loadCatalog() {
+    catalogItems = await api("/api/catalog");
+    const categories = ["Все", ...new Set(catalogItems.map(item => item.category))];
+    $("catalog-filters").innerHTML = categories.map(category => `
+      <button type="button" class="filter-btn ${category === "Все" ? "active" : ""}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>
+    `).join("");
+    renderCatalog();
   }
 
   async function loadTasks() {
@@ -80,6 +102,13 @@
       setStatus($("connection-status"), error.message, "error");
     }
   }
+
+  $("catalog-filters").addEventListener("click", event => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    renderCatalog();
+  });
 
   $("connect-btn").addEventListener("click", connect);
   $("refresh-btn").addEventListener("click", async () => {
