@@ -1,0 +1,70 @@
+# TaskPilot AI — MVP 0.1
+
+TaskPilot is a business automation platform prototype: a PWA dashboard, a task catalog, a scheduled task runner, and Telegram notifications.
+
+## What works in this first slice
+
+- Responsive PWA-style web interface.
+- Protected API for listing, creating, pausing, resuming, running, and deleting tasks.
+- SQLite persistence for tasks and execution history.
+- A real scheduled task: recurring Telegram reminder/notification.
+- Background scheduler in the API process.
+- Bearer API-key protection for all task endpoints.
+
+## Not implemented yet
+
+- Multi-tenant accounts, registration, billing, and customer self-service bot onboarding.
+- LLM-based natural-language planning.
+- RSS, website, marketplace, document, and vehicle-monitor adapters.
+- Distributed workers, a durable queue, and multi-instance scheduling.
+- Production deployment and end-to-end tests against a real Telegram bot.
+
+The existing Avito monitor is deliberately left untouched. Its parsers will later be integrated behind a dedicated vehicle-monitor adapter after their inputs, rate limits, and per-customer isolation are reviewed.
+
+## Local run
+
+Requires Python 3.11+.
+
+1. Create a Telegram bot with BotFather and obtain the destination chat ID.
+2. Set environment variables:
+
+```bash
+export TASKPILOT_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export TELEGRAM_BOT_TOKEN="..."
+export TELEGRAM_CHAT_ID="..."
+```
+
+3. Install and start:
+
+```bash
+cd taskpilot/backend
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+4. Open http://127.0.0.1:8000 and paste the API key into the dashboard.
+
+If Telegram variables are missing, the dashboard and task CRUD still work, but task execution will report that Telegram is not configured.
+
+## API
+
+All endpoints except `GET /api/health` require:
+
+`Authorization: Bearer <TASKPILOT_API_KEY>`
+
+- `GET /api/catalog`
+- `GET /api/tasks`
+- `POST /api/tasks` — currently supports `telegram_reminder`
+- `POST /api/tasks/{id}/run`
+- `POST /api/tasks/{id}/pause`
+- `POST /api/tasks/{id}/resume`
+- `DELETE /api/tasks/{id}`
+- `GET /api/tasks/{id}/runs`
+
+## Important security boundary
+
+This is a single-operator development MVP, not a public multi-customer service. Do not expose it directly to the internet or give customers the shared API key. Before public launch we must add real user authentication, per-tenant authorization, secret encryption, rate limits, audit logs, a durable queue, and isolated workers.
+
+Scheduled jobs run inside the API process. Run exactly one application worker/replica until the scheduler is moved to a separate worker with distributed locking.
