@@ -116,3 +116,8 @@ Planned integrations (not executable yet):
 - Vehicle listing monitoring through a separate adapter.
 
 Roadmap cards describe intended workflows and required integrations. They must not be presented to customers as active features until the relevant connector, data model, permissions, and tests are implemented.
+
+
+## Workspace teams (development only)
+
+The customer workspace API supports listing members, creating 72-hour single-use invitation tokens, accepting invitations while signed in with the invited email address, and owner-managed role changes/removal. Owners and admins can invite members/viewers; only owners can invite admins or change/remove members. Invitation tokens must be shared manually: outbound email delivery is not configured. Email verification and production security controls remain outstanding, so this is not ready for public customer onboarding.
