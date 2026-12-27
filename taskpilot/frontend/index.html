@@ -56,6 +56,31 @@
           <input id="workspace-name" minlength="2" maxlength="80" required placeholder="Название нового рабочего пространства">
           <button class="button secondary" type="submit">Добавить</button>
         </form>
+        <section id="team-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
+          <div id="team-members" class="team-members"></div>
+          <form id="invite-form" class="invite-form">
+            <h4>Пригласить сотрудника</h4>
+            <input id="invite-email" type="email" required maxlength="254" placeholder="employee@company.ru">
+            <select id="invite-role">
+              <option value="member">Сотрудник</option>
+              <option value="viewer">Наблюдатель</option>
+              <option value="admin">Администратор</option>
+            </select>
+            <button class="button secondary" type="submit">Создать приглашение</button>
+          </form>
+          <div id="invite-result" class="invite-result" hidden>
+            <p class="muted">Передай этот одноразовый токен сотруднику. Он должен войти в TaskPilot под указанным email и принять приглашение.</p>
+            <code id="invite-token"></code>
+            <button id="copy-invite-btn" class="small-btn" type="button">Скопировать токен</button>
+          </div>
+          <form id="accept-invite-form" class="invite-form">
+            <h4>Принять приглашение</h4>
+            <input id="accept-invite-token" required minlength="20" maxlength="256" placeholder="Вставь токен приглашения">
+            <button class="button secondary" type="submit">Присоединиться</button>
+          </form>
+          <p class="muted">Приглашения действуют 72 часа и принимаются один раз. Отправка email пока не подключена.</p>
+        </section>
         <button id="logout-btn" class="small-btn" type="button" hidden>Выйти</button>
       </div>
       <p class="muted">Важно: это ранняя разработка. Не используй здесь пароль от других сервисов и не храни реальные данные клиентов.</p>
