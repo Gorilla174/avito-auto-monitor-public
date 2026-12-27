@@ -26,7 +26,7 @@ from tenant_auth import (
 )
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
-from webhook_runtime import (init_webhook_db, create_webhook, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
+from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -438,6 +438,11 @@ class WebhookCreateRequest(BaseModel):
     name: str = Field(min_length=2, max_length=80)
 
 
+class WebhookConfigRequest(BaseModel):
+    filters: dict[str, str] = Field(default_factory=dict)
+    message_template: str = Field(min_length=1, max_length=1000)
+
+
 
 
 def require_customer_user(authorization: str | None = Header(default=None)) -> dict[str, Any]:
@@ -835,6 +840,21 @@ def customer_webhook_create(workspace_id: str, payload: WebhookCreateRequest, us
             raise HTTPException(status_code=422, detail=str(exc)) from exc
     return result
 
+@app.patch("/api/workspaces/{workspace_id}/webhooks/{webhook_id}")
+def customer_webhook_update(workspace_id: str, webhook_id: str, payload: WebhookConfigRequest, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Настраивать интеграции может владелец или администратор.")
+        try:
+            result = update_webhook_config(conn, workspace_id, webhook_id, payload.filters, payload.message_template)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if not result:
+            raise HTTPException(status_code=404, detail="Webhook не найден.")
+    return result
 
 @app.delete("/api/workspaces/{workspace_id}/webhooks/{webhook_id}")
 def customer_webhook_revoke(workspace_id: str, webhook_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
@@ -893,7 +913,11 @@ async def receive_customer_webhook(
             raise HTTPException(status_code=429, detail=str(exc)) from exc
         if duplicate:
             return {"status": "duplicate", "delivered": False}
-    message = "📨 TaskPilot · " + webhook["name"] + "\\n\\n" + preview
+    if not event_matches_filters(payload, webhook["filters"]):
+        with db() as conn:
+            finish_webhook_event(conn, event_id, True, outcome="filtered")
+        return {"status": "filtered", "event_id": event_id}
+    message = render_event_message(webhook["message_template"], webhook["name"], payload)
     if len(message) > 3800:
         message = message[:3790] + "… [событие сокращено]"
     try:
