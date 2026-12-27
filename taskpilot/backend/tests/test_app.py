@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import app as taskpilot
+import telegram_bot
 
 
 class TaskPilotMvpTests(unittest.TestCase):
@@ -81,6 +82,21 @@ class TaskPilotMvpTests(unittest.TestCase):
                 message="Find cars",
                 interval_minutes=60
             )
+
+    def test_telegram_help_includes_catalog_and_honest_availability(self):
+        update = {
+            "message": {
+                "chat": {"id": 12345},
+                "text": "/help"
+            }
+        }
+        with patch.object(telegram_bot, "_reply") as reply:
+            telegram_bot._handle_update("test-token", update)
+        reply.assert_called_once()
+        help_text = reply.call_args.args[2]
+        self.assertIn("/catalog", help_text)
+        self.assertIn("15–43200 минут", help_text)
+        self.assertIn("остальные сценарии каталога пока в разработке", help_text.lower())
 
 
 if __name__ == "__main__":
