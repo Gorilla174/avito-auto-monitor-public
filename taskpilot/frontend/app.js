@@ -53,7 +53,7 @@
         <p>${escapeHtml(item.description)}</p>
         <p class="catalog-workflow">${escapeHtml(item.workflow || "")}</p>
         ${item.requirements ? `<p class="catalog-requirements">Потребуется: ${item.requirements.map(escapeHtml).join(", ")}</p>` : ""}
-        <span class="tag ${item.status === "planned" ? "planned" : ""}">${item.status === "available" ? "Можно использовать" : "В плане разработки"}</span>
+        <span class="tag ${item.status === "planned" ? "planned" : item.status === "draftable" ? "draftable" : ""}">${item.status === "available" ? "Можно использовать" : item.status === "draftable" ? "Можно подготовить черновик" : "В плане разработки"}</span>
       </article>`).join("");
     document.querySelectorAll("[data-category]").forEach(button => {
       button.classList.toggle("active", button.dataset.category === activeCategory);
