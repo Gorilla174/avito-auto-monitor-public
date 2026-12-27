@@ -30,6 +30,7 @@ from workflow_engine import (init_workflow_db, create_workflow, list_workflows, 
 from durable_queue import init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs, complete_job, fail_job, list_jobs
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
+from audit_log import init_audit_db, write_audit_event, list_audit_events
 from integration_action_executor import execute_workspace_integration_action
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
@@ -125,6 +126,7 @@ def init_db() -> None:
         init_workflow_db(conn)
         init_queue_db(conn)
         init_connection_db(conn)
+        init_audit_db(conn)
         conn.commit()
 
 
@@ -555,6 +557,22 @@ def auth_create_workspace(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+
+@app.get("/api/workspaces/{workspace_id}/audit")
+def workspace_audit_events(
+    workspace_id: str,
+    limit: int = 100,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> list[dict[str, Any]]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Журнал доступен владельцу и администратору.")
+        return list_audit_events(conn, workspace_id, limit)
+
+
 @app.get("/api/workspaces/{workspace_id}/members")
 def workspace_members(
     workspace_id: str,
@@ -955,8 +973,12 @@ def customer_workflow_create(workspace_id: str, payload: WorkflowCreateRequest,
         if role == "viewer":
             raise HTTPException(status_code=403, detail="Недостаточно прав для создания сценария.")
         try:
-            return create_workflow(conn, workspace_id, user["id"], payload.name,
-                                   payload.description, payload.config, now_utc())
+            result = create_workflow(conn, workspace_id, user["id"], payload.name,
+                                     payload.description, payload.config, now_utc())
+            write_audit_event(conn, workspace_id, user["id"], "workflow.created",
+                              "workflow", result["id"],
+                              {"name": payload.name, "trigger_type": payload.config.get("trigger", {}).get("type", "unknown")})
+            return result
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -980,6 +1002,8 @@ def customer_workflow_status(workspace_id: str, workflow_id: str, payload: Workf
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         if not changed:
             raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        write_audit_event(conn, workspace_id, user["id"], "workflow.status_changed",
+                          "workflow", workflow_id, {"status": payload.status})
     return {"status": payload.status}
 
 
@@ -1071,10 +1095,14 @@ def customer_connections_create(
         if role not in {"owner", "admin"}:
             raise HTTPException(status_code=403, detail="Подключать сервисы может владелец или администратор.")
         try:
-            return create_connection(
+            result = create_connection(
                 conn, workspace_id, user["id"], payload.provider, payload.name,
                 payload.config, payload.secrets,
             )
+            write_audit_event(conn, workspace_id, user["id"], "connection.created",
+                              "connection", result["id"],
+                              {"provider": payload.provider, "name": payload.name})
+            return result
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except RuntimeError as exc:
@@ -1106,6 +1134,9 @@ def customer_connections_update(
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         if not result:
             raise HTTPException(status_code=404, detail="Подключение не найдено.")
+        write_audit_event(conn, workspace_id, user["id"], "connection.updated",
+                          "connection", connection_id,
+                          {"provider": result["provider"], "name": result["name"]})
         return result
 
 
@@ -1121,8 +1152,13 @@ def customer_connections_delete(
             raise HTTPException(status_code=404, detail="Подключение не найдено.")
         if role not in {"owner", "admin"}:
             raise HTTPException(status_code=403, detail="Удалять подключения может владелец или администратор.")
+        existing = conn.execute("SELECT provider,name FROM workspace_integrations WHERE id=? AND workspace_id=?",
+                                 (connection_id, workspace_id)).fetchone()
         if not delete_connection(conn, workspace_id, connection_id):
             raise HTTPException(status_code=404, detail="Подключение не найдено.")
+        write_audit_event(conn, workspace_id, user["id"], "connection.deleted",
+                          "connection", connection_id,
+                          {"provider": existing["provider"], "name": existing["name"]})
     return {"status": "deleted"}
 
 
