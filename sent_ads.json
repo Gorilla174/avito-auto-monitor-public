@@ -4339,7 +4339,9 @@
     "200k|avito:8631113319",
     "200k|listing:avito:8631113319",
     "200k|588939221.html",
-    "200k|listing:drom:588939221"
+    "200k|listing:drom:588939221",
+    "200k|avito:8631021154",
+    "200k|listing:avito:8631021154"
   ],
   "messages": {
     "avito:8497548831": {
@@ -51524,6 +51526,32 @@
       "canonical_key": "listing:drom:588939221",
       "mode": "200k",
       "sent_at": "2026-12-27T04:03:23.477604+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8631021154": {
+      "message_id": 4519,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Peugeot 206 1.4 MT, 2007, 265 000 км\\n💰 Цена: 200,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/peugeot_206_1.4_mt_2007_265_000_km_8631021154",
+      "photo_url": "https://b10.img.avito.st/image/1/1.V7BLI7a4-1l9lHlUaQ5fljmD-V_1gnlPfY_5W_uK81P9.u2IiuLdn6IuINkcCNJ8FpF3vnCDbPBuUSPBbD6fgHmM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/peugeot_206_1.4_mt_2007_265_000_km_8631021154",
+      "source": "Avito",
+      "title": "Peugeot 206 1.4 MT, 2007, 265 000 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "peugeot 206 1 4 mt 2007 265 000 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 265000
+      },
+      "canonical_key": "listing:avito:8631021154",
+      "mode": "200k",
+      "sent_at": "2026-12-27T04:47:26.111403+00:00",
       "unavailable_checks": 0
     }
   },
