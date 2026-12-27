@@ -4459,7 +4459,19 @@
     "200k|813348238.html",
     "200k|listing:drom:813348238",
     "200k|306939166.html",
-    "200k|listing:drom:306939166"
+    "200k|listing:drom:306939166",
+    "200k|105333672.html",
+    "200k|avito:8526617605",
+    "200k|avito:8529357118",
+    "200k|avito:8542147844",
+    "200k|avito:8580364016",
+    "200k|avito:8705202182",
+    "200k|listing:avito:8526617605",
+    "200k|listing:avito:8529357118",
+    "200k|listing:avito:8542147844",
+    "200k|listing:avito:8580364016",
+    "200k|listing:avito:8705202182",
+    "200k|listing:drom:105333672"
   ],
   "messages": {
     "avito:8497548831": {
@@ -53204,6 +53216,162 @@
       "canonical_key": "listing:drom:306939166",
       "mode": "200k",
       "sent_at": "2026-12-27T18:18:06.725924+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526617605": {
+      "message_id": 4639,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.6 MT, 1984, 98 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.6_mt_1984_98_000_km_8526617605",
+      "photo_url": "https://c80.img.avito.st/image/1/1.dKk1CLa42EADv1pNUXUUh0Wo2kaLqVpWA6TaQoWh0EqD.VvyLYBpu6OByHjo18p3TJcB7MTsHZYodHhTmuXChCbA",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.6_mt_1984_98_000_km_8526617605",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.6 MT, 1984, 98 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 6 mt 1984 98 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 1984,
+        "mileage": 98000
+      },
+      "canonical_key": "listing:avito:8526617605",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:39.496581+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8542147844": {
+      "message_id": 4641,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda 626 1.8 MT, 1992, 327 000 км\\n💰 Цена: 117,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/mazda_626_1.8_mt_1992_327_000_km_8542147844",
+      "photo_url": "https://30.img.avito.st/image/1/1.o5kstba4D3AaAo19ZrPYtlwVDXaSFI1mGhkNcpwcB3qa.9UCwsyMzESqVyfv6OAcjiSPFLYry9lUm7xrP6T1CMnA?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/mazda_626_1.8_mt_1992_327_000_km_8542147844",
+      "source": "Avito",
+      "title": "Mazda 626 1.8 MT, 1992, 327 000 км",
+      "price": 117000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "mazda 626 1 8 mt 1992 327 000 км",
+        "price": 117000,
+        "location": "челябинск",
+        "year": 1992,
+        "mileage": 327000
+      },
+      "canonical_key": "listing:avito:8542147844",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:44.456418+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8705202182": {
+      "message_id": 4643,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2113 Samara 1.6 MT, 2011, 210 000 км\\n💰 Цена: 149,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2011_210_000_km_8705202182",
+      "photo_url": "https://50.img.avito.st/image/1/1.LmXYc7a4gozuxACBiB86SajTgIpm0gCa7t-AjmjaioZu.2wz8CZjidRzvpyt0ex4STh-HClgsmGyKoUifvUJP77s",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2113_samara_1.6_mt_2011_210_000_km_8705202182",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2113 Samara 1.6 MT, 2011, 210 000 км",
+      "price": 149000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2113 samara 1 6 mt 2011 210 000 км",
+        "price": 149000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 210000
+      },
+      "canonical_key": "listing:avito:8705202182",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:46.387720+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8529357118": {
+      "message_id": 4645,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Audi A4 1.6 MT, 1998, 355 000 км\\n💰 Цена: 195,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/audi_a4_1.6_mt_1998_355_000_km_8529357118",
+      "photo_url": "https://70.img.avito.st/image/1/1.WvjIj7a49hH-OHQc8NICz7ov9Bd2LnQH_iP0E3gm_ht-.Gr0cYF1LDFXHEXWw9FWvKtze61amv_9N24KY7KecHCc",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/audi_a4_1.6_mt_1998_355_000_km_8529357118",
+      "source": "Avito",
+      "title": "Audi A4 1.6 MT, 1998, 355 000 км",
+      "price": 195000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "audi a4 1 6 mt 1998 355 000 км",
+        "price": 195000,
+        "location": "миасс",
+        "year": 1998,
+        "mileage": 355000
+      },
+      "canonical_key": "listing:avito:8529357118",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:48.290683+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580364016": {
+      "message_id": 4647,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.6 MT, 2006, 240 000 км\\n💰 Цена: 140,000 ₽\\n📍 Южноуральск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/yuzhnouralsk/avtomobili/vaz_lada_2110_1.6_mt_2006_240_000_km_8580364016",
+      "photo_url": "https://60.img.avito.st/image/1/1.BWh_rba4qYFJGiuMef0rSw8Nq4fBDCuXSQGrg88EoYvJ.k0g9htPoFmzQL9qUzvOFvGzGu8Ususygg1m2lPaTXpo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/yuzhnouralsk/avtomobili/vaz_lada_2110_1.6_mt_2006_240_000_km_8580364016",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2006, 240 000 км",
+      "price": 140000,
+      "location": "Южноуральск",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2006 240 000 км",
+        "price": 140000,
+        "location": "южноуральск",
+        "year": 2006,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:avito:8580364016",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:50.690015+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|105333672.html": {
+      "message_id": 4649,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Primera Camino, 1998 1.8 л (125 л.с.) , бензин , АКПП , передний , 370 000 км 125 000 ₽ хорошая цена Челябинск 4 \\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/primera_camino/105333672.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/v3OlatSTTcf-JV6MG1pmEEeQNaFAXbpQrkDHxd7BbLfnqm20ZJp8CVTr6C_rRK4fFCYwCklco_N3_wIB/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/primera_camino/105333672.html",
+      "source": "Drom",
+      "title": "Nissan Primera Camino, 1998 1.8 л (125 л.с.) , бензин , АКПП , передний , 370 000 км 125 000 ₽ хорошая цена Челябинск 4 ",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan primera camino 1998 1 8 л 125 л с бензин акпп передний 370 000 км 125 000 хорошая цена челябинск 4",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 370000
+      },
+      "canonical_key": "listing:drom:105333672",
+      "mode": "200k",
+      "sent_at": "2026-12-27T18:47:53.718398+00:00",
       "unavailable_checks": 0
     }
   },
