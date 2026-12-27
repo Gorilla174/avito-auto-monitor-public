@@ -856,7 +856,7 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
     outcomes = []
     for row in candidates:
         config = json.loads(row["config_json"])
-        if not condition_matches(payload, config["conditions"]):
+        if not condition_matches(payload, config["conditions"], config.get("condition_mode", "all")):
             outcomes.append({"workflow_id": row["id"], "status": "filtered"})
             continue
         planned = []
