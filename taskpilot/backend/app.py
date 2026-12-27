@@ -25,7 +25,7 @@ from tenant_auth import (
     accept_workspace_invite, change_workspace_member_role, remove_workspace_member
 )
 from workflow_planner import build_plan
-from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, list_task_runs)
+from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from webhook_runtime import (init_webhook_db, create_webhook, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -778,6 +778,32 @@ def customer_pause_task(workspace_id: str, task_id: str, user: dict[str, Any] = 
     return {"status": "paused"}
 
 
+
+@app.post("/api/workspaces/{workspace_id}/tasks/{task_id}/test")
+def customer_test_task(workspace_id: str, task_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        task = conn.execute("SELECT * FROM workspace_tasks WHERE id=? AND workspace_id=?", (task_id, workspace_id)).fetchone()
+        if not task:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if role == "viewer" or (role == "member" and task["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для проверки автоматизации.")
+        if not telegram_connection_status(conn, workspace_id)["connected"]:
+            raise HTTPException(status_code=409, detail="Сначала подключи Telegram компании.")
+        destination = conn.execute("SELECT chat_id FROM workspace_telegram_destinations WHERE workspace_id=?", (workspace_id,)).fetchone()
+        run_id = create_manual_run(conn, workspace_id, task_id, now_utc())
+    try:
+        telegram_send_to_chat(destination["chat_id"], "🧪 TaskPilot · Проверка уведомления\n" + task["name"] + "\n\n" + task["message"])
+        with db() as conn:
+            finish_manual_run(conn, run_id, True)
+    except Exception as exc:
+        logging.exception("Customer test notification failed")
+        with db() as conn:
+            finish_manual_run(conn, run_id, False, type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Тестовое уведомление не доставлено.") from exc
+    return {"status": "sent", "run_id": run_id}
 @app.get("/api/workspaces/{workspace_id}/tasks/{task_id}/runs")
 def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = Depends(require_customer_user)) -> list[dict[str, Any]]:
     with db() as conn:
