@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import sqlite3
 import threading
 import time
 import urllib.parse
@@ -11,6 +13,23 @@ from typing import Any
 POLL_STOP = threading.Event()
 POLL_THREAD: threading.Thread | None = None
 POLL_TOKEN = ""
+
+def _save_chat_id(chat_id: int) -> None:
+    db_path = os.getenv(
+        "TASKPILOT_DB",
+        str(Path(__file__).resolve().parents[1] / "taskpilot.sqlite3"),
+    )
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(db_path, timeout=20) as conn:
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS taskpilot_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+        )
+        conn.execute(
+            "INSERT INTO taskpilot_settings(key,value) VALUES('telegram_chat_id',?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            (str(chat_id),),
+        )
+        conn.commit()
 
 
 def _api(token: str, method: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -38,6 +57,7 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
         return
     command = text.split()[0].split("@")[0].lower()
     if command == "/start":
+        _save_chat_id(int(chat_id))
         _reply(
             token,
             int(chat_id),
