@@ -144,7 +144,7 @@
       const active = Boolean(task.execution_enabled);
       const schedule = task.next_run_at ? " · следующее выполнение: " + new Date(task.next_run_at).toLocaleString() : "";
       const lastRun = task.last_run_at ? " · последнее выполнение: " + new Date(task.last_run_at).toLocaleString() : "";
-      const state = active ? "Работает" : task.status === "paused" ? "На паузе" : "Сохранена, не запущена";
+      const state = active ? "Работает" : task.status === "paused" ? "На паузе" : task.failure_count >= 3 ? "Автоматически приостановлена после ошибок" : "Сохранена, не запущена";
       const failures = task.failure_count ? " · ошибок подряд: " + task.failure_count : "";
       return `
       <article class="task-row" data-task-card="${task.id}">
@@ -208,6 +208,7 @@
       $("workspace-picker-wrap").hidden = true;
       $("workspace-form").hidden = true;
       $("team-panel").hidden = true;
+      $("telegram-panel").hidden = true;
       $("logout-btn").hidden = true;
       return;
     }
