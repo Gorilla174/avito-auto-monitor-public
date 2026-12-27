@@ -16,6 +16,7 @@
   let activeWorkspaceId = sessionStorage.getItem("taskpilot_workspace_id") || "";
   let lastPlan = null;
   let integrationRegistry = null;
+  let workspaceConnections = [];
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -100,6 +101,7 @@
     const canManage = workspace && ["owner", "admin"].includes(workspace.role);
     $("connection-form").hidden = !canManage;
     const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/connections");
+    workspaceConnections = items;
     $("connections-list").innerHTML = items.length ? items.map(item => {
       const config = Object.entries(item.config || {}).map(([key, value]) =>
         escapeHtml(key) + ": " + escapeHtml(String(value))
@@ -194,12 +196,48 @@
     $("integration-roadmap").textContent = planned.length
       ? "Следующие интеграции: " + planned.map(item => item.title + " — " + item.reason).join(" ")
       : "";
+    renderWorkflowActionFields();
+  }
+
+  function renderWorkflowActionFields() {
+    const type = $("workflow-action").value;
+    const connections = type === "email_send"
+      ? workspaceConnections.filter(item => item.provider === "smtp")
+      : type === "http_request"
+        ? workspaceConnections.filter(item => item.provider === "http_bearer")
+        : [];
+    const connectionOptions = connections.map(item =>
+      '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(item.name) + '</option>'
+    ).join("");
+    if (type === "email_send") {
+      $("workflow-action-fields").innerHTML =
+        '<label>Подключение SMTP<select id="workflow-connection" required>' + connectionOptions + '</select></label>' +
+        '<label>Получатели (через запятую)<input id="workflow-recipients" required maxlength="2000" placeholder="client@example.com"></label>' +
+        '<label>Тема письма<input id="workflow-subject" required maxlength="200" placeholder="Новая заявка {{lead.name}}"></label>' +
+        '<label>Текст письма<textarea id="workflow-body" rows="4" required maxlength="12000"></textarea></label>' +
+        (connections.length ? '' : '<p class="muted">Сначала добавь SMTP-подключение в разделе «Интеграции компании».</p>');
+    } else if (type === "http_request") {
+      $("workflow-action-fields").innerHTML =
+        '<label>Подключение HTTPS API<select id="workflow-connection" required>' + connectionOptions + '</select></label>' +
+        '<label>Путь API<input id="workflow-path" required maxlength="1024" placeholder="v1/leads"></label>' +
+        '<p class="muted">В API будет отправлен JSON события. Разрешены только POST-запросы к сохранённому HTTPS-подключению.</p>' +
+        (connections.length ? '' : '<p class="muted">Сначала добавь HTTPS API-подключение в разделе «Интеграции компании».</p>');
+    } else {
+      $("workflow-action-fields").innerHTML =
+        '<label>' + (type === "log" ? 'Сообщение в журнал' : 'Текст сообщения (Telegram)') +
+        '<textarea id="workflow-message" rows="3" maxlength="' + (type === "log" ? '500' : '1000') + '"' +
+        (type === "log" ? '' : ' required') +
+        ' placeholder="Новая заявка: {{lead.name}}"></textarea></label>';
+    }
+    const createButton = $("workflow-create-btn");
+    createButton.disabled = (type === "email_send" || type === "http_request") && !connections.length;
   }
 
   async function loadWorkflows() {
     const panel = $("workflow-panel");
     if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
     panel.hidden = false;
+    await loadConnections();
     await loadIntegrationRegistry();
     const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
     const canManage = workspace && ["owner", "admin", "member"].includes(workspace.role);
@@ -207,7 +245,8 @@
     const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows");
     $("workflow-list").innerHTML = items.length ? items.map(item => {
       const trigger = item.trigger_type === "webhook" ? "Входящий webhook" : item.trigger_type === "schedule" ? "Расписание" : "Ручной запуск";
-      const actions = item.config.actions.map(action => action.type === "telegram_message" ? "Telegram" : "Журнал").join(" → ");
+      const actionTitles = {telegram_message:"Telegram",log:"Журнал",email_send:"Email",http_request:"HTTPS API"};
+      const actions = item.config.actions.map(action => actionTitles[action.type] || action.type).join(" → ");
       const buttons = [];
       if (canManage && item.status !== "active") buttons.push('<button class="small-btn" data-workflow-action="activate" data-id="' + item.id + '" type="button">Активировать</button>');
       if (canManage && item.status === "active") buttons.push('<button class="small-btn" data-workflow-action="pause" data-id="' + item.id + '" type="button">Пауза</button>');
@@ -581,6 +620,7 @@
       }
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
+  $("workflow-action").addEventListener("change", renderWorkflowActionFields);
   $("workflow-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("workflow-create-btn");
@@ -593,11 +633,23 @@
       const triggerType = $("workflow-trigger").value;
       const trigger = {type: triggerType};
       if (triggerType === "schedule") trigger.interval_minutes = Number($("workflow-interval").value);
+      const actionType = $("workflow-action").value;
+      let action;
+      if (actionType === "email_send") {
+        action = {type: actionType, connection_id: $("workflow-connection").value,
+          recipients: $("workflow-recipients").value, subject: $("workflow-subject").value,
+          body: $("workflow-body").value};
+      } else if (actionType === "http_request") {
+        action = {type: actionType, connection_id: $("workflow-connection").value,
+          path: $("workflow-path").value};
+      } else {
+        action = {type: actionType, message: $("workflow-message").value};
+      }
       const config = {
         trigger,
         conditions,
         condition_mode: $("workflow-condition-mode").value,
-        actions: [{type: $("workflow-action").value, message: $("workflow-message").value}]
+        actions: [action]
       };
       await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows", {
         method: "POST",
