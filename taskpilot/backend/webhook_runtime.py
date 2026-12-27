@@ -29,7 +29,7 @@ def init_webhook_db(conn: sqlite3.Connection) -> None:
             created_at TEXT NOT NULL,
             last_received_at TEXT,
             filters_json TEXT NOT NULL DEFAULT '{}',
-            message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\\n\\n{{payload}}'
+            message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\n\n{{payload}}'
         );
         CREATE INDEX IF NOT EXISTS workspace_webhooks_scope_idx
             ON workspace_webhooks(workspace_id, created_at DESC);
@@ -55,7 +55,7 @@ def init_webhook_db(conn: sqlite3.Connection) -> None:
     if "filters_json" not in webhook_columns:
         conn.execute("ALTER TABLE workspace_webhooks ADD COLUMN filters_json TEXT NOT NULL DEFAULT '{}'")
     if "message_template" not in webhook_columns:
-        conn.execute("ALTER TABLE workspace_webhooks ADD COLUMN message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\\n\\n{{payload}}'")
+        conn.execute("ALTER TABLE workspace_webhooks ADD COLUMN message_template TEXT NOT NULL DEFAULT '📨 {{webhook_name}}\n\n{{payload}}'")
     event_columns = {row["name"] for row in conn.execute("PRAGMA table_info(workspace_webhook_events)")}
     if "outcome" not in event_columns:
         conn.execute("ALTER TABLE workspace_webhook_events ADD COLUMN outcome TEXT NOT NULL DEFAULT 'sent'")
@@ -196,10 +196,11 @@ def reserve_webhook_event(
             (webhook["id"], idempotency_key)
         ).fetchone()
         if existing and existing["status"] in {"processing", "delivered"}:
+            conn.rollback()
             return None, True
         if existing and existing["status"] == "failed":
             conn.execute(
-                """UPDATE workspace_webhook_events SET status='processing',
+                """UPDATE workspace_webhook_events SET status='processing',outcome='sent',
                    received_at=?,preview=?,error=NULL WHERE id=?""",
                 (now_text, preview[:600], existing["id"])
             )
