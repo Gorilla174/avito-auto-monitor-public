@@ -69,7 +69,7 @@ class CustomerRuntimeTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             consume_pairing_code(
-                self.conn, pairing["code"], 123456, self.owner["user_id"],
+                self.conn, pairing["code"], 123456,
                 self.now + timedelta(minutes=11)
             )
 
@@ -91,7 +91,7 @@ class CustomerRuntimeTests(unittest.TestCase):
             self.conn, self.workspace_id, self.owner["user_id"], self.now
         )
         consume_pairing_code(
-            self.conn, pairing["code"], 123456, self.owner["user_id"], self.now
+            self.conn, pairing["code"], 123456, self.now
         )
         claimed = claim_due_tasks(self.conn, self.now + timedelta(minutes=16))
         self.assertEqual(len(claimed), 1)
