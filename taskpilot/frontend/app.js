@@ -13,6 +13,7 @@
   };
   let catalogItems = [];
   let activeCategory = "Все";
+  let catalogQuery = "";
   let customerWorkspaces = [];
   let activeWorkspaceId = sessionStorage.getItem("taskpilot_workspace_id") || "";
   let lastPlan = null;
@@ -124,10 +125,13 @@
   }
 
   function renderCatalog() {
-    const items = activeCategory === "Все"
-      ? catalogItems
-      : catalogItems.filter(item => item.category === activeCategory);
-    $("catalog").innerHTML = items.map(item => `
+    const query = catalogQuery.trim().toLocaleLowerCase();
+    const items = catalogItems.filter(item => {
+      const categoryMatches = activeCategory === "Все" || item.category === activeCategory;
+      const searchable = [item.title, item.description, item.workflow, item.category, ...(item.requirements || [])].join(" ").toLocaleLowerCase();
+      return categoryMatches && (!query || searchable.includes(query));
+    });
+    $("catalog").innerHTML = items.length ? items.map(item => `
       <article class="catalog-card">
         <div class="catalog-icon">${icons[item.id] || "⚙️"}</div>
         <p class="eyebrow">${escapeHtml(item.category)}</p>
@@ -136,7 +140,7 @@
         <p class="catalog-workflow">${escapeHtml(item.workflow || "")}</p>
         ${item.requirements ? `<p class="catalog-requirements">Потребуется: ${item.requirements.map(escapeHtml).join(", ")}</p>` : ""}
         <span class="tag ${item.status === "planned" ? "planned" : item.status === "draftable" ? "draftable" : ""}">${item.status === "available" ? "Можно использовать" : item.status === "draftable" ? "Можно подготовить черновик" : "В плане разработки"}</span>
-      </article>`).join("");
+      </article>`).join("") : '<p class="muted catalog-empty">Ничего не найдено. Попробуй изменить запрос или категорию.</p>';
     document.querySelectorAll("[data-category]").forEach(button => {
       button.classList.toggle("active", button.dataset.category === activeCategory);
     });
@@ -886,6 +890,11 @@
     sessionStorage.removeItem("taskpilot_workspace_id");
     await refreshAccount();
     await loadTasks();
+  });
+
+  $("catalog-search").addEventListener("input", event => {
+    catalogQuery = event.target.value;
+    renderCatalog();
   });
 
   $("catalog-filters").addEventListener("click", event => {
