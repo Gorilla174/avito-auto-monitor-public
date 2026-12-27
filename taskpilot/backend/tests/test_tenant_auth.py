@@ -45,6 +45,16 @@ class TenantAuthTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             login_user(self.conn, "a@example.com", "incorrect-password")
 
+    def test_login_is_temporarily_blocked_after_five_failed_attempts(self):
+        register_user(self.conn, "locked@example.com", "correct-horse-battery-1", "Locked")
+        for _ in range(5):
+            with self.assertRaises(ValueError) as failed:
+                login_user(self.conn, "locked@example.com", "wrong-password")
+            self.assertEqual(str(failed.exception), "Неверный email или пароль.")
+        with self.assertRaises(ValueError) as blocked:
+            login_user(self.conn, "locked@example.com", "correct-horse-battery-1")
+        self.assertIn("Слишком много", str(blocked.exception))
+
     def test_duplicate_email_is_rejected_case_insensitively(self):
         register_user(self.conn, "a@example.com", "correct-horse-battery-1", "Alpha")
         with self.assertRaises(ValueError):
