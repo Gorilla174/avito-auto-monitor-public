@@ -917,6 +917,15 @@ def catalog() -> list[dict[str, Any]]:
             "minimum_interval_minutes": MIN_INTERVAL_MINUTES
         },
         {
+            "id": "webhook_notifications",
+            "title": "Уведомления из CRM и внешних сервисов",
+            "category": "Интеграции",
+            "description": "Принимает события из CRM, форм и других систем по защищённому webhook и отправляет их в Telegram компании.",
+            "workflow": "Создать секретный endpoint → отправить JSON-событие → получить уведомление → посмотреть журнал.",
+            "status": "available",
+            "requirements": ["Telegram компании", "Возможность отправлять HTTPS-запросы из внешнего сервиса"]
+        },
+        {
             "id": "lead_notifications",
             "title": "Новые заявки без задержек",
             "category": "Продажи",
