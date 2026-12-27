@@ -89,6 +89,24 @@ def init_db() -> None:
             )
         """)
         init_auth_db(conn)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS workspace_tasks (
+                id TEXT PRIMARY KEY,
+                workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+                created_by TEXT NOT NULL REFERENCES auth_users(id),
+                name TEXT NOT NULL,
+                task_type TEXT NOT NULL,
+                message TEXT NOT NULL,
+                interval_minutes INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'configured'
+                    CHECK(status IN ('configured', 'paused')),
+                created_at TEXT NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS workspace_tasks_scope_idx
+            ON workspace_tasks(workspace_id, created_at DESC)
+        """)
         conn.commit()
 
 
@@ -402,6 +420,126 @@ def auth_create_workspace(
             return create_workspace(conn, user["id"], payload.name)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+def _workspace_role(conn: sqlite3.Connection, workspace_id: str, user_id: str) -> str | None:
+    row = conn.execute(
+        """SELECT role FROM workspace_memberships
+           WHERE workspace_id = ? AND user_id = ?""",
+        (workspace_id, user_id)
+    ).fetchone()
+    return row["role"] if row else None
+
+
+def _customer_task_dict(row: sqlite3.Row) -> dict[str, Any]:
+    return {key: row[key] for key in row.keys()}
+
+
+@app.get("/api/workspaces/{workspace_id}/tasks")
+def customer_list_tasks(
+    workspace_id: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> list[dict[str, Any]]:
+    with db() as conn:
+        if not _workspace_role(conn, workspace_id, user["id"]):
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        rows = conn.execute(
+            """SELECT * FROM workspace_tasks
+               WHERE workspace_id = ? ORDER BY created_at DESC""",
+            (workspace_id,)
+        ).fetchall()
+    return [_customer_task_dict(row) for row in rows]
+
+
+@app.post("/api/workspaces/{workspace_id}/tasks", status_code=201)
+def customer_create_task(
+    workspace_id: str,
+    payload: TaskCreate,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    task_id, created = str(uuid.uuid4()), now_utc()
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role == "viewer":
+            raise HTTPException(status_code=403, detail="Недостаточно прав для создания автоматизаций.")
+        conn.execute(
+            """INSERT INTO workspace_tasks
+               (id, workspace_id, created_by, name, task_type, message,
+                interval_minutes, status, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 'configured', ?)""",
+            (task_id, workspace_id, user["id"], payload.name, payload.task_type,
+             payload.message, payload.interval_minutes, iso(created))
+        )
+        conn.commit()
+        row = conn.execute(
+            "SELECT * FROM workspace_tasks WHERE id = ? AND workspace_id = ?",
+            (task_id, workspace_id)
+        ).fetchone()
+    return _customer_task_dict(row)
+
+
+@app.patch("/api/workspaces/{workspace_id}/tasks/{task_id}")
+def customer_update_task(
+    workspace_id: str,
+    task_id: str,
+    status: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    if status not in {"configured", "paused"}:
+        raise HTTPException(status_code=422, detail="Допустимые статусы: configured, paused.")
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        row = conn.execute(
+            """SELECT * FROM workspace_tasks
+               WHERE id = ? AND workspace_id = ?""",
+            (task_id, workspace_id)
+        ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if role == "viewer" or (role == "member" and row["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для изменения автоматизации.")
+        conn.execute(
+            """UPDATE workspace_tasks SET status = ?
+               WHERE id = ? AND workspace_id = ?""",
+            (status, task_id, workspace_id)
+        )
+        conn.commit()
+        updated = conn.execute(
+            "SELECT * FROM workspace_tasks WHERE id = ? AND workspace_id = ?",
+            (task_id, workspace_id)
+        ).fetchone()
+    return _customer_task_dict(updated)
+
+
+@app.delete("/api/workspaces/{workspace_id}/tasks/{task_id}")
+def customer_delete_task(
+    workspace_id: str,
+    task_id: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, str]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        row = conn.execute(
+            """SELECT created_by FROM workspace_tasks
+               WHERE id = ? AND workspace_id = ?""",
+            (task_id, workspace_id)
+        ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Автоматизация не найдена.")
+        if role == "viewer" or (role == "member" and row["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для удаления автоматизации.")
+        conn.execute(
+            "DELETE FROM workspace_tasks WHERE id = ? AND workspace_id = ?",
+            (task_id, workspace_id)
+        )
+        conn.commit()
+    return {"status": "deleted"}
 
 
 @app.get("/api/health")
