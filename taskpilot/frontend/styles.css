@@ -116,3 +116,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .condition-row .small-btn{font-size:18px;line-height:1;padding:8px 11px}
 @media(max-width:850px){.plan-usage{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.condition-row{grid-template-columns:1fr 1fr}.condition-row .condition-path{grid-column:1/-1}.condition-row .condition-value{grid-column:1}.condition-row .small-btn{grid-column:2;justify-self:end}.plan-usage{gap:10px}}
+
+.catalog-search-label{display:grid;gap:7px;max-width:520px;margin:0 0 12px;color:var(--muted);font-size:12px}
+.catalog-search-label input{background:#101a2a}
+.catalog-empty{grid-column:1/-1;padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
