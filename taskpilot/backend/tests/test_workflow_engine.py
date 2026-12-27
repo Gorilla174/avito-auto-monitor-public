@@ -61,13 +61,9 @@ class WorkflowEngineTests(unittest.TestCase):
         item = create_workflow(self.conn, "w1", "u1", "Периодический отчёт", "", scheduled, self.now)
         self.assertTrue(set_workflow_status(self.conn, "w1", item["id"], "active", self.now))
         self.assertEqual(claim_due_workflows(self.conn, self.now, limit=10), [])
-        due = claim_due_workflows(self.conn, self.now.replace(minute=(self.now.minute + 15) % 60), limit=10)
-        # Use a guaranteed future timestamp for the next poll.
-        if not due:
-            from datetime import timedelta
-            due = claim_due_workflows(self.conn, self.now + timedelta(minutes=16), limit=10)
-        self.assertEqual(due, [{"workflow_id": item["id"], "workspace_id": "w1"}])
         from datetime import timedelta
+        due = claim_due_workflows(self.conn, self.now + timedelta(minutes=16), limit=10)
+        self.assertEqual(due, [{"workflow_id": item["id"], "workspace_id": "w1"}])
         self.assertEqual(claim_due_workflows(self.conn, self.now + timedelta(minutes=17), limit=10), [])
 
     def test_schedule_interval_bounds(self):
