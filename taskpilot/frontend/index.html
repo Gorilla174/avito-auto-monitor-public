@@ -25,10 +25,43 @@
       <div class="hero-orb" aria-hidden="true">✦</div>
     </section>
 
+    <section class="section-head">
+      <div><p class="eyebrow">ВАШ АККАУНТ</p><h2>Рабочее пространство</h2></div>
+      <span class="muted">Новая система аккаунтов · тестовая версия</span>
+    </section>
+    <section class="panel account-panel" id="account-panel">
+      <div class="account-grid">
+        <form id="register-form" class="account-form">
+          <h3>Создать аккаунт</h3>
+          <label>Email<input id="register-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.ru"></label>
+          <label>Пароль<input id="register-password" type="password" autocomplete="new-password" minlength="12" required maxlength="256" placeholder="Минимум 12 символов"></label>
+          <label>Название компании<input id="register-workspace" required minlength="2" maxlength="80" placeholder="Моя компания"></label>
+          <button class="button primary" type="submit">Зарегистрироваться</button>
+        </form>
+        <form id="login-form" class="account-form">
+          <h3>Уже есть аккаунт?</h3>
+          <label>Email<input id="login-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.ru"></label>
+          <label>Пароль<input id="login-password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Ваш пароль"></label>
+          <button class="button secondary" type="submit">Войти</button>
+          <p class="muted">Тестовый вход. Подтверждение email и восстановление пароля ещё не подключены.</p>
+        </form>
+      </div>
+      <div id="account-state" class="account-state">
+        <p id="account-status" class="status-text">Вы не вошли в аккаунт.</p>
+        <div id="workspace-list"></div>
+        <form id="workspace-form" class="workspace-create" hidden>
+          <input id="workspace-name" minlength="2" maxlength="80" required placeholder="Название нового рабочего пространства">
+          <button class="button secondary" type="submit">Добавить</button>
+        </form>
+        <button id="logout-btn" class="small-btn" type="button" hidden>Выйти</button>
+      </div>
+      <p class="muted">Важно: это ранняя разработка. Не используй здесь пароль от других сервисов и не храни реальные данные клиентов.</p>
+    </section>
+
     <section class="connect panel" id="connect-panel">
       <div>
-        <h2>Подключение к рабочему пространству</h2>
-        <p class="muted">Для прототипа используется ключ администратора. Не передавайте его клиентам.</p>
+        <h2>Режим разработчика (старый прототип)</h2>
+        <p class="muted">Оставлен для проверки старого тестового контура. Клиентские аккаунты пока не управляют задачами.</p>
       </div>
       <div class="connect-row">
         <input id="api-key" type="password" placeholder="TASKPILOT_API_KEY" autocomplete="off">
