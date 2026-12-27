@@ -8,8 +8,10 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 - Protected API for listing, creating, pausing, resuming, running, and deleting tasks.
 - SQLite persistence for tasks and execution history.
 - A real scheduled task: recurring Telegram reminder/notification.
-- Separate Telegram bot polling for /start and /help; it displays the chat_id needed for notification setup.
-- Background scheduler in the API process.
+- Tenant-specific Telegram pairing and customer reminder execution, separate from the legacy operator chat.
+- Inbound webhook notifications from CRM/forms/external systems with per-workspace secrets, idempotency, rate limits, and event history.
+- Separate Telegram bot polling for /start, /help, and one-time /connect pairing.
+- Background schedulers in the API process.
 - Bearer API-key protection for all task endpoints.
 
 ## Commercial SaaS direction
@@ -56,18 +58,21 @@ If Telegram variables are missing, the dashboard and task CRUD still work, but t
 
 ## API
 
-All endpoints except `GET /api/health` require:
+API authentication is split by purpose:
 
-`Authorization: Bearer <TASKPILOT_API_KEY>`
+- Legacy operator endpoints use `Authorization: Bearer <TASKPILOT_API_KEY>`.
+- Customer workspace endpoints use the signed-in user's session bearer token.
+- `POST /api/inbound/{webhook_id}` uses the workspace webhook's one-time secret in `Authorization: Bearer <secret>`.
 
+Legacy operator endpoints:
 - `GET /api/catalog`
 - `GET /api/tasks`
 - `POST /api/tasks` — currently supports `telegram_reminder`
-- `POST /api/tasks/{id}/run`
-- `POST /api/tasks/{id}/pause`
-- `POST /api/tasks/{id}/resume`
+- `POST /api/tasks/{id}/run`, `/pause`, `/resume`
 - `DELETE /api/tasks/{id}`
 - `GET /api/tasks/{id}/runs`
+
+Customer endpoints include account/workspace management, `GET/POST /api/workspaces/{id}/tasks`, task `/activate`, `/pause`, `/runs`, Telegram pairing, and webhook management. Inbound webhook events are accepted at `POST /api/inbound/{webhook_id}`.
 
 ## Public GitHub command bridge
 
@@ -95,7 +100,7 @@ Do not post secrets or personal data in the public issue. Arbitrary shell/code, 
 
 ## Important security boundary
 
-This is a single-operator development MVP, not a public multi-customer service. Do not expose it directly to the internet or give customers the shared API key. Before public launch we must add real user authentication, per-tenant authorization, secret encryption, rate limits, audit logs, a durable queue, and isolated workers.
+This is a multi-tenant development prototype, not a public commercial service. Do not accept paying customers or expose the developer API key. Before public launch we must complete email verification, session hardening, secret encryption/rotation, HMAC webhook signatures, IP/edge rate limits, audit logs, PostgreSQL, a durable queue, isolated workers, backup/restore, and a security review.
 
 Scheduled jobs run inside the API process. Run exactly one application worker/replica until the scheduler is moved to a separate worker with distributed locking.
 
@@ -134,7 +139,7 @@ The customer workspace now has a **Describe a task** panel. An authenticated use
 - for the currently registered reminder capability, it can create a configuration draft with a parsed interval;
 - saving a draft stores configuration only. It does not activate or execute a customer workflow.
 
-The planner never generates code and never invokes arbitrary tools. A future LLM adapter must produce the same validated plan contract and remain limited to registered handlers. Customer execution, tenant-specific Telegram destinations, and reliable workers remain unimplemented.
+The planner never generates code and never invokes arbitrary tools. It now recognizes the supported inbound webhook capability and directs the owner to the integration panel. A future LLM adapter must produce the same validated plan contract and remain limited to registered handlers. Customer reminder execution and workspace-specific Telegram destinations are implemented in a development-grade in-process worker; durable workers and multi-instance scheduling remain unimplemented.
 
 ## Tenant-aware customer execution — development slice
 
