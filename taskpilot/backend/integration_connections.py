@@ -33,7 +33,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
 }
 NAME_RE = re.compile(r"^[^\x00-\x1f]{2,80}$")
 DNS_LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
-DNS_NAME_RE = re.compile(rf"^(?=.{1,253}$){DNS_LABEL}(?:\.{DNS_LABEL})+$")
+DNS_NAME_RE = re.compile(r"^(?=.{1,253}$)" + DNS_LABEL + r"(?:\." + DNS_LABEL + r")+$")
 
 
 def _now() -> str:
