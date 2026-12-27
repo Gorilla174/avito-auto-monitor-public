@@ -44,6 +44,85 @@
     }[ch]));
   }
 
+  function addConditionRow() {
+    const row = document.createElement("div");
+    row.className = "condition-row";
+    row.innerHTML = `
+      <input class="condition-path" maxlength="120" placeholder="lead.score" aria-label="Путь к полю события">
+      <select class="condition-op" aria-label="Оператор">
+        <option value="eq">равно</option><option value="ne">не равно</option>
+        <option value="gt">больше</option><option value="gte">не меньше</option>
+        <option value="lt">меньше</option><option value="lte">не больше</option>
+        <option value="contains">содержит</option><option value="not_contains">не содержит</option>
+        <option value="starts_with">начинается с</option><option value="ends_with">заканчивается на</option>
+        <option value="exists">поле заполнено</option><option value="is_empty">поле пустое</option>
+        <option value="not_empty">поле не пустое</option><option value="in">одно из списка</option>
+      </select>
+      <input class="condition-value" maxlength="500" placeholder="Значение (для списка через запятую)" aria-label="Значение условия">
+      <button class="small-btn" data-remove-condition type="button" aria-label="Удалить условие">×</button>`;
+    const op = row.querySelector(".condition-op");
+    const value = row.querySelector(".condition-value");
+    const sync = () => {
+      const noValue = ["exists", "is_empty", "not_empty"].includes(op.value);
+      value.disabled = noValue;
+      value.placeholder = noValue ? "Не требуется" : op.value === "in" ? "Значения через запятую" : "Значение";
+      if (noValue) value.value = "";
+    };
+    op.addEventListener("change", sync);
+    sync();
+    $("workflow-condition-builder").appendChild(row);
+  }
+
+  function readWorkflowConditions() {
+    return [...$("workflow-condition-builder").querySelectorAll(".condition-row")].map(row => {
+      const path = row.querySelector(".condition-path").value.trim();
+      const op = row.querySelector(".condition-op").value;
+      const raw = row.querySelector(".condition-value").value.trim();
+      if (!path) {
+        if (!raw) return null;
+        throw new Error("Укажи путь к полю для каждого условия.");
+      }
+      if (!/^[a-zA-Z0-9_.-]{1,120}$/.test(path)) throw new Error("Путь к полю может содержать только латинские буквы, цифры, точку, дефис и подчёркивание.");
+      let value = raw;
+      if (["exists", "is_empty", "not_empty"].includes(op)) value = null;
+      else if (["gt", "gte", "lt", "lte"].includes(op)) {
+        value = Number(raw);
+        if (!raw || !Number.isFinite(value)) throw new Error("Для числового условия введи число.");
+      } else if (op === "in") {
+        value = raw.split(",").map(item => item.trim()).filter(Boolean);
+        if (!value.length || value.length > 50) throw new Error("Для списка укажи от 1 до 50 значений через запятую.");
+      } else if (!raw) throw new Error("Заполни значение условия.");
+      return {path, op, value};
+    }).filter(Boolean);
+  }
+
+  function toggleWorkflowSchedule() {
+    $("workflow-schedule-wrap").hidden = $("workflow-trigger").value !== "schedule";
+  }
+
+  async function loadWorkspacePlan() {
+    const panel = $("plan-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    const plan = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/plan");
+    const labels = {
+      workflows: "Сценарии всего", active_workflows: "Активные сценарии",
+      reminders: "Напоминания", connections: "Подключения", members: "Участники"
+    };
+    $("plan-title").textContent = plan.plan_title;
+    $("plan-status").textContent = plan.subscription_status === "active" ? "Активен" : plan.subscription_status;
+    $("plan-usage").innerHTML = Object.entries(plan.resources).map(([key, item]) => {
+      const percent = Math.min(100, Math.round(item.used / Math.max(1, item.limit) * 100));
+      return `<div class="plan-usage-item">
+        <div><span>${labels[key] || escapeHtml(key)}</span><strong>${item.used} / ${item.limit}</strong></div>
+        <div class="plan-meter"><span style="width:${percent}%"></span></div>
+      </div>`;
+    }).join("");
+    $("plan-note").textContent = plan.billing_enabled
+      ? "Лимиты тарифа применяются автоматически."
+      : "Оплата пока не подключена. Сейчас действует бесплатный тариф; лимиты уже проверяются сервером.";
+    panel.hidden = false;
+  }
+
   function renderCatalog() {
     const items = activeCategory === "Все"
       ? catalogItems
@@ -370,6 +449,7 @@
         `<option value="${escapeHtml(workspace.id)}" ${workspace.id === activeWorkspaceId ? "selected" : ""}>${escapeHtml(workspace.name)} · ${escapeHtml(workspace.role)}</option>`).join("");
       $("workspace-form").hidden = false;
       $("logout-btn").hidden = false;
+      await loadWorkspacePlan();
       await loadCatalog();
       await loadCustomerTasks();
       await loadTeam();
@@ -382,6 +462,7 @@
       customerToken = "";
       $("account-status").textContent = "Вы не вошли в аккаунт. " + error.message;
       $("workspace-list").innerHTML = "";
+      $("plan-panel").hidden = true;
       $("workspace-picker-wrap").hidden = true;
       $("workspace-form").hidden = true;
       $("team-panel").hidden = true;
@@ -647,15 +728,19 @@
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
   $("workflow-action").addEventListener("change", renderWorkflowActionFields);
+  $("workflow-trigger").addEventListener("change", toggleWorkflowSchedule);
+  $("add-condition-btn").addEventListener("click", addConditionRow);
+  $("workflow-condition-builder").addEventListener("click", event => {
+    const button = event.target.closest("[data-remove-condition]");
+    if (button) button.closest(".condition-row").remove();
+  });
+  toggleWorkflowSchedule();
   $("workflow-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("workflow-create-btn");
     button.disabled = true;
     try {
-      let conditions;
-      try { conditions = JSON.parse($("workflow-conditions").value || "[]"); }
-      catch (_) { throw new Error("Условия должны быть корректным JSON-массивом."); }
-      if (!Array.isArray(conditions)) throw new Error("Условия должны быть JSON-массивом.");
+      const conditions = readWorkflowConditions();
       const triggerType = $("workflow-trigger").value;
       const trigger = {type: triggerType};
       if (triggerType === "schedule") trigger.interval_minutes = Number($("workflow-interval").value);
@@ -682,7 +767,8 @@
         body: JSON.stringify({name: $("workflow-name").value, config})
       });
       $("workflow-form").reset();
-      $("workflow-conditions").value = "[]";
+      $("workflow-condition-builder").innerHTML = "";
+      toggleWorkflowSchedule();
       await loadWorkflows();
       setStatus($("account-status"), "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
