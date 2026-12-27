@@ -200,3 +200,13 @@ The workflow builder supports matching all conditions (AND) or any condition (OR
 - Only workspace owners/admins may create, update, or delete connections. All members may list safe metadata; secrets are never returned.
 - This is a credential vault, not a live connector runtime yet. Email and HTTP actions remain disabled. Before outbound calls, implement DNS/IP checks on every resolution, private/loopback/link-local/metadata blocking, redirect validation, egress policy, bounded response sizes/timeouts, audit logging, and provider-level tests.
 - For a local or deployed instance, the API returns HTTP 503 for connection creation until `TASKPILOT_ENCRYPTION_KEY` is configured.
+
+
+### Durable workflow execution queue
+
+- Manual, scheduled, and inbound-webhook workflow triggers are persisted as workspace-scoped jobs before dispatch.
+- Queue claims are transactional; worker leases allow recovery after a process crash; duplicate trigger delivery is suppressed with per-workspace idempotency keys.
+- Transient execution failures retry with exponential backoff (5 seconds up to 15 minutes), up to five attempts. Permanent configuration/type errors go to the dead-letter state immediately.
+- Queue history is available through `GET /api/workspaces/{workspace_id}/workflows/{workflow_id}/jobs`.
+- Delivery is **at-least-once**, not exactly-once: a process crash after a provider accepts an external side effect but before queue acknowledgement can repeat that side effect. Use provider idempotency where supported.
+- This SQLite queue is durable only if the hosting platform provides persistent storage for the database file. It is designed for a single application replica; multi-instance production requires PostgreSQL plus a dedicated durable worker/queue service.
