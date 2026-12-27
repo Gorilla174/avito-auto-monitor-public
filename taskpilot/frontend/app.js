@@ -3,7 +3,7 @@
   let apiKey = sessionStorage.getItem("taskpilot_api_key") || "";
   let customerToken = sessionStorage.getItem("taskpilot_customer_token") || "";
   const icons = {
-    telegram_reminder: "🔔", lead_notifications: "📥",
+    telegram_reminder: "🔔", webhook_notifications: "🔗", lead_notifications: "📥",
     lead_followup: "⏱️", customer_followup: "🤝",
     order_status: "📦", deadline_tracker: "📅",
     daily_digest: "📊", document_intake: "📄",
@@ -130,6 +130,22 @@
     $("telegram-disconnect-btn").hidden = !state.connected || !canManage;
     if (!state.connected) $("telegram-pair-result").hidden = true;
   }
+
+  async function loadWebhooks() {
+    const panel = $("webhook-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    const canManage = workspace && (workspace.role === "owner" || workspace.role === "admin");
+    $("webhook-form").hidden = !canManage;
+    const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks");
+    $("webhook-list").innerHTML = items.length ? items.map(item => `
+      <article class="webhook-row" data-webhook-row="${item.id}">
+        <div class="webhook-row-head"><strong>${escapeHtml(item.name)}</strong><small>${item.enabled ? "Активен" : "Отключён"} · событий: ${item.event_count}</small></div>
+        <small>Создан: ${new Date(item.created_at).toLocaleString()}${item.last_received_at ? " · последнее событие: " + new Date(item.last_received_at).toLocaleString() : ""}</small>
+        <div class="webhook-row-actions"><button class="small-btn" data-webhook-events="${item.id}" type="button">Журнал событий</button>${canManage && item.enabled ? `<button class="small-btn" data-webhook-revoke="${item.id}" type="button">Отключить</button>` : ""}</div>
+      </article>`).join("") : '<p class="muted">Webhook-интеграции пока не созданы.</p>';
+  }
   async function loadCustomerTasks() {
     if (!customerToken || !activeWorkspaceId) {
       $("tasks").innerHTML = '<p class="muted">Войди в аккаунт и выбери рабочее пространство.</p>';
@@ -209,6 +225,7 @@
       $("workspace-form").hidden = true;
       $("team-panel").hidden = true;
       $("telegram-panel").hidden = true;
+      $("webhook-panel").hidden = true;
       $("logout-btn").hidden = true;
       return;
     }
@@ -236,6 +253,7 @@
       await loadCustomerTasks();
       await loadTeam();
       await loadTelegramConnection();
+      await loadWebhooks();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -316,7 +334,7 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); }
+    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
 
@@ -350,6 +368,58 @@
       await loadCustomerTasks();
     } catch (error) { setStatus($("telegram-status"), error.message, "error"); }
     finally { button.disabled = false; }
+  });
+
+  $("webhook-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("webhook-create-btn");
+    button.disabled = true;
+    try {
+      const hook = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks", {
+        method: "POST", body: JSON.stringify({name: $("webhook-name").value})
+      });
+      const endpoint = window.location.origin + hook.endpoint;
+      const auth = "Authorization: Bearer " + hook.secret;
+      const curl = "curl -X POST '" + endpoint + "' \\\n  -H '" + auth + "' \\\n  -H 'Content-Type: application/json' \\\n  -H 'Idempotency-Key: crm-event-001' \\\n  -d '{\"type\":\"lead.created\",\"customer\":\"Example\",\"source\":\"CRM\"}'";
+      $("webhook-endpoint").textContent = endpoint;
+      $("webhook-auth").textContent = auth;
+      $("webhook-curl").textContent = curl;
+      $("webhook-created").hidden = false;
+      $("webhook-form").reset();
+      await loadWebhooks();
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
+  $("copy-webhook-config-btn").addEventListener("click", async () => {
+    const value = $("webhook-endpoint").textContent + "\n" + $("webhook-auth").textContent + "\n\n" + $("webhook-curl").textContent;
+    try { await navigator.clipboard.writeText(value); $("copy-webhook-config-btn").textContent = "Скопировано"; }
+    catch (_) { $("copy-webhook-config-btn").textContent = "Скопируй настройки вручную"; }
+  });
+
+  $("webhook-list").addEventListener("click", async event => {
+    const eventsButton = event.target.closest("button[data-webhook-events]");
+    const revokeButton = event.target.closest("button[data-webhook-revoke]");
+    const id = eventsButton?.dataset.webhookEvents || revokeButton?.dataset.webhookRevoke;
+    if (!id) return;
+    try {
+      if (eventsButton) {
+        const row = eventsButton.closest(".webhook-row");
+        const existing = row.querySelector(".task-run-list");
+        if (existing) { existing.remove(); eventsButton.textContent = "Журнал событий"; return; }
+        const events = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks/" + encodeURIComponent(id) + "/events");
+        const block = document.createElement("div");
+        block.className = "task-run-list";
+        block.innerHTML = events.length ? events.map(item => "<p>" + escapeHtml(new Date(item.received_at).toLocaleString()) + " · " + escapeHtml(item.status) + " · " + escapeHtml(item.preview) + (item.error ? " · " + escapeHtml(item.error) : "") + "</p>").join("") : "<p>Событий пока нет.</p>";
+        row.appendChild(block);
+        eventsButton.textContent = "Скрыть журнал";
+      } else if (revokeButton) {
+        if (!confirm("Отключить webhook? Внешние запросы больше не будут приниматься.")) return;
+        revokeButton.disabled = true;
+        await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/webhooks/" + encodeURIComponent(id), {method: "DELETE"});
+        await loadWebhooks();
+      }
+    } catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
   $("invite-form").addEventListener("submit", async event => {
     event.preventDefault();
