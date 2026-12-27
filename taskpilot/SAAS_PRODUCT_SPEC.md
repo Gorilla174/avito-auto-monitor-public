@@ -145,9 +145,11 @@ Customer Telegram delivery is now separated from the legacy operator bot:
 An inbound webhook connector is also implemented:
 - Workspace owners/admins can create and revoke endpoints. A high-entropy secret is returned once; only its SHA-256 hash is stored.
 - External services send JSON objects to POST /api/inbound/{webhook_id} with Authorization: Bearer <secret>.
+- Owners/admins can configure up to 10 exact-match JSON field filters and a safe message template with simple dotted-path placeholders such as `{{lead.name}}`.
+- Non-matching events are recorded with outcome `filtered` and are not sent to Telegram.
 - Request bodies are limited to 16 KB; per-endpoint rate is limited to 30 events per minute.
 - Optional Idempotency-Key suppresses duplicate deliveries and permits retry after a failed delivery.
-- The integration sends the event summary to the workspace Telegram destination and records a short event preview, status, and error type.
-- The dashboard lists integrations, displays the secret only at creation, provides a sample curl request, and shows the event log.
+- Matching events are rendered into a custom notification and sent to the workspace Telegram destination; the event log records a short preview, status, outcome, and error type.
+- The dashboard lists integrations, displays the secret only at creation, provides a sample curl request, lets owners/admins edit filters and templates, and shows the event log.
 
 These are development-grade capabilities. The worker runs in-process on SQLite, so only one app replica is supported; a crash after a run is claimed may miss that run. The webhook currently uses bearer-secret authentication rather than HMAC request signatures. PostgreSQL, durable queue/workers, secret rotation, HMAC signatures, audit logs, email verification, password reset, and production abuse controls remain release blockers.
