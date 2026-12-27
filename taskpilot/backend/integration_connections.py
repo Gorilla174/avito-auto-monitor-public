@@ -41,7 +41,7 @@ def _now() -> str:
 def _fernet(key: str | bytes | None = None) -> Fernet:
     raw = key if key is not None else os.getenv("TASKPILOT_ENCRYPTION_KEY", "")
     if isinstance(raw, str):
-        raw = raw.encode("ascii", "strict")
+        try:\n            raw = raw.encode("ascii", "strict")\n        except UnicodeEncodeError as exc:\n            raise RuntimeError("TASKPILOT_ENCRYPTION_KEY имеет неверный формат Fernet.") from exc
     if not raw:
         raise RuntimeError(
             "Не задан TASKPILOT_ENCRYPTION_KEY. Создай Fernet-ключ и добавь его в переменные окружения."
@@ -109,9 +109,7 @@ def _normalise(
         port = config.get("port", 587)
         sender = config.get("sender_email")
         use_tls = config.get("use_tls", True)
-        if not isinstance(host, str) or not host.strip() or len(host) > 253:
-            raise ValueError("Укажи корректный SMTP-сервер.")
-        host = host.strip().rstrip(".").lower()
+        if not isinstance(host, str) or not host.strip() or len(host) > 253:\n            raise ValueError("Укажи корректный SMTP-сервер.")\n        host = host.strip().rstrip(".").lower()\n        if not DNS_NAME_RE.fullmatch(host):\n            raise ValueError("SMTP-сервер должен быть корректным публичным доменным именем.")
         try:
             ipaddress.ip_address(host.strip("[]"))
         except ValueError:
@@ -120,8 +118,7 @@ def _normalise(
             raise ValueError("Для SMTP укажи доменное имя сервера, а не IP-адрес.")
         if not isinstance(port, int) or isinstance(port, bool) or not 1 <= port <= 65535:
             raise ValueError("Порт SMTP должен быть от 1 до 65535.")
-        if not isinstance(sender, str) or "@" not in sender or len(sender) > 254:
-            raise ValueError("Укажи корректный адрес отправителя.")
+        if (not isinstance(sender, str) or len(sender) > 254 or sender.count("@") != 1\n                or any(ord(char) < 33 or ord(char) > 126 for char in sender)):\n            raise ValueError("Укажи корректный адрес отправителя.")
         if not isinstance(use_tls, bool):
             raise ValueError("Параметр use_tls должен быть логическим.")
         clean_config = {"host": host, "port": port, "sender_email": sender.strip(), "use_tls": use_tls}
@@ -145,8 +142,7 @@ def _normalise(
             address = None
         if address is not None:
             raise ValueError("Для API используй доменное имя; IP-адреса запрещены.")
-        if "." not in parsed.hostname or parsed.hostname.lower() in {"localhost", "metadata.google.internal"}:
-            raise ValueError("Укажи публичное доменное имя API.")
+        hostname = parsed.hostname.rstrip(".").lower()\n        if not DNS_NAME_RE.fullmatch(hostname) or hostname in {"localhost", "metadata.google.internal"}:\n            raise ValueError("Укажи корректное публичное доменное имя API.")
         try:
             port = parsed.port
         except ValueError as exc:
