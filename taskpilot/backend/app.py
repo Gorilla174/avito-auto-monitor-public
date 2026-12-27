@@ -832,14 +832,15 @@ def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = D
 
 
 def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
-                                   dry_run: bool = False) -> list[dict[str, Any]]:
+                                   dry_run: bool = False, only_workflow_id: str | None = None) -> list[dict[str, Any]]:
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
         rows = conn.execute(
             """SELECT * FROM workspace_workflows
                WHERE workspace_id=? AND trigger_type=?
-                 AND (?=1 OR status='active')""",
-            (workspace_id, trigger_type, 1 if dry_run else 0)
+                 AND (?=1 OR status='active')
+                 AND (? IS NULL OR id=?)""",
+            (workspace_id, trigger_type, 1 if dry_run else 0, only_workflow_id, only_workflow_id)
         ).fetchall()
         destination = conn.execute(
             "SELECT chat_id FROM workspace_telegram_destinations WHERE workspace_id=?",
@@ -943,7 +944,7 @@ def customer_workflow_test(workspace_id: str, workflow_id: str,
         if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
             raise HTTPException(status_code=403, detail="Недостаточно прав для проверки сценария.")
         trigger_type = workflow["trigger_type"]
-    result = _dispatch_registered_workflows(workspace_id, payload, trigger_type, dry_run=True)
+    result = _dispatch_registered_workflows(workspace_id, payload, trigger_type, dry_run=True, only_workflow_id=workflow_id)
     return next((item for item in result if item["workflow_id"] == workflow_id),
                 {"workflow_id": workflow_id, "status": "filtered", "actions": []})
 
@@ -963,7 +964,7 @@ def customer_workflow_run(workspace_id: str, workflow_id: str,
             raise HTTPException(status_code=403, detail="Недостаточно прав для запуска сценария.")
         if workflow["status"] != "active" or workflow["trigger_type"] != "manual":
             raise HTTPException(status_code=409, detail="Ручной запуск доступен только активному сценарию с триггером manual.")
-    result = _dispatch_registered_workflows(workspace_id, payload, "manual", dry_run=False)
+    result = _dispatch_registered_workflows(workspace_id, payload, "manual", dry_run=False, only_workflow_id=workflow_id)
     return next((item for item in result if item["workflow_id"] == workflow_id),
                 {"workflow_id": workflow_id, "status": "filtered"})
 
