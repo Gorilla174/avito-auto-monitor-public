@@ -9,7 +9,6 @@ import socket
 import ssl
 from email.utils import parseaddr
 from ipaddress import ip_address
-from typing import Callable
 
 
 BREVO_HOST = "api.brevo.com"
