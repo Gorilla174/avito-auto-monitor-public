@@ -25,6 +25,13 @@ class WorkflowPlannerTests(unittest.TestCase):
         self.assertIsNone(plan["config"])
         self.assertFalse(plan["available_now"])
 
+    def test_webhook_request_matches_supported_integration(self):
+        plan = build_plan("Подключить CRM через webhook и присылать новые заявки в Telegram")
+        self.assertEqual(plan["status"], "ready")
+        self.assertEqual(plan["matched_capability"], "webhook_notifications")
+        self.assertTrue(plan["available_now"])
+        self.assertIsNone(plan["config"])
+        self.assertTrue(plan["questions"])
     def test_unknown_request_asks_clarifying_questions(self):
         plan = build_plan("Сделай что-нибудь полезное для бизнеса")
         self.assertEqual(plan["status"], "needs_details")
