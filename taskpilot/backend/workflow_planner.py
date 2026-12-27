@@ -15,6 +15,11 @@ CAPABILITIES: dict[str, dict[str, Any]] = {
         "status": "planned",
         "keywords": ("повторн контакт", "перезвон", "связаться с клиент", "напомнить клиент"),
     },
+    "webhook_notifications": {
+        "title": "Уведомления из CRM и внешних сервисов",
+        "status": "available",
+        "keywords": ("webhook", "вебхук", "подключить crm", "события из crm", "заявки из формы", "отправлять события в taskpilot"),
+    },
     "telegram_reminder": {
         "title": "Регулярные напоминания",
         "status": "available",
@@ -127,6 +132,23 @@ def build_plan(request: str) -> dict[str, Any]:
             "notice": "Планирование не означает, что автоматизация уже доступна для запуска."
         }
 
+    if matched_id == "webhook_notifications":
+        return {
+            "planner": "rules_v1",
+            "status": "ready",
+            "matched_capability": matched_id,
+            "title": capability["title"],
+            "summary": "TaskPilot может принимать события из CRM, форм и других сервисов через защищённый webhook и отправлять их в Telegram компании.",
+            "available_now": True,
+            "draft_available": False,
+            "questions": [
+                "Подключи личный Telegram-чат компании в разделе интеграций.",
+                "Создай webhook, скопируй адрес и секретный ключ в настройках CRM или формы.",
+                "Отправляй JSON-события методом POST и используй Idempotency-Key для защиты от повторов."
+            ],
+            "config": None,
+            "notice": "Секрет показывается только один раз. Не публикуй его и не вставляй в открытые ссылки."
+        }
     interval = _interval_minutes(clean)
     config = {
         "task_type": "telegram_reminder",
