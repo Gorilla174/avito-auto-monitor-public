@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import logging
 import os
 import sqlite3
 import threading
@@ -9,10 +10,10 @@ import time
 import urllib.parse
 import urllib.request
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
@@ -44,11 +45,21 @@ def connect() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=20)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
+@contextmanager
+def db() -> Iterator[sqlite3.Connection]:
+    conn = connect()
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
 def init_db() -> None:
-    with connect() as conn:
+    with db() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS tasks (
                 id TEXT PRIMARY KEY,
@@ -128,7 +139,7 @@ def telegram_send(message: str) -> None:
 
 def execute_task(task_id: str) -> None:
     with DB_LOCK:
-        with connect() as conn:
+        with db() as conn:
             row = conn.execute(
                 "SELECT * FROM tasks WHERE id = ? AND status = 'active'",
                 (task_id,)
@@ -161,7 +172,7 @@ def execute_task(task_id: str) -> None:
         error = type(exc).__name__
 
     with DB_LOCK:
-        with connect() as conn:
+        with db() as conn:
             conn.execute(
                 """UPDATE task_runs
                    SET finished_at = ?, status = ?, result = ?, error = ?
@@ -176,7 +187,7 @@ def scheduler_loop() -> None:
         try:
             due: list[str] = []
             with DB_LOCK:
-                with connect() as conn:
+                with db() as conn:
                     rows = conn.execute(
                         """SELECT id FROM tasks
                            WHERE status = 'active' AND next_run_at <= ?
@@ -189,8 +200,8 @@ def scheduler_loop() -> None:
                     break
                 execute_task(task_id)
         except Exception:
-            # Keep the scheduler alive; detailed logging is added with observability.
-            pass
+            # Keep the scheduler alive while retaining diagnostics for the operator.
+            logging.exception("TaskPilot scheduler iteration failed")
         STOP_EVENT.wait(5)
 
 
@@ -260,7 +271,7 @@ def catalog() -> list[dict[str, Any]]:
 
 @app.get("/api/tasks", dependencies=[Depends(require_api_key)])
 def list_tasks() -> list[dict[str, Any]]:
-    with connect() as conn:
+    with db() as conn:
         rows = conn.execute(
             "SELECT * FROM tasks ORDER BY created_at DESC"
         ).fetchall()
@@ -272,7 +283,7 @@ def create_task(payload: TaskCreate) -> dict[str, Any]:
     task_id = str(uuid.uuid4())
     created = now_utc()
     next_run = created + timedelta(minutes=payload.interval_minutes)
-    with connect() as conn:
+    with db() as conn:
         conn.execute(
             """INSERT INTO tasks
                (id, name, task_type, message, interval_minutes,
@@ -296,7 +307,7 @@ def run_task(task_id: str) -> dict[str, str]:
 
 @app.post("/api/tasks/{task_id}/pause", dependencies=[Depends(require_api_key)])
 def pause_task(task_id: str) -> dict[str, str]:
-    with connect() as conn:
+    with db() as conn:
         cur = conn.execute(
             "UPDATE tasks SET status = 'paused' WHERE id = ?", (task_id,)
         )
@@ -308,7 +319,7 @@ def pause_task(task_id: str) -> dict[str, str]:
 
 @app.post("/api/tasks/{task_id}/resume", dependencies=[Depends(require_api_key)])
 def resume_task(task_id: str) -> dict[str, str]:
-    with connect() as conn:
+    with db() as conn:
         cur = conn.execute(
             """UPDATE tasks SET status = 'active', next_run_at = ?
                WHERE id = ?""",
@@ -322,7 +333,7 @@ def resume_task(task_id: str) -> dict[str, str]:
 
 @app.delete("/api/tasks/{task_id}", dependencies=[Depends(require_api_key)])
 def delete_task(task_id: str) -> dict[str, str]:
-    with connect() as conn:
+    with db() as conn:
         cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
         conn.commit()
     if cur.rowcount == 0:
@@ -332,7 +343,7 @@ def delete_task(task_id: str) -> dict[str, str]:
 
 @app.get("/api/tasks/{task_id}/runs", dependencies=[Depends(require_api_key)])
 def task_runs(task_id: str) -> list[dict[str, Any]]:
-    with connect() as conn:
+    with db() as conn:
         rows = conn.execute(
             """SELECT * FROM task_runs WHERE task_id = ?
                ORDER BY started_at DESC LIMIT 50""",
