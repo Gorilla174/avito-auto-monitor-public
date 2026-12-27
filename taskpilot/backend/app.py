@@ -1228,13 +1228,6 @@ async def receive_customer_webhook(
     message = render_event_message(webhook["message_template"], webhook["name"], payload)
     if len(message) > 3800:
         message = message[:3790] + "… [событие сокращено]"
-    try:
-        telegram_send_to_chat(destination["chat_id"], message)
-    except Exception as exc:
-        logging.exception("Inbound customer webhook delivery failed")
-        with db() as conn:
-            finish_webhook_event(conn, event_id, False, type(exc).__name__)
-        raise HTTPException(status_code=502, detail="Событие принято, но уведомление не доставлено. Повтори запрос с тем же Idempotency-Key.") from exc
     with db() as conn:
         workflows = conn.execute(
             """SELECT id FROM workspace_workflows
@@ -1244,6 +1237,14 @@ async def receive_customer_webhook(
         for workflow in workflows:
             enqueue_job(conn, webhook["workspace_id"], workflow["id"], "webhook", payload,
                         "webhook:" + event_id + ":" + workflow["id"], now_utc())
+    try:
+        telegram_send_to_chat(destination["chat_id"], message)
+    except Exception as exc:
+        logging.exception("Inbound customer webhook delivery failed")
+        with db() as conn:
+            finish_webhook_event(conn, event_id, False, type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Событие принято, но уведомление не доставлено. Повтори запрос с тем же Idempotency-Key.") from exc
+    with db() as conn:
         finish_webhook_event(conn, event_id, True)
     return {"status": "delivered", "event_id": event_id,
             "queued_workflows": len(workflows)}
