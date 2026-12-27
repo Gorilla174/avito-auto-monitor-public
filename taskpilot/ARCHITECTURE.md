@@ -70,3 +70,7 @@ Autonomous execution is limited to pre-registered handlers and explicit workspac
 3. **AI coordinator:** provider abstraction, structured workflow plans, schema validation, safe clarification and draft editing.
 4. **Commercial foundation:** PostgreSQL, durable workers, secrets vault, audit logs, email verification, password reset, billing, quotas, and support operations.
 5. **Public release:** security review, privacy/terms, backups/restore, incident response, and end-to-end testing.
+
+## Integration registry (development)
+
+Workflow triggers and actions are described by a finite registry. The API exposes authenticated capability metadata at `GET /api/integrations/registry`; the workflow builder reads this registry rather than defining action choices independently. Each executable action has a provider name, field schema, availability flag, validation, and an injected executor. Current executable actions are Telegram message delivery and internal log recording. Email and outbound HTTP are visible as planned but disabled until their connection vault and network-security requirements are implemented. Unknown actions and arbitrary code are rejected.
