@@ -100,14 +100,14 @@ class WebhookRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(configured["filters"]["event.type"], "lead.created")
         hook = get_webhook_for_auth(self.conn, self.webhook["id"], self.webhook["secret"])
-        payload = {"event": {"type": "lead.created"}, "lead": {"name": "Иван", "phone": "+7000"}}
+        payload = {"event": {"type": "lead.created"}, "lead": {"name": "Иван", "phone": "+7000", "status": "new"}}
         self.assertTrue(event_matches_filters(payload, hook["filters"]))
         self.assertFalse(event_matches_filters({"event": {"type": "order.created"}}, hook["filters"]))
         self.assertEqual(render_event_message(hook["message_template"], hook["name"], payload), "Новая заявка: Иван · +7000")
 
     def test_webhook_template_rejects_unsupported_placeholders(self):
         with self.assertRaises(ValueError):
-            update_webhook_config(self.conn, self.owner["workspace_id"], self.webhook["id"], {}, "{{__import__.os}}")
+            update_webhook_config(self.conn, self.owner["workspace_id"], self.webhook["id"], {}, "{{bad key}}")
 
     def test_filtered_event_outcome_is_recorded(self):
         hook = get_webhook_for_auth(self.conn, self.webhook["id"], self.webhook["secret"])
