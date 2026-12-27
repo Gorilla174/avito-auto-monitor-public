@@ -101,7 +101,7 @@ def consume_pairing_code(
         raise ValueError("Подключить можно только личный Telegram-чат.")
     now_text = now.isoformat()
     row = conn.execute(
-        """SELECT id,workspace_id FROM workspace_telegram_pairings
+        """SELECT id,workspace_id,created_by FROM workspace_telegram_pairings
            WHERE code_hash=? AND consumed_at IS NULL AND expires_at>?""",
         (_hash_code(code), now_text)
     ).fetchone()
