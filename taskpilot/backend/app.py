@@ -803,7 +803,10 @@ def customer_webhook_create(workspace_id: str, payload: WebhookCreateRequest, us
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
         if role not in {"owner", "admin"}:
             raise HTTPException(status_code=403, detail="Создавать интеграции может владелец или администратор.")
-        result = create_webhook(conn, workspace_id, user["id"], payload.name, now_utc())
+        try:
+            result = create_webhook(conn, workspace_id, user["id"], payload.name, now_utc())
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
     return result
 
 
@@ -836,9 +839,11 @@ async def receive_customer_webhook(
     authorization: str | None = Header(default=None),
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")
 ) -> dict[str, Any]:
-    raw = await request.body()
-    if len(raw) > 16384:
-        raise HTTPException(status_code=413, detail="Размер события превышает 16 КБ.")
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > 16384:
+            raise HTTPException(status_code=413, detail="Размер события превышает 16 КБ.")
+        raw.extend(chunk)
     try:
         payload = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -905,7 +910,7 @@ def health() -> dict[str, str]:
 
 @app.get("/api/catalog", dependencies=[Depends(require_api_key)])
 def catalog() -> list[dict[str, Any]]:
-    """Honest catalog: only reminder delivery is executable in this MVP."""
+    """Catalog with explicit availability for supported reminder and webhook features."""
     return [
         {
             "id": "telegram_reminder",
