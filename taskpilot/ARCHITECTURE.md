@@ -2,80 +2,71 @@
 
 ## Product model
 
-A customer chooses a capability from a catalog, configures it, grants only the required access, and creates a task. A task has a schedule, status, configuration, execution history, and notification destinations.
+TaskPilot is a universal, multi-tenant business automation platform. A company describes a business task or selects a registered capability, connects the required channel/source, configures the workflow, and monitors its execution from one workspace.
 
-The AI coordinator is a future planning layer. It must translate natural-language requests into a validated task specification and select only registered tools. It must never execute arbitrary generated code or treat content fetched from the web as trusted instructions.
+The planner is a constrained configuration assistant. It may select only registered capabilities and validated fields. It must never generate executable code, call arbitrary tools, or treat content received from external sources as trusted instructions.
 
-## MVP 0.1 components
+## Current development components
 
-1. **PWA dashboard** — task catalog, create-task form, task status, run history.
-2. **FastAPI application** — validates requests and exposes task lifecycle endpoints.
-3. **SQLite repository** — persists tasks and execution records for local/single-instance development.
-4. **Scheduler** — checks due tasks and invokes registered task handlers.
-5. **Task registry** — maps a known task type to a narrowly scoped handler.
-6. **Telegram notifier** — sends completion/failure messages through the Bot API.
+1. **PWA dashboard** — customer accounts, workspaces, catalog, natural-language task planning, automation lifecycle, Telegram pairing, webhook settings, and run/event history.
+2. **FastAPI application** — authenticated workspace APIs, tenant membership checks, webhook receiver, and legacy operator endpoints kept separate.
+3. **Identity and workspace layer** — password hashing, expiring hashed sessions, owner/admin/member/viewer roles, and tenant-scoped configuration.
+4. **Rules-based planner** — matches requests to a finite capability registry and returns clarification questions or a validated draft. It is not yet connected to an LLM.
+5. **Customer reminder worker** — claims due workspace tasks transactionally from SQLite, sends only through that workspace's Telegram destination, records runs, retries transient failures, and pauses after repeated delivery failures.
+6. **Inbound webhook connector** — authenticates each workspace endpoint with a high-entropy Bearer secret, applies optional JSON-path filters and a safe message template, enforces request/rate limits, deduplicates with Idempotency-Key, and sends matching events to the workspace Telegram destination.
+7. **Legacy operator scheduler/bot** — remains on a separate API-key/admin-chat path and does not receive customer tasks or customer destinations.
 
-## First vertical slice
+## Supported customer capabilities
 
-`telegram_reminder` is the first executable task. The user supplies a title, message, and repeat interval. The scheduler sends that message to the configured Telegram chat and records the result.
+### telegram_reminder
 
-The catalog also describes future capabilities, but marks them as planned rather than executable:
+The owner/admin pairs one private Telegram chat to the workspace with a one-time 16-hex-character code. The code hash is stored, it expires after 10 minutes, and a newer code invalidates earlier pending codes. The user saves a reminder draft, connects Telegram, tests delivery, and explicitly activates the schedule. The customer worker records run history and retries failed sends after 5 and 10 minutes; three consecutive failures pause the workflow.
 
-- `rss_monitor` — poll a configured public feed, deduplicate items, notify on new entries.
-- `website_change_monitor` — compare safe, allowlisted public pages.
-- `vehicle_monitor` — adapter around the existing Avito/Drom/Telegram source parsers.
-- `document_report` — extract structured information from user-provided documents.
+### webhook_notifications
+
+An owner/admin creates an endpoint and receives its high-entropy secret once. Only the secret hash is stored. External services send JSON objects to POST /api/inbound/{webhook_id} with Authorization: Bearer <secret>. The owner can configure up to ten exact-match JSON-path filters and a message template using a limited set of JSON placeholders. Payload size is limited to 16 KB and each endpoint to 30 events per minute. Idempotency-Key suppresses duplicates and permits retries after failed deliveries. Only a short event preview is retained.
+
+## Current operational limits
+
+- SQLite and in-process workers are development infrastructure, not a durable distributed queue. Run one application replica only.
+- A process crash after a scheduled run is claimed may miss that run; stale-run recovery is not implemented.
+- One Telegram destination is supported per workspace.
+- Webhook authentication uses a high-entropy Bearer secret, not HMAC signatures. Secret rotation, delivery queues, and IP/edge abuse controls remain outstanding.
+- The planner uses deterministic rules, not a connected language model.
+- Only reminders and inbound webhook notifications are executable. RSS, website, marketplace, vehicle, document, email, CRM read/write, and multi-step conditional workflows remain planned.
+- No public paid onboarding or checkout until security, operations, billing, and data lifecycle release gates are complete.
 
 ## Target production architecture
 
-- PWA / mobile-friendly web client.
-- API gateway and identity service.
-- PostgreSQL with tenant_id on every customer-owned record.
-- Redis-backed durable queue and isolated workers.
-- Scheduler service with distributed locks and retry/backoff policies.
-- AI planner that emits a typed, schema-validated execution plan.
-- Tool adapters with per-tenant credentials and explicit permission scopes.
-- Telegram connector plus optional email and other channels.
-- Billing, quotas, usage metering, observability, and audit trail.
+- Responsive PWA / mobile-friendly web client.
+- FastAPI API boundary with verified identity and workspace authorization.
+- PostgreSQL with tenant-scoped rows and schema migrations.
+- Durable queue, isolated scheduler/workers, distributed locks, retries, dead-letter handling, and idempotent execution.
+- Versioned task registry with JSON-schema validation and narrowly scoped handlers.
+- Provider adapters for webhooks, RSS, approved public web monitors, CRM, email, files, and messaging channels.
+- AI planner behind a provider abstraction; structured output must validate against registered workflow schemas before any draft can be saved.
+- Encrypted integration credentials, signed inbound webhooks, secret rotation, audit logs, quotas, usage metering, and payment entitlements.
+- Metrics, error tracking, health checks, backups, restore drills, and operational runbooks.
 
 ## Data model
 
-### tenants
-Business workspace, plan, lifecycle status, and timestamps.
-
-### users
-Identity, tenant membership, role, and notification preferences.
-
-### integrations
-Encrypted provider credentials, granted scopes, health status, and tenant ownership. Secrets must never be stored in plaintext.
-
-### task_templates
-Catalog metadata, version, required integrations, input schema, and whether the template is enabled.
-
-### tasks
-Tenant, template/type, name, validated configuration, schedule, status, next run, and timestamps.
-
-### task_runs
-Task, start/end time, status, retry count, concise result, and safe error code.
-
-### notifications
-Tenant, channel, destination reference, delivery status, and timestamps.
-
-### audit_events
-Actor, tenant, action, resource, timestamp, and redacted metadata.
-
-## Initial SQLite schema
-
-The executable MVP uses a deliberately smaller local schema in `backend/app.py`: tasks and task_runs. The production schema proposal is in `db/schema.sql`.
+- **users / sessions** — customer identities and revocable sessions.
+- **workspaces / memberships** — tenant boundary and role membership.
+- **workspace_tasks** — validated customer automation configuration.
+- **workspace_task_runtime** — activation, schedule, failure counters, and last/next run timestamps.
+- **workspace_task_runs** — execution history per workspace/task.
+- **workspace_telegram_destinations / pairings** — one linked private Telegram destination per workspace and hashed one-time pairing codes.
+- **workspace_webhooks / workspace_webhook_events** — webhook secret hashes, filters, templates, idempotency, rate-limit history, and delivery outcomes.
+- **audit_events** — planned production record of authentication, membership, integration, billing, and workflow lifecycle changes.
 
 ## Safety and autonomy
 
-Autonomous execution is limited to pre-registered tools and permissions. Read-only search, monitoring, summarization, and scheduled reports can run unattended once configured. Sending external messages, changing customer records, purchases, payments, deleting data, or publishing content requires a permission policy and, where appropriate, a user confirmation step.
+Autonomous execution is limited to pre-registered handlers and explicit workspace permissions. Monitoring and scheduled notifications may run after owner activation. Sending messages to external parties, modifying customer records, purchases, payments, deleting data, or publishing content requires stronger policy checks and, where appropriate, confirmation.
 
 ## Scaling path
 
-1. MVP 0.1: single operator, SQLite, one scheduler process, Telegram reminder.
-2. MVP 0.2: tenant authentication, integrations, RSS monitor, run history.
-3. MVP 0.3: AI task planner, natural-language task creation, vehicle-monitor adapter.
-4. Beta: PostgreSQL, queue/worker split, billing, quotas, monitoring, backups.
-5. Public release: security review, privacy policy, terms, support and operational runbooks.
+1. **Current development slice:** tenant accounts, reminder execution, Telegram pairing, inbound webhook notifications, run/event history, rules-based planner.
+2. **Connector expansion:** RSS and safe public-source monitors, generic CRM/form adapters, filters, transformations, and multi-step workflows.
+3. **AI coordinator:** provider abstraction, structured workflow plans, schema validation, safe clarification and draft editing.
+4. **Commercial foundation:** PostgreSQL, durable workers, secrets vault, audit logs, email verification, password reset, billing, quotas, and support operations.
+5. **Public release:** security review, privacy/terms, backups/restore, incident response, and end-to-end testing.
