@@ -93,7 +93,7 @@ def create_pairing_code(
 
 
 def consume_pairing_code(
-    conn: sqlite3.Connection, code: str, chat_id: int, user_id: str, now: datetime
+    conn: sqlite3.Connection, code: str, chat_id: int, now: datetime
 ) -> dict[str, str]:
     if not code or len(code.strip()) != 8 or not code.strip().isalnum():
         raise ValueError("Код подключения некорректен.")
@@ -122,7 +122,7 @@ def consume_pairing_code(
              chat_id=excluded.chat_id,
              connected_by=excluded.connected_by,
              connected_at=excluded.connected_at""",
-        (row["workspace_id"], str(chat_id), user_id, now_text)
+        (row["workspace_id"], str(chat_id), row["created_by"], now_text)
     )
     conn.commit()
     return {"workspace_id": row["workspace_id"], "connected_at": now_text}
