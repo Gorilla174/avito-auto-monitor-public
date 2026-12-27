@@ -27,6 +27,7 @@ from tenant_auth import (
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
+from integration_registry import public_registry, execute_registered_action
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -865,17 +866,14 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                 run_id = record_run(conn, workspace_id, row["id"], trigger_type, payload, now_utc())
         try:
             for action in config["actions"]:
-                if action["type"] == "log":
-                    planned.append({"type": "log", "status": "recorded", "message": action["message"]})
-                elif action["type"] == "telegram_message":
-                    message = render_message(action["message"], payload)
-                    if dry_run:
-                        planned.append({"type": "telegram_message", "status": "would_send", "message": message})
-                    else:
-                        if not destination:
-                            raise RuntimeError("Telegram компании не подключён")
-                        telegram_send_to_chat(destination["chat_id"], message)
-                        planned.append({"type": "telegram_message", "status": "sent"})
+                planned.append(execute_registered_action(
+                    action,
+                    payload,
+                    dry_run=dry_run,
+                    destination=destination["chat_id"] if destination else None,
+                    render=render_message,
+                    send_telegram=telegram_send_to_chat,
+                ))
             if run_id:
                 with db() as conn:
                     finish_run(conn, run_id, "success", planned, None, now_utc())
@@ -887,6 +885,12 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                     finish_run(conn, run_id, "failed", planned, type(exc).__name__, now_utc())
             outcomes.append({"workflow_id": row["id"], "status": "failed", "error": type(exc).__name__})
     return outcomes
+
+
+@app.get("/api/integrations/registry")
+def integrations_registry(user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    """Return registered triggers and integration actions available to customer builders."""
+    return public_registry()
 
 
 @app.get("/api/workspaces/{workspace_id}/workflows")
