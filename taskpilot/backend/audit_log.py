@@ -49,6 +49,7 @@ def write_audit_event(
          resource_id, json.dumps(safe_details, ensure_ascii=False),
          datetime.now(timezone.utc).isoformat()),
     )
+    conn.commit()
 
 
 def list_audit_events(
