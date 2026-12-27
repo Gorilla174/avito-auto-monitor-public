@@ -176,3 +176,5 @@ These are development-grade capabilities. The worker runs in-process on SQLite, 
 ## Integration expansion sequence
 
 The workflow engine and integrations are being expanded before the full visual builder. A finite capability registry is now the source of truth for trigger/action metadata and validation. Executable actions are dispatched through provider adapters with injected workspace-scoped capabilities. Current actions: Telegram message and internal log. Planned but disabled: email delivery and outbound HTTPS requests. Email requires verified workspace connection ownership and encrypted credential storage; outbound HTTP requires strict SSRF/DNS/redirect controls, destination allowlists, and bounded timeouts/payloads. The visual builder must consume this registry rather than hard-code integration capabilities.
+
+Condition evaluation supports explicit AND/OR mode and bounded operators for equality, existence/emptiness, contains/not-contains, starts/ends with, list membership, and numeric comparisons. This remains a deterministic rule engine; it does not evaluate user expressions or code.
