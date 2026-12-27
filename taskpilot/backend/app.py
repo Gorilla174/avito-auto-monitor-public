@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hmac
+import ipaddress
 import json
 import logging
 import os
@@ -437,12 +438,35 @@ CSRF_COOKIE = "taskpilot_csrf"
 COOKIE_SECURE = os.getenv("TASKPILOT_COOKIE_SECURE", "true").lower() == "true"
 TRUSTED_PROXIES = {item.strip() for item in os.getenv("TASKPILOT_TRUSTED_PROXIES", "").split(",") if item.strip()}
 
+def _is_trusted_proxy(value: str) -> bool:
+    try:
+        address = ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    for configured in TRUSTED_PROXIES:
+        try:
+            if "/" in configured and address in ipaddress.ip_network(configured, strict=False):
+                return True
+            if address == ipaddress.ip_address(configured):
+                return True
+        except ValueError:
+            continue
+    return False
+
 def _client_ip(request: Request) -> str:
     peer = request.client.host if request.client else "unknown"
-    if peer in TRUSTED_PROXIES:
-        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-        if forwarded:
-            return forwarded
+    if not _is_trusted_proxy(peer):
+        return peer
+    chain = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
+    chain.append(peer)
+    # Walk from the trusted edge toward the original client; never trust a
+    # forwarded value supplied by an untrusted hop.
+    for candidate in reversed(chain):
+        if not _is_trusted_proxy(candidate):
+            try:
+                return ipaddress.ip_address(candidate).compressed
+            except ValueError:
+                return peer
     return peer
 
 @app.middleware("http")
