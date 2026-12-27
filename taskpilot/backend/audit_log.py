@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-_ALLOWED_DETAIL_KEYS = {"provider", "name", "role", "target_user_id", "status", "trigger_type", "resource_count"}
+_ALLOWED_DETAIL_KEYS = {"provider", "name", "role", "target_user_id", "status", "trigger_type", "resource_count", "target_email"}
 
 
 def init_audit_db(conn: sqlite3.Connection) -> None:
