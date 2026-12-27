@@ -131,7 +131,7 @@ A first workspace-scoped planning slice is implemented on the development branch
 - Only the existing reminder capability can produce a draft. Competitor monitoring, lead workflows, orders, documents, reports, and other catalog ideas remain planned.
 - The UI can save a ready reminder draft into the current workspace, but saving does not execute it.
 
-This is a deterministic rules-based prototype, not a connected language model. The next AI stage must use an approved provider, validate structured output against the registered capability schemas, and never execute model-generated code. Tenant-aware execution and notification routing are still release blockers.
+This is a deterministic rules-based prototype, not a connected language model. The next AI stage must use an approved provider, validate structured output against the registered capability schemas, and never execute model-generated code. Tenant-aware reminder execution and workspace-specific notification routing now work in the development slice; production durability and hardening remain release blockers.
 
 ## Implementation progress — tenant-aware execution and inbound events
 
