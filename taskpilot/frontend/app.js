@@ -161,7 +161,7 @@
     $("workflow-form").hidden = !canManage;
     const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows");
     $("workflow-list").innerHTML = items.length ? items.map(item => {
-      const trigger = item.trigger_type === "webhook" ? "Входящий webhook" : "Ручной запуск";
+      const trigger = item.trigger_type === "webhook" ? "Входящий webhook" : item.trigger_type === "schedule" ? "Расписание" : "Ручной запуск";
       const actions = item.config.actions.map(action => action.type === "telegram_message" ? "Telegram" : "Журнал").join(" → ");
       const buttons = [];
       if (canManage && item.status !== "active") buttons.push('<button class="small-btn" data-workflow-action="activate" data-id="' + item.id + '" type="button">Активировать</button>');
@@ -477,8 +477,11 @@
       try { conditions = JSON.parse($("workflow-conditions").value || "[]"); }
       catch (_) { throw new Error("Условия должны быть корректным JSON-массивом."); }
       if (!Array.isArray(conditions)) throw new Error("Условия должны быть JSON-массивом.");
+      const triggerType = $("workflow-trigger").value;
+      const trigger = {type: triggerType};
+      if (triggerType === "schedule") trigger.interval_minutes = Number($("workflow-interval").value);
       const config = {
-        trigger: {type: $("workflow-trigger").value},
+        trigger,
         conditions,
         actions: [{type: $("workflow-action").value, message: $("workflow-message").value}]
       };
