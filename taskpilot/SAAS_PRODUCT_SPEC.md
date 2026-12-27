@@ -159,7 +159,7 @@ These are development-grade capabilities. The worker runs in-process on SQLite, 
 Единая модель сценария:
 - **Триггер:** входящий webhook или ручной запуск.
 - **Условия:** проверка вложенных полей JSON (eq, ne, exists, gt, gte, lt, lte, contains).
-- **Действия:** отправка сообщения в Telegram с безопасными переменными или запись результата в журнал.
+- **Действия:** Telegram, журнал, отправка Email через SMTP и POST JSON в сохранённый HTTPS Bearer API. Внешние подключения выбираются только из хранилища текущей компании; произвольные URL, методы и заголовки не задаются в сценарии.
 - **Состояния:** черновик → тест → активен/пауза.
 - **История:** отдельные записи запусков в пределах рабочего пространства.
 
@@ -182,4 +182,4 @@ Condition evaluation supports explicit AND/OR mode and bounded operators for equ
 
 ## Integration credential security
 
-The first tenant-scoped connection vault supports SMTP and HTTPS Bearer API credential profiles. Secrets are Fernet-encrypted at rest with a server-only `TASKPILOT_ENCRYPTION_KEY`; only safe metadata is exposed to workspace members. Owner/admin roles control create/update/delete. This vault does not yet execute email or HTTP actions. Before enabling network calls, the runtime must enforce DNS resolution and public-address validation at connection time, block private/loopback/link-local/metadata destinations, validate every redirect, use bounded timeouts and payload sizes, and apply outbound egress policy. Key loss means stored credentials are unrecoverable; key rotation requires an explicit re-encryption migration.
+The tenant-scoped connection vault supports SMTP and HTTPS Bearer API profiles. Secrets are Fernet-encrypted at rest with a server-only `TASKPILOT_ENCRYPTION_KEY`; only safe metadata is exposed to workspace members. Owner/admin roles control create/update/delete. Registered workflow actions can send plain-text email over TLS on ports 465/587 or POST bounded JSON to a saved HTTPS endpoint. The executor re-checks DNS and public IPs, pins the selected IP for TLS, verifies the hostname certificate, rejects redirects, limits request/response sizes, and does not permit user-controlled hosts, ports, methods or headers. These controls are defense-in-depth, not a substitute for production egress policy and independent security review. Key loss means stored credentials are unrecoverable; key rotation requires an explicit re-encryption migration.
