@@ -49,6 +49,9 @@
       <div id="account-state" class="account-state">
         <p id="account-status" class="status-text">Вы не вошли в аккаунт.</p>
         <div id="workspace-list"></div>
+        <label id="workspace-picker-wrap" hidden>Текущее рабочее пространство
+          <select id="workspace-picker"></select>
+        </label>
         <form id="workspace-form" class="workspace-create" hidden>
           <input id="workspace-name" minlength="2" maxlength="80" required placeholder="Название нового рабочего пространства">
           <button class="button secondary" type="submit">Добавить</button>
@@ -105,8 +108,8 @@
         </select>
       </label>
       <div class="form-footer">
-        <p class="muted">Первый запуск произойдёт по расписанию. Можно запустить задачу вручную из списка.</p>
-        <button class="button primary" type="submit">Создать задачу</button>
+        <p class="muted">Сейчас сохраняется конфигурация автоматизации в выбранном рабочем пространстве. Автоматическое исполнение клиентских задач будет включено после запуска отдельного защищённого обработчика.</p>
+        <button class="button primary" type="submit">Сохранить автоматизацию</button>
       </div>
       <p id="form-status" class="status-text" role="status"></p>
     </form>
