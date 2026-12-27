@@ -59,3 +59,13 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#72829a;font-si
 .invite-result[hidden]{display:none}
 .invite-result code{overflow-wrap:anywhere;user-select:all;color:#cbd5ff}
 @media(max-width:650px){.invite-form{grid-template-columns:1fr}.team-member{align-items:flex-start;flex-direction:column}.team-actions{width:100%}.team-actions select{flex:1;max-width:none}}
+
+
+.builder-panel{display:grid;gap:14px}
+.planner-result{border:1px solid var(--line);border-radius:12px;padding:16px;background:#0d1726;display:grid;gap:10px}
+.plan-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.planner-result p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.planner-result h4{margin:4px 0 0;font-size:13px}
+.planner-result ul{margin:0;padding-left:20px;color:var(--muted);font-size:12px;display:grid;gap:6px}
+.planner-notice{border-left:3px solid #7386c8;padding-left:10px}
+.plan-config{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#c5d0df}
