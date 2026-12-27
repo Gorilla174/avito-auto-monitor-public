@@ -50,6 +50,11 @@
       </div>
       <div id="account-state" class="account-state">
         <p id="account-status" class="status-text">Вы не вошли в аккаунт.</p>
+        <section id="plan-panel" class="plan-panel" hidden aria-live="polite">
+          <div class="plan-panel-head"><div><p class="eyebrow">ТАРИФ И ЛИМИТЫ</p><strong id="plan-title">Бесплатный тариф</strong></div><span id="plan-status" class="tag">Активен</span></div>
+          <div id="plan-usage" class="plan-usage"></div>
+          <p id="plan-note" class="muted">Оплата пока не подключена. Тарифы и лимиты используются в тестовом режиме.</p>
+        </section>
         <div id="workspace-list"></div>
         <label id="workspace-picker-wrap" hidden>Текущее рабочее пространство
           <select id="workspace-picker"></select>
