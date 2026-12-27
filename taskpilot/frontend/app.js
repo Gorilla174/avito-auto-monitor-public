@@ -92,6 +92,34 @@
       </article>`).join("");
   }
 
+  async function loadConnections() {
+    const panel = $("connections-panel");
+    if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    const canManage = workspace && ["owner", "admin"].includes(workspace.role);
+    $("connection-form").hidden = !canManage;
+    const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/connections");
+    $("connections-list").innerHTML = items.length ? items.map(item => {
+      const config = Object.entries(item.config || {}).map(([key, value]) =>
+        escapeHtml(key) + ": " + escapeHtml(String(value))
+      ).join(" · ");
+      return '<article class="webhook-row" data-connection-row="' + item.id + '">' +
+        '<div class="webhook-row-head"><strong>' + escapeHtml(item.name) + '</strong><small>' +
+        escapeHtml(item.provider_title) + ' · ' + escapeHtml(item.status) + '</small></div>' +
+        '<small>' + config + '</small>' +
+        '<small>Секреты сохранены в зашифрованном виде и не возвращаются браузеру.</small>' +
+        (canManage ? '<div class="webhook-row-actions"><button class="small-btn" data-connection-delete="' + item.id + '" type="button">Удалить подключение</button></div>' : '') +
+        '</article>';
+    }).join("") : '<p class="muted">Подключения пока не добавлены.</p>';
+  }
+
+  function toggleConnectionProvider() {
+    const smtp = $("connection-provider").value === "smtp";
+    $("connection-smtp-fields").hidden = !smtp;
+    $("connection-http-fields").hidden = smtp;
+  }
+
   async function loadTeam() {
     const panel = $("team-panel");
     if (!customerToken || !activeWorkspaceId) { panel.hidden = true; return; }
@@ -275,6 +303,7 @@
       $("telegram-panel").hidden = true;
       $("webhook-panel").hidden = true;
       $("workflow-panel").hidden = true;
+      $("connections-panel").hidden = true;
       $("logout-btn").hidden = true;
       return;
     }
@@ -304,6 +333,7 @@
       await loadTelegramConnection();
       await loadWebhooks();
       await loadWorkflows();
+      await loadConnections();
     } catch (error) {
       customerToken = "";
       sessionStorage.removeItem("taskpilot_customer_token");
@@ -384,7 +414,7 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); }
+    try { await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); await loadConnections(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
 
@@ -418,6 +448,72 @@
       await loadCustomerTasks();
     } catch (error) { setStatus($("telegram-status"), error.message, "error"); }
     finally { button.disabled = false; }
+  });
+
+  $("connection-provider").addEventListener("change", toggleConnectionProvider);
+  toggleConnectionProvider();
+
+  $("connection-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("connection-create-btn");
+    const provider = $("connection-provider").value;
+    button.disabled = true;
+    setStatus($("connections-status"), "Сохраняю подключение...");
+    try {
+      let payload;
+      if (provider === "smtp") {
+        payload = {
+          provider,
+          name: $("connection-name").value,
+          config: {
+            host: $("connection-smtp-host").value,
+            port: Number($("connection-smtp-port").value),
+            sender_email: $("connection-smtp-sender").value,
+            use_tls: true
+          },
+          secrets: {
+            username: $("connection-smtp-user").value,
+            password: $("connection-smtp-pass").value
+          }
+        };
+      } else {
+        payload = {
+          provider,
+          name: $("connection-name").value,
+          config: {base_url: $("connection-http-url").value},
+          secrets: {token: $("connection-http-token").value}
+        };
+      }
+      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/connections", {
+        method: "POST", body: JSON.stringify(payload)
+      });
+      $("connection-form").reset();
+      toggleConnectionProvider();
+      await loadConnections();
+      setStatus($("connections-status"), "Подключение сохранено. Секреты зашифрованы и скрыты.", "ok");
+    } catch (error) {
+      setStatus($("connections-status"), error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("connections-list").addEventListener("click", async event => {
+    const button = event.target.closest("button[data-connection-delete]");
+    if (!button) return;
+    if (!confirm("Удалить подключение и сохранённые зашифрованные секреты?")) return;
+    button.disabled = true;
+    try {
+      await customerApi(
+        "/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/connections/" + encodeURIComponent(button.dataset.connectionDelete),
+        {method: "DELETE"}
+      );
+      await loadConnections();
+      setStatus($("connections-status"), "Подключение удалено.", "ok");
+    } catch (error) {
+      setStatus($("connections-status"), error.message, "error");
+      button.disabled = false;
+    }
   });
 
   $("webhook-form").addEventListener("submit", async event => {
