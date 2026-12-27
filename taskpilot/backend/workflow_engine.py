@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-TRIGGERS = {"manual", "webhook"}
+TRIGGERS = {"manual", "webhook", "schedule"}
 CONDITION_OPS = {"eq", "ne", "exists", "gt", "gte", "lt", "lte", "contains"}
 ACTIONS = {"telegram_message", "log"}
 PLACEHOLDER = re.compile(r"{{\s*([a-zA-Z0-9_.-]{1,120})\s*}}")
@@ -28,8 +28,16 @@ def init_workflow_db(conn: sqlite3.Connection) -> None:
             status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','active','paused')),
             version INTEGER NOT NULL DEFAULT 1,
             created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL
+            updated_at TEXT NOT NULL,
+            next_run_at TEXT
         )
+    """)
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(workspace_workflows)").fetchall()}
+    if "next_run_at" not in columns:
+        conn.execute("ALTER TABLE workspace_workflows ADD COLUMN next_run_at TEXT")
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS workspace_workflows_due_idx
+        ON workspace_workflows(status, trigger_type, next_run_at)
     """)
     conn.execute("""
         CREATE INDEX IF NOT EXISTS workspace_workflows_scope_idx
@@ -103,8 +111,16 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
         if action_type == "log":
             message = str(message)[:500]
         normalized_actions.append({"type": action_type, "message": message})
+    normalized_trigger = {"type": trigger["type"]}
+    if trigger["type"] == "schedule":
+        interval = trigger.get("interval_minutes")
+        if not isinstance(interval, int) or isinstance(interval, bool) or not 15 <= interval <= 43200:
+            raise ValueError("Интервал расписания должен быть от 15 минут до 30 дней.")
+        normalized_trigger["interval_minutes"] = interval
+    elif set(trigger) != {"type"}:
+        raise ValueError("Для этого триггера дополнительные параметры не поддерживаются.")
     return {
-        "trigger": {"type": trigger["type"]},
+        "trigger": normalized_trigger,
         "conditions": normalized_conditions,
         "actions": normalized_actions,
     }
@@ -155,9 +171,21 @@ def set_workflow_status(conn: sqlite3.Connection, workspace_id: str, workflow_id
                         status: str, now: datetime) -> bool:
     if status not in {"active", "paused"}:
         raise ValueError("Недопустимый статус.")
+    stamp = now.astimezone(timezone.utc)
+    row = conn.execute(
+        "SELECT config_json FROM workspace_workflows WHERE id=? AND workspace_id=?",
+        (workflow_id, workspace_id)
+    ).fetchone()
+    if not row:
+        return False
+    config = json.loads(row["config_json"])
+    next_run = None
+    if status == "active" and config["trigger"]["type"] == "schedule":
+        from datetime import timedelta
+        next_run = (stamp + timedelta(minutes=config["trigger"]["interval_minutes"])).isoformat()
     cursor = conn.execute(
-        "UPDATE workspace_workflows SET status=?, updated_at=? WHERE id=? AND workspace_id=?",
-        (status, now.astimezone(timezone.utc).isoformat(), workflow_id, workspace_id)
+        "UPDATE workspace_workflows SET status=?, updated_at=?, next_run_at=? WHERE id=? AND workspace_id=?",
+        (status, stamp.isoformat(), next_run, workflow_id, workspace_id)
     )
     conn.commit()
     return cursor.rowcount == 1
@@ -230,3 +258,30 @@ def list_runs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str) -> 
         item["result"] = json.loads(item.pop("result_json") or "[]")
         result.append(item)
     return result
+
+
+def claim_due_workflows(conn: sqlite3.Connection, now: datetime, limit: int = 10) -> list[dict[str, Any]]:
+    """Atomically advance due schedules before dispatch to avoid duplicate claims."""
+    from datetime import timedelta
+    stamp = now.astimezone(timezone.utc)
+    conn.execute("BEGIN IMMEDIATE")
+    rows = conn.execute("""
+        SELECT id, workspace_id, config_json
+        FROM workspace_workflows
+        WHERE status='active' AND trigger_type='schedule'
+          AND next_run_at IS NOT NULL AND next_run_at<=?
+        ORDER BY next_run_at LIMIT ?
+    """, (stamp.isoformat(), limit)).fetchall()
+    claimed = []
+    for row in rows:
+        config = json.loads(row["config_json"])
+        interval = config["trigger"]["interval_minutes"]
+        next_run = (stamp + timedelta(minutes=interval)).isoformat()
+        cursor = conn.execute("""
+            UPDATE workspace_workflows SET next_run_at=?, updated_at=?
+            WHERE id=? AND status='active' AND next_run_at<=?
+        """, (next_run, stamp.isoformat(), row["id"], stamp.isoformat()))
+        if cursor.rowcount == 1:
+            claimed.append({"workflow_id": row["id"], "workspace_id": row["workspace_id"]})
+    conn.commit()
+    return claimed
