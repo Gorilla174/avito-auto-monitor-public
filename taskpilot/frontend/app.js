@@ -418,6 +418,24 @@
     }
   });
 
+  $("resend-verification-btn").addEventListener("click", async () => {
+    const email = $("login-email").value.trim();
+    if (!email) { $("account-status").textContent = "Сначала укажи email в поле входа."; return; }
+    try {
+      const result = await customerApi("/api/auth/verification/resend", {method:"POST",body:JSON.stringify({email})});
+      $("account-status").textContent = result.message;
+    } catch (error) { $("account-status").textContent = error.message; }
+  });
+
+  $("password-reset-btn").addEventListener("click", async () => {
+    const email = $("login-email").value.trim();
+    if (!email) { $("account-status").textContent = "Сначала укажи email в поле входа."; return; }
+    try {
+      const result = await customerApi("/api/auth/password-reset/request", {method:"POST",body:JSON.stringify({email})});
+      $("account-status").textContent = result.message;
+    } catch (error) { $("account-status").textContent = error.message; }
+  });
+
   $("workspace-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("workspace-form").querySelector("button");
