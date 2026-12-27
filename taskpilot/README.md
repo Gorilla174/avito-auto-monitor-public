@@ -10,6 +10,8 @@ TaskPilot is a business automation platform prototype: a PWA dashboard, a task c
 - A real scheduled task: recurring Telegram reminder/notification.
 - Tenant-specific Telegram pairing and customer reminder execution, separate from the legacy operator chat; reminders can be test-sent before activation.
 - Inbound webhook notifications from CRM/forms/external systems with per-workspace secrets, idempotency, rate limits, and event history.
+- Visual workflow conditions with AND/OR logic, schedule trigger configuration, and server-side validation.
+- Per-workspace Free/Starter/Business/Professional entitlement model with server-enforced development quotas and a usage panel; billing is deliberately disabled.
 - Separate Telegram bot polling for /start, /help, and one-time /connect pairing.
 - Background schedulers in the API process.
 - Bearer API-key protection for all task endpoints.
@@ -21,8 +23,8 @@ TaskPilot is being developed as a universal, multi-tenant business automation Sa
 ## Remaining work before a commercial launch
 
 - Configure a supported transactional email provider and verified sender; verification and password-reset flows exist, but outbound email delivery is not configured in the current hosting environment.
-- Billing, payment-provider integration, usage metering, and plan entitlements.
-- A connected LLM provider for natural-language planning; the current planner is deterministic and rules-based.
+- Billing, payment-provider integration, verified payment webhooks, invoices/receipts, and customer plan upgrades. Server-side development quotas and usage display are implemented; commercial billing is not.
+- A connected LLM provider for natural-language planning; the current ranked planner is deterministic, asks for clarification on ambiguous requests, and does not generate or execute code.
 - RSS, website, marketplace, document, and vehicle-monitor adapters.
 - PostgreSQL and a dedicated distributed worker/scheduler architecture; the current durable queue and rate limits use SQLite and require a single application replica.
 - Production deployment validation, monitoring, backup/restore drills, and end-to-end tests against a customer Telegram bot.
