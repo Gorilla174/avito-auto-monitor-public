@@ -9,6 +9,8 @@ class WorkflowPlannerTests(unittest.TestCase):
         self.assertEqual(plan["status"], "ready")
         self.assertEqual(plan["config"]["task_type"], "telegram_reminder")
         self.assertEqual(plan["config"]["interval_minutes"], 120)
+        self.assertFalse(plan["available_now"])
+        self.assertTrue(plan["draft_available"])
 
     def test_reminder_without_interval_uses_daily_draft_and_asks(self):
         plan = build_plan("Напоминай проверить остатки на складе")
