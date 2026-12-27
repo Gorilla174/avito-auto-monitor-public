@@ -183,3 +183,19 @@ Condition evaluation supports explicit AND/OR mode and bounded operators for equ
 ## Integration credential security
 
 The tenant-scoped connection vault supports SMTP and HTTPS Bearer API profiles. Secrets are Fernet-encrypted at rest with a server-only `TASKPILOT_ENCRYPTION_KEY`; only safe metadata is exposed to workspace members. Owner/admin roles control create/update/delete. Registered workflow actions can send plain-text email over TLS on ports 465/587 or POST bounded JSON to a saved HTTPS endpoint. The executor re-checks DNS and public IPs, pins the selected IP for TLS, verifies the hostname certificate, rejects redirects, limits request/response sizes, and does not permit user-controlled hosts, ports, methods or headers. These controls are defense-in-depth, not a substitute for production egress policy and independent security review. Key loss means stored credentials are unrecoverable; key rotation requires an explicit re-encryption migration.
+
+
+## Current development improvements — workspace plans and builder
+
+The development branch now has a server-side entitlement foundation:
+- New workspaces default to the Free plan; plan state is stored per workspace.
+- The API exposes current plan, usage, limits, and remaining capacity without exposing a plan-change endpoint.
+- Development limits are enforced server-side for reminder configurations, workflow drafts, active workflows, integration connections, and invited members.
+- Current quota values are implementation defaults for testing, not public commercial pricing. Billing remains disabled; a customer cannot upgrade a plan from the browser.
+- The dashboard displays usage against each limit.
+
+The workflow builder now offers a visual condition editor for field paths, comparison operators, and AND/OR logic instead of requiring customers to write a JSON array manually. The schedule interval is shown only when the schedule trigger is selected. Server-side validation remains authoritative.
+
+The rules-based planner has been upgraded to ranked capability matching with confidence metadata and ambiguity handling. When a request could mean multiple automation types, it asks for clarification rather than silently selecting one. This remains a deterministic rules engine, not a connected LLM; provider integration and structured-output validation are still future work.
+
+New automated tests cover quota accounting, workspace-scoped usage, free-plan limits, and cross-workspace API isolation. These changes do not constitute production certification; the full test suite and runtime release gates must pass before deployment.
