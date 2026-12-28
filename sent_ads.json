@@ -4631,7 +4631,9 @@
     "200k|listing:avito:8659089692",
     "200k|listing:avito:8672155714",
     "200k|405981974.html",
-    "200k|listing:drom:405981974"
+    "200k|listing:drom:405981974",
+    "200k|627236160.html",
+    "200k|listing:drom:627236160"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55612,6 +55614,32 @@
       "canonical_key": "listing:drom:405981974",
       "mode": "200k",
       "sent_at": "2026-12-28T11:03:04.786382+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|627236160.html": {
+      "message_id": 4813,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Demio, 1998 1.5 л (100 л.с.) , бензин , АКПП , передний , 390 000 км 120 000 ₽ отличная цена Челябинск 5 минут наз\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/demio/627236160.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/lSVetY3Y4O3ENam2m40qjb7_pLfUPYX-VIunyZWO9Gp7qF6zvC1tCmOWCyDDSrLFAFV0fWBe0Zva9vRI/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/demio/627236160.html",
+      "source": "Drom",
+      "title": "Mazda Demio, 1998 1.5 л (100 л.с.) , бензин , АКПП , передний , 390 000 км 120 000 ₽ отличная цена Челябинск 5 минут наз",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda demio 1998 1 5 л 100 л с бензин акпп передний 390 000 км 120 000 отличная цена челябинск 5 минут наз",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 390000
+      },
+      "canonical_key": "listing:drom:627236160",
+      "mode": "200k",
+      "sent_at": "2026-12-28T11:22:49.791591+00:00",
       "unavailable_checks": 0
     }
   },
