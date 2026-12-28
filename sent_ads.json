@@ -4683,7 +4683,9 @@
     "200k|listing:avito:8500001357",
     "200k|listing:avito:8568648866",
     "200k|134221593.html",
-    "200k|listing:drom:134221593"
+    "200k|listing:drom:134221593",
+    "200k|136174387.html",
+    "200k|listing:drom:136174387"
   ],
   "messages": {
     "avito:8497548831": {
@@ -56340,6 +56342,32 @@
       "canonical_key": "listing:drom:134221593",
       "mode": "200k",
       "sent_at": "2026-12-28T17:52:35.169142+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|136174387.html": {
+      "message_id": 4867,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer Cedia, 2002 1.8 Exceed 1.8 л (130 л.с.) , бензин , вариатор , передний , 400 000 км 65 000 ₽ без оценк\\n💰 Цена: 65,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/136174387.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/WKsGPQQmznnTv206VpCGPf35w94sIQ7T3lKHn4u_fi4-swDfcblDaMzL7cGw8qzThsmU-ZFKZ4lto71r/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/136174387.html",
+      "source": "Drom",
+      "title": "Mitsubishi Lancer Cedia, 2002 1.8 Exceed 1.8 л (130 л.с.) , бензин , вариатор , передний , 400 000 км 65 000 ₽ без оценк",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mitsubishi lancer cedia 2002 1 8 exceed 1 8 л 130 л с бензин вариатор передний 400 000 км 65 000 без оценк",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 400000
+      },
+      "canonical_key": "listing:drom:136174387",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:03:17.243095+00:00",
       "unavailable_checks": 0
     }
   },
