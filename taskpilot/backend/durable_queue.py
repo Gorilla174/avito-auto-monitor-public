@@ -40,6 +40,7 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
             available_at TEXT NOT NULL,
             locked_until TEXT,
             lease_token TEXT,
+            resume_supported INTEGER NOT NULL DEFAULT 0,
             last_error TEXT,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL,
@@ -70,6 +71,8 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(workflow_jobs)").fetchall()}
     if "lease_token" not in columns:
         conn.execute("ALTER TABLE workflow_jobs ADD COLUMN lease_token TEXT")
+    if "resume_supported" not in columns:
+        conn.execute("ALTER TABLE workflow_jobs ADD COLUMN resume_supported INTEGER NOT NULL DEFAULT 0")
     conn.commit()
 
 
@@ -96,8 +99,8 @@ def enqueue_job(
     conn.execute(
         """INSERT INTO workflow_jobs
            (id,workspace_id,workflow_id,trigger_type,payload_json,dedupe_key,
-            status,attempts,max_attempts,available_at,created_at,updated_at)
-           VALUES(?,?,?,?,?,?,'pending',0,?,?,?,?)
+            resume_supported,status,attempts,max_attempts,available_at,created_at,updated_at)
+           VALUES(?,?,?,?,?,?,1,'pending',0,?,?,?,?)
            ON CONFLICT(workspace_id,dedupe_key) DO NOTHING""",
         (job_id, workspace_id, workflow_id, trigger_type, encoded, dedupe_key,
          MAX_ATTEMPTS, stamp, stamp, stamp),
@@ -131,8 +134,8 @@ def enqueue_due_schedules(conn: sqlite3.Connection, now: datetime, limit: int = 
         cursor = conn.execute(
             """INSERT INTO workflow_jobs
                (id,workspace_id,workflow_id,trigger_type,payload_json,dedupe_key,
-                status,attempts,max_attempts,available_at,created_at,updated_at)
-               VALUES(?,?,?,'schedule','{}',?,'pending',0,?,?,?,?) 
+                resume_supported,status,attempts,max_attempts,available_at,created_at,updated_at)
+               VALUES(?,?,?,'schedule','{}',?,1,'pending',0,?,?,?,?) 
                ON CONFLICT(workspace_id,dedupe_key) DO NOTHING""",
             (job_id, row["workspace_id"], row["id"], f"schedule:{row['id']}:{scheduled_for}",
              MAX_ATTEMPTS, stamp, stamp, stamp),
@@ -225,10 +228,52 @@ def fail_job(conn: sqlite3.Connection, job_id: str, lease_token: str, error_code
     return {"status": status, "attempts": attempts, "available_at": available_at}
 
 
+def resume_dead_job(conn: sqlite3.Connection, workspace_id: str,
+                    workflow_id: str, job_id: str, now: datetime) -> dict[str, Any]:
+    """Requeue a failed job under the same ID, preserving successful step records.
+
+    Only jobs created by a version that records every external side effect are
+    eligible. Any unresolved started/uncertain action must be manually resolved
+    before resume. The original job ID keeps the action ledger attached.
+    """
+    stamp = _stamp(now)
+    conn.execute("BEGIN IMMEDIATE")
+    row = conn.execute(
+        """SELECT status,resume_supported FROM workflow_jobs
+           WHERE id=? AND workspace_id=? AND workflow_id=?""",
+        (job_id, workspace_id, workflow_id),
+    ).fetchone()
+    if not row:
+        conn.commit()
+        return {"status": "not_found"}
+    if not row["resume_supported"]:
+        conn.commit()
+        return {"status": "unsupported"}
+    if row["status"] != "dead":
+        conn.commit()
+        return {"status": "not_dead"}
+    unresolved = conn.execute(
+        """SELECT COUNT(*) AS count FROM workflow_action_executions
+           WHERE workspace_id=? AND execution_id=? AND state IN ('started','uncertain')""",
+        (workspace_id, job_id),
+    ).fetchone()["count"]
+    if unresolved:
+        conn.commit()
+        return {"status": "unresolved", "unresolved_actions": int(unresolved)}
+    cursor = conn.execute(
+        """UPDATE workflow_jobs SET status='pending',attempts=0,available_at=?,
+           locked_until=NULL,lease_token=NULL,last_error=NULL,updated_at=?,finished_at=NULL
+           WHERE id=? AND workspace_id=? AND workflow_id=? AND status='dead'""",
+        (stamp, stamp, job_id, workspace_id, workflow_id),
+    )
+    conn.commit()
+    return {"status": "resumed" if cursor.rowcount == 1 else "not_dead"}
+
+
 def list_jobs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str, limit: int = 50) -> list[dict[str, Any]]:
     rows = conn.execute(
         """SELECT id,trigger_type,status,attempts,max_attempts,available_at,
-                  last_error,created_at,updated_at,finished_at
+                  resume_supported,last_error,created_at,updated_at,finished_at
            FROM workflow_jobs WHERE workspace_id=? AND workflow_id=?
            ORDER BY created_at DESC LIMIT ?""",
         (workspace_id, workflow_id, max(1, min(int(limit), 100))),
