@@ -957,9 +957,10 @@
       } else if (action === "runs") {
         const existing = button.closest(".webhook-row").querySelector(".task-run-list");
         if (existing) { existing.remove(); button.textContent = "История"; return; }
-        const [runs, jobs] = await Promise.all([
+        const [runs, jobs, unresolved] = await Promise.all([
           customerApi(base + "/runs"),
-          customerApi(base + "/jobs")
+          customerApi(base + "/jobs"),
+          customerApi(base + "/action-executions")
         ]);
         const block = document.createElement("div");
         block.className = "task-run-list";
@@ -980,7 +981,37 @@
                 escapeHtml(attempts) + escapeHtml(error) + "</p>";
             }).join("")
           : "<p>Заданий в очереди пока нет.</p>";
-        block.innerHTML = runHtml + jobHtml;
+        const unresolvedHtml = unresolved.length
+          ? "<p><strong>Требуют ручной проверки</strong></p>" + unresolved.map(item =>
+              "<p data-recovery-row=\"" + escapeHtml(item.execution_id) + "-" + item.step_index + "\">" +
+              "Запуск " + escapeHtml(item.execution_id.slice(0, 8)) + " · шаг " + (item.step_index + 1) +
+              " · " + (item.state === "started" ? "результат неизвестен после сбоя" : "внешний результат не подтверждён") +
+              " <button type=\"button\" class=\"resolve-uncertain-action\" data-execution-id=\"" +
+              escapeHtml(item.execution_id) + "\" data-step-index=\"" + item.step_index +
+              "\">Подтвердить успешное выполнение</button></p>"
+            ).join("")
+          : "<p>Неопределённых внешних действий нет.</p>";
+        block.innerHTML = runHtml + jobHtml + unresolvedHtml;
+        block.querySelectorAll(".resolve-uncertain-action").forEach(resolveButton => {
+          resolveButton.addEventListener("click", async () => {
+            if (!confirm("Подтверди, что внешнее действие действительно выполнено. Повторной отправки не будет.")) return;
+            resolveButton.disabled = true;
+            try {
+              await customerApi(base + "/action-executions/" +
+                encodeURIComponent(resolveButton.dataset.executionId) + "/" +
+                encodeURIComponent(resolveButton.dataset.stepIndex) + "/resolve", {
+                  method: "POST",
+                  body: JSON.stringify({resolution: "confirmed_succeeded"})
+                });
+              const row = resolveButton.closest("p");
+              row.textContent = "Запуск " + resolveButton.dataset.executionId.slice(0, 8) +
+                " · шаг " + (Number(resolveButton.dataset.stepIndex) + 1) + " · подтверждено администратором";
+            } catch (error) {
+              resolveButton.disabled = false;
+              setStatus($("account-status"), error.message, "error");
+            }
+          });
+        });
         button.closest(".webhook-row").appendChild(block);
         button.textContent = "Скрыть историю";
       }
