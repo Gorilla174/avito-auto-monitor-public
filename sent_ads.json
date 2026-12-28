@@ -4687,7 +4687,17 @@
     "200k|136174387.html",
     "200k|listing:drom:136174387",
     "200k|705316297.html",
-    "200k|listing:drom:705316297"
+    "200k|listing:drom:705316297",
+    "200k|avito:8488502816",
+    "200k|avito:8526155088",
+    "200k|avito:8528412723",
+    "200k|avito:8528982395",
+    "200k|avito:8618259583",
+    "200k|listing:avito:8488502816",
+    "200k|listing:avito:8526155088",
+    "200k|listing:avito:8528412723",
+    "200k|listing:avito:8528982395",
+    "200k|listing:avito:8618259583"
   ],
   "messages": {
     "avito:8497548831": {
@@ -56396,6 +56406,136 @@
       "canonical_key": "listing:drom:705316297",
       "mode": "200k",
       "sent_at": "2026-12-28T18:08:04.033325+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8488502816": {
+      "message_id": 4871,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz 0.8 MT, 2011, 154 000 км\\n💰 Цена: 129,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2011_154_000_km_8488502816",
+      "photo_url": "https://50.img.avito.st/image/1/1.PijsZra4ksHa0RDMnCYPOZ7GkMdSxxDX2sqQw1zPmsta.E1dGGzFq1z8vrf0syVqtrK4yrzItyQAPFx0nEdMVnJE",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_matiz_0.8_mt_2011_154_000_km_8488502816",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2011, 154 000 км",
+      "price": 129000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2011 154 000 км",
+        "price": 129000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 154000
+      },
+      "canonical_key": "listing:avito:8488502816",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:47:58.979267+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526155088": {
+      "message_id": 4873,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2004, 44 000 км\\n💰 Цена: 150,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2004_44_000_km_8526155088",
+      "photo_url": "https://c90.img.avito.st/image/1/1.4phqjba4TnFcOsx8ItLrzxwtTHfULMxnXCFMc9okRnvc.xv0LBRKaAsI3MiibgEpOyXfgZ4-1k8B_QKe4GmtGzDU",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2004_44_000_km_8526155088",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2004, 44 000 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2004 44 000 км",
+        "price": 150000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 44000
+      },
+      "canonical_key": "listing:avito:8526155088",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:48:02.022486+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618259583": {
+      "message_id": 4875,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Aveo 1.4 MT, 2004, 250 000 км\\n💰 Цена: 165,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/chevrolet_aveo_1.4_mt_2004_250_000_km_8618259583",
+      "photo_url": "https://20.img.avito.st/image/1/1.EB8oZba4vPYe0j77BF0vHFjFvvCWxD7gHsm-9JjMtPye.x_4JltQoavrcwfol4iTAJXDjgGFjmO3M0qDcz_caUXQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/chevrolet_aveo_1.4_mt_2004_250_000_km_8618259583",
+      "source": "Avito",
+      "title": "Chevrolet Aveo 1.4 MT, 2004, 250 000 км",
+      "price": 165000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "chevrolet aveo 1 4 mt 2004 250 000 км",
+        "price": 165000,
+        "location": "копейск",
+        "year": 2004,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8618259583",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:48:06.793459+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528412723": {
+      "message_id": 4877,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1995, 184 977 км\\n💰 Цена: 147,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1995_184_977_km_8528412723",
+      "photo_url": "https://c50.img.avito.st/image/1/1.dfFXZba42Rhh0lsVMVBz4CXF2x7pxFsOYcnbGufM0RLh.2i7_Luqc-0qurImvSW6Yg0FlHSgsrRaISLrR3snUEWk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1995_184_977_km_8528412723",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1995, 184 977 км",
+      "price": 147000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 1995 184 977 км",
+        "price": 147000,
+        "location": "челябинск",
+        "year": 1995,
+        "mileage": 184977
+      },
+      "canonical_key": "listing:avito:8528412723",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:48:09.964371+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528982395": {
+      "message_id": 4879,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2008, 236 000 км\\n💰 Цена: 97,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2008_236_000_km_8528982395",
+      "photo_url": "https://40.img.avito.st/image/1/1.P07jYLa4k6fV1xGqkTAPQJPAkaFdwRGx1cyRpVPJm61V.jY8R6YU18U44NYKtdPlAtqrzRmVcdF9HrcXCePE1vmo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2008_236_000_km_8528982395",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2008, 236 000 км",
+      "price": 97000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2008 236 000 км",
+        "price": 97000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 236000
+      },
+      "canonical_key": "listing:avito:8528982395",
+      "mode": "200k",
+      "sent_at": "2026-12-28T18:48:12.155005+00:00",
       "unavailable_checks": 0
     }
   },
