@@ -79,7 +79,7 @@ def digest_rows(rows: list[tuple[Any, ...]]) -> str:
 
 
 def backup_sqlite_source(source: sqlite3.Connection, path: Path) -> Path:
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     backup_path = path.with_name(f"{path.stem}.pre-postgres-{stamp}{path.suffix}")
     backup = sqlite3.connect(str(backup_path))
     try:
