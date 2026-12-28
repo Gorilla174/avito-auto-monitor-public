@@ -255,7 +255,9 @@ def _request_provider(provider: dict[str, str], request: str) -> dict[str, Any]:
     raw = json.loads(content)
     if not isinstance(raw, dict):
         raise ValueError("LLM response must be an object")
-    return _normalise_result(raw, request)
+    result = _normalise_result(raw, request)
+    result["planner"] = "llm_" + provider["id"]
+    return result
 
 
 def build_ai_plan(request: str) -> dict[str, Any]:
