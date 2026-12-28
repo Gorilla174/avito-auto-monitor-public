@@ -4601,7 +4601,11 @@
     "200k|listing:telegram:atvochelyabinsk:40512",
     "200k|tg:AtvoChelyabinsk/40512",
     "200k|186536432.html",
-    "200k|listing:drom:186536432"
+    "200k|listing:drom:186536432",
+    "200k|399549116.html",
+    "200k|727324105.html",
+    "200k|listing:drom:399549116",
+    "200k|listing:drom:727324105"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55192,6 +55196,58 @@
       "canonical_key": "listing:drom:186536432",
       "mode": "200k",
       "sent_at": "2026-12-28T09:13:13.762962+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|727324105.html": {
+      "message_id": 4783,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Haima 3, 2010 128 747 км 155 000 ₽ нормальная цена Челябинск 3 минуты назад\\n💰 Цена: 155,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/haima/3/727324105.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/aoJWi5KULD45soJj-FKIQMTWPT64OtavY5psBVsOtnZyo5NX2_KJWEHR6lw39yyF5Lk4oJLNsabpzdRA/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/haima/3/727324105.html",
+      "source": "Drom",
+      "title": "Haima 3, 2010 128 747 км 155 000 ₽ нормальная цена Челябинск 3 минуты назад",
+      "price": 155000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "haima 3 2010 128 747 км 155 000 нормальная цена челябинск 3 минуты назад",
+        "price": 155000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 128747
+      },
+      "canonical_key": "listing:drom:727324105",
+      "mode": "200k",
+      "sent_at": "2026-12-28T09:22:30.955663+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|399549116.html": {
+      "message_id": 4785,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra, 2007 1.6 AT Люкс 1.6 л (101 л.с.) , бензин , АКПП , передний , 240 000 км только на Дроме 199 000 ₽ без оце\\n💰 Цена: 199,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/spectra/399549116.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/zAoO2xS3YolG9a6I1PS-OdnW-mUqRm2FfLuvEOyLNCgrHYS9dxD77c1IlEfndHmsJj_6rgfkvy1AcY-0/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/399549116.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2007 1.6 AT Люкс 1.6 л (101 л.с.) , бензин , АКПП , передний , 240 000 км только на Дроме 199 000 ₽ без оце",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2007 1 6 at люкс 1 6 л 101 л с бензин акпп передний 240 000 км только на дроме 199 000 без оце",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:drom:399549116",
+      "mode": "200k",
+      "sent_at": "2026-12-28T09:22:34.391140+00:00",
       "unavailable_checks": 0
     }
   },
