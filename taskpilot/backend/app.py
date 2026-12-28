@@ -186,6 +186,25 @@ def init_db() -> None:
         init_connection_db(conn)
         init_audit_db(conn)
         init_entitlements_db(conn)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS workspace_ai_usage (
+                id TEXT PRIMARY KEY,
+                workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+                user_id TEXT REFERENCES auth_users(id) ON DELETE SET NULL,
+                provider TEXT NOT NULL,
+                model TEXT,
+                input_tokens INTEGER,
+                output_tokens INTEGER,
+                total_tokens INTEGER,
+                cost_usd REAL,
+                status TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS workspace_ai_usage_scope_idx
+            ON workspace_ai_usage(workspace_id, created_at DESC)
+        """)
         conn.commit()
 
 
@@ -1645,7 +1664,74 @@ def customer_plan_task(
     with db() as conn:
         if not _workspace_role(conn, workspace_id, user["id"]):
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
-    return build_ai_plan(payload.request)
+    result = build_ai_plan(payload.request)
+    usage = result.get("usage") if isinstance(result.get("usage"), dict) else {}
+    provider = str(usage.get("provider") or ("rules_fallback" if result.get("planner") == "rules_fallback" else "rules"))
+    model = usage.get("model")
+    status = "completed" if result.get("planner", "").startswith("llm_") else "rules_fallback"
+    with db() as conn:
+        conn.execute(
+            """INSERT INTO workspace_ai_usage
+               (id, workspace_id, user_id, provider, model, input_tokens, output_tokens,
+                total_tokens, cost_usd, status, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                str(uuid.uuid4()), workspace_id, user["id"], provider, model,
+                usage.get("input_tokens"), usage.get("output_tokens"), usage.get("total_tokens"),
+                usage.get("cost_usd"), status, iso(now_utc())
+            )
+        )
+        conn.commit()
+    return result
+
+
+@app.get("/api/workspaces/{workspace_id}/ai/usage")
+def customer_ai_usage(
+    workspace_id: str,
+    user: dict[str, Any] = Depends(require_customer_user)
+) -> dict[str, Any]:
+    """Return workspace-scoped AI usage and provider-reported cost totals."""
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role:
+            raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Статистика расходов доступна владельцу и администратору.")
+        month_start = now_utc().replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
+        totals = conn.execute(
+            """SELECT COUNT(*) AS requests,
+                      COALESCE(SUM(input_tokens), 0) AS input_tokens,
+                      COALESCE(SUM(output_tokens), 0) AS output_tokens,
+                      COALESCE(SUM(total_tokens), 0) AS total_tokens,
+                      SUM(cost_usd) AS reported_cost_usd,
+                      SUM(CASE WHEN cost_usd IS NULL AND status='completed' THEN 1 ELSE 0 END) AS unknown_cost_requests
+               FROM workspace_ai_usage WHERE workspace_id=?""",
+            (workspace_id,)
+        ).fetchone()
+        monthly = conn.execute(
+            """SELECT COUNT(*) AS requests,
+                      COALESCE(SUM(total_tokens), 0) AS total_tokens,
+                      SUM(cost_usd) AS reported_cost_usd,
+                      SUM(CASE WHEN cost_usd IS NULL AND status='completed' THEN 1 ELSE 0 END) AS unknown_cost_requests
+               FROM workspace_ai_usage WHERE workspace_id=? AND created_at>=?""",
+            (workspace_id, month_start)
+        ).fetchone()
+        providers = conn.execute(
+            """SELECT provider, model, COUNT(*) AS requests,
+                      COALESCE(SUM(total_tokens), 0) AS total_tokens,
+                      SUM(cost_usd) AS reported_cost_usd
+               FROM workspace_ai_usage WHERE workspace_id=?
+               GROUP BY provider, model ORDER BY requests DESC""",
+            (workspace_id,)
+        ).fetchall()
+    return {
+        "currency": "USD",
+        "cost_basis": "provider_reported_only",
+        "totals": dict(totals),
+        "current_month": dict(monthly),
+        "by_provider": [dict(row) for row in providers],
+        "notice": "Стоимость показывается только если провайдер вернул её в ответе. Для остальных запросов сумма неизвестна и не оценивается."
+    }
 
 
 @app.get("/api/workspaces/{workspace_id}/ai/status")
