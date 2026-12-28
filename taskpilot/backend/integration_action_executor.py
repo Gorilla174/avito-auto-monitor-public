@@ -41,6 +41,7 @@ def execute_workspace_integration_action(
     encryption_key=None,
     email_sender=send_email,
     http_sender=post_json,
+    idempotency_key: str | None = None,
 ) -> dict:
     action_type = action.get("type")
     connection_id = action.get("connection_id")
@@ -86,5 +87,8 @@ def execute_workspace_integration_action(
             recipients=recipients, subject=subject, body=body, use_tls=config["use_tls"],
         )
     else:
-        result = http_sender(target_url, payload, secrets_map["token"])
+        result = http_sender(
+            target_url, payload, secrets_map["token"],
+            **({"idempotency_key": idempotency_key} if idempotency_key else {}),
+        )
     return {"type": action_type, **result}
