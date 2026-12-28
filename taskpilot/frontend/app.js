@@ -404,6 +404,7 @@
     panel.hidden = false;
     await loadConnections();
     await loadIntegrationRegistry();
+    if (!$("workflow-actions").children.length && !editingWorkflowId) addWorkflowAction({type: "telegram_message"});
     const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
     const canManage = workspace && ["owner", "admin", "member"].includes(workspace.role);
     $("workflow-form").hidden = !canManage;
@@ -825,7 +826,6 @@
     if (button) button.closest(".condition-row").remove();
   });
   toggleWorkflowSchedule();
-  resetWorkflowEditor();
   $("workflow-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("workflow-create-btn");
@@ -846,6 +846,7 @@
         description: "",
         config
       };
+      const wasEditing = Boolean(editingWorkflowId);
       if (editingWorkflowId) {
         body.expected_version = editingWorkflowVersion;
         await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows/" + encodeURIComponent(editingWorkflowId), {
@@ -858,7 +859,7 @@
       }
       resetWorkflowEditor();
       await loadWorkflows();
-      setStatus($("account-status"), editingWorkflowId ? "Изменения сохранены." : "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
+      setStatus($("account-status"), wasEditing ? "Изменения сохранены." : "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
     finally { button.disabled = false; }
   });
