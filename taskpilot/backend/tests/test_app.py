@@ -478,5 +478,136 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertEqual(calls, ["events"])
 
 
+
+    def test_dispatch_does_not_repeat_successful_telegram_action(self):
+        customer = self._create_customer("telegram-ledger@example.com", "Telegram ledger")
+        config = {
+            "trigger": {"type": "manual"},
+            "conditions": [],
+            "actions": [{"type": "telegram_message", "message": "Hello"}],
+        }
+        with taskpilot.db() as conn:
+            workflow = taskpilot.create_workflow(
+                conn, customer["workspace_id"], customer["user_id"],
+                "Telegram delivery", "", config, taskpilot.now_utc()
+            )
+            taskpilot.set_workflow_status(
+                conn, customer["workspace_id"], workflow["id"], "active", taskpilot.now_utc()
+            )
+            conn.execute(
+                """INSERT INTO workspace_telegram_destinations
+                   (workspace_id,chat_id,connected_by,connected_at) VALUES(?,?,?,?)""",
+                (customer["workspace_id"], "123456", customer["user_id"], taskpilot.now_utc().isoformat()),
+            )
+            conn.commit()
+
+        with patch.object(taskpilot, "telegram_send_to_chat") as send:
+            first = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow["id"], raise_on_failure=True,
+                execution_id="job-telegram-replay-1",
+            )
+            replay = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow["id"], raise_on_failure=True,
+                execution_id="job-telegram-replay-1",
+            )
+
+        self.assertEqual(first[0]["status"], "success")
+        self.assertEqual(replay[0]["status"], "success")
+        send.assert_called_once_with("123456", "Hello")
+
+    def test_resume_dead_job_continues_after_completed_external_step(self):
+        customer, workflow_id = self._create_active_http_workflow("resume-workflow@example.com")
+        with taskpilot.db() as conn:
+            row = conn.execute(
+                "SELECT config_json FROM workspace_workflows WHERE id=?", (workflow_id,)
+            ).fetchone()
+            config = json.loads(row["config_json"])
+            config["actions"].append({
+                "type": "http_request", "connection_id": "connection-test", "path": "audit-events"
+            })
+            conn.execute(
+                "UPDATE workspace_workflows SET config_json=? WHERE id=?",
+                (json.dumps(config), workflow_id),
+            )
+            queued = taskpilot.enqueue_job(
+                conn, customer["workspace_id"], workflow_id, "manual", {},
+                "resume:" + workflow_id, taskpilot.now_utc()
+            )
+            claimed = taskpilot.claim_jobs(conn, taskpilot.now_utc())
+            taskpilot.fail_job(
+                conn, queued["id"], claimed[0]["lease_token"], "TimeoutError",
+                taskpilot.now_utc(), retryable=False
+            )
+            first_action = config["actions"][0]
+            fingerprint = __import__("hashlib").sha256(
+                json.dumps(first_action, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            ).hexdigest()
+            taskpilot.begin_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0, fingerprint, taskpilot.now_utc()
+            )
+            taskpilot.complete_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0,
+                {"type": "http_request", "status": 200}, taskpilot.now_utc()
+            )
+
+        resumed = taskpilot.customer_workflow_job_resume(
+            customer["workspace_id"], workflow_id, queued["id"],
+            {"id": customer["user_id"]}
+        )
+        self.assertEqual(resumed, {"status": "queued", "job_id": queued["id"]})
+
+        with taskpilot.db() as conn:
+            jobs = taskpilot.claim_jobs(conn, taskpilot.now_utc())
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["id"], queued["id"])
+        calls = []
+
+        def send(workspace_id, action, payload, dry_run, idempotency_key=None):
+            calls.append(action["path"])
+            return {"type": "http_request", "status": 200}
+
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=send):
+            result = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow_id, raise_on_failure=True,
+                execution_id=queued["id"],
+            )
+
+        self.assertEqual(result[0]["status"], "success")
+        self.assertEqual(calls, ["audit-events"])
+
+    def test_resume_dead_job_requires_all_uncertain_actions_resolved(self):
+        customer, workflow_id = self._create_active_http_workflow("resume-unresolved@example.com")
+        with taskpilot.db() as conn:
+            queued = taskpilot.enqueue_job(
+                conn, customer["workspace_id"], workflow_id, "manual", {},
+                "resume-unresolved:" + workflow_id, taskpilot.now_utc()
+            )
+            claimed = taskpilot.claim_jobs(conn, taskpilot.now_utc())
+            taskpilot.fail_job(
+                conn, queued["id"], claimed[0]["lease_token"], "TimeoutError",
+                taskpilot.now_utc(), retryable=False
+            )
+            taskpilot.begin_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0, "c" * 64, taskpilot.now_utc()
+            )
+            taskpilot.mark_action_execution_uncertain(
+                conn, customer["workspace_id"], queued["id"], 0, taskpilot.now_utc()
+            )
+
+        with self.assertRaises(taskpilot.HTTPException) as blocked:
+            taskpilot.customer_workflow_job_resume(
+                customer["workspace_id"], workflow_id, queued["id"],
+                {"id": customer["user_id"]}
+            )
+        self.assertEqual(blocked.exception.status_code, 409)
+        with taskpilot.db() as conn:
+            status = conn.execute(
+                "SELECT status FROM workflow_jobs WHERE id=?", (queued["id"],)
+            ).fetchone()["status"]
+        self.assertEqual(status, "dead")
+
 if __name__ == "__main__":
     unittest.main()
