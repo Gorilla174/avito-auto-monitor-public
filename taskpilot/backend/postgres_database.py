@@ -11,7 +11,6 @@ import sqlite3
 from urllib.parse import urlsplit
 
 import psycopg
-from psycopg.rows import dict_row
 
 
 class PostgreSQLConfigurationError(ValueError):
@@ -37,18 +36,6 @@ def configured_database_url(environ: dict[str, str] | None = None) -> str | None
             "DATABASE_URL must be a valid PostgreSQL connection URL."
         )
     return value
-
-
-def connect_postgres(database_url: str | None = None):
-    """Open a validated PostgreSQL connection."""
-    url = database_url if database_url is not None else configured_database_url()
-    if not url:
-        raise PostgreSQLConfigurationError("DATABASE_URL is not configured.")
-    configured_database_url({"DATABASE_URL": url})
-    try:
-        return PostgreSQLConnection(url)
-    except psycopg.Error:
-        raise ConnectionError("Could not connect to the configured PostgreSQL database.") from None
 
 
 def check_postgres_connection(database_url: str | None = None) -> bool:
@@ -90,10 +77,8 @@ def translate_sql(query: str) -> str | None:
     if match:
         table = match.group(1).replace("'", "''")
         return (
-            "SELECT column_name AS name, ordinal_position AS cid, data_type AS type, "
-            "CASE WHEN is_nullable='NO' THEN 1 ELSE 0 END AS notnull, "
-            "column_default AS dflt_value, 0 AS pk "
-            "FROM information_schema.columns WHERE table_schema=current_schema() "
+            "SELECT column_name AS name FROM information_schema.columns "
+            "WHERE table_schema=current_schema() "
             f"AND table_name='{table}' ORDER BY ordinal_position"
         )
     if upper.startswith("BEGIN IMMEDIATE"):
