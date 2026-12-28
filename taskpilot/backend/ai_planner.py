@@ -53,10 +53,28 @@ def llm_model_name() -> str:
 
 def _normalise_result(raw: dict[str, Any], request: str) -> dict[str, Any]:
     capability_id = raw.get("capability_id")
+    if capability_id is None:
+        questions = [str(item).strip()[:300] for item in raw.get("questions", []) if str(item).strip()][:3]
+        return {
+            "planner": "llm_openrouter",
+            "status": "needs_details",
+            "matched_capability": None,
+            "confidence": raw.get("confidence") if raw.get("confidence") in {"low", "medium", "high"} else "low",
+            "title": "Нужно уточнить задачу",
+            "summary": str(raw.get("summary", "")).strip()[:1200] or "ИИ не смог однозначно определить тип автоматизации.",
+            "available_now": False,
+            "questions": questions or [
+                "Какой результат должна получать компания?",
+                "Из какого сервиса или источника брать данные?",
+                "Что должно запускать процесс и куда отправлять результат?"
+            ],
+            "config": None,
+            "notice": "ИИ запросил уточнения. Никакие автоматизации не созданы и не запущены."
+        }
     if capability_id not in CAPABILITIES:
         result = build_plan(request)
         result["planner"] = "rules_fallback"
-        result["notice"] = "ИИ не смог уверенно определить тип задачи. Использован безопасный разбор по правилам."
+        result["notice"] = "ИИ вернул неизвестный тип задачи. Использован безопасный разбор по правилам."
         return result
 
     capability = CAPABILITIES[capability_id]
