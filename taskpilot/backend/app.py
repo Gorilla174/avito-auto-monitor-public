@@ -516,11 +516,15 @@ async def lifespan(_: FastAPI):
         _remove_migration_marker()
         os.environ.pop("TASKPILOT_ALLOW_SQLITE_ROLLBACK", None)
         marker_state = None
-    if not configured_database_url() and marker_state in {"in-progress", "complete"}:
-        # Do not initialize or write to SQLite after migration has started.
+    if marker_state == "in-progress" or (
+        not configured_database_url() and marker_state == "complete"
+    ):
+        # An interrupted copy must never start either backend automatically.
+        # A completed copy may start PostgreSQL only after DATABASE_URL is configured.
         MIGRATION_MAINTENANCE.set()
         MIGRATION_COMPLETED = marker_state == "complete"
     else:
+        MIGRATION_COMPLETED = marker_state == "complete"
         init_db()
         MIGRATION_MAINTENANCE.clear()
         _start_background_runtime()
