@@ -98,6 +98,7 @@
           <p class="muted">Собери цепочку из триггера, условий и действий. Сначала сохрани черновик и проверь его тестовыми данными. Доступны запуск по webhook, вручную или по расписанию, визуальные условия и действия Telegram/журнал.</p>
           <form id="workflow-form" class="form-grid">
             <label>Название сценария<input id="workflow-name" minlength="2" maxlength="80" required placeholder="Например: Уведомлять о важных заявках"></label>
+            <label>Описание (необязательно)<input id="workflow-description" maxlength="500" placeholder="Кратко опиши назначение сценария"></label>
             <label>Когда запускать
               <select id="workflow-trigger"><option value="webhook">Когда приходит событие webhook</option><option value="manual">По ручному запуску</option><option value="schedule">По расписанию</option></select>
             </label>
