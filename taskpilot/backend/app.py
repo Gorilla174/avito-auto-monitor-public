@@ -76,10 +76,7 @@ else:
 
 # The one-deploy migration writes this protected URL file on the persistent volume.
 # DATABASE_URL from the platform environment always takes precedence.
-os.environ.setdefault(
-    "TASKPILOT_DATABASE_URL_FILE",
-    str(DB_PATH.parent / ".taskpilot-postgres-url"),
-)
+os.environ["TASKPILOT_DATABASE_URL_FILE"] = str(DB_PATH.parent / ".taskpilot-postgres-url")
 API_KEY = os.getenv("TASKPILOT_API_KEY", "")
 TELEGRAM_TOKEN = os.getenv("TASKPILOT_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TASKPILOT_CHAT_ID", "")
@@ -2196,7 +2193,7 @@ def _write_database_url_override(database_url: str) -> None:
     descriptor = os.open(str(temporary), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            handle.write(database_url + "\\n")
+            handle.write(database_url + "\n")
             handle.flush()
             os.fsync(handle.fileno())
         os.chmod(temporary, 0o600)
@@ -2445,8 +2442,7 @@ def migration_control_page() -> HTMLResponse:
     if MIGRATION_COMPLETED or marker_state == "complete":
         return _migration_html(
             MIGRATION_LAST_MESSAGE or (
-                "Перенос успешно проверен. Приложение удерживается в режиме обслуживания. "
-                "Теперь можно установить DATABASE_URL и выполнить финальный Redeploy."
+                "Перенос завершён. TaskPilot уже работает на PostgreSQL без второго развертывания."
             ),
             allow_submit=False,
         )
