@@ -1,5 +1,6 @@
 """Security and isolation tests for the protected one-off migration flow."""
 import os
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -39,6 +40,19 @@ class ProtectedMigrationFlowTests(unittest.TestCase):
         )
         self.assertEqual(child["TASKPILOT_SQLITE_SOURCE"], str(source.resolve()))
         self.assertEqual(child["OTHER_SETTING"], "preserved")
+
+    def test_maintenance_marker_survives_process_restart(self):
+        import app
+
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / ".taskpilot-postgres-migration"
+            with patch.object(app, "MIGRATION_MARKER_PATH", marker):
+                app._write_migration_marker("in-progress")
+                self.assertEqual(app._read_migration_marker(), "in-progress")
+                app._write_migration_marker("complete")
+                self.assertEqual(app._read_migration_marker(), "complete")
+                app._remove_migration_marker()
+                self.assertIsNone(app._read_migration_marker())
 
     def test_migration_page_never_places_token_in_markup_or_url(self):
         import app
