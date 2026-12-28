@@ -6,6 +6,7 @@ idempotency keys where supported.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import uuid
@@ -55,6 +56,7 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
             step_index INTEGER NOT NULL CHECK(step_index >= 0),
             state TEXT NOT NULL CHECK(state IN ('started','succeeded','uncertain')),
             result_json TEXT,
+            action_fingerprint TEXT,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL,
             PRIMARY KEY(workspace_id, execution_id, step_index)
@@ -62,6 +64,9 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS workflow_action_executions_age_idx
             ON workflow_action_executions(updated_at);
     """)
+    action_columns = {row["name"] for row in conn.execute("PRAGMA table_info(workflow_action_executions)").fetchall()}
+    if "action_fingerprint" not in action_columns:
+        conn.execute("ALTER TABLE workflow_action_executions ADD COLUMN action_fingerprint TEXT")
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(workflow_jobs)").fetchall()}
     if "lease_token" not in columns:
         conn.execute("ALTER TABLE workflow_jobs ADD COLUMN lease_token TEXT")
@@ -233,29 +238,33 @@ def list_jobs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str, lim
 
 def begin_action_execution(conn: sqlite3.Connection, workspace_id: str,
                            execution_id: str, step_index: int,
-                           now: datetime) -> dict[str, Any]:
-    """Reserve an external side effect; never replay an uncertain outcome."""
+                           action_fingerprint: str, now: datetime) -> dict[str, Any]:
+    """Reserve an external side effect and bind its result to exact action config."""
     if not isinstance(execution_id, str) or not execution_id or len(execution_id) > 200:
         raise ValueError("Invalid workflow execution identifier.")
     if not isinstance(step_index, int) or isinstance(step_index, bool) or step_index < 0:
         raise ValueError("Invalid workflow action index.")
+    if not isinstance(action_fingerprint, str) or len(action_fingerprint) != 64:
+        raise ValueError("Invalid workflow action fingerprint.")
     stamp = _stamp(now)
     conn.execute("BEGIN IMMEDIATE")
     cursor = conn.execute(
         """INSERT INTO workflow_action_executions
-           (workspace_id,execution_id,step_index,state,created_at,updated_at)
-           VALUES(?,?,?,'started',?,?)
+           (workspace_id,execution_id,step_index,state,action_fingerprint,created_at,updated_at)
+           VALUES(?,?,?,'started',?,?,?)
            ON CONFLICT(workspace_id,execution_id,step_index) DO NOTHING""",
-        (workspace_id, execution_id, step_index, stamp, stamp),
+        (workspace_id, execution_id, step_index, action_fingerprint, stamp, stamp),
     )
     row = conn.execute(
-        """SELECT state,result_json FROM workflow_action_executions
+        """SELECT state,result_json,action_fingerprint FROM workflow_action_executions
            WHERE workspace_id=? AND execution_id=? AND step_index=?""",
         (workspace_id, execution_id, step_index),
     ).fetchone()
     conn.commit()
     if cursor.rowcount == 1:
         return {"state": "new"}
+    if row["action_fingerprint"] != action_fingerprint:
+        return {"state": "conflict"}
     return {"state": row["state"],
             "result": json.loads(row["result_json"]) if row["result_json"] else None}
 
