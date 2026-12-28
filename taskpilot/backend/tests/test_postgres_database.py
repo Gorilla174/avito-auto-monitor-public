@@ -51,6 +51,30 @@ class PostgreSQLTranslationTests(unittest.TestCase):
     def test_qmark_placeholders(self):
         self.assertEqual(translate_sql("SELECT * FROM users WHERE id=?"), "SELECT * FROM users WHERE id=%s")
 
+    def test_qmark_inside_string_literal_is_preserved(self):
+        self.assertEqual(
+            translate_sql("SELECT '?' AS marker FROM users WHERE id=?"),
+            "SELECT '?' AS marker FROM users WHERE id=%s",
+        )
+
+    def test_qmark_inside_quoted_identifier_is_preserved(self):
+        self.assertEqual(
+            translate_sql('SELECT "?" FROM users WHERE id=?'),
+            'SELECT "?" FROM users WHERE id=%s',
+        )
+
+    def test_qmark_inside_sql_comments_is_preserved(self):
+        self.assertEqual(
+            translate_sql("SELECT id FROM users -- ? is only a comment\nWHERE id=?"),
+            "SELECT id FROM users -- ? is only a comment\nWHERE id=%s",
+        )
+
+    def test_escaped_quote_does_not_end_string_literal(self):
+        self.assertEqual(
+            translate_sql("SELECT 'it''s ?' AS note WHERE id=?"),
+            "SELECT 'it''s ?' AS note WHERE id=%s",
+        )
+
     def test_nocase_comparison(self):
         self.assertIn("LOWER(email)=LOWER(%s)", translate_sql("SELECT * FROM users WHERE email=? COLLATE NOCASE"))
 
