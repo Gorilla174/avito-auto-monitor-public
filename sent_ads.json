@@ -4635,7 +4635,9 @@
     "200k|627236160.html",
     "200k|listing:drom:627236160",
     "200k|612225887.html",
-    "200k|listing:drom:612225887"
+    "200k|listing:drom:612225887",
+    "200k|606451554.html",
+    "200k|listing:drom:606451554"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55668,6 +55670,32 @@
       "canonical_key": "listing:drom:612225887",
       "mode": "200k",
       "sent_at": "2026-12-28T12:12:38.773228+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|606451554.html": {
+      "message_id": 4818,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2106, 2004 1.5 л (72 л.с.) , бензин , механика , задний , 100 000 км 40 000 ₽ без оценки Челябинск 6 минут назад\\n💰 Цена: 40,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2106/606451554.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/qrIpH2AKp3mbxcH0xsC0-mr-vDc7TV92z6qZlptMqD1fR4mmVFscW_p8eCpxf82c89HXthnNjJr_CsqE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/606451554.html",
+      "source": "Drom",
+      "title": "Лада 2106, 2004 1.5 л (72 л.с.) , бензин , механика , задний , 100 000 км 40 000 ₽ без оценки Челябинск 6 минут назад",
+      "price": 40000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 2004 1 5 л 72 л с бензин механика задний 100 000 км 40 000 без оценки челябинск 6 минут назад",
+        "price": 40000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:606451554",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:27:28.930399+00:00",
       "unavailable_checks": 0
     }
   },
