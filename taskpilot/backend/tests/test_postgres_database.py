@@ -6,6 +6,8 @@ from postgres_database import (
     configured_database_url,
     check_postgres_connection,
     connect_postgres,
+    translate_sql,
+    HybridRow,
 )
 
 
@@ -30,7 +32,7 @@ class PostgreSQLConfigurationTests(unittest.TestCase):
             configured_database_url({"DATABASE_URL": "postgresql://db.internal:99999/taskpilot"})
 
     @patch("postgres_database.psycopg.connect")
-    def test_connect_uses_dict_rows_and_does_not_log_url(self, connect):
+    def test_connect_uses_safe_timeouts_and_row_factory(self, connect):
         connect_postgres("postgresql://postgres:secret@db.internal:5432/taskpilot")
         kwargs = connect.call_args.kwargs
         self.assertEqual(kwargs["application_name"], "taskpilot")
@@ -40,9 +42,37 @@ class PostgreSQLConfigurationTests(unittest.TestCase):
     @patch("postgres_database.connect_postgres")
     def test_connection_check_runs_read_only_select(self, connect):
         cursor = connect.return_value.__enter__.return_value.cursor.return_value.__enter__.return_value
-        cursor.fetchone.return_value = {"?column?": 1}
+        cursor.fetchone.return_value = (1,)
         self.assertTrue(check_postgres_connection("postgresql://postgres:secret@db.internal:5432/taskpilot"))
         cursor.execute.assert_called_once_with("SELECT 1")
+
+
+class PostgreSQLTranslationTests(unittest.TestCase):
+    def test_qmark_placeholders(self):
+        self.assertEqual(translate_sql("SELECT * FROM users WHERE id=?"), "SELECT * FROM users WHERE id=%s")
+
+    def test_nocase_comparison(self):
+        self.assertIn("LOWER(email)=LOWER(%s)", translate_sql("SELECT * FROM users WHERE email=? COLLATE NOCASE"))
+
+    def test_begin_immediate_is_serialized(self):
+        self.assertIn("pg_advisory_xact_lock", translate_sql("BEGIN IMMEDIATE"))
+
+    def test_pragma_foreign_keys_is_ignored(self):
+        self.assertIsNone(translate_sql("PRAGMA foreign_keys = ON"))
+
+    def test_pragma_table_info_is_supported(self):
+        query = translate_sql("PRAGMA table_info(auth_users)")
+        self.assertIn("information_schema.columns", query)
+        self.assertIn("auth_users", query)
+
+    def test_rowid_ordering_is_removed(self):
+        self.assertIn("e.created_at DESC", translate_sql("SELECT * FROM events e ORDER BY e.rowid DESC"))
+
+    def test_hybrid_row_supports_mapping_and_integer_access(self):
+        row = HybridRow(["id", "email"], ("u1", "a@example.com"))
+        self.assertEqual(row["id"], "u1")
+        self.assertEqual(row[0], "u1")
+        self.assertEqual(row[1], "a@example.com")
 
 
 if __name__ == "__main__":
