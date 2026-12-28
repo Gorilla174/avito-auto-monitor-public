@@ -4,7 +4,7 @@ import unittest
 from io import BytesIO
 from unittest.mock import patch
 
-from ai_planner import _normalise_result, build_ai_plan, llm_is_configured
+from ai_planner import _normalise_result, build_ai_plan, configured_providers, llm_is_configured, llm_provider_status
 
 
 class AIPlannerTests(unittest.TestCase):
@@ -101,6 +101,49 @@ class AIPlannerTests(unittest.TestCase):
                 result = build_ai_plan("Напоминай каждые 2 часа проверить заявки")
         self.assertEqual(result["planner"], "llm_openrouter")
         self.assertEqual(result["config"]["interval_minutes"], 120)
+
+
+    def test_multiple_providers_are_ordered_and_keys_are_not_exposed(self):
+        env = {
+            "TASKPILOT_LLM_API_KEY": "router-secret",
+            "TASKPILOT_OPENAI_API_KEY": "openai-secret",
+            "TASKPILOT_LLM_PROVIDER_ORDER": "openai,openrouter",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            providers = configured_providers()
+            status = llm_provider_status()
+        self.assertEqual([item["id"] for item in providers], ["openai", "openrouter"])
+        self.assertEqual(status["provider"], "OpenAI")
+        self.assertEqual(status["fallback_providers"], ["OpenRouter"])
+        self.assertNotIn("secret", json.dumps(status).lower())
+
+    def test_primary_provider_failure_uses_secondary_provider(self):
+        payload = {
+            "choices": [{
+                "message": {
+                    "content": json.dumps({
+                        "capability_id": "telegram_reminder",
+                        "confidence": "high",
+                        "summary": "Проверять заявки каждые два часа.",
+                        "questions": [],
+                        "interval_minutes": 120,
+                    })
+                }
+            }]
+        }
+        with patch.dict(os.environ, {
+            "TASKPILOT_LLM_API_KEY": "router-secret",
+            "TASKPILOT_OPENAI_API_KEY": "openai-secret",
+            "TASKPILOT_LLM_PROVIDER_ORDER": "openrouter,openai",
+        }, clear=True):
+            with patch("ai_planner.urllib.request.urlopen", side_effect=[
+                TimeoutError(),
+                BytesIO(json.dumps(payload).encode()),
+            ]):
+                result = build_ai_plan("Проверять заявки каждые два часа")
+        self.assertEqual(result["planner"], "llm_openrouter")
+        self.assertEqual(result["provider_used"], "OpenAI")
+        self.assertIn("резервный провайдер", result["notice"])
 
     def test_provider_key_status_never_returns_secret(self):
         with patch.dict(os.environ, {"TASKPILOT_LLM_API_KEY": "secret-value"}):
