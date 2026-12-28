@@ -195,7 +195,7 @@ def list_connections(conn: sqlite3.Connection, workspace_id: str) -> list[dict[s
 def create_connection(
     conn: sqlite3.Connection, workspace_id: str, user_id: str, provider: str,
     name: str, config: dict[str, Any], secrets_map: dict[str, Any],
-    *, encryption_key: str | bytes | None = None,
+    *, encryption_key: str | bytes | None = None, commit: bool = True,
 ) -> dict[str, Any]:
     clean_name, clean_config, clean_secrets = _normalise(provider, name, config, secrets_map)
     ciphertext = _fernet(encryption_key).encrypt(
@@ -210,7 +210,8 @@ def create_connection(
         (connection_id, workspace_id, provider, clean_name,
          json.dumps(clean_config, ensure_ascii=False), ciphertext, user_id, now, now),
     )
-    conn.commit()
+    if commit:
+        conn.commit()
     row = conn.execute(
         "SELECT * FROM workspace_integrations WHERE id=? AND workspace_id=?",
         (connection_id, workspace_id),
