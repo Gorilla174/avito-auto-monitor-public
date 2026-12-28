@@ -10,16 +10,16 @@
 
 ## CI coverage
 
-The TaskPilot workflow runs the existing SQLite unit suite and a disposable PostgreSQL 17 integration test. The integration test initializes the full application schema and checks registration/login plus case-insensitive email lookup.
+The TaskPilot workflow runs the SQLite unit suite and a disposable PostgreSQL 17 integration test. The integration test exercises repeated schema initialization, tenant registration/login, workflow creation and run history, durable queue enqueue/claim/complete, webhook authentication and event delivery, encrypted integration metadata, audit events, and free-plan entitlements.
 
 ## One-time migration on FadeHost
 
 1. Keep the live app on SQLite. Do not set its `DATABASE_URL` yet.
-2. The current default SQLite file is `/data/storage/taskpilot.sqlite3` when FadeHost's `/data` volume is mounted. If `TASKPILOT_DB` is customized, use that actual path instead.
+2. The configured default SQLite file is `/data/storage/taskpilot.sqlite3` when FadeHost's `/data` volume is mounted. This is a code default, not proof of the file currently used by the running app. If `TASKPILOT_DB` or `TASKPILOT_DATA_DIR` is customized, use the actual configured path. Confirm the file exists and create/verify a restorable backup before migration.
 3. In the app's Settings → Environment variables, add `TASKPILOT_MIGRATION_DATABASE_URL` with the private PostgreSQL connection URL. Do not enable public database access. This variable is read only by the one-off migration process; the live app continues using SQLite because `DATABASE_URL` remains unset.
-4. On the free plan, the app Terminal is unavailable, but the Schedules tab is available. Temporarily add a schedule that runs this command from the app checkout:
-   `cd /data/app/taskpilot/backend && TASKPILOT_SQLITE_SOURCE=/data/storage/taskpilot.sqlite3 python migrate_sqlite_to_postgres.py`
-   Set it to run once at the next convenient minute using a temporary cron expression, then remove the schedule immediately after it reports success or failure. FadeHost stops scheduled commands after 60 seconds; if migration exceeds that limit, do not repeat blindly—use a supported one-off shell or ask FadeHost support for a migration run.
+4. Run the migration only through a supported one-off command facility that can access both the app checkout and the persistent volume. The Terminal was shown as locked in the current free-plan UI, and a Schedules tab was not visible, so do not assume either facility is available. If no free one-off command facility is available, stop here; do not upgrade or trigger a deployment just to attempt migration. Ask FadeHost support whether they can run the guarded command once, or wait until a supported free execution path is available. The command, once the exact checkout path and SQLite file path are confirmed, is:
+   `TASKPILOT_MIGRATION_DATABASE_URL=<private-url> TASKPILOT_SQLITE_SOURCE=<confirmed-sqlite-path> python <confirmed-checkout-path>/taskpilot/backend/migrate_sqlite_to_postgres.py`
+   Do not paste the URL into GitHub, chat, logs, or screenshots.
 5. Confirm the command output says `TaskPilot SQLite -> PostgreSQL migration verified` and lists every table. The script first creates and integrity-checks a timestamped SQLite safety copy, refuses a non-empty PostgreSQL destination, and rolls back PostgreSQL writes if row/hash verification fails.
 6. Only after successful migration, set `DATABASE_URL` on the main app to the same private PostgreSQL URL and redeploy once.
 7. Verify login, workspace isolation, workflows, queue claims, webhooks, integration connections, audit history, and AI usage.
