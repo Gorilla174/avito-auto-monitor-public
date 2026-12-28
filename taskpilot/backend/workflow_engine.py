@@ -129,7 +129,7 @@ def validate_workflow(name: str, config: dict[str, Any]) -> dict[str, Any]:
 
 def create_workflow(conn: sqlite3.Connection, workspace_id: str, user_id: str,
                     name: str, description: str, config: dict[str, Any],
-                    now: datetime) -> dict[str, Any]:
+                    now: datetime, *, commit: bool = True) -> dict[str, Any]:
     clean = validate_workflow(name, config)
     workflow_id = str(uuid.uuid4())
     stamp = now.astimezone(timezone.utc).isoformat()
@@ -139,7 +139,8 @@ def create_workflow(conn: sqlite3.Connection, workspace_id: str, user_id: str,
         VALUES (?,?,?,?,?,?,?,'draft',1,?,?)
     """, (workflow_id, workspace_id, user_id, name.strip(), description[:500],
           clean["trigger"]["type"], json.dumps(clean, ensure_ascii=False), stamp, stamp))
-    conn.commit()
+    if commit:
+        conn.commit()
     return get_workflow(conn, workspace_id, workflow_id)
 
 
@@ -202,7 +203,7 @@ def list_workflows(conn: sqlite3.Connection, workspace_id: str) -> list[dict[str
 
 
 def set_workflow_status(conn: sqlite3.Connection, workspace_id: str, workflow_id: str,
-                        status: str, now: datetime) -> bool:
+                        status: str, now: datetime, *, commit: bool = True) -> bool:
     if status not in {"active", "paused"}:
         raise ValueError("Недопустимый статус.")
     stamp = now.astimezone(timezone.utc)
@@ -221,7 +222,8 @@ def set_workflow_status(conn: sqlite3.Connection, workspace_id: str, workflow_id
         "UPDATE workspace_workflows SET status=?, updated_at=?, next_run_at=? WHERE id=? AND workspace_id=?",
         (status, stamp.isoformat(), next_run, workflow_id, workspace_id)
     )
-    conn.commit()
+    if commit:
+        conn.commit()
     return cursor.rowcount == 1
 
 
