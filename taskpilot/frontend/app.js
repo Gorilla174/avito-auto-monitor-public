@@ -378,6 +378,7 @@
     editingWorkflowId = item.id;
     editingWorkflowVersion = item.version;
     $("workflow-name").value = item.name;
+    $("workflow-description").value = item.description || "";
     $("workflow-trigger").value = item.config.trigger.type;
     $("workflow-interval").value = item.config.trigger.interval_minutes || 60;
     $("workflow-condition-mode").value = item.config.condition_mode || "all";
@@ -843,7 +844,7 @@
       };
       const body = {
         name: $("workflow-name").value.trim(),
-        description: "",
+        description: $("workflow-description").value.trim(),
         config
       };
       const wasEditing = Boolean(editingWorkflowId);
@@ -885,9 +886,16 @@
         catch (_) { throw new Error("Тестовые данные должны быть корректным JSON."); }
         if (!payload || Array.isArray(payload) || typeof payload !== "object") throw new Error("Тестовые данные должны быть JSON-объектом.");
         const result = await customerApi(base + (action === "test" ? "/test" : "/run"), {method: "POST", body: JSON.stringify(payload)});
-        alert(action === "test"
-          ? "Результат проверки: " + result.status + ". Сообщения не отправлялись."
-          : "Задание принято в очередь: " + result.status + ". ID: " + result.job_id + ". Выполнение происходит в фоне.");
+        if (action === "test") {
+          const details = (result.actions || []).map((step, index) =>
+            (index + 1) + ". " + (step.type || "Действие") + " — " + (step.status || "готово")
+          ).join("\\n");
+          alert("Результат проверки: " + result.status + ".\\n" +
+            (details || "Условия не совпали или действий нет.") +
+            "\\n\\nРеальные сообщения и запросы не отправлялись.");
+        } else {
+          alert("Задание принято в очередь: " + result.status + ". ID: " + result.job_id + ". Выполнение происходит в фоне.");
+        }
       } else if (action === "runs") {
         const existing = button.closest(".webhook-row").querySelector(".task-run-list");
         if (existing) { existing.remove(); button.textContent = "История"; return; }
