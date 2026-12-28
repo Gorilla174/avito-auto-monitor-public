@@ -4639,7 +4639,19 @@
     "200k|606451554.html",
     "200k|listing:drom:606451554",
     "200k|613413305.html",
-    "200k|listing:drom:613413305"
+    "200k|listing:drom:613413305",
+    "200k|916160585.html",
+    "200k|avito:8492499102",
+    "200k|avito:8551151886",
+    "200k|avito:8568343071",
+    "200k|avito:8580042446",
+    "200k|avito:8643618070",
+    "200k|listing:avito:8492499102",
+    "200k|listing:avito:8551151886",
+    "200k|listing:avito:8568343071",
+    "200k|listing:avito:8580042446",
+    "200k|listing:avito:8643618070",
+    "200k|listing:drom:916160585"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55724,6 +55736,162 @@
       "canonical_key": "listing:drom:613413305",
       "mode": "200k",
       "sent_at": "2026-12-28T12:33:30.265016+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568343071": {
+      "message_id": 4822,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Honda Integra 1.6 AT, 1998, 343 000 км\\n💰 Цена: 200,000 ₽\\n📍 Увельский\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/uvelskiy/avtomobili/honda_integra_1.6_at_1998_343_000_km_8568343071",
+      "photo_url": "https://50.img.avito.st/image/1/1.gQMH97a4LeoxQK_nCYXzMXdXL-y5Vq_8MVsv6LdeJeCx.H6HmPJVYm1I9krtZfch0mKH7wrfQvjtOfFCs7R93q_E",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/uvelskiy/avtomobili/honda_integra_1.6_at_1998_343_000_km_8568343071",
+      "source": "Avito",
+      "title": "Honda Integra 1.6 AT, 1998, 343 000 км",
+      "price": 200000,
+      "location": "Увельский",
+      "fingerprint": {
+        "title": "honda integra 1 6 at 1998 343 000 км",
+        "price": 200000,
+        "location": "увельский",
+        "year": 1998,
+        "mileage": 343000
+      },
+      "canonical_key": "listing:avito:8568343071",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:01.608109+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580042446": {
+      "message_id": 4824,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2011, 150 000 км\\n💰 Цена: 149,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2011_150_000_km_8580042446",
+      "photo_url": "https://80.img.avito.st/image/1/1.zXzIpba4YZX-EuOY3vLUdrgFY5N2BOOD_gljl3gMaZ9-.X6452lg4bMfoORfzfL_U0suhqJHmPip2JgX_SdAjxNY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2011_150_000_km_8580042446",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2011, 150 000 км",
+      "price": 149000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2011 150 000 км",
+        "price": 149000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8580042446",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:03.763843+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492499102": {
+      "message_id": 4826,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Colt 1.6 MT, 1994, 290 000 км\\n💰 Цена: 125,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/mitsubishi_colt_1.6_mt_1994_290_000_km_8492499102",
+      "photo_url": "https://70.img.avito.st/image/1/1.SufrjLa45g7dO2QD880r7Jss5AhVLWQY3SDkDFsl7gRd.-g-SS-ImyFZsT7f_mQ0TfEshl46_c1QlZDOfomZ41ZQ",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/mitsubishi_colt_1.6_mt_1994_290_000_km_8492499102",
+      "source": "Avito",
+      "title": "Mitsubishi Colt 1.6 MT, 1994, 290 000 км",
+      "price": 125000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "mitsubishi colt 1 6 mt 1994 290 000 км",
+        "price": 125000,
+        "location": "челябинск",
+        "year": 1994,
+        "mileage": 290000
+      },
+      "canonical_key": "listing:avito:8492499102",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:05.948008+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551151886": {
+      "message_id": 4828,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 999 999 км\\n💰 Цена: 89,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_999_999_km_8551151886",
+      "photo_url": "https://40.img.avito.st/image/1/1.ByU4ira4q8wOPSnBOo5YdU4qqcqGKynaDiapzogjo8aO.u4JKlULRSx3dd52_EBWH4Zk86mKzR4quksKhI5Wwp6M",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_999_999_km_8551151886",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 999 999 км",
+      "price": 89000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2008 999 999 км",
+        "price": 89000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 999999
+      },
+      "canonical_key": "listing:avito:8551151886",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:08.183990+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643618070": {
+      "message_id": 4830,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЛуАЗ 969 1.2 MT, 1990, 100 000 км\\n💰 Цена: 60,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/luaz_969_1.2_mt_1990_100_000_km_8643618070",
+      "photo_url": "https://30.img.avito.st/image/1/1.FzoUmLa4u9MiLzneNuwfD2Q4udWqOTnFIjS50aQxs9mi.lkyel9PRcveozt_8OoH4aV7NCxlfurVrMK1IvGkVaWY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/luaz_969_1.2_mt_1990_100_000_km_8643618070",
+      "source": "Avito",
+      "title": "ЛуАЗ 969 1.2 MT, 1990, 100 000 км",
+      "price": 60000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "луаз 969 1 2 mt 1990 100 000 км",
+        "price": 60000,
+        "location": "копейск",
+        "year": 1990,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8643618070",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:12.945962+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|916160585.html": {
+      "message_id": 4832,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 1998 1.5i MT 21099-20 Стандарт 1.5 л (78 л.с.) , бензин , механика , передний , 150 000 км 65 000 ₽ без оцен\\n💰 Цена: 65,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/916160585.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/2pXJvxcKF-kCWdqV_yLWkFdSyopmP2j43IdDiJmP4br6J4B8ZOPM2ajR3ZVg5X7VAfsrAZ3Q23p_I_3W/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/916160585.html",
+      "source": "Drom",
+      "title": "Лада 21099, 1998 1.5i MT 21099-20 Стандарт 1.5 л (78 л.с.) , бензин , механика , передний , 150 000 км 65 000 ₽ без оцен",
+      "price": 65000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 1998 1 5i mt 21099 20 стандарт 1 5 л 78 л с бензин механика передний 150 000 км 65 000 без оцен",
+        "price": 65000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:916160585",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:48:16.760080+00:00",
       "unavailable_checks": 0
     }
   },
