@@ -46,6 +46,7 @@ def post_json(
     payload: dict[str, Any],
     bearer_token: str,
     *,
+    idempotency_key: str | None = None,
     resolver=None,
     connection_factory=None,
 ) -> dict[str, Any]:
@@ -59,6 +60,11 @@ def post_json(
         raise OutboundRequestError("Тело запроса должно быть JSON-объектом.")
     if not isinstance(bearer_token, str) or not bearer_token or len(bearer_token) > 4096:
         raise OutboundRequestError("Не настроен токен внешнего API.")
+    if idempotency_key is not None and (
+        not isinstance(idempotency_key, str) or not 1 <= len(idempotency_key) <= 200
+        or any(ord(ch) < 33 or ord(ch) > 126 for ch in idempotency_key)
+    ):
+        raise OutboundRequestError("Некорректный ключ идемпотентности.")
     try:
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     except (TypeError, ValueError) as exc:
@@ -89,6 +95,7 @@ def post_json(
                 "Accept": "application/json",
                 "User-Agent": "TaskPilot/1.0",
                 "Connection": "close",
+                **({"Idempotency-Key": idempotency_key} if idempotency_key else {}),
             },
         )
         response = connection.getresponse()
