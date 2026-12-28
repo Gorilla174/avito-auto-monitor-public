@@ -49,6 +49,18 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
             ON workflow_jobs(status, available_at, locked_until);
         CREATE INDEX IF NOT EXISTS workflow_jobs_scope_idx
             ON workflow_jobs(workspace_id, workflow_id, created_at DESC);
+        CREATE TABLE IF NOT EXISTS workflow_action_executions (
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+            execution_id TEXT NOT NULL,
+            step_index INTEGER NOT NULL CHECK(step_index >= 0),
+            state TEXT NOT NULL CHECK(state IN ('started','succeeded','uncertain')),
+            result_json TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY(workspace_id, execution_id, step_index)
+        );
+        CREATE INDEX IF NOT EXISTS workflow_action_executions_age_idx
+            ON workflow_action_executions(updated_at);
     """)
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(workflow_jobs)").fetchall()}
     if "lease_token" not in columns:
@@ -217,3 +229,60 @@ def list_jobs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str, lim
         (workspace_id, workflow_id, max(1, min(int(limit), 100))),
     ).fetchall()
     return [dict(row) for row in rows]
+
+
+def begin_action_execution(conn: sqlite3.Connection, workspace_id: str,
+                           execution_id: str, step_index: int,
+                           now: datetime) -> dict[str, Any]:
+    """Reserve an external side effect; never replay an uncertain outcome."""
+    if not isinstance(execution_id, str) or not execution_id or len(execution_id) > 200:
+        raise ValueError("Invalid workflow execution identifier.")
+    if not isinstance(step_index, int) or isinstance(step_index, bool) or step_index < 0:
+        raise ValueError("Invalid workflow action index.")
+    stamp = _stamp(now)
+    conn.execute("BEGIN IMMEDIATE")
+    cursor = conn.execute(
+        """INSERT INTO workflow_action_executions
+           (workspace_id,execution_id,step_index,state,created_at,updated_at)
+           VALUES(?,?,?,'started',?,?)
+           ON CONFLICT(workspace_id,execution_id,step_index) DO NOTHING""",
+        (workspace_id, execution_id, step_index, stamp, stamp),
+    )
+    row = conn.execute(
+        """SELECT state,result_json FROM workflow_action_executions
+           WHERE workspace_id=? AND execution_id=? AND step_index=?""",
+        (workspace_id, execution_id, step_index),
+    ).fetchone()
+    conn.commit()
+    if cursor.rowcount == 1:
+        return {"state": "new"}
+    return {"state": row["state"],
+            "result": json.loads(row["result_json"]) if row["result_json"] else None}
+
+
+def complete_action_execution(conn: sqlite3.Connection, workspace_id: str,
+                              execution_id: str, step_index: int,
+                              result: dict[str, Any], now: datetime) -> bool:
+    encoded = json.dumps(result, ensure_ascii=False, separators=(",", ":"), default=str)
+    if len(encoded.encode("utf-8")) > MAX_PAYLOAD_BYTES:
+        encoded = json.dumps({"status": "completed", "result_omitted": True})
+    cursor = conn.execute(
+        """UPDATE workflow_action_executions
+           SET state='succeeded',result_json=?,updated_at=?
+           WHERE workspace_id=? AND execution_id=? AND step_index=? AND state='started'""",
+        (encoded, _stamp(now), workspace_id, execution_id, step_index),
+    )
+    conn.commit()
+    return cursor.rowcount == 1
+
+
+def mark_action_execution_uncertain(conn: sqlite3.Connection, workspace_id: str,
+                                    execution_id: str, step_index: int,
+                                    now: datetime) -> bool:
+    cursor = conn.execute(
+        """UPDATE workflow_action_executions SET state='uncertain',updated_at=?
+           WHERE workspace_id=? AND execution_id=? AND step_index=? AND state='started'""",
+        (_stamp(now), workspace_id, execution_id, step_index),
+    )
+    conn.commit()
+    return cursor.rowcount == 1
