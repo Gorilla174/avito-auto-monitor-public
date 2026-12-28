@@ -4629,7 +4629,9 @@
     "200k|listing:avito:8630976712",
     "200k|listing:avito:8642192667",
     "200k|listing:avito:8659089692",
-    "200k|listing:avito:8672155714"
+    "200k|listing:avito:8672155714",
+    "200k|405981974.html",
+    "200k|listing:drom:405981974"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55584,6 +55586,32 @@
       "canonical_key": "listing:avito:8619211819",
       "mode": "200k",
       "sent_at": "2026-12-28T10:47:56.460469+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|405981974.html": {
+      "message_id": 4811,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Skoda Octavia, 2007 1.6 л (102 л.с.) , бензин , механика , передний , 333 333 км 170 000 ₽ без оценки Челябинск 6 минут \\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/skoda/octavia/405981974.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uoAzWRqeges5tQmls0f9ipi0JGMMzFzGAqpC-AFCpif68ZnKORf1ArbHPriFh-Yd3I7wXtIsYFPkjpwh/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/skoda/octavia/405981974.html",
+      "source": "Drom",
+      "title": "Skoda Octavia, 2007 1.6 л (102 л.с.) , бензин , механика , передний , 333 333 км 170 000 ₽ без оценки Челябинск 6 минут ",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "skoda octavia 2007 1 6 л 102 л с бензин механика передний 333 333 км 170 000 без оценки челябинск 6 минут",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 333333
+      },
+      "canonical_key": "listing:drom:405981974",
+      "mode": "200k",
+      "sent_at": "2026-12-28T11:03:04.786382+00:00",
       "unavailable_checks": 0
     }
   },
