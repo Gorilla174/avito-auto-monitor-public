@@ -23,6 +23,7 @@ from fastapi.responses import FileResponse
 from auth_security import (init_security_db, issue_email_token, consume_email_token, mark_email_verified, email_is_verified, reset_password, consume_ip_request)
 from auth_mailer import send_account_email
 from fastapi.staticfiles import StaticFiles
+from postgres_database import configured_database_url, connect_postgres
 from pydantic import BaseModel, Field, field_validator
 from tenant_auth import (
     init_auth_db, register_user, login_user, get_session_user, revoke_session,
@@ -93,6 +94,8 @@ def iso(value: datetime) -> str:
 
 def prepare_persistent_database() -> None:
     """Move an existing app-checkout SQLite database into FadeHost's durable volume."""
+    if configured_database_url():
+        return
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     if DB_PATH.exists():
         return
@@ -121,6 +124,9 @@ def prepare_persistent_database() -> None:
 
 
 def connect() -> sqlite3.Connection:
+    database_url = configured_database_url()
+    if database_url:
+        return connect_postgres(database_url)  # type: ignore[return-value]
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=20)
     conn.row_factory = sqlite3.Row
