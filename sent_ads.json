@@ -4585,7 +4585,11 @@
     "200k|listing:drom:837668702",
     "200k|listing:drom:902902727",
     "200k|694521316.html",
-    "200k|listing:drom:694521316"
+    "200k|listing:drom:694521316",
+    "200k|184894669.html",
+    "200k|214262689.html",
+    "200k|listing:drom:184894669",
+    "200k|listing:drom:214262689"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54968,6 +54972,58 @@
       "canonical_key": "listing:drom:694521316",
       "mode": "200k",
       "sent_at": "2026-12-28T07:02:55.970013+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|214262689.html": {
+      "message_id": 4767,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2007 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 137 500 км 180 000 ₽ высокая цена Челяб\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/214262689.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/FvgMDkETJDFsddwnOurQrWMhvmpzSxT-eRyVRBdycG-_-H5RUuFI6BwvBv2armrr62F-sExgrKJ-_Dt5/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/214262689.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 MT SX 1.5 л (86 л.с.) , бензин , механика , передний , 137 500 км 180 000 ₽ высокая цена Челяб",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 mt sx 1 5 л 86 л с бензин механика передний 137 500 км 180 000 высокая цена челяб",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 137500
+      },
+      "canonical_key": "listing:drom:214262689",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:22:51.211332+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|184894669.html": {
+      "message_id": 4769,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Вида, 2012 1.5 MT SX 1.5 л (109 л.с.) , бензин , механика , передний , 196 000 км 189 000 ₽ отличная цена Восток-Лад\\n💰 Цена: 189,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/zaz/vida/184894669.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/ZL6ueVBnVGJx8B_6b-yTfwmPjds3HdAW4b59GtPllQxsOYsGHUZVOZE8u1a8gurze4XC_BD3lVDGhM-y/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/vida/184894669.html",
+      "source": "Drom",
+      "title": "ЗАЗ Вида, 2012 1.5 MT SX 1.5 л (109 л.с.) , бензин , механика , передний , 196 000 км 189 000 ₽ отличная цена Восток-Лад",
+      "price": 189000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз вида 2012 1 5 mt sx 1 5 л 109 л с бензин механика передний 196 000 км 189 000 отличная цена восток лад",
+        "price": 189000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 196000
+      },
+      "canonical_key": "listing:drom:184894669",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:22:54.782720+00:00",
       "unavailable_checks": 0
     }
   },
