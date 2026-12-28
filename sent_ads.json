@@ -4697,7 +4697,19 @@
     "200k|listing:avito:8526155088",
     "200k|listing:avito:8528412723",
     "200k|listing:avito:8528982395",
-    "200k|listing:avito:8618259583"
+    "200k|listing:avito:8618259583",
+    "200k|avito:8526672873",
+    "200k|avito:8551410317",
+    "200k|avito:8631695362",
+    "200k|avito:8684957798",
+    "200k|avito:8685069494",
+    "200k|avito:8704821914",
+    "200k|listing:avito:8526672873",
+    "200k|listing:avito:8551410317",
+    "200k|listing:avito:8631695362",
+    "200k|listing:avito:8684957798",
+    "200k|listing:avito:8685069494",
+    "200k|listing:avito:8704821914"
   ],
   "messages": {
     "avito:8497548831": {
@@ -56536,6 +56548,162 @@
       "canonical_key": "listing:avito:8528982395",
       "mode": "200k",
       "sent_at": "2026-12-28T18:48:12.155005+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8684957798": {
+      "message_id": 4881,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 200 000 км\\n💰 Цена: 84,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_200_000_km_8684957798",
+      "photo_url": "https://50.img.avito.st/image/1/1.2nd5Gba4dp5PrvSTQWrgHAq5dJjHuPSIT7V0nMmwfpTP.qwBnyLAITI409aBSt8iV0ZAeYonB5vERQ1h58W7i1Ek",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_200_000_km_8684957798",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 200 000 км",
+      "price": 84000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 200 000 км",
+        "price": 84000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8684957798",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:24.018447+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8631695362": {
+      "message_id": 4883,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 1996, 150 000 км\\n💰 Цена: 70,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_1996_150_000_km_8631695362",
+      "photo_url": "https://40.img.avito.st/image/1/1.YWJfmra4zYtpLU-GEYMeYS86z43hO0-daTbPie8zxYHp.vEHNicWxxUHAqCtpIbFBOJXCSAoQ0Ouhvr815zwgy_o",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_1996_150_000_km_8631695362",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 1996, 150 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 1996 150 000 км",
+        "price": 70000,
+        "location": "екатеринбург",
+        "year": 1996,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8631695362",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:25.862148+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551410317": {
+      "message_id": 4885,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2006, 199 143 км\\n💰 Цена: 79,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2006_199_143_km_8551410317",
+      "photo_url": "https://50.img.avito.st/image/1/1.Ktzbtra4hjXtAQQ4g7pW7asWhDNlFwQj7RqEN2sfjj9t.WKxwloKUgeOrWpF4f11G-DNIvMbeAQTXGcOEBMVLIwU",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.6_mt_2006_199_143_km_8551410317",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2006, 199 143 км",
+      "price": 79000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2006 199 143 км",
+        "price": 79000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 199143
+      },
+      "canonical_key": "listing:avito:8551410317",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:27.796745+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704821914": {
+      "message_id": 4887,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Ford Focus 1.8 MT, 2004, 281 000 км\\n💰 Цена: 165,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/ford_focus_1.8_mt_2004_281_000_km_8704821914",
+      "photo_url": "https://30.img.avito.st/image/1/1.csehbra43i6X2VwjyUsez9HO3Cgfz1w4l8LcLBHH1iQX.nz6EdFNTlK8wqABLtDnap2aBicp2NeglldpCrF2Q_fU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/ford_focus_1.8_mt_2004_281_000_km_8704821914",
+      "source": "Avito",
+      "title": "Ford Focus 1.8 MT, 2004, 281 000 км",
+      "price": 165000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ford focus 1 8 mt 2004 281 000 км",
+        "price": 165000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 281000
+      },
+      "canonical_key": "listing:avito:8704821914",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:31.886593+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8526672873": {
+      "message_id": 4889,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 178 000 км\\n💰 Цена: 114,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_178_000_km_8526672873",
+      "photo_url": "https://80.img.avito.st/image/1/1.TP2hr7a44BSXGGIZte4H6dMP4hIfDmIClwPiFhEG6B4X.du1_fTVjDE56t6WfzP-Nxe80qyOi7lnOpppyI9j66So",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_178_000_km_8526672873",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 178 000 км",
+      "price": 114000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2004 178 000 км",
+        "price": 114000,
+        "location": "екатеринбург",
+        "year": 2004,
+        "mileage": 178000
+      },
+      "canonical_key": "listing:avito:8526672873",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:33.729068+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685069494": {
+      "message_id": 4891,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Liberty 2.0 CVT, 2002, 150 000 км\\n💰 Цена: 189,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/nissan_liberty_2.0_cvt_2002_150_000_km_8685069494",
+      "photo_url": "https://b00.img.avito.st/image/1/1.Swouw7a45-MYdGXuNKYUHlxj5eWQYmX1GG_l4Z5q7-mY.OZuQ8gba412hbaOk2qR5lB8BkLavQPClhifbZ937fVs?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/nissan_liberty_2.0_cvt_2002_150_000_km_8685069494",
+      "source": "Avito",
+      "title": "Nissan Liberty 2.0 CVT, 2002, 150 000 км",
+      "price": 189000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "nissan liberty 2 0 cvt 2002 150 000 км",
+        "price": 189000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8685069494",
+      "mode": "200k",
+      "sent_at": "2026-12-28T20:47:40.721743+00:00",
       "unavailable_checks": 0
     }
   },
