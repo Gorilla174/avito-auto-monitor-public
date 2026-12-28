@@ -268,3 +268,11 @@ Account email configuration uses Brevo's HTTPS API, so FadeHost SMTP ports are n
 In Brevo, register and verify the sender/domain before sending transactional messages. Then in FadeHost open Apps → taskpilot-ai → Settings → Environment variables and add the three variables above; saving environment variables restarts the app. The API key is sent only in the HTTPS api-key header to https://api.brevo.com/v3/smtp/email. Keep it only in FadeHost secrets; never put it in Git or chat. This path uses outbound HTTPS port 443, not SMTP ports 465/587.
 
 Do not mark deployment complete until /api/account/runtime-check reports cookie_session_authenticated=true, cookie_secure=true, database_on_persistent_volume=true, sqlite_integrity=ok, sqlite_write_check=ok, and the proxy peer has been verified/configured. A second deploy/restart smoke test is still needed to prove the database survives a real redeploy.
+
+## External workflow action idempotency
+
+Queued workflow executions now keep a persistent per-step ledger for outbound SMTP and HTTPS actions. A successfully completed step is reused from the ledger if the same queue job is retried, rather than sent again. If a worker stops after reserving a step but before recording its result, the step is marked/treated as uncertain and is not automatically replayed; the queue moves that job to dead-letter instead of risking a duplicate side effect.
+
+Outbound HTTPS requests also receive a stable `Idempotency-Key` derived from the queue job and action index. A remote API prevents duplicates only if it implements and honors that header. SMTP has no universal idempotency standard, so uncertain email delivery is blocked for manual investigation rather than retried automatically.
+
+This reduces duplicate side effects but does not provide universal exactly-once delivery: external providers must support idempotency for that guarantee. The action ledger is stored in the same SQLite database and inherits the current single-replica limitation.
