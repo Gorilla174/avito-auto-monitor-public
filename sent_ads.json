@@ -4565,7 +4565,9 @@
     "200k|134156725.html",
     "200k|listing:drom:134156725",
     "200k|433418026.html",
-    "200k|listing:drom:433418026"
+    "200k|listing:drom:433418026",
+    "200k|533725791.html",
+    "200k|listing:drom:533725791"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54688,6 +54690,32 @@
       "canonical_key": "listing:drom:433418026",
       "mode": "200k",
       "sent_at": "2026-12-28T05:42:47.574527+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|533725791.html": {
+      "message_id": 4747,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 185 000 ₽ без оценки Челяби\\n💰 Цена: 185,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2108/533725791.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/KqI9xnzm_OqlIgiO_kcDzypAGRYw6Xx5crCtWAC5LkYUc6iKK1v7oYDvORB2o_pEmGE6ONgXPaxYHwUc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2108/533725791.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2007 1.4 л (77 л.с.) , бензин , механика , передний , 153 000 км только на Дроме 185 000 ₽ без оценки Челяби",
+      "price": 185000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2007 1 4 л 77 л с бензин механика передний 153 000 км только на дроме 185 000 без оценки челяби",
+        "price": 185000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 153000
+      },
+      "canonical_key": "listing:drom:533725791",
+      "mode": "200k",
+      "sent_at": "2026-12-28T05:47:21.266958+00:00",
       "unavailable_checks": 0
     }
   },
