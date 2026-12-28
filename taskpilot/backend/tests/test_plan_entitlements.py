@@ -1,8 +1,11 @@
 import sqlite3
+import tempfile
+import threading
 import unittest
+from pathlib import Path
 
 from plan_entitlements import (
-    QuotaExceeded, init_entitlements_db, require_capacity, reserve_ai_request, workspace_entitlements,
+    QuotaExceeded, begin_capacity_transaction, init_entitlements_db, require_capacity, reserve_ai_request, workspace_entitlements,
 )
 
 
@@ -94,6 +97,54 @@ class PlanEntitlementsTests(unittest.TestCase):
         reserve_ai_request(self.conn, "w2", "user-2", "w2-request", "2026-12-28T10:00:00+00:00")
         self.assertEqual(workspace_entitlements(self.conn, "w1")["usage"]["ai_requests"], 0)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["usage"]["ai_requests"], 1)
+
+
+    def test_capacity_transaction_serializes_concurrent_creates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "quota.sqlite3"
+            first = sqlite3.connect(path, timeout=5, check_same_thread=False)
+            first.row_factory = sqlite3.Row
+            first.executescript("""
+                CREATE TABLE workspaces(id TEXT PRIMARY KEY);
+                CREATE TABLE workspace_workflows(id TEXT, workspace_id TEXT, status TEXT);
+                CREATE TABLE workspace_tasks(id TEXT, workspace_id TEXT);
+                CREATE TABLE workspace_integrations(id TEXT, workspace_id TEXT);
+                CREATE TABLE workspace_memberships(workspace_id TEXT, user_id TEXT);
+                CREATE TABLE workspace_ai_usage(id TEXT PRIMARY KEY, workspace_id TEXT, user_id TEXT,
+                    provider TEXT, status TEXT, created_at TEXT);
+                INSERT INTO workspaces VALUES ('w1');
+            """)
+            init_entitlements_db(first)
+            for i in range(2):
+                first.execute("INSERT INTO workspace_workflows VALUES (?,?,?)", (str(i), "w1", "draft"))
+            first.commit()
+            second = sqlite3.connect(path, timeout=5)
+            second.row_factory = sqlite3.Row
+            begin_capacity_transaction(first)
+            require_capacity(first, "w1", "workflows")
+            first.execute("INSERT INTO workspace_workflows VALUES ('last','w1','draft')")
+            outcome = []
+            def contender():
+                begin_capacity_transaction(second)
+                try:
+                    require_capacity(second, "w1", "workflows")
+                    second.execute("INSERT INTO workspace_workflows VALUES ('overflow','w1','draft')")
+                    second.commit()
+                    outcome.append("created")
+                except QuotaExceeded:
+                    second.rollback()
+                    outcome.append("rejected")
+            thread = threading.Thread(target=contender)
+            thread.start()
+            first.commit()
+            thread.join(timeout=10)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual(outcome, ["rejected"])
+            self.assertEqual(first.execute(
+                "SELECT COUNT(*) FROM workspace_workflows WHERE workspace_id='w1'"
+            ).fetchone()[0], 3)
+            first.close()
+            second.close()
 
     def test_active_workflow_limit_is_separate(self):
         self.conn.execute("INSERT INTO workspace_workflows VALUES ('a','w1','active')")
