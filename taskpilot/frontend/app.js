@@ -19,6 +19,8 @@
   let lastPlan = null;
   let integrationRegistry = null;
   let workspaceConnections = [];
+  let editingWorkflowId = "";
+  let editingWorkflowVersion = 0;
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -286,52 +288,114 @@
   }
   async function loadIntegrationRegistry() {
     if (!integrationRegistry) integrationRegistry = await customerApi("/api/integrations/registry");
-    const select = $("workflow-action");
-    const current = select.value;
-    const available = integrationRegistry.actions.filter(item => item.available);
-    select.innerHTML = available.map(item =>
-      '<option value="' + escapeHtml(item.type) + '">' + escapeHtml(item.title) + '</option>'
-    ).join("");
-    if (available.some(item => item.type === current)) select.value = current;
     const planned = integrationRegistry.actions.filter(item => !item.available);
     $("integration-roadmap").textContent = planned.length
       ? "Следующие интеграции: " + planned.map(item => item.title + " — " + item.reason).join(" ")
       : "";
-    renderWorkflowActionFields();
   }
 
-  function renderWorkflowActionFields() {
-    const type = $("workflow-action").value;
+  function renderWorkflowActionRow(row, action = {}) {
+    const available = (integrationRegistry?.actions || []).filter(item => item.available);
+    const type = available.some(item => item.type === action.type) ? action.type : (available[0]?.type || "log");
     const connections = type === "email_send"
       ? workspaceConnections.filter(item => item.provider === "smtp")
-      : type === "http_request"
-        ? workspaceConnections.filter(item => item.provider === "http_bearer")
-        : [];
+      : type === "http_request" ? workspaceConnections.filter(item => item.provider === "http_bearer") : [];
     const connectionOptions = connections.map(item =>
-      '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(item.name) + '</option>'
+      '<option value="' + escapeHtml(item.id) + '"' + (item.id === action.connection_id ? " selected" : "") + '>' + escapeHtml(item.name) + '</option>'
     ).join("");
+    const options = available.map(item =>
+      '<option value="' + escapeHtml(item.type) + '"' + (item.type === type ? " selected" : "") + '>' + escapeHtml(item.title) + '</option>'
+    ).join("");
+    let fields = "";
     if (type === "email_send") {
-      $("workflow-action-fields").innerHTML =
-        '<label>Подключение SMTP<select id="workflow-connection" required>' + connectionOptions + '</select></label>' +
-        '<label>Получатели (через запятую)<input id="workflow-recipients" required maxlength="2000" placeholder="client@example.com"></label>' +
-        '<label>Тема письма<input id="workflow-subject" required maxlength="200" placeholder="Новая заявка {{lead.name}}"></label>' +
-        '<label>Текст письма<textarea id="workflow-body" rows="4" required maxlength="12000"></textarea></label>' +
-        (connections.length ? '' : '<p class="muted">Сначала добавь SMTP-подключение в разделе «Интеграции компании».</p>');
+      fields = '<label>Подключение SMTP<select data-field="connection_id" required>' + connectionOptions + '</select></label>' +
+        '<label>Получатели<input data-field="recipients" required maxlength="2000" value="' + escapeHtml(action.recipients || "") + '" placeholder="client@example.com"></label>' +
+        '<label>Тема письма<input data-field="subject" required maxlength="200" value="' + escapeHtml(action.subject || "") + '" placeholder="Новая заявка {{lead.name}}"></label>' +
+        '<label>Текст письма<textarea data-field="body" rows="4" required maxlength="12000">' + escapeHtml(action.body || "") + '</textarea></label>' +
+        (connections.length ? "" : '<p class="muted">Сначала добавь SMTP-подключение компании.</p>');
     } else if (type === "http_request") {
-      $("workflow-action-fields").innerHTML =
-        '<label>Подключение HTTPS API<select id="workflow-connection" required>' + connectionOptions + '</select></label>' +
-        '<label>Путь API<input id="workflow-path" required maxlength="1024" placeholder="v1/leads"></label>' +
-        '<p class="muted">В API будет отправлен JSON события. Разрешены только POST-запросы к сохранённому HTTPS-подключению.</p>' +
-        (connections.length ? '' : '<p class="muted">Сначала добавь HTTPS API-подключение в разделе «Интеграции компании».</p>');
+      fields = '<label>Подключение HTTPS API<select data-field="connection_id" required>' + connectionOptions + '</select></label>' +
+        '<label>Путь API<input data-field="path" required maxlength="1024" value="' + escapeHtml(action.path || "") + '" placeholder="v1/leads"></label>' +
+        '<p class="muted">Только POST к сохранённому HTTPS-подключению; данные события отправляются в JSON.</p>' +
+        (connections.length ? "" : '<p class="muted">Сначала добавь HTTPS API-подключение компании.</p>');
     } else {
-      $("workflow-action-fields").innerHTML =
-        '<label>' + (type === "log" ? 'Сообщение в журнал' : 'Текст сообщения (Telegram)') +
-        '<textarea id="workflow-message" rows="3" maxlength="' + (type === "log" ? '500' : '1000') + '"' +
-        (type === "log" ? '' : ' required') +
-        ' placeholder="Новая заявка: {{lead.name}}"></textarea></label>';
+      fields = '<label>' + (type === "log" ? "Сообщение в журнал" : "Текст сообщения Telegram") +
+        '<textarea data-field="message" rows="3" maxlength="' + (type === "log" ? "500" : "1000") + '"' +
+        (type === "log" ? "" : " required") + '>' + escapeHtml(action.message || "") + '</textarea></label>';
     }
-    const createButton = $("workflow-create-btn");
-    createButton.disabled = (type === "email_send" || type === "http_request") && !connections.length;
+    row.innerHTML = '<div class="workflow-action-head"><strong>Действие</strong><div class="workflow-action-tools">' +
+      '<button class="small-btn" data-action-up type="button" aria-label="Переместить выше">↑</button>' +
+      '<button class="small-btn" data-action-down type="button" aria-label="Переместить ниже">↓</button>' +
+      '<button class="small-btn" data-action-remove type="button" aria-label="Удалить действие">×</button></div></div>' +
+      '<label>Тип действия<select data-action-type>' + options + '</select></label>' +
+      '<div class="workflow-action-fields">' + fields + '</div>';
+    row.dataset.type = type;
+  }
+
+  function refreshWorkflowActionOrder() {
+    [...$("workflow-actions").children].forEach((row, index, rows) => {
+      row.querySelector(".workflow-action-head strong").textContent = "Шаг " + (index + 1);
+      row.querySelector("[data-action-up]").disabled = index === 0;
+      row.querySelector("[data-action-down]").disabled = index === rows.length - 1;
+      row.querySelector("[data-action-remove]").disabled = rows.length <= 1;
+    });
+    $("add-workflow-action").disabled = $("workflow-actions").children.length >= 20;
+  }
+
+  function addWorkflowAction(action = {}) {
+    if ($("workflow-actions").children.length >= 20) throw new Error("В одном сценарии можно создать не более 20 действий.");
+    const row = document.createElement("div");
+    row.className = "workflow-action-row";
+    renderWorkflowActionRow(row, action);
+    $("workflow-actions").appendChild(row);
+    refreshWorkflowActionOrder();
+  }
+
+  function readWorkflowActions() {
+    return [...$("workflow-actions").children].map(row => {
+      const type = row.querySelector("[data-action-type]").value;
+      const action = {type};
+      row.querySelectorAll("[data-field]").forEach(field => { action[field.dataset.field] = field.value.trim(); });
+      if ((type === "email_send" || type === "http_request") && !action.connection_id)
+        throw new Error("Выбери подключение для каждого действия Email/HTTPS API.");
+      return action;
+    });
+  }
+
+  function resetWorkflowEditor() {
+    editingWorkflowId = "";
+    editingWorkflowVersion = 0;
+    $("workflow-form").reset();
+    $("workflow-condition-builder").innerHTML = "";
+    $("workflow-actions").innerHTML = "";
+    addWorkflowAction({type: "telegram_message", message: ""});
+    $("workflow-create-btn").textContent = "Сохранить черновик";
+    $("workflow-cancel-edit").hidden = true;
+    toggleWorkflowSchedule();
+  }
+
+  function openWorkflowEditor(item) {
+    editingWorkflowId = item.id;
+    editingWorkflowVersion = item.version;
+    $("workflow-name").value = item.name;
+    $("workflow-trigger").value = item.config.trigger.type;
+    $("workflow-interval").value = item.config.trigger.interval_minutes || 60;
+    $("workflow-condition-mode").value = item.config.condition_mode || "all";
+    $("workflow-condition-builder").innerHTML = "";
+    (item.config.conditions || []).forEach(condition => {
+      addConditionRow();
+      const row = $("workflow-condition-builder").lastElementChild;
+      row.querySelector(".condition-path").value = condition.path;
+      row.querySelector(".condition-op").value = condition.op;
+      row.querySelector(".condition-op").dispatchEvent(new Event("change"));
+      row.querySelector(".condition-value").value = Array.isArray(condition.value) ? condition.value.join(", ") : (condition.value ?? "");
+    });
+    $("workflow-actions").innerHTML = "";
+    item.config.actions.forEach(action => addWorkflowAction(action));
+    $("workflow-create-btn").textContent = "Сохранить изменения";
+    $("workflow-cancel-edit").hidden = false;
+    toggleWorkflowSchedule();
+    $("workflow-form").scrollIntoView({behavior: "smooth", block: "start"});
   }
 
   async function loadWorkflows() {
@@ -351,6 +415,7 @@
       const buttons = [];
       if (canManage && item.status !== "active") buttons.push('<button class="small-btn" data-workflow-action="activate" data-id="' + item.id + '" type="button">Активировать</button>');
       if (canManage && item.status === "active") buttons.push('<button class="small-btn" data-workflow-action="pause" data-id="' + item.id + '" type="button">Пауза</button>');
+      if (canManage && item.status !== "active") buttons.push('<button class="small-btn" data-workflow-action="edit" data-id="' + item.id + '" type="button">Редактировать</button>');
       buttons.push('<button class="small-btn" data-workflow-action="test" data-id="' + item.id + '" type="button">Проверить</button>');
       if (item.trigger_type === "manual" && item.status === "active") buttons.push('<button class="small-btn" data-workflow-action="run" data-id="' + item.id + '" type="button">Запустить</button>');
       buttons.push('<button class="small-btn" data-workflow-action="runs" data-id="' + item.id + '" type="button">История</button>');
@@ -731,14 +796,36 @@
       }
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
-  $("workflow-action").addEventListener("change", renderWorkflowActionFields);
   $("workflow-trigger").addEventListener("change", toggleWorkflowSchedule);
+  $("add-workflow-action").addEventListener("click", () => {
+    try { addWorkflowAction({type: "telegram_message"}); }
+    catch (error) { setStatus($("account-status"), error.message, "error"); }
+  });
+  $("workflow-actions").addEventListener("change", event => {
+    if (!event.target.matches("[data-action-type]")) return;
+    renderWorkflowActionRow(event.target.closest(".workflow-action-row"), {type: event.target.value});
+    refreshWorkflowActionOrder();
+  });
+  $("workflow-actions").addEventListener("click", event => {
+    const row = event.target.closest(".workflow-action-row");
+    if (!row) return;
+    if (event.target.closest("[data-action-remove]")) {
+      if ($("workflow-actions").children.length > 1) row.remove();
+    } else if (event.target.closest("[data-action-up]") && row.previousElementSibling) {
+      $("workflow-actions").insertBefore(row, row.previousElementSibling);
+    } else if (event.target.closest("[data-action-down]") && row.nextElementSibling) {
+      $("workflow-actions").insertBefore(row.nextElementSibling, row);
+    }
+    refreshWorkflowActionOrder();
+  });
+  $("workflow-cancel-edit").addEventListener("click", resetWorkflowEditor);
   $("add-condition-btn").addEventListener("click", addConditionRow);
   $("workflow-condition-builder").addEventListener("click", event => {
     const button = event.target.closest("[data-remove-condition]");
     if (button) button.closest(".condition-row").remove();
   });
   toggleWorkflowSchedule();
+  resetWorkflowEditor();
   $("workflow-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("workflow-create-btn");
@@ -748,33 +835,30 @@
       const triggerType = $("workflow-trigger").value;
       const trigger = {type: triggerType};
       if (triggerType === "schedule") trigger.interval_minutes = Number($("workflow-interval").value);
-      const actionType = $("workflow-action").value;
-      let action;
-      if (actionType === "email_send") {
-        action = {type: actionType, connection_id: $("workflow-connection").value,
-          recipients: $("workflow-recipients").value, subject: $("workflow-subject").value,
-          body: $("workflow-body").value};
-      } else if (actionType === "http_request") {
-        action = {type: actionType, connection_id: $("workflow-connection").value,
-          path: $("workflow-path").value};
-      } else {
-        action = {type: actionType, message: $("workflow-message").value};
-      }
       const config = {
         trigger,
         conditions,
         condition_mode: $("workflow-condition-mode").value,
-        actions: [action]
+        actions: readWorkflowActions()
       };
-      await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows", {
-        method: "POST",
-        body: JSON.stringify({name: $("workflow-name").value, config})
-      });
-      $("workflow-form").reset();
-      $("workflow-condition-builder").innerHTML = "";
-      toggleWorkflowSchedule();
+      const body = {
+        name: $("workflow-name").value.trim(),
+        description: "",
+        config
+      };
+      if (editingWorkflowId) {
+        body.expected_version = editingWorkflowVersion;
+        await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows/" + encodeURIComponent(editingWorkflowId), {
+          method: "PUT", body: JSON.stringify(body)
+        });
+      } else {
+        await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows", {
+          method: "POST", body: JSON.stringify(body)
+        });
+      }
+      resetWorkflowEditor();
       await loadWorkflows();
-      setStatus($("account-status"), "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
+      setStatus($("account-status"), editingWorkflowId ? "Изменения сохранены." : "Черновик сценария сохранён. Проверь его перед активацией.", "ok");
     } catch (error) { setStatus($("account-status"), error.message, "error"); }
     finally { button.disabled = false; }
   });
@@ -786,7 +870,12 @@
     button.disabled = true;
     const base = "/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows/" + encodeURIComponent(id);
     try {
-      if (action === "activate" || action === "pause") {
+      if (action === "edit") {
+        const items = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/workflows");
+        const item = items.find(candidate => candidate.id === id);
+        if (!item) throw new Error("Сценарий не найден. Обнови список.");
+        openWorkflowEditor(item);
+      } else if (action === "activate" || action === "pause") {
         await customerApi(base, {method: "PATCH", body: JSON.stringify({status: action === "activate" ? "active" : "paused"})});
         await loadWorkflows();
       } else if (action === "test" || action === "run") {
