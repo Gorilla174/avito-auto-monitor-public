@@ -116,6 +116,61 @@ class TaskPilotMvpTests(unittest.TestCase):
         with taskpilot.db() as conn:
             return register_user(conn, email, "correct-horse-battery-123", workspace)
 
+    def test_ai_usage_is_recorded_and_scoped_to_workspace(self):
+        customer = self._create_customer("ai-usage@example.com", "AI Usage")
+        result = {
+            "planner": "llm_openrouter",
+            "status": "ready",
+            "usage": {
+                "provider": "openrouter",
+                "model": "openrouter/free",
+                "input_tokens": 100,
+                "output_tokens": 50,
+                "total_tokens": 150,
+                "cost_usd": 0.0025,
+            },
+        }
+        with patch.object(taskpilot, "build_ai_plan", return_value=result):
+            response = taskpilot.customer_plan_task(
+                customer["workspace_id"],
+                taskpilot.TaskPlanRequest(request="Проверять новые заявки каждый час"),
+                {"id": customer["user_id"]},
+            )
+        self.assertEqual(response["usage"]["total_tokens"], 150)
+        usage = taskpilot.customer_ai_usage(
+            customer["workspace_id"], {"id": customer["user_id"]}
+        )
+        self.assertEqual(usage["totals"]["requests"], 1)
+        self.assertEqual(usage["totals"]["total_tokens"], 150)
+        self.assertAlmostEqual(usage["totals"]["reported_cost_usd"], 0.0025)
+        self.assertEqual(usage["current_month"]["requests"], 1)
+        self.assertEqual(usage["by_provider"][0]["provider"], "openrouter")
+
+    def test_ai_usage_is_not_visible_to_other_workspace(self):
+        owner = self._create_customer("ai-owner@example.com", "AI Owner")
+        other = self._create_customer("ai-other@example.com", "AI Other")
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_ai_usage(
+                owner["workspace_id"], {"id": other["user_id"]}
+            )
+        self.assertEqual(denied.exception.status_code, 404)
+
+    def test_ai_usage_is_restricted_to_workspace_admins(self):
+        owner = self._create_customer("ai-owner-role@example.com", "AI Owner Role")
+        from tenant_auth import register_user, create_workspace_invite, accept_workspace_invite
+        with taskpilot.db() as conn:
+            invite = create_workspace_invite(
+                conn, owner["workspace_id"], owner["user_id"],
+                "ai-viewer@example.com", "viewer"
+            )
+            viewer = register_user(conn, "ai-viewer@example.com", "correct-horse-battery-123", "Viewer")
+            accept_workspace_invite(conn, viewer["user_id"], invite["token"])
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_ai_usage(
+                owner["workspace_id"], {"id": viewer["user_id"]}
+            )
+        self.assertEqual(denied.exception.status_code, 403)
+
     def test_workspace_plan_is_private_and_defaults_to_free(self):
         first = self._create_customer("owner1@example.com", "Alpha")
         second = self._create_customer("owner2@example.com", "Beta")
