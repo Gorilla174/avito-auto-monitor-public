@@ -21,11 +21,10 @@ from typing import Any
 
 # A one-off migration URL is scoped to this process and never written to app config.
 _migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
-if not _migration_url:
-    raise RuntimeError("TASKPILOT_MIGRATION_DATABASE_URL is required; no migration was started.")
-# Always target the explicitly supplied one-off database, even if the process
-# inherited a different DATABASE_URL from the app environment.
-os.environ["DATABASE_URL"] = _migration_url
+if _migration_url:
+    # Always target the explicitly supplied one-off database, even if the process
+    # inherited a different DATABASE_URL from the app environment.
+    os.environ["DATABASE_URL"] = _migration_url
 
 from app import DB_PATH, connect, init_db
 
@@ -102,6 +101,11 @@ def backup_sqlite_source(source: sqlite3.Connection, path: Path) -> Path:
 
 
 def migrate(source_path: str | Path | None = None) -> dict[str, int]:
+    migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
+    if not migration_url:
+        raise RuntimeError("TASKPILOT_MIGRATION_DATABASE_URL is required; no migration was started.")
+    # Set this only when the migration is explicitly invoked, not on module import.
+    os.environ["DATABASE_URL"] = migration_url
     path = Path(source_path or os.getenv("TASKPILOT_SQLITE_SOURCE", str(DB_PATH))).resolve()
     if not path.is_file():
         raise FileNotFoundError("SQLite source database was not found; no migration was performed.")
