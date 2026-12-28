@@ -35,7 +35,8 @@ from customer_runtime import (init_customer_runtime_db, create_pairing_code, con
 from workflow_engine import (init_workflow_db, create_workflow, update_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from durable_queue import (init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs,
                            complete_job, fail_job, list_jobs, begin_action_execution,
-                           complete_action_execution, mark_action_execution_uncertain)
+                           complete_action_execution, mark_action_execution_uncertain,
+                           list_action_executions, confirm_action_execution_succeeded)
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
 from audit_log import init_audit_db, write_audit_event, list_audit_events
@@ -1485,6 +1486,54 @@ def customer_workflow_jobs(workspace_id: str, workflow_id: str,
         if not _workspace_role(conn, workspace_id, user["id"]) or not get_workflow(conn, workspace_id, workflow_id):
             raise HTTPException(status_code=404, detail="Сценарий не найден.")
         return list_jobs(conn, workspace_id, workflow_id)
+
+
+@app.get("/api/workspaces/{workspace_id}/workflows/{workflow_id}/action-executions")
+def customer_workflow_action_executions(
+    workspace_id: str, workflow_id: str,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> list[dict[str, Any]]:
+    """Expose unresolved external actions to workspace owners/admins only."""
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role or not get_workflow(conn, workspace_id, workflow_id):
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Разбирать неопределённые действия может владелец или администратор.")
+        return list_action_executions(conn, workspace_id, workflow_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/action-executions/{execution_id}/{step_index}/resolve")
+def customer_workflow_action_execution_resolve(
+    workspace_id: str, workflow_id: str, execution_id: str, step_index: int,
+    payload: dict[str, Any],
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, str]:
+    """Record operator confirmation without replaying an external side effect."""
+    if payload != {"resolution": "confirmed_succeeded"}:
+        raise HTTPException(status_code=422, detail="Допустимое решение: confirmed_succeeded.")
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role or not get_workflow(conn, workspace_id, workflow_id):
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Разбирать неопределённые действия может владелец или администратор.")
+        job = conn.execute(
+            "SELECT 1 FROM workflow_jobs WHERE id=? AND workspace_id=? AND workflow_id=?",
+            (execution_id, workspace_id, workflow_id),
+        ).fetchone()
+        if not job:
+            raise HTTPException(status_code=404, detail="Запуск не найден.")
+        if not confirm_action_execution_succeeded(
+            conn, workspace_id, execution_id, step_index, now_utc()
+        ):
+            raise HTTPException(status_code=409, detail="Действие уже разрешено или не требует подтверждения.")
+        write_audit_event(
+            conn, workspace_id, user["id"], "workflow.action_manually_confirmed",
+            "workflow_action", execution_id,
+            {"step_index": step_index, "resolution": "confirmed_succeeded"},
+        )
+        return {"status": "confirmed_succeeded"}
 
 
 @app.get("/api/workspaces/{workspace_id}/connections")
