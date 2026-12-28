@@ -133,6 +133,18 @@ Roadmap cards describe intended workflows and required integrations. They must n
 The customer workspace API supports listing members, creating 72-hour single-use invitation tokens, accepting invitations while signed in with the invited email address, and owner-managed role changes/removal. Owners and admins can invite members/viewers; only owners can invite admins or change/remove members. Invitation tokens must be shared manually: outbound email delivery is not configured. Email verification and production security controls remain outstanding, so this is not ready for public customer onboarding.
 
 
+## Optional LLM planner — development integration
+
+The planner can use OpenRouter through a server-side API key:
+- `TASKPILOT_LLM_API_KEY` — store only as a FadeHost secret; never commit or paste it into chat.
+- `TASKPILOT_LLM_MODEL` — optional model ID; defaults to `openrouter/free`.
+- The adapter calls the fixed OpenRouter HTTPS endpoint, requests strict JSON-schema output, and applies server-side capability allowlisting. The model cannot create code, invoke tools, select arbitrary connectors, or mark roadmap capabilities as executable.
+- If the key is absent or the provider fails, the rules-based planner remains available.
+- Authenticated status endpoint: `GET /api/workspaces/{workspace_id}/ai/status`. It never returns the API key.
+- Task text is sent to OpenRouter when configured. Do not send passwords, API keys, or personal/customer data until the provider, selected model, retention rules, and legal basis have been reviewed.
+- OpenRouter free models currently have low shared limits (50 requests/day without purchased credits) and are not a production SLA. Provider/model terms and geographic availability must be checked before commercial customer use. See current [free-model limits](https://openrouter.ai/docs/api_reference/limits), [provider data policies](https://openrouter.ai/docs/guides/privacy/provider-logging), and [Terms](https://openrouter.ai/terms).
+- This adapter is for controlled development/testing. Do not enable it for paying customers until model licensing, data processing, rate limits, reliability, and fallback behavior have been approved.
+
 ## Natural-language workflow planner — first development slice
 
 The customer workspace now has a **Describe a task** panel. An authenticated user can submit a plain-language request to the workspace-scoped planning endpoint. The current planner is deterministic and rules-based (rules_v1), not an LLM:
