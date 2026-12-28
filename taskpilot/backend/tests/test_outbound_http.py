@@ -51,6 +51,7 @@ class OutboundHTTPTests(unittest.TestCase):
         result = post_json(
             "https://api.example.com/events", {"event": "created"}, "secret-token",
             resolver=dns_public, connection_factory=factory,
+            idempotency_key="taskpilot:job-123:0",
         )
         self.assertEqual(result, {"status": 200, "data": {"ok": True}})
         conn = created[0]
@@ -58,6 +59,7 @@ class OutboundHTTPTests(unittest.TestCase):
         self.assertEqual(conn.request_args[0][0], "POST")
         headers = conn.request_args[1]["headers"]
         self.assertEqual(headers["Authorization"], "Bearer secret-token")
+        self.assertEqual(headers["Idempotency-Key"], "taskpilot:job-123:0")
         self.assertTrue(conn.closed)
 
     def test_rejects_redirect_without_following_it(self):
