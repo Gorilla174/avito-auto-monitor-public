@@ -286,6 +286,22 @@
         <div class="webhook-row-actions"><button class="small-btn" data-webhook-events="${item.id}" type="button">Журнал событий</button>${canManage && item.enabled ? `<button class="small-btn" data-webhook-revoke="${item.id}" type="button">Отключить</button>` : ""}</div>
       </article>`).join("") : '<p class="muted">Webhook-интеграции пока не созданы.</p>';
   }
+  async function loadPlannerAIStatus() {
+    const status = $("planner-ai-status");
+    if (!customerToken || !activeWorkspaceId) {
+      status.textContent = "Войди в компанию, чтобы проверить режим планировщика.";
+      return;
+    }
+    try {
+      const info = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/ai/status");
+      status.textContent = info.configured
+        ? "ИИ подключён: " + info.provider + " · " + info.model + ". " + info.notice
+        : "ИИ пока не подключён. " + info.notice;
+    } catch (error) {
+      status.textContent = "Не удалось проверить подключение ИИ: " + error.message;
+    }
+  }
+
   async function loadIntegrationRegistry() {
     if (!integrationRegistry) integrationRegistry = await customerApi("/api/integrations/registry");
     const planned = integrationRegistry.actions.filter(item => !item.available);
@@ -528,6 +544,7 @@
       await loadWebhooks();
       await loadWorkflows();
       await loadConnections();
+      await loadPlannerAIStatus();
       await loadAuditLog();
     } catch (error) {
       customerToken = "";
@@ -1028,10 +1045,12 @@
         body: JSON.stringify({request: $("planner-request").value})
       });
       lastPlan = plan;
+      const plannerLabel = plan.planner === "llm_openrouter" ? "Ответ настоящего ИИ" : plan.planner === "rules_fallback" ? "Резервный разбор" : "Разбор по правилам";
       const questions = (plan.questions || []).map(question => "<li>" + escapeHtml(question) + "</li>").join("");
       const config = plan.config;
       result.innerHTML = `
         <div class="plan-heading"><strong>${escapeHtml(plan.title)}</strong><span class="tag ${plan.status === "ready" ? "" : "planned"}">${plan.status === "ready" ? "Черновик готов" : plan.status === "planned" ? "Пока не реализовано" : "Нужно уточнение"}</span></div>
+        <p class="muted">${escapeHtml(plannerLabel)}</p>
         <p>${escapeHtml(plan.summary)}</p>
         ${questions ? "<h4>Что ещё нужно уточнить</h4><ul>" + questions + "</ul>" : ""}
         <p class="planner-notice">${escapeHtml(plan.notice || "")}</p>
