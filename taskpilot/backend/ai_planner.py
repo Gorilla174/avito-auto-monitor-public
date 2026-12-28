@@ -257,6 +257,27 @@ def _request_provider(provider: dict[str, str], request: str) -> dict[str, Any]:
         raise ValueError("LLM response must be an object")
     result = _normalise_result(raw, request)
     result["planner"] = "llm_" + provider["id"]
+    usage = decoded.get("usage") if isinstance(decoded.get("usage"), dict) else {}
+    prompt_tokens = usage.get("prompt_tokens", usage.get("input_tokens"))
+    completion_tokens = usage.get("completion_tokens", usage.get("output_tokens"))
+    total_tokens = usage.get("total_tokens")
+    if not isinstance(total_tokens, int) and isinstance(prompt_tokens, int) and isinstance(completion_tokens, int):
+        total_tokens = prompt_tokens + completion_tokens
+    reported_cost = usage.get("cost", decoded.get("cost"))
+    try:
+        reported_cost = float(reported_cost) if reported_cost is not None else None
+        if reported_cost is not None and (reported_cost < 0 or reported_cost > 1000):
+            reported_cost = None
+    except (TypeError, ValueError):
+        reported_cost = None
+    result["usage"] = {
+        "provider": provider["id"],
+        "model": provider["model"],
+        "input_tokens": prompt_tokens if isinstance(prompt_tokens, int) and prompt_tokens >= 0 else None,
+        "output_tokens": completion_tokens if isinstance(completion_tokens, int) and completion_tokens >= 0 else None,
+        "total_tokens": total_tokens if isinstance(total_tokens, int) and total_tokens >= 0 else None,
+        "cost_usd": reported_cost,
+    }
     return result
 
 
