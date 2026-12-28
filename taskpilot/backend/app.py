@@ -506,6 +506,16 @@ async def lifespan(_: FastAPI):
     global MIGRATION_COMPLETED
     prepare_persistent_database()
     marker_state = _read_migration_marker()
+    rollback_requested = os.getenv("TASKPILOT_ALLOW_SQLITE_ROLLBACK", "").lower() == "true"
+    if (
+        not configured_database_url()
+        and marker_state == "complete"
+        and rollback_requested
+    ):
+        # Explicit operator opt-in is required before resuming the pre-migration SQLite copy.
+        _remove_migration_marker()
+        os.environ.pop("TASKPILOT_ALLOW_SQLITE_ROLLBACK", None)
+        marker_state = None
     if not configured_database_url() and marker_state in {"in-progress", "complete"}:
         # Do not initialize or write to SQLite after migration has started.
         MIGRATION_MAINTENANCE.set()
