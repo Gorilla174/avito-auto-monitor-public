@@ -2286,7 +2286,10 @@ async def run_database_migration(request: Request) -> HTMLResponse:
     global MIGRATION_COMPLETED
     if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
         return _migration_html("Не настроены обязательные переменные миграции. Ничего не изменено.", allow_submit=False)
-    raw_body = (await request.body()).decode("utf-8", "replace")
+    raw_bytes = await request.body()
+    if len(raw_bytes) > 2048:
+        return HTMLResponse("Request too large.", status_code=413, headers={"Cache-Control": "no-store"})
+    raw_body = raw_bytes.decode("utf-8", "replace")
     supplied = urllib.parse.parse_qs(raw_body).get("token", [""])[0]
     if not _migration_token_matches(supplied):
         return HTMLResponse(
@@ -2301,8 +2304,12 @@ async def run_database_migration(request: Request) -> HTMLResponse:
     marker_written = False
     subprocess_started = False
     try:
-        if MIGRATION_COMPLETED:
-            return _migration_html("Перенос уже завершён. Повторный запуск запрещён.", allow_submit=False)
+        if MIGRATION_COMPLETED or _read_migration_marker() is not None:
+            return _migration_html(
+                "Уже существует отметка о начатой или завершённой миграции. "
+                "Повторный запуск запрещён до проверки состояния базы.",
+                allow_submit=False,
+            )
         if configured_database_url():
             return _migration_html(
                 "ОШИБКА: приложение уже настроено на DATABASE_URL. Для безопасного переноса "
