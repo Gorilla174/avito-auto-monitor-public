@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/taskpilot-mvp
+      - feature/taskpilot-postgresql
   pull_request:
     paths:
       - "taskpilot/**"
