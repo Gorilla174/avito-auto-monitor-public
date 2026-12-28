@@ -112,16 +112,13 @@
             <label id="workflow-schedule-wrap" hidden>Интервал расписания в минутах (от 15 до 43200)
               <input id="workflow-interval" type="number" min="15" max="43200" step="1" value="60">
             </label>
-            <label>Действие
-              <select id="workflow-action"><option value="telegram_message">Отправить сообщение в Telegram</option><option value="log">Записать в журнал</option></select>
-            </label>
-            <p id="integration-roadmap" class="muted"></p>
-            <div id="workflow-action-fields">
-              <label>Текст сообщения (для Telegram можно использовать {{lead.name}})
-                <textarea id="workflow-message" rows="3" required maxlength="1000" placeholder="Новая заявка: {{lead.name}}"></textarea>
-              </label>
+            <div class="condition-builder">
+              <div class="condition-builder-head"><strong>Последовательность действий</strong><button id="add-workflow-action" class="small-btn" type="button">Добавить действие</button></div>
+              <div id="workflow-actions" class="workflow-actions"></div>
+              <p class="muted">До 20 действий. Они выполняются по порядку; можно менять порядок стрелками.</p>
             </div>
-            <div class="form-footer"><p class="muted">Поддерживаются безопасные переменные вида {{lead.name}}. Код и произвольные команды не выполняются.</p><button id="workflow-create-btn" class="button secondary" type="submit">Сохранить черновик</button></div>
+            <p id="integration-roadmap" class="muted"></p>
+            <div class="form-footer"><p class="muted">Поддерживаются безопасные переменные вида {{lead.name}}. Код и произвольные команды не выполняются.</p><div class="workflow-form-actions"><button id="workflow-cancel-edit" class="button secondary" type="button" hidden>Отменить редактирование</button><button id="workflow-create-btn" class="button secondary" type="submit">Сохранить черновик</button></div></div>
           </form>
           <div class="invite-result">
             <label>Тестовые данные (JSON)
