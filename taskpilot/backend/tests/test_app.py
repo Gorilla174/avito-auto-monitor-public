@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -239,6 +240,121 @@ class TaskPilotMvpTests(unittest.TestCase):
         with self.assertRaises(taskpilot.HTTPException) as denied:
             taskpilot.customer_workflow_create(customer["workspace_id"], payload, {"id": customer["user_id"]})
         self.assertEqual(denied.exception.status_code, 409)
+
+
+    def _create_active_http_workflow(self, email):
+        customer = self._create_customer(email, "HTTP workflow")
+        config = {
+            "trigger": {"type": "manual"},
+            "conditions": [],
+            "actions": [{
+                "type": "http_request",
+                "connection_id": "connection-test",
+                "path": "events",
+            }],
+        }
+        with taskpilot.db() as conn:
+            workflow = taskpilot.create_workflow(
+                conn, customer["workspace_id"], customer["user_id"],
+                "HTTP delivery", "", config, taskpilot.now_utc()
+            )
+            taskpilot.set_workflow_status(
+                conn, customer["workspace_id"], workflow["id"],
+                "active", taskpilot.now_utc()
+            )
+        return customer, workflow["id"]
+
+    def test_dispatch_reuses_successful_external_action_after_retry(self):
+        customer, workflow_id = self._create_active_http_workflow("dispatch-replay@example.com")
+        calls = []
+
+        def send(action, payload, dry_run, idempotency_key=None):
+            calls.append(idempotency_key)
+            return {"type": "http_request", "status": 200, "data": {"ok": True}}
+
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=send):
+            first = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow_id, raise_on_failure=True,
+                execution_id="job-replay-1",
+            )
+            replay = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow_id, raise_on_failure=True,
+                execution_id="job-replay-1",
+            )
+
+        self.assertEqual(first[0]["status"], "success")
+        self.assertEqual(replay[0]["status"], "success")
+        self.assertEqual(replay[0]["actions"][0]["status"], 200)
+        self.assertEqual(calls, ["taskpilot:job-replay-1:0"])
+
+    def test_dispatch_blocks_automatic_replay_after_uncertain_external_failure(self):
+        customer, workflow_id = self._create_active_http_workflow("dispatch-uncertain@example.com")
+        calls = []
+
+        def fail_after_attempt(*args, **kwargs):
+            calls.append("attempt")
+            raise TimeoutError("provider response was lost")
+
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=fail_after_attempt):
+            with self.assertRaisesRegex(RuntimeError, "TimeoutError"):
+                taskpilot._dispatch_registered_workflows(
+                    customer["workspace_id"], {}, "manual",
+                    only_workflow_id=workflow_id, raise_on_failure=True,
+                    execution_id="job-uncertain-1",
+                )
+            with self.assertRaisesRegex(RuntimeError, "ValueError"):
+                taskpilot._dispatch_registered_workflows(
+                    customer["workspace_id"], {}, "manual",
+                    only_workflow_id=workflow_id, raise_on_failure=True,
+                    execution_id="job-uncertain-1",
+                )
+
+        self.assertEqual(calls, ["attempt"])
+        with taskpilot.db() as conn:
+            state = conn.execute(
+                """SELECT state FROM workflow_action_executions
+                   WHERE workspace_id=? AND execution_id=? AND step_index=0""",
+                (customer["workspace_id"], "job-uncertain-1"),
+            ).fetchone()["state"]
+        self.assertEqual(state, "uncertain")
+
+    def test_dispatch_rejects_changed_action_config_for_existing_execution(self):
+        customer, workflow_id = self._create_active_http_workflow("dispatch-fingerprint@example.com")
+        calls = []
+
+        def send(action, payload, dry_run, idempotency_key=None):
+            calls.append(action["path"])
+            return {"type": "http_request", "status": 200}
+
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=send):
+            first = taskpilot._dispatch_registered_workflows(
+                customer["workspace_id"], {}, "manual",
+                only_workflow_id=workflow_id, raise_on_failure=True,
+                execution_id="job-config-change-1",
+            )
+            self.assertEqual(first[0]["status"], "success")
+            with taskpilot.db() as conn:
+                row = conn.execute(
+                    "SELECT config_json FROM workspace_workflows WHERE id=?",
+                    (workflow_id,),
+                ).fetchone()
+                config = json.loads(row["config_json"])
+                config["actions"][0]["path"] = "different-event"
+                conn.execute(
+                    "UPDATE workspace_workflows SET config_json=? WHERE id=?",
+                    (json.dumps(config), workflow_id),
+                )
+                conn.commit()
+            with self.assertRaisesRegex(RuntimeError, "ValueError"):
+                taskpilot._dispatch_registered_workflows(
+                    customer["workspace_id"], {}, "manual",
+                    only_workflow_id=workflow_id, raise_on_failure=True,
+                    execution_id="job-config-change-1",
+                )
+
+        self.assertEqual(calls, ["events"])
 
 
 if __name__ == "__main__":
