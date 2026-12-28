@@ -83,7 +83,7 @@ class CustomerExecutionApiTests(unittest.TestCase):
                 only_workflow_id=workflow["id"], raise_on_failure=True
             )
             with taskpilot.db() as conn:
-                taskpilot.complete_job(conn, jobs[0]["id"], taskpilot.now_utc())
+                taskpilot.complete_job(conn, jobs[0]["id"], jobs[0]["lease_token"], taskpilot.now_utc())
         self.assertEqual(outcomes[0]["status"], "success")
         execute.assert_called_once()
         args = execute.call_args
