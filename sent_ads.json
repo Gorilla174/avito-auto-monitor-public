@@ -4665,7 +4665,17 @@
     "200k|576458594.html",
     "200k|listing:drom:576458594",
     "200k|127697289.html",
-    "200k|listing:drom:127697289"
+    "200k|listing:drom:127697289",
+    "200k|avito:8500301700",
+    "200k|avito:8551425002",
+    "200k|avito:8573389753",
+    "200k|avito:8643548614",
+    "200k|avito:8685467032",
+    "200k|listing:avito:8500301700",
+    "200k|listing:avito:8551425002",
+    "200k|listing:avito:8573389753",
+    "200k|listing:avito:8643548614",
+    "200k|listing:avito:8685467032"
   ],
   "messages": {
     "avito:8497548831": {
@@ -56088,6 +56098,136 @@
       "canonical_key": "listing:drom:127697289",
       "mode": "200k",
       "sent_at": "2026-12-28T14:12:36.015985+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643548614": {
+      "message_id": 4849,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2111 1.6 MT, 2007, 180 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2111_1.6_mt_2007_180_000_km_8643548614",
+      "photo_url": "https://b10.img.avito.st/image/1/1.BK67zLa4qEeNeypKv_R5nstsqkEFbSpRjWCqRQtloE0N.M_-YO7hM08mzInfY6mHnwWJkaa0WkjmeoFAuJn6HR3Y?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2111_1.6_mt_2007_180_000_km_8643548614",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2007, 180 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2007 180 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8643548614",
+      "mode": "200k",
+      "sent_at": "2026-12-28T14:47:43.097410+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551425002": {
+      "message_id": 4851,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2007, 85 000 км\\n💰 Цена: 70,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2007_85_000_km_8551425002",
+      "photo_url": "https://b10.img.avito.st/image/1/1.107U_La4e6fiS_mq9pe5QaRceaFqXfmx4lB5pWRVc61i.KWaiTMeO7xzOcjPVqVcAAfpzUl-hxHzXigdE1cOjf-g?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2007_85_000_km_8551425002",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2007, 85 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2007 85 000 км",
+        "price": 70000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 85000
+      },
+      "canonical_key": "listing:avito:8551425002",
+      "mode": "200k",
+      "sent_at": "2026-12-28T14:47:46.038042+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500301700": {
+      "message_id": 4853,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 2006, 225 012 км\\n💰 Цена: 150,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2006_225_012_km_8500301700",
+      "photo_url": "https://c50.img.avito.st/image/1/1.fcWsYLa40Sya11Mh2iFZ1N7A0yoSwVM6mszTLhzJ2SYa.3__LsXfjfUgUXdTKGvR3gW8kMrQ0LLaquHKpKdVhGUg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2006_225_012_km_8500301700",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 2006, 225 012 км",
+      "price": 150000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 2006 225 012 км",
+        "price": 150000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 225012
+      },
+      "canonical_key": "listing:avito:8500301700",
+      "mode": "200k",
+      "sent_at": "2026-12-28T14:47:50.174041+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685467032": {
+      "message_id": 4855,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2005, 193 000 км\\n💰 Цена: 60,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2005_193_000_km_8685467032",
+      "photo_url": "https://90.img.avito.st/image/1/1.pzC1CLa4C9mDv4nU91qsSsWoCd8LqYnPg6QJ2wWhA9MD.BZAt945INTVqE2clvCMYHN-1xuaPUHL8h6czoPIII_8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2005_193_000_km_8685467032",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2005, 193 000 км",
+      "price": 60000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2005 193 000 км",
+        "price": 60000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 193000
+      },
+      "canonical_key": "listing:avito:8685467032",
+      "mode": "200k",
+      "sent_at": "2026-12-28T14:47:52.094168+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573389753": {
+      "message_id": 4857,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 1996, 210 070 км\\n💰 Цена: 59,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_1996_210_070_km_8573389753",
+      "photo_url": "https://40.img.avito.st/image/1/1.BdGOTLa4qTi4-ys1iGxagfjsqz4w7SsuuOCrOj7loTI4.4njV-6uLBV5Xq-nhXsp_K2xl3N19FR5JsCaraDMKvWo",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_nexia_1.5_mt_1996_210_070_km_8573389753",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 1996, 210 070 км",
+      "price": 59000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 1996 210 070 км",
+        "price": 59000,
+        "location": "екатеринбург",
+        "year": 1996,
+        "mileage": 210070
+      },
+      "canonical_key": "listing:avito:8573389753",
+      "mode": "200k",
+      "sent_at": "2026-12-28T14:47:53.961685+00:00",
       "unavailable_checks": 0
     }
   },
