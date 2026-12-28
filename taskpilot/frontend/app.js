@@ -584,6 +584,7 @@
       await loadWorkflows();
       await loadConnections();
       await loadPlannerAIStatus();
+      await loadAIUsage();
       await loadAuditLog();
     } catch (error) {
       customerToken = "";
@@ -1084,7 +1085,8 @@
         body: JSON.stringify({request: $("planner-request").value})
       });
       lastPlan = plan;
-      const plannerLabel = plan.planner === "llm_openrouter" ? "Ответ настоящего ИИ" : plan.planner === "rules_fallback" ? "Резервный разбор" : "Разбор по правилам";
+      await loadAIUsage();
+      const plannerLabel = plan.planner && plan.planner.startsWith("llm_") ? "Ответ настоящего ИИ" : plan.planner === "rules_fallback" ? "Резервный разбор" : "Разбор по правилам";
       const questions = (plan.questions || []).map(question => "<li>" + escapeHtml(question) + "</li>").join("");
       const config = plan.config;
       result.innerHTML = `
