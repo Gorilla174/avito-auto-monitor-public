@@ -113,6 +113,8 @@ class PostgreSQLConnection:
         self._conn = psycopg.connect(url, row_factory=hybrid_row_factory,
                                      connect_timeout=8, application_name="taskpilot")
 
+    def cursor(self): return self._conn.cursor()
+
     def execute(self, query: str, params: Iterable[Any] | None = None):
         translated = translate_sql(query)
         if translated is None:
