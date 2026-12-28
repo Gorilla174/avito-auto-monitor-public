@@ -16,6 +16,11 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
+# A one-off migration URL is scoped to this process and never written to app config.
+_migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
+if _migration_url and not os.getenv("DATABASE_URL"):
+    os.environ["DATABASE_URL"] = _migration_url
+
 from app import DB_PATH, connect, init_db
 
 
