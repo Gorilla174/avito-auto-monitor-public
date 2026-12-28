@@ -76,7 +76,7 @@ def digest_rows(rows: list[tuple[Any, ...]]) -> str:
     digest = hashlib.sha256()
     for row in rows:
         digest.update(json.dumps(row, ensure_ascii=False, separators=(",", ":"), default=str).encode())
-        digest.update(b"\\n")
+        digest.update(b"\n")
     return digest.hexdigest()
 
 
