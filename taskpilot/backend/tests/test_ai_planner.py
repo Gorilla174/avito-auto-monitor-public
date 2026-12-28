@@ -51,6 +51,19 @@ class AIPlannerTests(unittest.TestCase):
         self.assertEqual(result["config"]["interval_minutes"], 1440)
         self.assertTrue(result["questions"])
 
+    def test_model_can_ask_clarifying_questions_without_forcing_a_match(self):
+        result = _normalise_result({
+            "capability_id": None,
+            "confidence": "low",
+            "summary": "Нужно понять, что именно отслеживать.",
+            "questions": ["Какой сервис использовать?"],
+            "interval_minutes": None,
+        }, "Сделай автоматизацию")
+        self.assertEqual(result["planner"], "llm_openrouter")
+        self.assertEqual(result["status"], "needs_details")
+        self.assertEqual(result["questions"], ["Какой сервис использовать?"])
+        self.assertIsNone(result["config"])
+
     def test_unknown_capability_falls_back_to_rules(self):
         result = _normalise_result({
             "capability_id": "run_shell",
