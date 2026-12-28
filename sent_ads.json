@@ -4589,7 +4589,9 @@
     "200k|184894669.html",
     "200k|214262689.html",
     "200k|listing:drom:184894669",
-    "200k|listing:drom:214262689"
+    "200k|listing:drom:214262689",
+    "200k|639320924.html",
+    "200k|listing:drom:639320924"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55024,6 +55026,32 @@
       "canonical_key": "listing:drom:184894669",
       "mode": "200k",
       "sent_at": "2026-12-28T08:22:54.782720+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|639320924.html": {
+      "message_id": 4771,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Fiat Albea, 2008 1.4 л (77 л.с.) , бензин , механика , передний , 300 000 км 185 000 ₽ нормальная цена Челябинск 6 минут\\n💰 Цена: 185,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/fiat/albea/639320924.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Lc6onPFKQ600HIAZ4b4hsRucLHerv4JyfDsLvhmeDJNNk8SWx5OjaFVpKp7da3ipPhw4zsHj-am6si12/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/fiat/albea/639320924.html",
+      "source": "Drom",
+      "title": "Fiat Albea, 2008 1.4 л (77 л.с.) , бензин , механика , передний , 300 000 км 185 000 ₽ нормальная цена Челябинск 6 минут",
+      "price": 185000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "fiat albea 2008 1 4 л 77 л с бензин механика передний 300 000 км 185 000 нормальная цена челябинск 6 минут",
+        "price": 185000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:639320924",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:42:36.461803+00:00",
       "unavailable_checks": 0
     }
   },
