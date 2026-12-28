@@ -10,12 +10,13 @@ on:
       - ".github/workflows/taskpilot-ci.yml"
 
 concurrency:
-  group: taskpilot-ci-${{ github.ref }}
+  group: taskpilot-ci-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
   backend-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17
