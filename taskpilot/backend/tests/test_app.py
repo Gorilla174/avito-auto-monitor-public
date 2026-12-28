@@ -264,6 +264,87 @@ class TaskPilotMvpTests(unittest.TestCase):
             )
         return customer, workflow["id"]
 
+    def test_uncertain_action_can_be_manually_confirmed_without_replay(self):
+        customer, workflow_id = self._create_active_http_workflow("manual-recovery@example.com")
+        with taskpilot.db() as conn:
+            queued = taskpilot.enqueue_job(
+                conn, customer["workspace_id"], workflow_id, "manual", {},
+                "manual:" + workflow_id + ":manual-recovery", taskpilot.now_utc()
+            )
+            taskpilot.begin_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0,
+                "a" * 64, taskpilot.now_utc()
+            )
+            taskpilot.mark_action_execution_uncertain(
+                conn, customer["workspace_id"], queued["id"], 0, taskpilot.now_utc()
+            )
+
+        pending = taskpilot.customer_workflow_action_executions(
+            customer["workspace_id"], workflow_id, {"id": customer["user_id"]}
+        )
+        self.assertEqual(len(pending), 1)
+        self.assertEqual(pending[0]["state"], "uncertain")
+        result = taskpilot.customer_workflow_action_execution_resolve(
+            customer["workspace_id"], workflow_id, queued["id"], 0,
+            {"resolution": "confirmed_succeeded"},
+            {"id": customer["user_id"]},
+        )
+        self.assertEqual(result["status"], "confirmed_succeeded")
+        with taskpilot.db() as conn:
+            row = conn.execute(
+                """SELECT state,result_json FROM workflow_action_executions
+                   WHERE workspace_id=? AND execution_id=? AND step_index=0""",
+                (customer["workspace_id"], queued["id"]),
+            ).fetchone()
+        self.assertEqual(row["state"], "succeeded")
+        self.assertTrue(json.loads(row["result_json"])["confirmed_by_operator"])
+        self.assertEqual(
+            taskpilot.customer_workflow_action_executions(
+                customer["workspace_id"], workflow_id, {"id": customer["user_id"]}
+            ), []
+        )
+
+    def test_uncertain_action_recovery_is_admin_only_and_does_not_allow_retry(self):
+        customer, workflow_id = self._create_active_http_workflow("manual-recovery-role@example.com")
+        with taskpilot.db() as conn:
+            queued = taskpilot.enqueue_job(
+                conn, customer["workspace_id"], workflow_id, "manual", {},
+                "manual:" + workflow_id + ":manual-recovery-role", taskpilot.now_utc()
+            )
+            taskpilot.begin_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0,
+                "b" * 64, taskpilot.now_utc()
+            )
+        from tenant_auth import create_workspace_invite, register_user, accept_workspace_invite
+        with taskpilot.db() as conn:
+            invite = create_workspace_invite(
+                conn, customer["workspace_id"], customer["user_id"],
+                "recovery-viewer@example.com", "viewer"
+            )
+            viewer = register_user(
+                conn, "recovery-viewer@example.com",
+                "correct-horse-battery-123", "Recovery viewer"
+            )
+            accept_workspace_invite(conn, invite["token"], viewer["user_id"])
+        with self.assertRaises(taskpilot.HTTPException) as denied:
+            taskpilot.customer_workflow_action_executions(
+                customer["workspace_id"], workflow_id, {"id": viewer["user_id"]}
+            )
+        self.assertEqual(denied.exception.status_code, 403)
+        with self.assertRaises(taskpilot.HTTPException) as rejected:
+            taskpilot.customer_workflow_action_execution_resolve(
+                customer["workspace_id"], workflow_id, queued["id"], 0,
+                {"resolution": "retry"}, {"id": customer["user_id"]}
+            )
+        self.assertEqual(rejected.exception.status_code, 422)
+        with taskpilot.db() as conn:
+            state = conn.execute(
+                """SELECT state FROM workflow_action_executions
+                   WHERE workspace_id=? AND execution_id=? AND step_index=0""",
+                (customer["workspace_id"], queued["id"]),
+            ).fetchone()["state"]
+        self.assertEqual(state, "started")
+
     def test_dispatch_reuses_successful_external_action_after_retry(self):
         customer, workflow_id = self._create_active_http_workflow("dispatch-replay@example.com")
         calls = []
