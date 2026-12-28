@@ -978,8 +978,8 @@
               const attempts = "попытка " + job.attempts + "/" + job.max_attempts;
               const error = job.last_error ? " · код: " + job.last_error : "";
               const resumeButton = job.status === "dead" && job.resume_supported
-                ? " <button type=\\"button\\" class=\\"resume-dead-job\\" data-job-id=\\"" +
-                  escapeHtml(job.id) + "\\">Безопасно продолжить</button>"
+                ? " <button type=\"button\" class=\"resume-dead-job\" data-job-id=\"" +
+                  escapeHtml(job.id) + "\">Безопасно продолжить</button>"
                 : "";
               return "<p>" + escapeHtml(when) + " · " + escapeHtml(label) + " · " +
                 escapeHtml(attempts) + escapeHtml(error) + resumeButton + "</p>";
