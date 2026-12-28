@@ -42,7 +42,7 @@ class DurableQueueTests(unittest.TestCase):
         self.assertEqual(len(claimed), 1)
         self.assertEqual(claimed[0]["id"], job["id"])
         self.assertEqual(claimed[0]["attempts"], 1)
-        self.assertTrue(complete_job(self.conn, job["id"], self.now))
+        self.assertTrue(complete_job(self.conn, job["id"], claimed[0]["lease_token"], self.now))
         self.assertEqual(self.conn.execute("SELECT status FROM workflow_jobs").fetchone()[0], "succeeded")
 
     def test_failed_job_retries_with_backoff_then_dead_letters(self):
@@ -50,7 +50,7 @@ class DurableQueueTests(unittest.TestCase):
         for attempt in range(1, MAX_ATTEMPTS + 1):
             claimed = claim_jobs(self.conn, self.now + timedelta(days=attempt), 1)
             self.assertEqual(len(claimed), 1)
-            outcome = fail_job(self.conn, job["id"], "TimeoutError", self.now + timedelta(days=attempt))
+            outcome = fail_job(self.conn, job["id"], claimed[0]["lease_token"], "TimeoutError", self.now + timedelta(days=attempt))
         self.assertEqual(outcome["status"], "dead")
         self.assertEqual(self.conn.execute("SELECT attempts FROM workflow_jobs").fetchone()[0], MAX_ATTEMPTS)
         self.assertEqual(self.conn.execute("SELECT last_error FROM workflow_jobs").fetchone()[0], "TimeoutError")
@@ -65,7 +65,7 @@ class DurableQueueTests(unittest.TestCase):
     def test_permanent_error_goes_to_dead_letter_without_retry(self):
         job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:permanent", self.now)
         claim_jobs(self.conn, self.now, 1)
-        outcome = fail_job(self.conn, job["id"], "ValueError", self.now, retryable=False)
+        outcome = fail_job(self.conn, job["id"], claimed[0]["lease_token"], "ValueError", self.now, retryable=False)
         self.assertEqual(outcome["status"], "dead")
         self.assertEqual(self.conn.execute("SELECT attempts FROM workflow_jobs").fetchone()[0], 1)
 
@@ -78,6 +78,32 @@ class DurableQueueTests(unittest.TestCase):
         recovered = claim_jobs(self.conn, self.now + timedelta(seconds=LEASE_SECONDS + 1), 1)
         self.assertEqual(len(recovered), 1)
         self.assertEqual(recovered[0]["attempts"], 2)
+        self.assertNotEqual(first[0]["lease_token"], recovered[0]["lease_token"])
+        self.assertFalse(complete_job(self.conn, job["id"], first[0]["lease_token"], self.now + timedelta(seconds=LEASE_SECONDS + 2)))
+        self.assertTrue(complete_job(self.conn, job["id"], recovered[0]["lease_token"], self.now + timedelta(seconds=LEASE_SECONDS + 2)))
+
+    def test_expired_final_attempt_moves_to_dead_letter(self):
+        job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:final-crash", self.now)
+        claimed = None
+        for attempt in range(MAX_ATTEMPTS):
+            claimed = claim_jobs(self.conn, self.now + timedelta(days=attempt), 1)
+            self.assertEqual(len(claimed), 1)
+            if attempt < MAX_ATTEMPTS - 1:
+                result = fail_job(self.conn, job["id"], claimed[0]["lease_token"], "TimeoutError", self.now + timedelta(days=attempt))
+                self.assertEqual(result["status"], "pending")
+        recovered = claim_jobs(self.conn, self.now + timedelta(days=MAX_ATTEMPTS) + timedelta(seconds=LEASE_SECONDS + 1), 1)
+        self.assertEqual(recovered, [])
+        row = self.conn.execute("SELECT status,last_error,finished_at FROM workflow_jobs WHERE id=?", (job["id"],)).fetchone()
+        self.assertEqual(row["status"], "dead")
+        self.assertEqual(row["last_error"], "WorkerLeaseExpired")
+        self.assertIsNotNone(row["finished_at"])
+
+    def test_stale_worker_cannot_fail_reclaimed_job(self):
+        job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:stale-fail", self.now)
+        first = claim_jobs(self.conn, self.now, 1)[0]
+        second = claim_jobs(self.conn, self.now + timedelta(seconds=LEASE_SECONDS + 1), 1)[0]
+        self.assertIsNone(fail_job(self.conn, job["id"], first["lease_token"], "TimeoutError", self.now + timedelta(seconds=LEASE_SECONDS + 2)))
+        self.assertTrue(fail_job(self.conn, job["id"], second["lease_token"], "TimeoutError", self.now + timedelta(seconds=LEASE_SECONDS + 2)))
 
     def test_due_schedule_and_queue_insert_are_atomic_and_deduped(self):
         inserted = enqueue_due_schedules(self.conn, self.now, 10)
