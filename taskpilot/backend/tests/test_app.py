@@ -164,7 +164,7 @@ class TaskPilotMvpTests(unittest.TestCase):
                 "ai-viewer@example.com", "viewer"
             )
             viewer = register_user(conn, "ai-viewer@example.com", "correct-horse-battery-123", "Viewer")
-            accept_workspace_invite(conn, viewer["user_id"], invite["token"])
+            accept_workspace_invite(conn, invite["token"], viewer["user_id"])
         with self.assertRaises(taskpilot.HTTPException) as denied:
             taskpilot.customer_ai_usage(
                 owner["workspace_id"], {"id": viewer["user_id"]}
