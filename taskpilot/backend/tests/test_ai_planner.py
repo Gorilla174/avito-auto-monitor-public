@@ -145,6 +145,29 @@ class AIPlannerTests(unittest.TestCase):
         self.assertEqual(result["provider_used"], "OpenAI")
         self.assertIn("резервный провайдер", result["notice"])
 
+    def test_provider_usage_metadata_is_returned_without_guessing_cost(self):
+        payload = {
+            "choices": [{
+                "message": {
+                    "content": json.dumps({
+                        "capability_id": "telegram_reminder",
+                        "confidence": "high",
+                        "summary": "Напоминание.",
+                        "questions": [],
+                        "interval_minutes": 120,
+                    })
+                }
+            }],
+            "usage": {"prompt_tokens": 40, "completion_tokens": 20, "total_tokens": 60},
+        }
+        with patch.dict(os.environ, {"TASKPILOT_LLM_API_KEY": "test-key"}, clear=True):
+            with patch("ai_planner.urllib.request.urlopen", return_value=BytesIO(json.dumps(payload).encode())):
+                result = build_ai_plan("Напоминай каждые два часа проверить заявки")
+        self.assertEqual(result["usage"]["input_tokens"], 40)
+        self.assertEqual(result["usage"]["output_tokens"], 20)
+        self.assertEqual(result["usage"]["total_tokens"], 60)
+        self.assertIsNone(result["usage"]["cost_usd"])
+
     def test_provider_key_status_never_returns_secret(self):
         with patch.dict(os.environ, {"TASKPILOT_LLM_API_KEY": "secret-value"}):
             self.assertTrue(llm_is_configured())
