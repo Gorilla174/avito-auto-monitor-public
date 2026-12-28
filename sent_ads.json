@@ -4549,7 +4549,9 @@
     "200k|148097396.html",
     "200k|listing:drom:148097396",
     "200k|258285024.html",
-    "200k|listing:drom:258285024"
+    "200k|listing:drom:258285024",
+    "200k|avito:8618852079",
+    "200k|listing:avito:8618852079"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54464,6 +54466,32 @@
       "canonical_key": "listing:drom:258285024",
       "mode": "200k",
       "sent_at": "2026-12-27T23:37:20.281786+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618852079": {
+      "message_id": 4729,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2010, 270 000 км\\n💰 Цена: 169,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2010_270_000_km_8618852079",
+      "photo_url": "https://40.img.avito.st/image/1/1.5Wg-pba4SYEIEsuMePKKS04FS4eABMuXCAlLg44MQYuI.374IeSjkroTnNqK1n0A-UItKLQp-r9B5QklIlJGWYMc",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2010_270_000_km_8618852079",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2010, 270 000 км",
+      "price": 169000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2010 270 000 км",
+        "price": 169000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:avito:8618852079",
+      "mode": "200k",
+      "sent_at": "2026-12-28T00:47:36.153927+00:00",
       "unavailable_checks": 0
     }
   },
