@@ -86,7 +86,7 @@ if __name__ == "__main__":
                 claimed = claim_jobs(conn, now)
                 job = next(item for item in claimed if item["id"] == queued["id"])
                 self.assertTrue(complete_job(conn, job["id"], job["lease_token"], now))
-                self.assertEqual(list_jobs(conn, workspace_id)[0]["status"], "succeeded")
+                self.assertEqual(list_jobs(conn, workspace_id, workflow["id"])[0]["status"], "succeeded")
 
                 webhook = create_webhook(conn, workspace_id, user_id, "PG CI webhook", now)
                 authenticated = get_webhook_for_auth(conn, webhook["id"], webhook["secret"])
