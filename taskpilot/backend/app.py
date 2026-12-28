@@ -2180,7 +2180,7 @@ def _write_migration_marker(state: str) -> None:
     MIGRATION_MARKER_PATH.parent.mkdir(parents=True, exist_ok=True)
     temporary = MIGRATION_MARKER_PATH.with_name(MIGRATION_MARKER_PATH.name + ".tmp")
     with temporary.open("w", encoding="utf-8") as handle:
-        handle.write(state + "\\n")
+        handle.write(state + "\n")
         handle.flush()
         os.fsync(handle.fileno())
     os.replace(temporary, MIGRATION_MARKER_PATH)
