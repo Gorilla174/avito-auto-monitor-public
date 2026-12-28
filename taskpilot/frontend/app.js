@@ -957,10 +957,30 @@
       } else if (action === "runs") {
         const existing = button.closest(".webhook-row").querySelector(".task-run-list");
         if (existing) { existing.remove(); button.textContent = "История"; return; }
-        const runs = await customerApi(base + "/runs");
+        const [runs, jobs] = await Promise.all([
+          customerApi(base + "/runs"),
+          customerApi(base + "/jobs")
+        ]);
         const block = document.createElement("div");
         block.className = "task-run-list";
-        block.innerHTML = runs.length ? runs.map(run => "<p>" + escapeHtml(new Date(run.started_at).toLocaleString()) + " · " + escapeHtml(run.status) + (run.error ? " · " + escapeHtml(run.error) : "") + "</p>").join("") : "<p>Запусков пока нет.</p>";
+        const runHtml = runs.length
+          ? "<p><strong>Результаты выполнения</strong></p>" + runs.map(run =>
+              "<p>" + escapeHtml(new Date(run.started_at).toLocaleString()) + " · " +
+              escapeHtml(run.status) + (run.error ? " · " + escapeHtml(run.error) : "") + "</p>"
+            ).join("")
+          : "<p>Завершённых запусков пока нет.</p>";
+        const jobLabels = {pending:"В очереди / повтор",running:"Выполняется",succeeded:"Успешно",dead:"Остановлено после ошибок"};
+        const jobHtml = jobs.length
+          ? "<p><strong>Очередь заданий</strong></p>" + jobs.map(job => {
+              const when = new Date(job.created_at).toLocaleString();
+              const label = jobLabels[job.status] || job.status;
+              const attempts = "попытка " + job.attempts + "/" + job.max_attempts;
+              const error = job.last_error ? " · код: " + job.last_error : "";
+              return "<p>" + escapeHtml(when) + " · " + escapeHtml(label) + " · " +
+                escapeHtml(attempts) + escapeHtml(error) + "</p>";
+            }).join("")
+          : "<p>Заданий в очереди пока нет.</p>";
+        block.innerHTML = runHtml + jobHtml;
         button.closest(".webhook-row").appendChild(block);
         button.textContent = "Скрыть историю";
       }
