@@ -90,6 +90,7 @@ def migrate(source_path: str | Path | None = None) -> dict[str, int]:
 
         # Initialize all current PostgreSQL schemas using the application's own
         # initialization functions, without changing the configured live backend.
+        init_db()
         target = connect()
         for table in tables:
             try:
