@@ -4761,7 +4761,9 @@
     "200k|listing:drom:867042809",
     "200k|listing:drom:872484811",
     "200k|listing:drom:888123621",
-    "200k|listing:drom:911190981"
+    "200k|listing:drom:911190981",
+    "200k|avito:8644815250",
+    "200k|listing:avito:8644815250"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57432,6 +57434,32 @@
       "canonical_key": "listing:drom:808124922",
       "mode": "200k",
       "sent_at": "2026-12-28T21:33:24.261076+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8644815250": {
+      "message_id": 4945,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2109 1.5 MT, 1995, 156 354 км\\n💰 Цена: 120,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2109_1.5_mt_1995_156_354_km_8644815250",
+      "photo_url": "https://40.img.avito.st/image/1/1.71wSS7a4Q7Uk_MG4QHCqX2LrQbOs6sGjJOdBt6LiS7-k.2MHAn7cnhcwgF6-rQsgYhFilerhiRZvW8CpJ6v3Ea58",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2109_1.5_mt_1995_156_354_km_8644815250",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2109 1.5 MT, 1995, 156 354 км",
+      "price": 120000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2109 1 5 mt 1995 156 354 км",
+        "price": 120000,
+        "location": "миасс",
+        "year": 1995,
+        "mileage": 156354
+      },
+      "canonical_key": "listing:avito:8644815250",
+      "mode": "200k",
+      "sent_at": "2026-12-28T22:47:32.370875+00:00",
       "unavailable_checks": 0
     }
   },
