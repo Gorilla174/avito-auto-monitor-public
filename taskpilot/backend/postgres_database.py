@@ -66,6 +66,62 @@ def hybrid_row_factory(cursor):
     return lambda values: HybridRow(names, values)
 
 
+def _replace_qmark_placeholders(query: str) -> str:
+    """Replace SQLite placeholders without touching quoted text or SQL comments."""
+    out: list[str] = []
+    i = 0
+    quote: str | None = None
+    line_comment = False
+    block_comment = False
+    while i < len(query):
+        char = query[i]
+        nxt = query[i + 1] if i + 1 < len(query) else ""
+        if line_comment:
+            out.append(char)
+            if char == "\n":
+                line_comment = False
+            i += 1
+            continue
+        if block_comment:
+            out.append(char)
+            if char == "*" and nxt == "/":
+                out.append(nxt)
+                i += 2
+                block_comment = False
+            else:
+                i += 1
+            continue
+        if quote:
+            out.append(char)
+            if char == quote:
+                if nxt == quote:
+                    out.append(nxt)
+                    i += 2
+                    continue
+                quote = None
+            i += 1
+            continue
+        if char in ("'", '"'):
+            quote = char
+            out.append(char)
+            i += 1
+        elif char == "-" and nxt == "-":
+            out.extend((char, nxt))
+            i += 2
+            line_comment = True
+        elif char == "/" and nxt == "*":
+            out.extend((char, nxt))
+            i += 2
+            block_comment = True
+        elif char == "?":
+            out.append("%s")
+            i += 1
+        else:
+            out.append(char)
+            i += 1
+    return "".join(out)
+
+
 def translate_sql(query: str) -> str | None:
     raw = query.strip()
     upper = raw.upper()
@@ -94,7 +150,7 @@ def translate_sql(query: str) -> str | None:
                  r"\1 TEXT NOT NULL", raw, flags=re.I)
     raw = re.sub(r"\bBLOB\b", "BYTEA", raw, flags=re.I)
     raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\.rowid\b", r"\1.created_at", raw, flags=re.I)
-    return raw.replace("?", "%s")
+    return _replace_qmark_placeholders(raw)
 
 
 class PostgreSQLConnection:
