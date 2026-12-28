@@ -38,7 +38,7 @@ from integration_connections import (init_connection_db, list_connections, creat
 from audit_log import init_audit_db, write_audit_event, list_audit_events
 from integration_action_executor import execute_workspace_integration_action
 from webhook_runtime import (init_webhook_db, create_webhook, update_webhook_config, event_matches_filters, render_event_message, list_webhooks, get_webhook_for_auth, disable_webhook, reserve_webhook_event, finish_webhook_event, list_webhook_events)
-from plan_entitlements import init_entitlements_db, workspace_entitlements, require_capacity, QuotaExceeded
+from plan_entitlements import init_entitlements_db, workspace_entitlements, require_capacity, reserve_ai_request, QuotaExceeded
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -1661,24 +1661,38 @@ def customer_plan_task(
     user: dict[str, Any] = Depends(require_customer_user)
 ) -> dict[str, Any]:
     """Create a safe, non-executing workflow proposal for the current workspace."""
+    request_id = str(uuid.uuid4())
     with db() as conn:
         if not _workspace_role(conn, workspace_id, user["id"]):
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
-    result = build_ai_plan(payload.request)
+        try:
+            reserve_ai_request(conn, workspace_id, user["id"], request_id, iso(now_utc()))
+        except QuotaExceeded as exc:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Месячный лимит запросов планировщика исчерпан: {exc.used} из {exc.limit}. Лимит обновится в начале следующего месяца."
+            ) from exc
+    try:
+        result = build_ai_plan(payload.request)
+    except Exception:
+        with db() as conn:
+            conn.execute(
+                "UPDATE workspace_ai_usage SET status='failed' WHERE id=?", (request_id,)
+            )
+            conn.commit()
+        raise
     usage = result.get("usage") if isinstance(result.get("usage"), dict) else {}
     provider = str(usage.get("provider") or ("rules_fallback" if result.get("planner") == "rules_fallback" else "rules"))
     model = usage.get("model")
     status = "completed" if result.get("planner", "").startswith("llm_") else "rules_fallback"
     with db() as conn:
         conn.execute(
-            """INSERT INTO workspace_ai_usage
-               (id, workspace_id, user_id, provider, model, input_tokens, output_tokens,
-                total_tokens, cost_usd, status, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            """UPDATE workspace_ai_usage
+               SET provider=?, model=?, input_tokens=?, output_tokens=?, total_tokens=?,
+                   cost_usd=?, status=? WHERE id=?""",
             (
-                str(uuid.uuid4()), workspace_id, user["id"], provider, model,
-                usage.get("input_tokens"), usage.get("output_tokens"), usage.get("total_tokens"),
-                usage.get("cost_usd"), status, iso(now_utc())
+                provider, model, usage.get("input_tokens"), usage.get("output_tokens"),
+                usage.get("total_tokens"), usage.get("cost_usd"), status, request_id
             )
         )
         conn.commit()
