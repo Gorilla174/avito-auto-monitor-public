@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from durable_queue import (
     init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs,
     complete_job, fail_job, MAX_ATTEMPTS, LEASE_SECONDS,
+    begin_action_execution, complete_action_execution, mark_action_execution_uncertain,
 )
 
 
@@ -114,6 +115,25 @@ class DurableQueueTests(unittest.TestCase):
         job = self.conn.execute("SELECT * FROM workflow_jobs").fetchone()
         self.assertEqual(job["trigger_type"], "schedule")
         self.assertEqual(json.loads(job["payload_json"]), {})
+
+    def test_external_action_result_is_reused_after_job_retry(self):
+        first = begin_action_execution(self.conn, "w1", "job-1", 0, self.now)
+        self.assertEqual(first["state"], "new")
+        self.assertTrue(complete_action_execution(
+            self.conn, "w1", "job-1", 0, {"type": "http_request", "status": 200}, self.now
+        ))
+        replay = begin_action_execution(self.conn, "w1", "job-1", 0, self.now)
+        self.assertEqual(replay["state"], "succeeded")
+        self.assertEqual(replay["result"]["status"], 200)
+
+    def test_uncertain_external_action_is_never_replayed_automatically(self):
+        first = begin_action_execution(self.conn, "w1", "job-2", 1, self.now)
+        self.assertEqual(first["state"], "new")
+        self.assertTrue(mark_action_execution_uncertain(
+            self.conn, "w1", "job-2", 1, self.now
+        ))
+        replay = begin_action_execution(self.conn, "w1", "job-2", 1, self.now)
+        self.assertEqual(replay["state"], "uncertain")
 
     def test_payload_limit_and_unknown_trigger_are_rejected(self):
         with self.assertRaises(ValueError):
