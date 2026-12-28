@@ -4609,7 +4609,9 @@
     "200k|289601213.html",
     "200k|920641085.html",
     "200k|listing:drom:289601213",
-    "200k|listing:drom:920641085"
+    "200k|listing:drom:920641085",
+    "200k|838797394.html",
+    "200k|listing:drom:838797394"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55304,6 +55306,32 @@
       "canonical_key": "listing:drom:920641085",
       "mode": "200k",
       "sent_at": "2026-12-28T09:27:43.653936+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|838797394.html": {
+      "message_id": 4791,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Elantra, 2003 2.0 AT GLS 2.0 л (139 л.с.) , бензин , АКПП , передний , 251 112 км 200 000 ₽ хорошая цена Челябин\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 2 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/hyundai/elantra/838797394.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/a3vFdh5vJIH8o0NGvT8mF2ADSCeswAzfzBWzT1TxYbyG8F7qScefN_hV5ZeMJOpXGDeWWGfT6SsnnqbI/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/elantra/838797394.html",
+      "source": "Drom",
+      "title": "Hyundai Elantra, 2003 2.0 AT GLS 2.0 л (139 л.с.) , бензин , АКПП , передний , 251 112 км 200 000 ₽ хорошая цена Челябин",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai elantra 2003 2 0 at gls 2 0 л 139 л с бензин акпп передний 251 112 км 200 000 хорошая цена челябин",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 251112
+      },
+      "canonical_key": "listing:drom:838797394",
+      "mode": "200k",
+      "sent_at": "2026-12-28T09:32:49.113356+00:00",
       "unavailable_checks": 0
     }
   },
