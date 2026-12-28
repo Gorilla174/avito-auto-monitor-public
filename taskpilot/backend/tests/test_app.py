@@ -146,6 +146,30 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertEqual(usage["current_month"]["requests"], 1)
         self.assertEqual(usage["by_provider"][0]["provider"], "openrouter")
 
+    def test_free_plan_limits_monthly_planner_requests_before_provider_call(self):
+        customer = self._create_customer("ai-quota@example.com", "AI quota")
+        result = {"planner": "rules_fallback", "status": "needs_clarification", "usage": {}}
+        with patch.object(taskpilot, "build_ai_plan", return_value=result) as planner:
+            for _ in range(20):
+                taskpilot.customer_plan_task(
+                    customer["workspace_id"],
+                    taskpilot.TaskPlanRequest(request="Проверять новые заявки"),
+                    {"id": customer["user_id"]},
+                )
+            with self.assertRaises(taskpilot.HTTPException) as denied:
+                taskpilot.customer_plan_task(
+                    customer["workspace_id"],
+                    taskpilot.TaskPlanRequest(request="Ещё один запрос"),
+                    {"id": customer["user_id"]},
+                )
+        self.assertEqual(denied.exception.status_code, 429)
+        self.assertEqual(planner.call_count, 20)
+        plan = taskpilot.customer_workspace_plan(
+            customer["workspace_id"], {"id": customer["user_id"]}
+        )
+        self.assertEqual(plan["usage"]["ai_requests"], 20)
+        self.assertEqual(plan["limits"]["ai_requests"], 20)
+
     def test_ai_usage_is_not_visible_to_other_workspace(self):
         owner = self._create_customer("ai-owner@example.com", "AI Owner")
         other = self._create_customer("ai-other@example.com", "AI Other")
