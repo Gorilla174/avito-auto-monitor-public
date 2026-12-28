@@ -4617,7 +4617,19 @@
     "200k|430449649.html",
     "200k|listing:drom:430449649",
     "200k|691002350.html",
-    "200k|listing:drom:691002350"
+    "200k|listing:drom:691002350",
+    "200k|avito:8618048241",
+    "200k|avito:8619211819",
+    "200k|avito:8630976712",
+    "200k|avito:8642192667",
+    "200k|avito:8659089692",
+    "200k|avito:8672155714",
+    "200k|listing:avito:8618048241",
+    "200k|listing:avito:8619211819",
+    "200k|listing:avito:8630976712",
+    "200k|listing:avito:8642192667",
+    "200k|listing:avito:8659089692",
+    "200k|listing:avito:8672155714"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55416,6 +55428,162 @@
       "canonical_key": "listing:drom:691002350",
       "mode": "200k",
       "sent_at": "2026-12-28T10:22:28.372609+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642192667": {
+      "message_id": 4799,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 186 700 км\\n💰 Цена: 129,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2008_186_700_km_8642192667",
+      "photo_url": "https://b20.img.avito.st/image/1/1.s8d6eba4Hy5Mzp0jEDfn9QrZHSjE2J04TNUdLMrQFyTM.v_4t2rf9ENKCwPeNldD9vurHFYeCl3JLwORkGxj2IGg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2008_186_700_km_8642192667",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 186 700 км",
+      "price": 129000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 186 700 км",
+        "price": 129000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 186700
+      },
+      "canonical_key": "listing:avito:8642192667",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:38.361306+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8659089692": {
+      "message_id": 4801,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 214 000 км\\n💰 Цена: 185,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_214_000_km_8659089692",
+      "photo_url": "https://b20.img.avito.st/image/1/1.rWHwhba4AYjGMoOFpsOMUYAlA45OJIOexikDikAsCYJG.L4im7mSK5S4XYZNWiMKu1sa6BPV6rmDrEgBui1zQXJA?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_214_000_km_8659089692",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 214 000 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 214 000 км",
+        "price": 185000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 214000
+      },
+      "canonical_key": "listing:avito:8659089692",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:47.077569+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618048241": {
+      "message_id": 4803,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 LIFAN Solano 1.6 MT, 2012, 137 200 км\\n💰 Цена: 189,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/lifan_solano_1.6_mt_2012_137_200_km_8618048241",
+      "photo_url": "https://60.img.avito.st/image/1/1.bK7LtLa4wEf9A0JKn_Vxn7sUwkF1FUJR_RjCRXsdyE19.TCXje0Cf7gMSqnPsVrMQuG6HYhnZz887wHkuOWp4awU",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/lifan_solano_1.6_mt_2012_137_200_km_8618048241",
+      "source": "Avito",
+      "title": "LIFAN Solano 1.6 MT, 2012, 137 200 км",
+      "price": 189000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "lifan solano 1 6 mt 2012 137 200 км",
+        "price": 189000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 137200
+      },
+      "canonical_key": "listing:avito:8618048241",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:49.913220+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8630976712": {
+      "message_id": 4805,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 220 000 км\\n💰 Цена: 120,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_220_000_km_8630976712",
+      "photo_url": "https://c70.img.avito.st/image/1/1.cvouDra43hMYuVweRnNZz16u3BWQr1wFGKLcEZ6n1hmY.zcBasY1HGyq-8ehPSdvQj4Fw6TtkJmdgHYxTzMWJmco",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2003_220_000_km_8630976712",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2003, 220 000 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2003 220 000 км",
+        "price": 120000,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8630976712",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:52.953153+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672155714": {
+      "message_id": 4807,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2007, 244 000 км\\n💰 Цена: 105,000 ₽\\n📍 Златоуст\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.6_mt_2007_244_000_km_8672155714",
+      "photo_url": "https://70.img.avito.st/image/1/1.djqU9ra42tOiQVje9PcDDORW2NUqV1jFolrY0SRf0tki.auZqgcfGGdNWSnrbdri9lpQvnVkgW1EN5SWdEyVSryM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/zlatoust/avtomobili/vaz_lada_2112_1.6_mt_2007_244_000_km_8672155714",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2007, 244 000 км",
+      "price": 105000,
+      "location": "Златоуст",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2007 244 000 км",
+        "price": 105000,
+        "location": "златоуст",
+        "year": 2007,
+        "mileage": 244000
+      },
+      "canonical_key": "listing:avito:8672155714",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:54.634144+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8619211819": {
+      "message_id": 4809,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.6 MT, 2008, 200 000 км\\n💰 Цена: 59,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2105_1.6_mt_2008_200_000_km_8619211819",
+      "photo_url": "https://70.img.avito.st/image/1/1.sVCqS7a4Hbmc_J-0xHnnY9rrH78U6p-vnOcfuxriFbMc.-eURihyhfHq1Xw-5PCN6ZyHpmAciROxo1uXGBe9p5VE",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2105_1.6_mt_2008_200_000_km_8619211819",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.6 MT, 2008, 200 000 км",
+      "price": 59000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 6 mt 2008 200 000 км",
+        "price": 59000,
+        "location": "миасс",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8619211819",
+      "mode": "200k",
+      "sent_at": "2026-12-28T10:47:56.460469+00:00",
       "unavailable_checks": 0
     }
   },
