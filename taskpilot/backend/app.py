@@ -353,13 +353,13 @@ def customer_scheduler_loop() -> None:
                         dry_run=False, only_workflow_id=job["workflow_id"], raise_on_failure=True
                     )
                     with db() as conn:
-                        complete_job(conn, job["id"], now_utc())
+                        complete_job(conn, job["id"], job["lease_token"], now_utc())
                 except Exception as exc:
                     cause = exc.__cause__ or exc
                     permanent = isinstance(cause, (ValueError, TypeError, KeyError))
                     logging.warning("Queued workflow job failed: %s", type(cause).__name__)
                     with db() as conn:
-                        fail_job(conn, job["id"], type(cause).__name__, now_utc(), retryable=not permanent)
+                        fail_job(conn, job["id"], job["lease_token"], type(cause).__name__, now_utc(), retryable=not permanent)
             for task in due:
                 if STOP_EVENT.is_set():
                     break
