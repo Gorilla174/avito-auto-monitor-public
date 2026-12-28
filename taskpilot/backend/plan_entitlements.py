@@ -7,6 +7,7 @@ webhook or an audited operator action, never from browser input.
 from __future__ import annotations
 
 import sqlite3
+from datetime import datetime, timezone
 from typing import Any
 
 
@@ -90,7 +91,7 @@ def _usage(conn: sqlite3.Connection, workspace_id: str) -> dict[str, int]:
         "connections": ("workspace_integrations", "workspace_id=?"),
         "members": ("workspace_memberships", "workspace_id=?"),
     }
-    month_start = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
+    month_start = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
     result: dict[str, int] = {}
     for key, (table, where) in counts.items():
         row = conn.execute(f"SELECT COUNT(*) FROM {table} WHERE {where}", (workspace_id,)).fetchone()
