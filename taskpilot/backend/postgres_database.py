@@ -22,6 +22,27 @@ def configured_database_url(environ: dict[str, str] | None = None) -> str | None
     env = os.environ if environ is None else environ
     value = env.get("DATABASE_URL", "").strip()
     if not value:
+        override_path = env.get("TASKPILOT_DATABASE_URL_FILE", "").strip()
+        if override_path:
+            try:
+                from pathlib import Path
+                import stat
+                path = Path(override_path)
+                metadata = path.stat()
+                if not stat.S_ISREG(metadata.st_mode) or stat.S_IMODE(metadata.st_mode) & 0o077:
+                    raise PostgreSQLConfigurationError(
+                        "The protected PostgreSQL URL file must be a regular file with mode 0600."
+                    )
+                value = path.read_text(encoding="utf-8").strip()
+                if len(value) > 8192:
+                    raise PostgreSQLConfigurationError("The protected PostgreSQL URL file is too large.")
+            except FileNotFoundError:
+                value = ""
+            except OSError:
+                raise PostgreSQLConfigurationError(
+                    "The protected PostgreSQL URL file could not be read."
+                ) from None
+    if not value:
         return None
     try:
         parsed = urlsplit(value)
