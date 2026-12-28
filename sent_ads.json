@@ -4637,7 +4637,9 @@
     "200k|612225887.html",
     "200k|listing:drom:612225887",
     "200k|606451554.html",
-    "200k|listing:drom:606451554"
+    "200k|listing:drom:606451554",
+    "200k|613413305.html",
+    "200k|listing:drom:613413305"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55696,6 +55698,32 @@
       "canonical_key": "listing:drom:606451554",
       "mode": "200k",
       "sent_at": "2026-12-28T12:27:28.930399+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|613413305.html": {
+      "message_id": 4820,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2105, 2010 1.6 л (80 л.с.) , бензин , механика , задний , 154 000 км 180 000 ₽ высокая цена Челябинск 4 минуты наза\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2105/613413305.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/XMEZTdh_vrknKtY0B-uQ8yE_lQKjUTcJE9VpZKL-kYR0B6N2uhqvL0WorcOyLicjPm1PzZ1SQxf7u3HT/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/613413305.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2010 1.6 л (80 л.с.) , бензин , механика , задний , 154 000 км 180 000 ₽ высокая цена Челябинск 4 минуты наза",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2010 1 6 л 80 л с бензин механика задний 154 000 км 180 000 высокая цена челябинск 4 минуты наза",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 154000
+      },
+      "canonical_key": "listing:drom:613413305",
+      "mode": "200k",
+      "sent_at": "2026-12-28T12:33:30.265016+00:00",
       "unavailable_checks": 0
     }
   },
