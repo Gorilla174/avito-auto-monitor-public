@@ -84,7 +84,7 @@ def translate_sql(query: str) -> str | None:
         return None
     if upper.startswith("PRAGMA QUICK_CHECK"):
         return "SELECT 'ok' AS integrity_check"
-    match = re.fullmatch(r"PRAGMA\s+table_info\(['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?\)\s*;?", raw, re.I)
+    match = re.fullmatch(r"PRAGMA\s+table_info\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)\s*;?", raw, re.I)
     if match:
         table = match.group(1).replace("'", "''")
         return (
