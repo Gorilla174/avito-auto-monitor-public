@@ -117,7 +117,7 @@ class DurableQueueTests(unittest.TestCase):
         self.assertEqual(json.loads(job["payload_json"]), {})
 
     def test_external_action_result_is_reused_after_job_retry(self):
-        first = begin_action_execution(self.conn, "w1", "job-1", 0, self.now)
+        first = begin_action_execution(self.conn, "w1", "job-1", 0, "a" * 64, self.now)
         self.assertEqual(first["state"], "new")
         self.assertTrue(complete_action_execution(
             self.conn, "w1", "job-1", 0, {"type": "http_request", "status": 200}, self.now
@@ -127,13 +127,23 @@ class DurableQueueTests(unittest.TestCase):
         self.assertEqual(replay["result"]["status"], 200)
 
     def test_uncertain_external_action_is_never_replayed_automatically(self):
-        first = begin_action_execution(self.conn, "w1", "job-2", 1, self.now)
+        first = begin_action_execution(self.conn, "w1", "job-2", 1, "b" * 64, self.now)
         self.assertEqual(first["state"], "new")
         self.assertTrue(mark_action_execution_uncertain(
             self.conn, "w1", "job-2", 1, self.now
         ))
         replay = begin_action_execution(self.conn, "w1", "job-2", 1, self.now)
         self.assertEqual(replay["state"], "uncertain")
+
+    def test_action_config_change_conflicts_with_saved_execution(self):
+        first = begin_action_execution(self.conn, "w1", "job-config", 0, "a" * 64, self.now)
+        self.assertEqual(first["state"], "new")
+        self.assertTrue(complete_action_execution(
+            self.conn, "w1", "job-config", 0, {"type": "http_request", "status": 200}, self.now
+        ))
+        changed = begin_action_execution(self.conn, "w1", "job-config", 0, "c" * 64, self.now)
+        self.assertEqual(changed["state"], "conflict")
+        self.assertIsNone(changed.get("result"))
 
     def test_payload_limit_and_unknown_trigger_are_rejected(self):
         with self.assertRaises(ValueError):
