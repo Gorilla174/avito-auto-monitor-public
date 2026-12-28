@@ -4591,7 +4591,13 @@
     "200k|listing:drom:184894669",
     "200k|listing:drom:214262689",
     "200k|639320924.html",
-    "200k|listing:drom:639320924"
+    "200k|listing:drom:639320924",
+    "200k|avito:8492447887",
+    "200k|avito:8492711501",
+    "200k|avito:8568333522",
+    "200k|listing:avito:8492447887",
+    "200k|listing:avito:8492711501",
+    "200k|listing:avito:8568333522"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55052,6 +55058,84 @@
       "canonical_key": "listing:drom:639320924",
       "mode": "200k",
       "sent_at": "2026-12-28T08:42:36.461803+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492711501": {
+      "message_id": 4773,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia 1.5 AT, 1999, 90 000 км\\n💰 Цена: 70,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_1999_90_000_km_8492711501",
+      "photo_url": "https://30.img.avito.st/image/1/1.OPvT17a4lBLlYBYfr9dT26N3lhRtdhYE5XuWEGN-nBhl.eKRjgCaDlrh6SbRl181aO1b_aCqr972qj4BstHaRL8Q?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_1999_90_000_km_8492711501",
+      "source": "Avito",
+      "title": "Mazda Familia 1.5 AT, 1999, 90 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda familia 1 5 at 1999 90 000 км",
+        "price": 70000,
+        "location": "екатеринбург",
+        "year": 1999,
+        "mileage": 90000
+      },
+      "canonical_key": "listing:avito:8492711501",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:47:30.758274+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568333522": {
+      "message_id": 4775,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2011, 199 000 км\\n💰 Цена: 195,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2011_199_000_km_8568333522",
+      "photo_url": "https://b00.img.avito.st/image/1/1.SN8CzLa45DY0e2Y7HtFJ4HJs5jC8bWYgNGDmNLJl7Dy0.N4TB8vwria9_QSfM_5eYYAqHt6JmdjKG3mGrRoajQt8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_priora_1.6_mt_2011_199_000_km_8568333522",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2011, 199 000 км",
+      "price": 195000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2011 199 000 км",
+        "price": 195000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 199000
+      },
+      "canonical_key": "listing:avito:8568333522",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:47:33.690503+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492447887": {
+      "message_id": 4777,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Corsa 1.3 MT, 1998, 417 000 км\\n💰 Цена: 137,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/toyota_corsa_1.3_mt_1998_417_000_km_8492447887",
+      "photo_url": "https://b00.img.avito.st/image/1/1.W6r3u7a490PBDHVOzc5sroUb9UVJGnVVwRf1QUcS_0lB.qawZxRdgavtxv7mbNmeSVeDIpRxVNeprqaTV-kgQnZ8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/toyota_corsa_1.3_mt_1998_417_000_km_8492447887",
+      "source": "Avito",
+      "title": "Toyota Corsa 1.3 MT, 1998, 417 000 км",
+      "price": 137000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "toyota corsa 1 3 mt 1998 417 000 км",
+        "price": 137000,
+        "location": "екатеринбург",
+        "year": 1998,
+        "mileage": 417000
+      },
+      "canonical_key": "listing:avito:8492447887",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:47:36.409950+00:00",
       "unavailable_checks": 0
     }
   },
