@@ -141,7 +141,7 @@ class AIPlannerTests(unittest.TestCase):
                 BytesIO(json.dumps(payload).encode()),
             ]):
                 result = build_ai_plan("Проверять заявки каждые два часа")
-        self.assertEqual(result["planner"], "llm_openrouter")
+        self.assertEqual(result["planner"], "llm_openai")
         self.assertEqual(result["provider_used"], "OpenAI")
         self.assertIn("резервный провайдер", result["notice"])
 
