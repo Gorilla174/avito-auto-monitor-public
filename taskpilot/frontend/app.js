@@ -302,6 +302,45 @@
     }
   }
 
+  async function loadAIUsage() {
+    const panel = $("ai-usage-panel");
+    const workspace = customerWorkspaces.find(item => item.id === activeWorkspaceId);
+    if (!customerToken || !activeWorkspaceId || !workspace || !["owner", "admin"].includes(workspace.role)) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    $("ai-usage-summary").textContent = "Загружаю статистику…";
+    try {
+      const usage = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/ai/usage");
+      const month = usage.current_month || {};
+      const cost = value => value == null ? "неизвестна" : "$" + Number(value).toFixed(6);
+      $("ai-usage-summary").innerHTML =
+        "<p><strong>За текущий месяц:</strong> " + Number(month.requests || 0) +
+        " запросов · " + Number(month.total_tokens || 0) + " токенов · стоимость: " +
+        cost(month.reported_cost_usd) + "</p>" +
+        "<p><strong>Всего:</strong> " + Number(usage.totals.requests || 0) +
+        " запросов · " + Number(usage.totals.total_tokens || 0) + " токенов · стоимость: " +
+        cost(usage.totals.reported_cost_usd) + "</p>" +
+        "<p>Запросов с неизвестной стоимостью: " +
+        Number(month.unknown_cost_requests || 0) + "</p>";
+      $("ai-usage-providers").innerHTML = (usage.by_provider || []).length
+        ? usage.by_provider.map(item =>
+            '<article class="webhook-row"><div class="webhook-row-head"><strong>' +
+            escapeHtml(item.provider) + '</strong><small>' + Number(item.requests) +
+            ' запросов</small></div><small>' + escapeHtml(item.model || "без модели") +
+            ' · ' + Number(item.total_tokens || 0) + ' токенов · стоимость: ' +
+            cost(item.reported_cost_usd) + '</small></article>'
+          ).join("")
+        : '<p class="muted">Запросов к планировщику пока нет.</p>';
+      $("ai-usage-note").textContent = usage.notice || "";
+    } catch (error) {
+      $("ai-usage-summary").textContent = "Не удалось загрузить статистику: " + error.message;
+      $("ai-usage-providers").innerHTML = "";
+      $("ai-usage-note").textContent = "";
+    }
+  }
+
   async function loadIntegrationRegistry() {
     if (!integrationRegistry) integrationRegistry = await customerApi("/api/integrations/registry");
     const planned = integrationRegistry.actions.filter(item => !item.available);
@@ -648,7 +687,7 @@
   $("workspace-picker").addEventListener("change", async event => {
     activeWorkspaceId = event.target.value;
     sessionStorage.setItem("taskpilot_workspace_id", activeWorkspaceId);
-    try { await loadWorkspacePlan(); await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); await loadConnections(); await loadAuditLog(); }
+    try { await loadWorkspacePlan(); await loadCustomerTasks(); await loadTeam(); await loadTelegramConnection(); await loadWebhooks(); await loadWorkflows(); await loadConnections(); await loadAIUsage(); await loadPlannerAIStatus(); await loadAuditLog(); }
     catch (error) { setStatus($("account-status"), error.message, "error"); }
   });
 
