@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import ipaddress
@@ -19,7 +20,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from auth_security import (init_security_db, issue_email_token, consume_email_token, mark_email_verified, email_is_verified, reset_password, consume_ip_request)
 from auth_mailer import send_account_email
 from fastapi.staticfiles import StaticFiles
@@ -80,6 +81,11 @@ STOP_EVENT = threading.Event()
 WORKER_THREAD: threading.Thread | None = None
 CUSTOMER_WORKER_THREAD: threading.Thread | None = None
 DB_LOCK = threading.Lock()
+MIGRATION_STATE_LOCK = threading.Condition()
+MIGRATION_EXECUTION_LOCK = threading.Lock()
+MIGRATION_MAINTENANCE = threading.Event()
+MIGRATION_COMPLETED = False
+ACTIVE_API_REQUESTS = 0
 MIN_INTERVAL_MINUTES = 15
 MAX_INTERVAL_MINUTES = 43200
 
@@ -563,29 +569,46 @@ def _client_ip(request: Request) -> str:
 
 @app.middleware("http")
 async def security_middleware(request: Request, call_next):
+    global ACTIVE_API_REQUESTS
     path = request.url.path
-    if path.startswith("/api/"):
-        ip = _client_ip(request)
-        route_class = "auth" if path.startswith("/api/auth/") else "api"
-        with db() as conn:
-            allowed, retry = consume_ip_request(conn, ip, route_class)
-        if not allowed:
-            return Response("Too many requests", status_code=429,
-                            headers={"Retry-After": str(max(1, retry)), "Cache-Control": "no-store"})
-        if request.method not in {"GET", "HEAD", "OPTIONS"} and request.cookies.get(SESSION_COOKIE):
-            cookie_csrf = request.cookies.get(CSRF_COOKIE, "")
-            header_csrf = request.headers.get("x-csrf-token", "")
-            if not cookie_csrf or not header_csrf or not hmac.compare_digest(cookie_csrf, header_csrf):
-                return Response("CSRF validation failed", status_code=403,
-                                headers={"Cache-Control": "no-store"})
-    response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
-    if path.startswith("/api/"):
-        response.headers["Cache-Control"] = "no-store"
-        response.headers["Pragma"] = "no-cache"
-    return response
+    tracked_api_request = path.startswith("/api/")
+    if tracked_api_request:
+        with MIGRATION_STATE_LOCK:
+            if MIGRATION_MAINTENANCE.is_set():
+                return Response(
+                    "TaskPilot is temporarily in maintenance for a database migration.",
+                    status_code=503,
+                    headers={"Retry-After": "60", "Cache-Control": "no-store"},
+                )
+            ACTIVE_API_REQUESTS += 1
+    try:
+        if tracked_api_request:
+            ip = _client_ip(request)
+            route_class = "auth" if path.startswith("/api/auth/") else "api"
+            with db() as conn:
+                allowed, retry = consume_ip_request(conn, ip, route_class)
+            if not allowed:
+                return Response("Too many requests", status_code=429,
+                                headers={"Retry-After": str(max(1, retry)), "Cache-Control": "no-store"})
+            if request.method not in {"GET", "HEAD", "OPTIONS"} and request.cookies.get(SESSION_COOKIE):
+                cookie_csrf = request.cookies.get(CSRF_COOKIE, "")
+                header_csrf = request.headers.get("x-csrf-token", "")
+                if not cookie_csrf or not header_csrf or not hmac.compare_digest(cookie_csrf, header_csrf):
+                    return Response("CSRF validation failed", status_code=403,
+                                    headers={"Cache-Control": "no-store"})
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
+        if tracked_api_request:
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Pragma"] = "no-cache"
+        return response
+    finally:
+        if tracked_api_request:
+            with MIGRATION_STATE_LOCK:
+                ACTIVE_API_REQUESTS = max(0, ACTIVE_API_REQUESTS - 1)
+                MIGRATION_STATE_LOCK.notify_all()
 
 def _set_customer_cookies(response: Response, token: str) -> None:
     csrf = secrets.token_urlsafe(32)
@@ -2134,3 +2157,203 @@ def service_worker() -> FileResponse:
 
 
 app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
+
+
+
+def _migration_html(message: str = "", *, allow_submit: bool = True) -> HTMLResponse:
+    safe_message = (
+        message.replace("&", "&amp;").replace("<", "&lt;")
+        .replace(">", "&gt;").replace('"', "&quot;")
+    )
+    form = (
+        '<form method="post" action="/__migration/run">'
+        '<label>Одноразовый ключ миграции<br>'
+        '<input type="password" name="token" autocomplete="off" required '
+        'minlength="32" maxlength="256" style="width:100%;padding:12px;margin:10px 0">'
+        '</label><button type="submit" style="padding:12px 18px">Начать перенос данных</button></form>'
+        if allow_submit else ""
+    )
+    page = f"""<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskPilot — перенос базы</title>
+<body style="font:16px system-ui;max-width:680px;margin:40px auto;padding:0 18px;line-height:1.5">
+<h1>Перенос TaskPilot на PostgreSQL</h1>
+<p>Операция сначала остановит фоновые задания, создаст проверенную копию SQLite,
+затем перенесёт данные и сверит содержимое таблиц. После успеха приложение останется
+в режиме обслуживания до переключения DATABASE_URL и единственного финального Redeploy.</p>
+<p role="status">{safe_message}</p>{form}
+<p><strong>Важно:</strong> не обновляйте и не закрывайте страницу во время переноса.
+Ключ вводится только в это поле и не добавляется в адрес страницы.</p>
+</body></html>"""
+    return HTMLResponse(page, headers={"Cache-Control": "no-store", "Pragma": "no-cache"})
+
+
+def _migration_token_matches(supplied: str, expected: str | None = None) -> bool:
+    configured = expected if expected is not None else os.getenv("TASKPILOT_MIGRATION_TOKEN", "")
+    return bool(configured and len(configured) >= 32 and hmac.compare_digest(supplied, configured))
+
+
+def _start_background_runtime() -> None:
+    global WORKER_THREAD, CUSTOMER_WORKER_THREAD
+    STOP_EVENT.clear()
+    WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True, name="taskpilot-legacy-worker")
+    WORKER_THREAD.start()
+    CUSTOMER_WORKER_THREAD = threading.Thread(
+        target=customer_scheduler_loop, daemon=True, name="taskpilot-customer-worker"
+    )
+    CUSTOMER_WORKER_THREAD.start()
+    if TELEGRAM_TOKEN:
+        start_polling(TELEGRAM_TOKEN, handle_github_command, handle_customer_telegram_connect)
+    start_command_bridge(handle_github_command, telegram_send)
+
+
+def _stop_background_runtime() -> bool:
+    stop_command_bridge()
+    stop_polling()
+    STOP_EVENT.set()
+    for worker in (WORKER_THREAD, CUSTOMER_WORKER_THREAD):
+        if worker and worker.is_alive():
+            worker.join(timeout=35)
+    return not any(worker and worker.is_alive() for worker in (WORKER_THREAD, CUSTOMER_WORKER_THREAD))
+
+
+@app.get("/__migration-control", response_class=HTMLResponse)
+def migration_control_page() -> HTMLResponse:
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN"):
+        return _migration_html("Панель закрыта: не задан TASKPILOT_MIGRATION_TOKEN.", allow_submit=False)
+    if not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Не задан TASKPILOT_MIGRATION_DATABASE_URL.", allow_submit=False)
+    if MIGRATION_COMPLETED:
+        return _migration_html(
+            "Перенос успешно проверен. Приложение удерживается в режиме обслуживания. "
+            "Теперь можно установить DATABASE_URL и выполнить финальный Redeploy.",
+            allow_submit=False,
+        )
+    return _migration_html("Панель готова. Запускайте перенос только один раз.", allow_submit=True)
+
+
+@app.post("/__migration/run", response_class=HTMLResponse)
+async def run_database_migration(request: Request) -> HTMLResponse:
+    global MIGRATION_COMPLETED
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Не настроены обязательные переменные миграции. Ничего не изменено.", allow_submit=False)
+    raw_body = (await request.body()).decode("utf-8", "replace")
+    supplied = urllib.parse.parse_qs(raw_body).get("token", [""])[0]
+    if not _migration_token_matches(supplied):
+        return HTMLResponse(
+            "<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1><p>Ключ неверен.</p>",
+            status_code=403, headers={"Cache-Control": "no-store"},
+        )
+    if not MIGRATION_EXECUTION_LOCK.acquire(blocking=False):
+        return _migration_html("Перенос уже выполняется или был запущен ранее.", allow_submit=False)
+
+    maintenance_enabled = False
+    runtime_stopped = False
+    try:
+        if MIGRATION_COMPLETED:
+            return _migration_html("Перенос уже завершён. Повторный запуск запрещён.", allow_submit=False)
+        if configured_database_url():
+            return _migration_html(
+                "ОШИБКА: приложение уже настроено на DATABASE_URL. Для безопасного переноса "
+                "текущая версия должна продолжать работать на SQLite. Ничего не запущено.",
+                allow_submit=False,
+            )
+        if not DB_PATH.is_file():
+            return _migration_html("ОШИБКА: текущая SQLite-база не найдена. Ничего не запущено.", allow_submit=False)
+        if FADEHOST_VOLUME_AVAILABLE and (
+            not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve())
+            or DB_PATH.resolve().is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
+        ):
+            return _migration_html(
+                "ОШИБКА: база не находится в постоянном хранилище /data. Перенос остановлен.",
+                allow_submit=False,
+            )
+        migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
+        script_path = Path(__file__).with_name("migrate_sqlite_to_postgres.py")
+        if not migration_url or not script_path.is_file():
+            return _migration_html("Не найдены настройки или скрипт миграции. Ничего не запущено.", allow_submit=False)
+
+        with MIGRATION_STATE_LOCK:
+            MIGRATION_MAINTENANCE.set()
+            maintenance_enabled = True
+            drained = MIGRATION_STATE_LOCK.wait_for(lambda: ACTIVE_API_REQUESTS == 0, timeout=45)
+        if not drained:
+            MIGRATION_MAINTENANCE.clear()
+            maintenance_enabled = False
+            return _migration_html(
+                "Не удалось дождаться завершения текущих запросов за 45 секунд. "
+                "Перенос не запускался; приложение продолжит работу.",
+                allow_submit=False,
+            )
+
+        runtime_stopped = await asyncio.to_thread(_stop_background_runtime)
+        if not runtime_stopped:
+            return _migration_html(
+                "Фоновые задания не остановились штатно. Перенос НЕ запускался; "
+                "приложение оставлено в режиме обслуживания для защиты данных. "
+                "Нужна проверка перед повторной попыткой.",
+                allow_submit=False,
+            )
+
+        child_env = os.environ.copy()
+        child_env["TASKPILOT_MIGRATION_DATABASE_URL"] = migration_url
+        child_env["TASKPILOT_SQLITE_SOURCE"] = str(DB_PATH.resolve())
+        child_env["DATABASE_URL"] = migration_url
+        command = [sys.executable, str(script_path)]
+        completed = await asyncio.to_thread(
+            subprocess.run,
+            command,
+            cwd=str(Path(__file__).parent),
+            env=child_env,
+            capture_output=True,
+            text=True,
+            timeout=1800,
+            check=False,
+        )
+        if completed.returncode != 0:
+            logging.error("TaskPilot database migration subprocess failed (exit=%s).", completed.returncode)
+            _start_background_runtime()
+            runtime_stopped = False
+            with MIGRATION_STATE_LOCK:
+                MIGRATION_MAINTENANCE.clear()
+                maintenance_enabled = False
+            return _migration_html(
+                "Перенос завершился ошибкой. Скрипт откатил транзакцию PostgreSQL; "
+                "исходная SQLite-база сохранена, приложение снова работает на SQLite. "
+                "Повторно запускать перенос без разбора причины нельзя.",
+                allow_submit=False,
+            )
+        MIGRATION_COMPLETED = True
+        return _migration_html(
+            "УСПЕХ: перенос данных и проверка содержимого завершены. Создана резервная копия SQLite. "
+            "Приложение остаётся в режиме обслуживания, чтобы в старую базу не поступали новые записи. "
+            "Следующий шаг — переключить DATABASE_URL и выполнить финальный Redeploy.",
+            allow_submit=False,
+        )
+    except subprocess.TimeoutExpired:
+        logging.error("TaskPilot database migration subprocess timed out.")
+        if runtime_stopped:
+            _start_background_runtime()
+            runtime_stopped = False
+        if maintenance_enabled:
+            with MIGRATION_STATE_LOCK:
+                MIGRATION_MAINTENANCE.clear()
+        return _migration_html(
+            "Время переноса превысило 30 минут. Проверьте состояние PostgreSQL и резервной копии "
+            "перед любым повторным запуском.",
+            allow_submit=False,
+        )
+    except Exception as exc:
+        logging.exception("TaskPilot protected migration endpoint failed: %s", type(exc).__name__)
+        if runtime_stopped:
+            _start_background_runtime()
+        if maintenance_enabled and not MIGRATION_COMPLETED:
+            with MIGRATION_STATE_LOCK:
+                MIGRATION_MAINTENANCE.clear()
+        return _migration_html(
+            "Внутренняя ошибка. Секреты и детали подключения не выводятся. "
+            "Не запускайте перенос повторно до проверки журнала приложения.",
+            allow_submit=False,
+        )
+    finally:
+        MIGRATION_EXECUTION_LOCK.release()
