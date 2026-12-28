@@ -36,7 +36,8 @@ from workflow_engine import (init_workflow_db, create_workflow, update_workflow,
 from durable_queue import (init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs,
                            complete_job, fail_job, list_jobs, begin_action_execution,
                            complete_action_execution, mark_action_execution_uncertain,
-                           list_action_executions, confirm_action_execution_succeeded)
+                           list_action_executions, confirm_action_execution_succeeded,
+                           resume_dead_job)
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
 from audit_log import init_audit_db, write_audit_event, list_audit_events
@@ -1263,7 +1264,7 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                 run_id = record_run(conn, workspace_id, row["id"], trigger_type, payload, now_utc())
         try:
             for step_index, action in enumerate(config["actions"]):
-                if not dry_run and execution_id and action.get("type") in {"email_send", "http_request"}:
+                if not dry_run and execution_id and action.get("type") in {"telegram_message", "email_send", "http_request"}:
                     with db() as ledger_conn:
                         reservation = begin_action_execution(
                             ledger_conn, workspace_id, execution_id, step_index,
@@ -1486,6 +1487,34 @@ def customer_workflow_jobs(workspace_id: str, workflow_id: str,
         if not _workspace_role(conn, workspace_id, user["id"]) or not get_workflow(conn, workspace_id, workflow_id):
             raise HTTPException(status_code=404, detail="Сценарий не найден.")
         return list_jobs(conn, workspace_id, workflow_id)
+
+
+@app.post("/api/workspaces/{workspace_id}/workflows/{workflow_id}/jobs/{job_id}/resume")
+def customer_workflow_job_resume(
+    workspace_id: str, workflow_id: str, job_id: str,
+    user: dict[str, Any] = Depends(require_customer_user),
+) -> dict[str, Any]:
+    """Safely resume a dead job using its original per-step execution ledger."""
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        if not role or not get_workflow(conn, workspace_id, workflow_id):
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role not in {"owner", "admin"}:
+            raise HTTPException(status_code=403, detail="Возобновлять остановленные запуски может владелец или администратор.")
+        result = resume_dead_job(conn, workspace_id, workflow_id, job_id, now_utc())
+        if result["status"] == "not_found":
+            raise HTTPException(status_code=404, detail="Запуск не найден.")
+        if result["status"] == "unsupported":
+            raise HTTPException(status_code=409, detail="Этот запуск создан до включения безопасного восстановления. Повторный запуск заблокирован.")
+        if result["status"] == "not_dead":
+            raise HTTPException(status_code=409, detail="Возобновить можно только остановленный запуск.")
+        if result["status"] == "unresolved":
+            raise HTTPException(status_code=409, detail="Сначала разберись со всеми неопределёнными внешними действиями.")
+        write_audit_event(
+            conn, workspace_id, user["id"], "workflow.job_resumed",
+            "workflow_job", job_id, {"workflow_id": workflow_id},
+        )
+        return {"status": "queued", "job_id": job_id}
 
 
 @app.get("/api/workspaces/{workspace_id}/workflows/{workflow_id}/action-executions")
