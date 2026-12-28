@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import hmac
 import ipaddress
@@ -2164,6 +2163,8 @@ app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 
 
 MIGRATION_MARKER_PATH = DB_PATH.parent / ".taskpilot-postgres-migration"
+MIGRATION_THREAD: threading.Thread | None = None
+MIGRATION_LAST_MESSAGE = ""
 
 
 def _read_migration_marker() -> str | None:
@@ -2190,10 +2191,19 @@ def _remove_migration_marker() -> None:
     MIGRATION_MARKER_PATH.unlink(missing_ok=True)
 
 
-def _migration_html(message: str = "", *, allow_submit: bool = True) -> HTMLResponse:
+def _migration_html(
+    message: str = "",
+    *,
+    allow_submit: bool = True,
+    refresh_seconds: int | None = None,
+) -> HTMLResponse:
     safe_message = (
         message.replace("&", "&amp;").replace("<", "&lt;")
         .replace(">", "&gt;").replace('"', "&quot;")
+    )
+    refresh = (
+        f'<meta http-equiv="refresh" content="{int(refresh_seconds)}">'
+        if refresh_seconds else ""
     )
     form = (
         '<form method="post" action="/__migration/run">'
@@ -2205,7 +2215,7 @@ def _migration_html(message: str = "", *, allow_submit: bool = True) -> HTMLResp
     )
     page = f"""<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TaskPilot — перенос базы</title>
+{refresh}<title>TaskPilot — перенос базы</title>
 <body style="font:16px system-ui;max-width:680px;margin:40px auto;padding:0 18px;line-height:1.5">
 <h1>Перенос TaskPilot на PostgreSQL</h1>
 <p>Операция сначала остановит фоновые задания, создаст проверенную копию SQLite,
@@ -2251,116 +2261,51 @@ def _start_background_runtime() -> None:
 
 
 def _stop_background_runtime() -> bool:
+    STOP_EVENT.set()
     stop_command_bridge()
     stop_polling()
-    STOP_EVENT.set()
     for worker in (WORKER_THREAD, CUSTOMER_WORKER_THREAD):
         if worker and worker.is_alive():
             worker.join(timeout=35)
     return not any(worker and worker.is_alive() for worker in (WORKER_THREAD, CUSTOMER_WORKER_THREAD))
 
 
-@app.get("/__migration-control", response_class=HTMLResponse)
-def migration_control_page() -> HTMLResponse:
-    if not os.getenv("TASKPILOT_MIGRATION_TOKEN"):
-        return _migration_html("Панель закрыта: не задан TASKPILOT_MIGRATION_TOKEN.", allow_submit=False)
-    if not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
-        return _migration_html("Не задан TASKPILOT_MIGRATION_DATABASE_URL.", allow_submit=False)
-    marker_state = _read_migration_marker()
-    if MIGRATION_COMPLETED or marker_state == "complete":
-        return _migration_html(
-            "Перенос успешно проверен. Приложение удерживается в режиме обслуживания. "
-            "Теперь можно установить DATABASE_URL и выполнить финальный Redeploy.",
-            allow_submit=False,
-        )
-    if marker_state == "in-progress":
-        return _migration_html(
-            "Обнаружена незавершённая миграция. Повторный запуск заблокирован; "
-            "сначала нужно проверить состояние PostgreSQL и резервной копии.",
-            allow_submit=False,
-        )
-    return _migration_html("Панель готова. Запускайте перенос только один раз.", allow_submit=True)
-
-
-@app.post("/__migration/run", response_class=HTMLResponse)
-async def run_database_migration(request: Request) -> HTMLResponse:
-    global MIGRATION_COMPLETED
-    if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
-        return _migration_html("Не настроены обязательные переменные миграции. Ничего не изменено.", allow_submit=False)
-    raw_bytes = await request.body()
-    if len(raw_bytes) > 2048:
-        return HTMLResponse("Request too large.", status_code=413, headers={"Cache-Control": "no-store"})
-    raw_body = raw_bytes.decode("utf-8", "replace")
-    supplied = urllib.parse.parse_qs(raw_body).get("token", [""])[0]
-    if not _migration_token_matches(supplied):
-        return HTMLResponse(
-            "<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1><p>Ключ неверен.</p>",
-            status_code=403, headers={"Cache-Control": "no-store"},
-        )
-    if not MIGRATION_EXECUTION_LOCK.acquire(blocking=False):
-        return _migration_html("Перенос уже выполняется или был запущен ранее.", allow_submit=False)
-
-    maintenance_enabled = False
-    runtime_stopped = False
+def _perform_database_migration() -> None:
+    """Run the long migration outside the HTTP request lifetime."""
+    global MIGRATION_COMPLETED, MIGRATION_LAST_MESSAGE
     marker_written = False
+    runtime_stopped = False
     subprocess_started = False
     try:
-        if MIGRATION_COMPLETED or _read_migration_marker() is not None:
-            return _migration_html(
-                "Уже существует отметка о начатой или завершённой миграции. "
-                "Повторный запуск запрещён до проверки состояния базы.",
-                allow_submit=False,
-            )
-        if configured_database_url():
-            return _migration_html(
-                "ОШИБКА: приложение уже настроено на DATABASE_URL. Для безопасного переноса "
-                "текущая версия должна продолжать работать на SQLite. Ничего не запущено.",
-                allow_submit=False,
-            )
-        if not DB_PATH.is_file():
-            return _migration_html("ОШИБКА: текущая SQLite-база не найдена. Ничего не запущено.", allow_submit=False)
-        if FADEHOST_VOLUME_AVAILABLE and (
-            not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve())
-            or DB_PATH.resolve().is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
-        ):
-            return _migration_html(
-                "ОШИБКА: база не находится в постоянном хранилище /data. Перенос остановлен.",
-                allow_submit=False,
-            )
-        migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
-        script_path = Path(__file__).with_name("migrate_sqlite_to_postgres.py")
-        if not migration_url or not script_path.is_file():
-            return _migration_html("Не найдены настройки или скрипт миграции. Ничего не запущено.", allow_submit=False)
-
         with MIGRATION_STATE_LOCK:
-            MIGRATION_MAINTENANCE.set()
-            maintenance_enabled = True
             drained = MIGRATION_STATE_LOCK.wait_for(lambda: ACTIVE_API_REQUESTS == 0, timeout=45)
         if not drained:
-            MIGRATION_MAINTENANCE.clear()
-            maintenance_enabled = False
-            return _migration_html(
+            with MIGRATION_STATE_LOCK:
+                MIGRATION_MAINTENANCE.clear()
+            MIGRATION_LAST_MESSAGE = (
                 "Не удалось дождаться завершения текущих запросов за 45 секунд. "
-                "Перенос не запускался; приложение продолжит работу.",
-                allow_submit=False,
+                "Перенос не запускался; приложение продолжило работу."
             )
+            return
 
-        runtime_stopped = await asyncio.to_thread(_stop_background_runtime)
+        runtime_stopped = _stop_background_runtime()
         if not runtime_stopped:
-            return _migration_html(
-                "Фоновые задания не остановились штатно. Перенос НЕ запускался; "
-                "приложение оставлено в режиме обслуживания для защиты данных. "
-                "Нужна проверка перед повторной попыткой.",
-                allow_submit=False,
+            _write_migration_marker("in-progress")
+            marker_written = True
+            MIGRATION_LAST_MESSAGE = (
+                "Фоновые задания не остановились штатно. Перенос не запускался; "
+                "приложение оставлено в режиме обслуживания."
             )
+            return
 
         _write_migration_marker("in-progress")
         marker_written = True
+        migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
+        script_path = Path(__file__).with_name("migrate_sqlite_to_postgres.py")
         child_env = _migration_child_environment(migration_url, DB_PATH)
         command = [sys.executable, str(script_path)]
         subprocess_started = True
-        completed = await asyncio.to_thread(
-            subprocess.run,
+        completed = subprocess.run(
             command,
             cwd=str(Path(__file__).parent),
             env=child_env,
@@ -2377,47 +2322,156 @@ async def run_database_migration(request: Request) -> HTMLResponse:
             runtime_stopped = False
             with MIGRATION_STATE_LOCK:
                 MIGRATION_MAINTENANCE.clear()
-                maintenance_enabled = False
-            return _migration_html(
+            MIGRATION_LAST_MESSAGE = (
                 "Перенос завершился ошибкой. Скрипт откатил транзакцию PostgreSQL; "
                 "исходная SQLite-база сохранена, приложение снова работает на SQLite. "
-                "Повторно запускать перенос без разбора причины нельзя.",
-                allow_submit=False,
+                "Перед повторной попыткой нужно разобраться с причиной."
             )
+            return
+
         _write_migration_marker("complete")
         MIGRATION_COMPLETED = True
-        return _migration_html(
+        MIGRATION_LAST_MESSAGE = (
             "УСПЕХ: перенос данных и проверка содержимого завершены. Создана резервная копия SQLite. "
-            "Приложение остаётся в режиме обслуживания, чтобы в старую базу не поступали новые записи. "
-            "Следующий шаг — переключить DATABASE_URL и выполнить финальный Redeploy.",
-            allow_submit=False,
+            "Приложение остаётся в режиме обслуживания. Теперь можно установить DATABASE_URL "
+            "и выполнить финальный Redeploy."
         )
     except subprocess.TimeoutExpired:
         logging.error("TaskPilot database migration subprocess timed out; maintenance marker retained.")
-        return _migration_html(
+        MIGRATION_LAST_MESSAGE = (
             "Перенос превысил 30 минут или процесс был прерван. Приложение оставлено в режиме "
             "обслуживания, чтобы SQLite не изменялась. Проверьте PostgreSQL и резервную копию "
-            "до любого дальнейшего действия.",
-            allow_submit=False,
+            "до любого дальнейшего действия."
         )
     except Exception as exc:
-        logging.exception("TaskPilot protected migration endpoint failed: %s", type(exc).__name__)
+        logging.exception("TaskPilot protected migration worker failed: %s", type(exc).__name__)
         if marker_written and subprocess_started:
             # The child may have committed before the transport/process error.
             # Keep the durable marker and maintenance mode until an operator verifies state.
-            pass
+            MIGRATION_LAST_MESSAGE = (
+                "Состояние переноса требует проверки. Приложение оставлено в режиме обслуживания; "
+                "не запускайте перенос повторно."
+            )
         else:
             if marker_written:
                 _remove_migration_marker()
             if runtime_stopped:
-                _start_background_runtime()
-            if maintenance_enabled and not MIGRATION_COMPLETED:
-                with MIGRATION_STATE_LOCK:
-                    MIGRATION_MAINTENANCE.clear()
-        return _migration_html(
-            "Внутренняя ошибка. Секреты и детали подключения не выводятся. "
-            "Не запускайте перенос повторно до проверки журнала приложения.",
-            allow_submit=False,
-        )
+                try:
+                    _start_background_runtime()
+                except Exception:
+                    logging.exception("TaskPilot background runtime could not be restarted.")
+                    MIGRATION_LAST_MESSAGE = (
+                        "Перенос не запускался, но фоновые службы не удалось восстановить. "
+                        "Приложение оставлено в режиме обслуживания."
+                    )
+                    _write_migration_marker("in-progress")
+                    return
+            with MIGRATION_STATE_LOCK:
+                MIGRATION_MAINTENANCE.clear()
+            MIGRATION_LAST_MESSAGE = (
+                "Внутренняя ошибка до запуска переноса. Исходная SQLite-база не изменена. "
+                "Проверьте журнал приложения перед новой попыткой."
+            )
     finally:
         MIGRATION_EXECUTION_LOCK.release()
+
+
+@app.get("/__migration-control", response_class=HTMLResponse)
+def migration_control_page() -> HTMLResponse:
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN"):
+        return _migration_html("Панель закрыта: не задан TASKPILOT_MIGRATION_TOKEN.", allow_submit=False)
+    if not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Не задан TASKPILOT_MIGRATION_DATABASE_URL.", allow_submit=False)
+    marker_state = _read_migration_marker()
+    if MIGRATION_COMPLETED or marker_state == "complete":
+        return _migration_html(
+            MIGRATION_LAST_MESSAGE or (
+                "Перенос успешно проверен. Приложение удерживается в режиме обслуживания. "
+                "Теперь можно установить DATABASE_URL и выполнить финальный Redeploy."
+            ),
+            allow_submit=False,
+        )
+    if marker_state == "in-progress":
+        if MIGRATION_EXECUTION_LOCK.locked():
+            return _migration_html(
+                MIGRATION_LAST_MESSAGE or "Перенос выполняется. Страница обновится автоматически.",
+                allow_submit=False,
+                refresh_seconds=5,
+            )
+        return _migration_html(
+            MIGRATION_LAST_MESSAGE or (
+                "Обнаружена незавершённая миграция. Повторный запуск заблокирован; "
+                "сначала нужно проверить состояние PostgreSQL и резервной копии."
+            ),
+            allow_submit=False,
+        )
+    return _migration_html(
+        MIGRATION_LAST_MESSAGE or "Панель готова. Запускайте перенос только один раз.",
+        allow_submit=True,
+    )
+
+
+@app.post("/__migration/run", response_class=HTMLResponse)
+async def run_database_migration(request: Request) -> HTMLResponse:
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Не настроены обязательные переменные миграции. Ничего не изменено.", allow_submit=False)
+    raw_bytes = await request.body()
+    if len(raw_bytes) > 2048:
+        return HTMLResponse("Request too large.", status_code=413, headers={"Cache-Control": "no-store"})
+    raw_body = raw_bytes.decode("utf-8", "replace")
+    supplied = urllib.parse.parse_qs(raw_body).get("token", [""])[0]
+    if not _migration_token_matches(supplied):
+        return HTMLResponse(
+            "<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1><p>Ключ неверен.</p>",
+            status_code=403, headers={"Cache-Control": "no-store"},
+        )
+    if configured_database_url():
+        return _migration_html(
+            "ОШИБКА: приложение уже настроено на DATABASE_URL. Для безопасного переноса "
+            "текущая версия должна продолжать работать на SQLite. Ничего не запущено.",
+            allow_submit=False,
+        )
+    if not DB_PATH.is_file():
+        return _migration_html("ОШИБКА: текущая SQLite-база не найдена. Ничего не запущено.", allow_submit=False)
+    if FADEHOST_VOLUME_AVAILABLE and (
+        not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve())
+        or DB_PATH.resolve().is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
+    ):
+        return _migration_html(
+            "ОШИБКА: база не находится в постоянном хранилище /data. Перенос остановлен.",
+            allow_submit=False,
+        )
+    script_path = Path(__file__).with_name("migrate_sqlite_to_postgres.py")
+    if not script_path.is_file():
+        return _migration_html("Не найден скрипт миграции. Ничего не запущено.", allow_submit=False)
+    if MIGRATION_COMPLETED or _read_migration_marker() is not None:
+        return _migration_html(
+            "Уже существует отметка о начатой или завершённой миграции. "
+            "Повторный запуск запрещён до проверки состояния базы.",
+            allow_submit=False,
+        )
+    if not MIGRATION_EXECUTION_LOCK.acquire(blocking=False):
+        return _migration_html("Перенос уже запущен.", allow_submit=False)
+
+    global MIGRATION_THREAD, MIGRATION_LAST_MESSAGE
+    with MIGRATION_STATE_LOCK:
+        MIGRATION_MAINTENANCE.set()
+    MIGRATION_LAST_MESSAGE = "Запрос принят. Перенос запущен в отдельном фоновом процессе."
+    try:
+        MIGRATION_THREAD = threading.Thread(
+            target=_perform_database_migration,
+            daemon=True,
+            name="taskpilot-database-migration",
+        )
+        MIGRATION_THREAD.start()
+    except Exception:
+        with MIGRATION_STATE_LOCK:
+            MIGRATION_MAINTENANCE.clear()
+        MIGRATION_EXECUTION_LOCK.release()
+        raise
+    response = _migration_html(
+        "Перенос запущен. Не закрывайте приложение; эта страница будет обновляться каждые 5 секунд.",
+        allow_submit=False,
+        refresh_seconds=5,
+    )
+    return HTMLResponse(response.body, status_code=202, headers=dict(response.headers))
