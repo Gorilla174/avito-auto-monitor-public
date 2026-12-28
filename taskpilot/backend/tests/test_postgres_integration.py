@@ -38,11 +38,6 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
                     1,
                 )
 
-
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_postgres_feature_modules_roundtrip_and_idempotent_init(self):
         import uuid
         from datetime import datetime, timezone
@@ -111,3 +106,7 @@ if __name__ == "__main__":
                 )
                 self.assertEqual(list_audit_events(conn, workspace_id)[0]["event_type"], "integration.tested")
                 self.assertEqual(workspace_entitlements(conn, workspace_id)["plan_id"], "free")
+
+
+if __name__ == "__main__":
+    unittest.main()
