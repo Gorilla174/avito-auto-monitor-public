@@ -118,7 +118,7 @@ class PlanEntitlementsTests(unittest.TestCase):
             for i in range(2):
                 first.execute("INSERT INTO workspace_workflows VALUES (?,?,?)", (str(i), "w1", "draft"))
             first.commit()
-            second = sqlite3.connect(path, timeout=5)
+            second = sqlite3.connect(path, timeout=5, check_same_thread=False)
             second.row_factory = sqlite3.Row
             begin_capacity_transaction(first)
             require_capacity(first, "w1", "workflows")
