@@ -39,21 +39,14 @@ def configured_database_url(environ: dict[str, str] | None = None) -> str | None
 
 
 def connect_postgres(database_url: str | None = None):
-    """Open a PostgreSQL connection without exposing credentials in diagnostics."""
+    """Open a validated PostgreSQL connection."""
     url = database_url if database_url is not None else configured_database_url()
     if not url:
         raise PostgreSQLConfigurationError("DATABASE_URL is not configured.")
-    # Revalidate explicit URLs too; callers must not bypass the guard.
     configured_database_url({"DATABASE_URL": url})
     try:
-        return psycopg.connect(
-            url,
-            row_factory=dict_row,
-            connect_timeout=8,
-            application_name="taskpilot",
-        )
-    except psycopg.Error as exc:
-        # Do not chain the provider exception: it may contain connection details.
+        return PostgreSQLConnection(url)
+    except psycopg.Error:
         raise ConnectionError("Could not connect to the configured PostgreSQL database.") from None
 
 
@@ -63,4 +56,100 @@ def check_postgres_connection(database_url: str | None = None) -> bool:
         with conn.cursor() as cursor:
             cursor.execute("SELECT 1")
             row = cursor.fetchone()
-    return bool(row and row["?column?"] == 1)
+    return bool(row and row[0] == 1)
+import re
+from typing import Any, Iterable
+
+
+class HybridRow(dict):
+    """Mapping row that also preserves sqlite3.Row-style integer indexing."""
+    def __init__(self, names: list[str], values: tuple[Any, ...]):
+        super().__init__(zip(names, values))
+        self._values = values
+
+    def __getitem__(self, key):
+        return self._values[key] if isinstance(key, int) else super().__getitem__(key)
+
+
+def hybrid_row_factory(cursor):
+    names = [column.name for column in cursor.description]
+    return lambda values: HybridRow(names, values)
+
+
+def translate_sql(query: str) -> str | None:
+    raw = query.strip()
+    upper = raw.upper()
+    if upper.startswith("PRAGMA FOREIGN_KEYS"):
+        return None
+    if upper.startswith("PRAGMA QUICK_CHECK"):
+        return "SELECT 'ok' AS integrity_check"
+    match = re.fullmatch(r"PRAGMA\\s+table_info\\(['\\"]?([A-Za-z_][A-Za-z0-9_]*)['\\"]?\\)\\s*;?", raw, re.I)
+    if match:
+        table = match.group(1).replace("'", "''")
+        return (
+            "SELECT column_name AS name, ordinal_position AS cid, data_type AS type, "
+            "CASE WHEN is_nullable='NO' THEN 1 ELSE 0 END AS notnull, "
+            "column_default AS dflt_value, 0 AS pk "
+            "FROM information_schema.columns WHERE table_schema=current_schema() "
+            f"AND table_name='{table}' ORDER BY ordinal_position"
+        )
+    if upper.startswith("BEGIN IMMEDIATE"):
+        return "BEGIN; SELECT pg_advisory_xact_lock(741928364)"
+    if "COLLATE NOCASE" in upper:
+        raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*\\?\\s+COLLATE\\s+NOCASE",
+                     r"LOWER(\\1)=LOWER(?)", raw, flags=re.I)
+    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+NOT NULL\\s+UNIQUE\\s+COLLATE\\s+NOCASE",
+                 r"\\1 TEXT NOT NULL UNIQUE", raw, flags=re.I)
+    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+PRIMARY KEY\\s+COLLATE\\s+NOCASE",
+                 r"\\1 TEXT PRIMARY KEY", raw, flags=re.I)
+    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+NOT NULL\\s+COLLATE\\s+NOCASE",
+                 r"\\1 TEXT NOT NULL", raw, flags=re.I)
+    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\.rowid\\b", r"\\1.created_at", raw, flags=re.I)
+    return raw.replace("?", "%s")
+
+
+class PostgreSQLConnection:
+    def __init__(self, url: str):
+        self._conn = psycopg.connect(url, row_factory=hybrid_row_factory,
+                                     connect_timeout=8, application_name="taskpilot")
+
+    def execute(self, query: str, params: Iterable[Any] | None = None):
+        translated = translate_sql(query)
+        if translated is None:
+            return self._conn.cursor()
+        if translated.startswith("BEGIN; SELECT pg_advisory_xact_lock"):
+            self._conn.execute("BEGIN")
+            return self._conn.execute("SELECT pg_advisory_xact_lock(741928364)")
+        return self._conn.execute(translated, tuple(params or ()))
+
+    def executemany(self, query: str, params_seq):
+        translated = translate_sql(query)
+        if translated is None:
+            return self._conn.cursor()
+        return self._conn.cursor().executemany(translated, params_seq)
+
+    def executescript(self, script: str):
+        cursor = self._conn.cursor()
+        for statement in script.split(";"):
+            if statement.strip():
+                translated = translate_sql(statement)
+                if translated is not None:
+                    cursor.execute(translated)
+        return cursor
+
+    def commit(self): return self._conn.commit()
+    def rollback(self): return self._conn.rollback()
+    def close(self): return self._conn.close()
+    def __enter__(self): return self
+    def __exit__(self, exc_type, exc, tb): self.close()
+
+
+def connect_postgres(database_url: str | None = None):
+    url = database_url if database_url is not None else configured_database_url()
+    if not url:
+        raise PostgreSQLConfigurationError("DATABASE_URL is not configured.")
+    configured_database_url({"DATABASE_URL": url})
+    try:
+        return PostgreSQLConnection(url)
+    except psycopg.Error:
+        raise ConnectionError("Could not connect to the configured PostgreSQL database.") from None
