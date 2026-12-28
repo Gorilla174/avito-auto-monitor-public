@@ -4597,7 +4597,9 @@
     "200k|avito:8568333522",
     "200k|listing:avito:8492447887",
     "200k|listing:avito:8492711501",
-    "200k|listing:avito:8568333522"
+    "200k|listing:avito:8568333522",
+    "200k|listing:telegram:atvochelyabinsk:40512",
+    "200k|tg:AtvoChelyabinsk/40512"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55136,6 +55138,32 @@
       "canonical_key": "listing:avito:8492447887",
       "mode": "200k",
       "sent_at": "2026-12-28T08:47:36.409950+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/40512": {
+      "message_id": 4779,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАЮ ВАЗ 2115 🚗 📅 Год: 2007 📍 г. Челябинск ✅ СОСТОЯНИЕ: • Отличное • Дно, пороги, стаканы — всё \\n💰 Цена: 96,000 ₽\\n📍 Челябинск — 0 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАЮ ВАЗ 2115 🚗 📅 Год: 2007 📍 г. Челябинск ✅ СОСТОЯНИЕ: • Отличное • Дно, пороги, стаканы — всё целое • Печка жарит • Стоит музыка 📄 Документы чистые 🎁 В подарок 2 колеса 🤝 Торг имеется ━━━━━━━━━━━━━━━━━━ 💰 Цена: 96 000 ₽ (торг) 🔗 Связь: vk.ru/id199374357 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/40512",
+      "photo_url": "https://cdn4.telesco.pe/file/BwtajF01K8zT60MU6js1iMOSczH1ZEB5bGzc9YJk2DvORKfIGoo1FygwziPhT_zO-brn0bTe_4nqecNUP9LfQdBaU1e1c0UTYZX_x2b5I3WhmtOf6baMINgreJrpL0ptVF1Ux32Ksw8V4JyVht-5Q6g6qwl9pjs1RUa6P3X9Qi8lsS7Roo88aLEdamMAwBMUJw9vNTMJN6K0nlXcqoG9WMXwDAzoU70Aj_b8sn7tZdzY8Eb4XgSvGgKYW2d9FbxK4kpyltBxYxPGgZLaRZ2eZzv5iA2kAtJKKuGEr55FfF3flp6GerWGBZJxcCuWLwu3r9BioUVUTtFyzVWG47O0-A.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/40512",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАЮ ВАЗ 2115 🚗 📅 Год: 2007 📍 г. Челябинск ✅ СОСТОЯНИЕ: • Отличное • Дно, пороги, стаканы — всё ",
+      "price": 96000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "продаю ваз 2115 год 2007 г челябинск состояние отличное дно пороги стаканы всё",
+        "price": 96000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:40512",
+      "mode": "200k",
+      "sent_at": "2026-12-28T08:52:22.374802+00:00",
       "unavailable_checks": 0
     }
   },
