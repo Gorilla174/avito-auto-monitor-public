@@ -504,25 +504,25 @@ def scheduler_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global WORKER_THREAD, CUSTOMER_WORKER_THREAD
+    global MIGRATION_COMPLETED
     prepare_persistent_database()
     init_db()
-    STOP_EVENT.clear()
-    WORKER_THREAD = threading.Thread(target=scheduler_loop, daemon=True)
-    WORKER_THREAD.start()
-    CUSTOMER_WORKER_THREAD = threading.Thread(target=customer_scheduler_loop, daemon=True, name="taskpilot-customer-worker")
-    CUSTOMER_WORKER_THREAD.start()
-    if TELEGRAM_TOKEN:
-        start_polling(TELEGRAM_TOKEN, handle_github_command, handle_customer_telegram_connect)
-    start_command_bridge(handle_github_command, telegram_send)
+    marker_state = _read_migration_marker()
+    if not configured_database_url() and marker_state in {"in-progress", "complete"}:
+        MIGRATION_MAINTENANCE.set()
+        MIGRATION_COMPLETED = marker_state == "complete"
+    else:
+        MIGRATION_MAINTENANCE.clear()
+        _start_background_runtime()
     yield
-    stop_command_bridge()
-    stop_polling()
-    STOP_EVENT.set()
-    if WORKER_THREAD:
-        WORKER_THREAD.join(timeout=3)
-    if CUSTOMER_WORKER_THREAD:
-        CUSTOMER_WORKER_THREAD.join(timeout=3)
+    if not MIGRATION_MAINTENANCE.is_set():
+        stop_command_bridge()
+        stop_polling()
+        STOP_EVENT.set()
+        if WORKER_THREAD:
+            WORKER_THREAD.join(timeout=3)
+        if CUSTOMER_WORKER_THREAD:
+            CUSTOMER_WORKER_THREAD.join(timeout=3)
 
 
 app = FastAPI(
@@ -2162,6 +2162,33 @@ app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 
 
 
+MIGRATION_MARKER_PATH = DB_PATH.parent / ".taskpilot-postgres-migration"
+
+
+def _read_migration_marker() -> str | None:
+    try:
+        value = MIGRATION_MARKER_PATH.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return None
+    return value if value in {"in-progress", "complete"} else "in-progress"
+
+
+def _write_migration_marker(state: str) -> None:
+    if state not in {"in-progress", "complete"}:
+        raise ValueError("Invalid migration marker state.")
+    MIGRATION_MARKER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = MIGRATION_MARKER_PATH.with_name(MIGRATION_MARKER_PATH.name + ".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        handle.write(state + "\\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, MIGRATION_MARKER_PATH)
+
+
+def _remove_migration_marker() -> None:
+    MIGRATION_MARKER_PATH.unlink(missing_ok=True)
+
+
 def _migration_html(message: str = "", *, allow_submit: bool = True) -> HTMLResponse:
     safe_message = (
         message.replace("&", "&amp;").replace("<", "&lt;")
@@ -2238,10 +2265,17 @@ def migration_control_page() -> HTMLResponse:
         return _migration_html("Панель закрыта: не задан TASKPILOT_MIGRATION_TOKEN.", allow_submit=False)
     if not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
         return _migration_html("Не задан TASKPILOT_MIGRATION_DATABASE_URL.", allow_submit=False)
-    if MIGRATION_COMPLETED:
+    marker_state = _read_migration_marker()
+    if MIGRATION_COMPLETED or marker_state == "complete":
         return _migration_html(
             "Перенос успешно проверен. Приложение удерживается в режиме обслуживания. "
             "Теперь можно установить DATABASE_URL и выполнить финальный Redeploy.",
+            allow_submit=False,
+        )
+    if marker_state == "in-progress":
+        return _migration_html(
+            "Обнаружена незавершённая миграция. Повторный запуск заблокирован; "
+            "сначала нужно проверить состояние PostgreSQL и резервной копии.",
             allow_submit=False,
         )
     return _migration_html("Панель готова. Запускайте перенос только один раз.", allow_submit=True)
@@ -2264,6 +2298,8 @@ async def run_database_migration(request: Request) -> HTMLResponse:
 
     maintenance_enabled = False
     runtime_stopped = False
+    marker_written = False
+    subprocess_started = False
     try:
         if MIGRATION_COMPLETED:
             return _migration_html("Перенос уже завершён. Повторный запуск запрещён.", allow_submit=False)
@@ -2310,8 +2346,11 @@ async def run_database_migration(request: Request) -> HTMLResponse:
                 allow_submit=False,
             )
 
+        _write_migration_marker("in-progress")
+        marker_written = True
         child_env = _migration_child_environment(migration_url, DB_PATH)
         command = [sys.executable, str(script_path)]
+        subprocess_started = True
         completed = await asyncio.to_thread(
             subprocess.run,
             command,
@@ -2324,6 +2363,8 @@ async def run_database_migration(request: Request) -> HTMLResponse:
         )
         if completed.returncode != 0:
             logging.error("TaskPilot database migration subprocess failed (exit=%s).", completed.returncode)
+            _remove_migration_marker()
+            marker_written = False
             _start_background_runtime()
             runtime_stopped = False
             with MIGRATION_STATE_LOCK:
@@ -2335,6 +2376,7 @@ async def run_database_migration(request: Request) -> HTMLResponse:
                 "Повторно запускать перенос без разбора причины нельзя.",
                 allow_submit=False,
             )
+        _write_migration_marker("complete")
         MIGRATION_COMPLETED = True
         return _migration_html(
             "УСПЕХ: перенос данных и проверка содержимого завершены. Создана резервная копия SQLite. "
@@ -2343,25 +2385,27 @@ async def run_database_migration(request: Request) -> HTMLResponse:
             allow_submit=False,
         )
     except subprocess.TimeoutExpired:
-        logging.error("TaskPilot database migration subprocess timed out.")
-        if runtime_stopped:
-            _start_background_runtime()
-            runtime_stopped = False
-        if maintenance_enabled:
-            with MIGRATION_STATE_LOCK:
-                MIGRATION_MAINTENANCE.clear()
+        logging.error("TaskPilot database migration subprocess timed out; maintenance marker retained.")
         return _migration_html(
-            "Время переноса превысило 30 минут. Проверьте состояние PostgreSQL и резервной копии "
-            "перед любым повторным запуском.",
+            "Перенос превысил 30 минут или процесс был прерван. Приложение оставлено в режиме "
+            "обслуживания, чтобы SQLite не изменялась. Проверьте PostgreSQL и резервную копию "
+            "до любого дальнейшего действия.",
             allow_submit=False,
         )
     except Exception as exc:
         logging.exception("TaskPilot protected migration endpoint failed: %s", type(exc).__name__)
-        if runtime_stopped:
-            _start_background_runtime()
-        if maintenance_enabled and not MIGRATION_COMPLETED:
-            with MIGRATION_STATE_LOCK:
-                MIGRATION_MAINTENANCE.clear()
+        if marker_written and subprocess_started:
+            # The child may have committed before the transport/process error.
+            # Keep the durable marker and maintenance mode until an operator verifies state.
+            pass
+        else:
+            if marker_written:
+                _remove_migration_marker()
+            if runtime_stopped:
+                _start_background_runtime()
+            if maintenance_enabled and not MIGRATION_COMPLETED:
+                with MIGRATION_STATE_LOCK:
+                    MIGRATION_MAINTENANCE.clear()
         return _migration_html(
             "Внутренняя ошибка. Секреты и детали подключения не выводятся. "
             "Не запускайте перенос повторно до проверки журнала приложения.",
