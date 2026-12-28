@@ -289,6 +289,46 @@ class TaskPilotMvpTests(unittest.TestCase):
         self.assertEqual(replay[0]["actions"][0]["status"], 200)
         self.assertEqual(calls, ["taskpilot:job-replay-1:0"])
 
+    def test_dispatch_reuses_each_successful_step_in_multi_action_workflow(self):
+        customer, workflow_id = self._create_active_http_workflow("dispatch-multi-replay@example.com")
+        with taskpilot.db() as conn:
+            row = conn.execute("SELECT config_json FROM workspace_workflows WHERE id=?", (workflow_id,)).fetchone()
+            config = json.loads(row["config_json"])
+            config["actions"].append({"type": "http_request", "connection_id": "connection-test", "path": "audit-events"})
+            conn.execute("UPDATE workspace_workflows SET config_json=? WHERE id=?", (json.dumps(config), workflow_id))
+            conn.commit()
+
+        calls = []
+        def send(workspace_id, action, payload, dry_run, idempotency_key=None):
+            calls.append((action["path"], idempotency_key))
+            return {"type": "http_request", "status": 200, "data": {"path": action["path"]}}
+
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=send):
+            first = taskpilot._dispatch_registered_workflows(customer["workspace_id"], {}, "manual", only_workflow_id=workflow_id, raise_on_failure=True, execution_id="job-multi-replay-1")
+            replay = taskpilot._dispatch_registered_workflows(customer["workspace_id"], {}, "manual", only_workflow_id=workflow_id, raise_on_failure=True, execution_id="job-multi-replay-1")
+
+        self.assertEqual(first[0]["status"], "success")
+        self.assertEqual(replay[0]["status"], "success")
+        self.assertEqual([item["data"]["path"] for item in replay[0]["actions"]], ["events", "audit-events"])
+        self.assertEqual(calls, [("events", "taskpilot:job-multi-replay-1:0"), ("audit-events", "taskpilot:job-multi-replay-1:1")])
+
+    def test_dispatch_blocks_replay_of_started_action_after_process_crash(self):
+        customer, workflow_id = self._create_active_http_workflow("dispatch-crash-started@example.com")
+        import hashlib
+        action = {"type": "http_request", "connection_id": "connection-test", "path": "events"}
+        fingerprint = hashlib.sha256(json.dumps(action, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+        with taskpilot.db() as conn:
+            taskpilot.begin_action_execution(conn, customer["workspace_id"], "job-crash-started-1", 0, fingerprint, taskpilot.now_utc())
+
+        calls = []
+        with patch.object(taskpilot, "_execute_workspace_integration", side_effect=lambda *args, **kwargs: calls.append("sent")):
+            with self.assertRaisesRegex(RuntimeError, "ValueError"):
+                taskpilot._dispatch_registered_workflows(customer["workspace_id"], {}, "manual", only_workflow_id=workflow_id, raise_on_failure=True, execution_id="job-crash-started-1")
+
+        self.assertEqual(calls, [])
+        with taskpilot.db() as conn:
+            state = conn.execute("SELECT state FROM workflow_action_executions WHERE workspace_id=? AND execution_id=? AND step_index=0", (customer["workspace_id"], "job-crash-started-1")).fetchone()["state"]
+        self.assertEqual(state, "started")
     def test_dispatch_blocks_automatic_replay_after_uncertain_external_failure(self):
         customer, workflow_id = self._create_active_http_workflow("dispatch-uncertain@example.com")
         calls = []
