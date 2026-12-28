@@ -1,7 +1,9 @@
 """One-time, guarded SQLite -> PostgreSQL data migration for TaskPilot.
 
-Run inside the FadeHost app environment after setting DATABASE_URL as a secret:
-    python migrate_sqlite_to_postgres.py
+Run only in a supported one-off FadeHost execution environment. Provide
+TASKPILOT_MIGRATION_DATABASE_URL for this process and set
+TASKPILOT_SQLITE_SOURCE to the confirmed persistent SQLite file path.
+The live app's DATABASE_URL setting is not changed by this process.
 
 The destination must be an empty PostgreSQL database. The script never prints
 connection credentials, copies every user table in FK dependency order, and
@@ -74,7 +76,7 @@ def digest_rows(rows: list[tuple[Any, ...]]) -> str:
     digest = hashlib.sha256()
     for row in rows:
         digest.update(json.dumps(row, ensure_ascii=False, separators=(",", ":"), default=str).encode())
-        digest.update(b"\n")
+        digest.update(b"\\n")
     return digest.hexdigest()
 
 
@@ -94,6 +96,7 @@ def backup_sqlite_source(source: sqlite3.Connection, path: Path) -> Path:
         raise
     backup.close()
     return backup_path
+
 
 def migrate(source_path: str | Path | None = None) -> dict[str, int]:
     path = Path(source_path or os.getenv("TASKPILOT_SQLITE_SOURCE", str(DB_PATH))).resolve()
