@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -77,6 +78,23 @@ def digest_rows(rows: list[tuple[Any, ...]]) -> str:
     return digest.hexdigest()
 
 
+def backup_sqlite_source(source: sqlite3.Connection, path: Path) -> Path:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    backup_path = path.with_name(f"{path.stem}.pre-postgres-{stamp}{path.suffix}")
+    backup = sqlite3.connect(str(backup_path))
+    try:
+        source.backup(backup)
+        check = backup.execute("PRAGMA quick_check").fetchone()[0]
+        if check != "ok":
+            raise RuntimeError("SQLite backup integrity check failed; migration stopped.")
+        backup.commit()
+    except Exception:
+        backup.close()
+        backup_path.unlink(missing_ok=True)
+        raise
+    backup.close()
+    return backup_path
+
 def migrate(source_path: str | Path | None = None) -> dict[str, int]:
     path = Path(source_path or os.getenv("TASKPILOT_SQLITE_SOURCE", str(DB_PATH))).resolve()
     if not path.is_file():
@@ -89,6 +107,8 @@ def migrate(source_path: str | Path | None = None) -> dict[str, int]:
         integrity = source.execute("PRAGMA quick_check").fetchone()[0]
         if integrity != "ok":
             raise RuntimeError("SQLite integrity check failed; migration stopped.")
+        backup_path = backup_sqlite_source(source, path)
+        print(f"SQLite safety copy created: {backup_path}")
         tables = sqlite_tables(source)
         if not tables:
             raise RuntimeError("SQLite source contains no application tables.")
