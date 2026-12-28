@@ -236,6 +236,42 @@ def list_jobs(conn: sqlite3.Connection, workspace_id: str, workflow_id: str, lim
     return [dict(row) for row in rows]
 
 
+
+def list_action_executions(conn: sqlite3.Connection, workspace_id: str,
+                           workflow_id: str, limit: int = 100) -> list[dict[str, Any]]:
+    """List unresolved external side effects for one workflow, without payloads or secrets."""
+    rows = conn.execute(
+        """SELECT a.execution_id,a.step_index,a.state,a.created_at,a.updated_at,
+                  j.status AS job_status,j.last_error
+           FROM workflow_action_executions a
+           JOIN workflow_jobs j ON j.id=a.execution_id
+           WHERE a.workspace_id=? AND j.workflow_id=?
+             AND a.state IN ('started','uncertain')
+           ORDER BY a.updated_at DESC LIMIT ?""",
+        (workspace_id, workflow_id, max(1, min(int(limit), 100))),
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def confirm_action_execution_succeeded(conn: sqlite3.Connection, workspace_id: str,
+                                       execution_id: str, step_index: int,
+                                       now: datetime) -> bool:
+    """Operator acknowledgement only; never replays the external side effect."""
+    result = json.dumps({
+        "status": "manually_confirmed_succeeded",
+        "confirmed_by_operator": True,
+    }, separators=(",", ":"))
+    cursor = conn.execute(
+        """UPDATE workflow_action_executions
+           SET state='succeeded',result_json=?,updated_at=?
+           WHERE workspace_id=? AND execution_id=? AND step_index=?
+             AND state IN ('started','uncertain')""",
+        (result, _stamp(now), workspace_id, execution_id, step_index),
+    )
+    conn.commit()
+    return cursor.rowcount == 1
+
+
 def begin_action_execution(conn: sqlite3.Connection, workspace_id: str,
                            execution_id: str, step_index: int,
                            action_fingerprint: str, now: datetime) -> dict[str, Any]:
