@@ -506,12 +506,13 @@ def scheduler_loop() -> None:
 async def lifespan(_: FastAPI):
     global MIGRATION_COMPLETED
     prepare_persistent_database()
-    init_db()
     marker_state = _read_migration_marker()
     if not configured_database_url() and marker_state in {"in-progress", "complete"}:
+        # Do not initialize or write to SQLite after migration has started.
         MIGRATION_MAINTENANCE.set()
         MIGRATION_COMPLETED = marker_state == "complete"
     else:
+        init_db()
         MIGRATION_MAINTENANCE.clear()
         _start_background_runtime()
     yield
