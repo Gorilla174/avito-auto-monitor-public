@@ -29,7 +29,7 @@ from tenant_auth import (
     accept_workspace_invite, change_workspace_member_role, remove_workspace_member
 )
 from workflow_planner import build_plan
-from ai_planner import build_ai_plan, llm_is_configured, llm_model_name
+from ai_planner import build_ai_plan, llm_provider_status
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from workflow_engine import (init_workflow_db, create_workflow, update_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from durable_queue import init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs, complete_job, fail_job, list_jobs
@@ -1656,17 +1656,14 @@ def customer_ai_status(
     with db() as conn:
         if not _workspace_role(conn, workspace_id, user["id"]):
             raise HTTPException(status_code=404, detail="Рабочее пространство не найдено.")
-    configured = llm_is_configured()
+    status = llm_provider_status()
+    configured = status["configured"]
     return {
-        "configured": configured,
-        "provider": "OpenRouter" if configured else "rules_fallback",
-        "model": llm_model_name() if configured else None,
-        "mode": "llm" if configured else "rules",
+        **status,
         "notice": (
-            "Текст задачи будет передан внешнему AI-провайдеру. Не отправляй пароли, "
-            "секреты и персональные данные клиентов."
+            "Текст задачи будет передан внешнему AI-провайдеру. При сбое используется следующий настроенный провайдер. Не отправляй пароли, секреты и персональные данные клиентов."
             if configured else
-            "Ключ AI-провайдера не настроен. Пока используется локальный разбор по правилам."
+            "Ключи AI-провайдеров не настроены. Пока используется локальный разбор по правилам."
         )
     }
 
