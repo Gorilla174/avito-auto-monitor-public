@@ -145,6 +145,12 @@ The planner supports a fixed allowlist of OpenAI-compatible providers and tries 
 - Task text is sent to the configured external provider. Do not send passwords, API keys, or personal/customer data until provider, selected model, retention rules, and legal basis have been reviewed.
 - OpenRouter free models have low shared limits (50 requests/day without purchased credits) and are not a production SLA. Provider/model terms and geographic availability must be checked before commercial use. See [free-model limits](https://openrouter.ai/docs/api_reference/limits), [provider data policies](https://openrouter.ai/docs/guides/privacy/provider-logging), and [Terms](https://openrouter.ai/terms).
 - This adapter is for controlled development/testing. Do not enable it for paying customers until model licensing, data processing, rate limits, reliability, and fallback behavior have been approved.
+## AI usage and cost ledger — development slice
+
+Every workspace natural-language planning request is recorded without storing the submitted task text. The ledger records the workspace, requesting user, provider, model, token counts, provider-reported USD cost (when supplied), status, and timestamp. The authenticated endpoint `GET /api/workspaces/{workspace_id}/ai/usage` returns current-month and lifetime totals plus per-provider aggregates; only workspace owners and admins can view it. The dashboard shows the same statistics.
+
+Cost is deliberately not estimated from a hard-coded price list. If a provider response omits cost, the request is counted and its token usage is retained, but cost is shown as unknown. Rules-only fallback requests are counted separately as `rules_fallback` and do not claim an AI token cost. This is a usage ledger, not yet a customer invoice or a billing system; plan limits, paid overages, currency conversion, and payment collection remain disabled.
+
 ## Natural-language workflow planner — first development slice
 
 The customer workspace now has a **Describe a task** panel. An authenticated user can submit a plain-language request to the workspace-scoped planning endpoint. The current planner is deterministic and rules-based (rules_v1), not an LLM:
