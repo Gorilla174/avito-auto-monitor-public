@@ -4555,7 +4555,11 @@
     "200k|avito:8573697180",
     "200k|listing:avito:8573697180",
     "200k|806488043.html",
-    "200k|listing:drom:806488043"
+    "200k|listing:drom:806488043",
+    "200k|avito:8476491382",
+    "200k|avito:8685450521",
+    "200k|listing:avito:8476491382",
+    "200k|listing:avito:8685450521"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54548,6 +54552,58 @@
       "canonical_key": "listing:drom:806488043",
       "mode": "200k",
       "sent_at": "2026-12-28T04:12:30.452705+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8685450521": {
+      "message_id": 4737,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2011, 220 000 км\\n💰 Цена: 179,000 ₽\\n📍 Еманжелинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_kalina_1.6_mt_2011_220_000_km_8685450521",
+      "photo_url": "https://b40.img.avito.st/image/1/1.DUU0wra4oawCdSOhIsILZURio6qKYyO6Am6jroRrqaaC.l1d5tVCY8rxP4VIN1zA3_A5_eaqljacSp8fOHXPS2Yk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_kalina_1.6_mt_2011_220_000_km_8685450521",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2011, 220 000 км",
+      "price": 179000,
+      "location": "Еманжелинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2011 220 000 км",
+        "price": 179000,
+        "location": "еманжелинск",
+        "year": 2011,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:avito:8685450521",
+      "mode": "200k",
+      "sent_at": "2026-12-28T04:47:27.366362+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8476491382": {
+      "message_id": 4739,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 15 000 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_15_000_km_8476491382",
+      "photo_url": "https://c70.img.avito.st/image/1/1.k5GMqra4P3i6Hb11priqsfwKPX4yC71uugY9ejwDN3I6.3aDGbu__qBsdpK5uydIuWuP3iJbkQzPzBDod5ux9QNU",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2012_15_000_km_8476491382",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2012, 15 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2012 15 000 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 15000
+      },
+      "canonical_key": "listing:avito:8476491382",
+      "mode": "200k",
+      "sent_at": "2026-12-28T04:47:29.792092+00:00",
       "unavailable_checks": 0
     }
   },
