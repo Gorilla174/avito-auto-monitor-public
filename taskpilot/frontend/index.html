@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="TaskPilot — каталог бизнес-автоматизаций и управление задачами">
+  <title>TaskPilot — AI для бизнеса</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>TaskPilot</span></a>
+    <span class="top-note">AI AUTOMATION</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ВАШ ЦИФРОВОЙ ПОМОЩНИК</p>
+        <h1>Поручайте рутину.<br><span>Занимайтесь бизнесом.</span></h1>
+        <p class="hero-copy">Выберите автоматизацию, настройте её один раз и получайте результат в Telegram.</p>
+      </div>
+      <div class="hero-orb" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">ВАШ АККАУНТ</p><h2>Рабочее пространство</h2></div>
+      <span class="muted">Новая система аккаунтов · тестовая версия</span>
+    </section>
+    <section class="panel account-panel" id="account-panel">
+      <div class="account-grid">
+        <form id="register-form" class="account-form">
+          <h3>Создать аккаунт</h3>
+          <label>Email<input id="register-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.ru"></label>
+          <label>Пароль<input id="register-password" type="password" autocomplete="new-password" minlength="12" required maxlength="256" placeholder="Минимум 12 символов"></label>
+          <label>Название компании<input id="register-workspace" required minlength="2" maxlength="80" placeholder="Моя компания"></label>
+          <button class="button primary" type="submit">Зарегистрироваться</button>
+        </form>
+        <form id="login-form" class="account-form">
+          <h3>Уже есть аккаунт?</h3>
+          <label>Email<input id="login-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.ru"></label>
+          <label>Пароль<input id="login-password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Ваш пароль"></label>
+          <button class="button secondary" type="submit">Войти</button>
+          <button id="resend-verification-btn" class="small-btn" type="button">Отправить письмо подтверждения повторно</button>
+          <button id="password-reset-btn" class="small-btn" type="button">Забыли пароль?</button>
+          <p class="muted">Вход доступен только после подтверждения email. Сессия хранится в защищённой HttpOnly cookie.</p>
+        </form>
+      </div>
+      <div id="account-state" class="account-state">
+        <p id="account-status" class="status-text">Вы не вошли в аккаунт.</p>
+        <section id="plan-panel" class="plan-panel" hidden aria-live="polite">
+          <div class="plan-panel-head"><div><p class="eyebrow">ТАРИФ И ЛИМИТЫ</p><strong id="plan-title">Бесплатный тариф</strong></div><span id="plan-status" class="tag">Активен</span></div>
+          <div id="plan-usage" class="plan-usage"></div>
+          <p id="plan-note" class="muted">Оплата пока не подключена. Тарифы и лимиты используются в тестовом режиме.</p>
+        </section>
+        <div id="workspace-list"></div>
+        <label id="workspace-picker-wrap" hidden>Текущее рабочее пространство
+          <select id="workspace-picker"></select>
+        </label>
+        <form id="workspace-form" class="workspace-create" hidden>
+          <input id="workspace-name" minlength="2" maxlength="80" required placeholder="Название нового рабочего пространства">
+          <button class="button secondary" type="submit">Добавить</button>
+        </form>
+        <section id="telegram-panel" class="telegram-panel" hidden>
+          <div><p class="eyebrow">КАНАЛ УВЕДОМЛЕНИЙ</p><h3>Telegram компании</h3></div>
+          <p id="telegram-status" class="muted">Проверяем подключение...</p>
+          <div class="telegram-actions">
+            <button id="telegram-pair-btn" class="button secondary" type="button">Создать код подключения</button>
+            <button id="telegram-disconnect-btn" class="small-btn" type="button" hidden>Отключить Telegram</button>
+          </div>
+          <div id="telegram-pair-result" class="invite-result" hidden>
+            <p class="muted">Открой <strong>@TaskPilotAI2026Bot</strong> в Telegram и отправь ему команду:</p>
+            <code id="telegram-pair-command"></code>
+            <p class="muted">Код действует 10 минут и используется один раз.</p>
+            <button id="copy-telegram-pair-btn" class="small-btn" type="button">Скопировать команду</button>
+          </div>
+        </section>
+        <section id="webhook-panel" class="webhook-panel" hidden>
+          <div><p class="eyebrow">ИНТЕГРАЦИИ</p><h3>Входящие события из CRM и других сервисов</h3></div>
+          <p class="muted">Создай защищённый адрес для внешней системы. Когда CRM отправит JSON-событие, TaskPilot перешлёт его в Telegram компании.</p>
+          <form id="webhook-form" class="webhook-form">
+            <input id="webhook-name" minlength="2" maxlength="80" required placeholder="Например: Заявки из CRM">
+            <button id="webhook-create-btn" class="button secondary" type="submit">Создать webhook</button>
+          </form>
+          <div id="webhook-list" class="webhook-list"></div>
+          <div id="webhook-created" class="invite-result" hidden>
+            <p class="muted">Секрет показывается только один раз. Сохрани его в настройках внешней системы.</p>
+            <strong>Адрес</strong><code id="webhook-endpoint"></code>
+            <strong>Ключ</strong><code id="webhook-auth"></code>
+            <strong>Пример запроса</strong><pre id="webhook-curl"></pre>
+            <button id="copy-webhook-config-btn" class="small-btn" type="button">Скопировать настройки</button>
+          </div>
+        </section>
+        <section id="workflow-panel" class="webhook-panel" hidden>
+          <div><p class="eyebrow">УНИВЕРСАЛЬНЫЙ КОНСТРУКТОР</p><h3>Сценарии автоматизации</h3></div>
+          <p class="muted">Собери цепочку из триггера, условий и действий. Сначала сохрани черновик и проверь его тестовыми данными. Доступны запуск по webhook, вручную или по расписанию, визуальные условия и действия Telegram/журнал.</p>
+          <form id="workflow-form" class="form-grid">
+            <label>Название сценария<input id="workflow-name" minlength="2" maxlength="80" required placeholder="Например: Уведомлять о важных заявках"></label>
+            <label>Описание (необязательно)<input id="workflow-description" maxlength="500" placeholder="Кратко опиши назначение сценария"></label>
+            <label>Когда запускать
+              <select id="workflow-trigger"><option value="webhook">Когда приходит событие webhook</option><option value="manual">По ручному запуску</option><option value="schedule">По расписанию</option></select>
+            </label>
+            <div class="condition-builder">
+              <div class="condition-builder-head"><strong>Условия запуска</strong><button id="add-condition-btn" class="small-btn" type="button">Добавить условие</button></div>
+              <div id="workflow-condition-builder" class="condition-rows"></div>
+              <p class="muted">Укажи путь к полю события, например lead.score. Если условий нет — сценарий принимает все события.</p>
+            </div>
+            <label>Как проверять условия
+              <select id="workflow-condition-mode"><option value="all">Все условия должны совпасть (И)</option><option value="any">Достаточно одного совпадения (ИЛИ)</option></select>
+            </label>
+            <label id="workflow-schedule-wrap" hidden>Интервал расписания в минутах (от 15 до 43200)
+              <input id="workflow-interval" type="number" min="15" max="43200" step="1" value="60">
+            </label>
+            <div class="condition-builder">
+              <div class="condition-builder-head"><strong>Последовательность действий</strong><button id="add-workflow-action" class="small-btn" type="button">Добавить действие</button></div>
+              <div id="workflow-actions" class="workflow-actions"></div>
+              <p class="muted">До 20 действий. Они выполняются по порядку; можно менять порядок стрелками.</p>
+            </div>
+            <p id="integration-roadmap" class="muted"></p>
+            <div class="form-footer"><p class="muted">Поддерживаются безопасные переменные вида {{lead.name}}. Код и произвольные команды не выполняются.</p><div class="workflow-form-actions"><button id="workflow-cancel-edit" class="button secondary" type="button" hidden>Отменить редактирование</button><button id="workflow-create-btn" class="button secondary" type="submit">Сохранить черновик</button></div></div>
+          </form>
+          <div class="invite-result">
+            <label>Тестовые данные (JSON)
+              <textarea id="workflow-test-payload" rows="3">{"lead":{"name":"Тестовая заявка","score":75}}</textarea>
+            </label>
+            <p class="muted">Проверка не отправляет сообщения — она показывает, какие действия будут выполнены.</p>
+          </div>
+          <div id="workflow-list" class="webhook-list"></div>
+        </section>
+        <section id="connections-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">ПОДКЛЮЧЕНИЯ СЕРВИСОВ</p><h3>Интеграции компании</h3></div></div>
+          <p class="muted">Секреты шифруются на сервере и не показываются повторно. Создавать, менять и удалять подключения могут владелец и администратор.</p>
+          <form id="connection-form" class="invite-form">
+            <h4>Добавить подключение</h4>
+            <label>Тип сервиса
+              <select id="connection-provider">
+                <option value="smtp">Почта SMTP</option>
+                <option value="http_bearer">Внешний HTTPS API (Bearer)</option>
+              </select>
+            </label>
+            <label>Название подключения<input id="connection-name" required minlength="2" maxlength="80" placeholder="Например, Основная почта"></label>
+            <div id="connection-smtp-fields">
+              <label>SMTP-сервер<input id="connection-smtp-host" maxlength="253" placeholder="smtp.example.com"></label>
+              <label>Порт<input id="connection-smtp-port" type="number" min="465" max="587" step="1" value="587"></label>
+              <p class="muted">Поддерживаются только защищённые порты 465 и 587 (TLS обязателен).</p>
+              <label>Email отправителя<input id="connection-smtp-sender" type="email" maxlength="254" placeholder="robot@example.com"></label>
+              <label>Логин<input id="connection-smtp-user" autocomplete="off"></label>
+              <label>Пароль приложения<input id="connection-smtp-pass" type="password" autocomplete="new-password"></label>
+            </div>
+            <div id="connection-http-fields" hidden>
+              <label>HTTPS API URL<input id="connection-http-url" type="url" placeholder="https://api.example.com"></label>
+              <label>Bearer-токен<input id="connection-http-token" type="password" autocomplete="new-password"></label>
+            </div>
+            <button id="connection-create-btn" class="button secondary" type="submit">Сохранить подключение</button>
+          </form>
+          <div id="connections-list" class="webhook-list"></div>
+          <p id="connections-status" class="status-text" role="status"></p>
+          <p class="muted">Пока сохраняются и изолируются реквизиты подключения. Реальная отправка почты и внешние API-вызовы будут включены после сетевых проверок и тестирования провайдеров.</p>
+        </section>
+        <section id="team-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
+          <div id="team-members" class="team-members"></div>
+          <form id="invite-form" class="invite-form">
+            <h4>Пригласить сотрудника</h4>
+            <input id="invite-email" type="email" required maxlength="254" placeholder="employee@company.ru">
+            <select id="invite-role">
+              <option value="member">Сотрудник</option>
+              <option value="viewer">Наблюдатель</option>
+              <option value="admin">Администратор</option>
+            </select>
+            <button class="button secondary" type="submit">Создать приглашение</button>
+          </form>
+          <div id="invite-result" class="invite-result" hidden>
+            <p class="muted">Передай этот одноразовый токен сотруднику. Он должен войти в TaskPilot под указанным email и принять приглашение.</p>
+            <code id="invite-token"></code>
+            <button id="copy-invite-btn" class="small-btn" type="button">Скопировать токен</button>
+          </div>
+          <form id="accept-invite-form" class="invite-form">
+            <h4>Принять приглашение</h4>
+            <input id="accept-invite-token" required minlength="20" maxlength="256" placeholder="Вставь токен приглашения">
+            <button class="button secondary" type="submit">Присоединиться</button>
+          </form>
+          <p class="muted">Приглашения действуют 72 часа и принимаются один раз. Отправка email пока не подключена.</p>
+        </section>
+        <section id="audit-panel" class="team-panel" hidden>
+          <div class="section-head"><div><p class="eyebrow">БЕЗОПАСНОСТЬ</p><h3>Журнал действий компании</h3></div>
+            <button id="audit-refresh-btn" class="small-btn" type="button">Обновить</button></div>
+          <div id="audit-events" class="webhook-list"></div>
+          <p class="muted">Записываются изменения ролей, приглашения сотрудников, сценариев и подключений. Секреты и содержимое запросов не сохраняются.</p>
+        </section>
+        <button id="logout-btn" class="small-btn" type="button" hidden>Выйти</button>
+      </div>
+      <p class="muted">Важно: это ранняя разработка. Не используй здесь пароль от других сервисов и не храни реальные данные клиентов.</p>
+    </section>
+
+    <section class="connect panel" id="connect-panel">
+      <div>
+        <h2>Режим разработчика (старый прототип)</h2>
+        <p class="muted">Оставлен для проверки старого тестового контура. Клиентские аккаунты пока не управляют задачами.</p>
+      </div>
+      <div class="connect-row">
+        <input id="api-key" type="password" placeholder="TASKPILOT_API_KEY" autocomplete="off">
+        <button id="connect-btn" class="button primary">Подключить</button>
+      </div>
+      <p id="connection-status" class="status-text">Не подключено</p>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">КАТАЛОГ</p><h2>Что поручим TaskPilot?</h2></div>
+      <span class="muted">MVP 0.1</span>
+    </section>
+    <label class="catalog-search-label" for="catalog-search">Найти автоматизацию
+      <input id="catalog-search" type="search" maxlength="100" placeholder="Например: заявки, напоминания, отчёты">
+    </label>
+    <div id="catalog-filters" class="catalog-filters" aria-label="Категории каталога"></div>
+    <section id="catalog" class="catalog-grid">
+      <article class="catalog-card skeleton"></article>
+      <article class="catalog-card skeleton"></article>
+      <article class="catalog-card skeleton"></article>
+    </section>
+
+
+    <section class="section-head">
+      <div><p class="eyebrow">КОНСТРУКТОР РЕШЕНИЙ</p><h2>Какую задачу решить?</h2></div>
+      <span class="muted">Первый прототип</span>
+    </section>
+    <section class="panel builder-panel">
+      <p class="muted">Опиши своими словами, что должна делать система. TaskPilot подберёт зарегистрированный тип автоматизации, покажет ограничения и подготовит черновик настройки.</p>
+      <p id="planner-ai-status" class="muted" role="status">Проверяем подключение ИИ…</p>
+      <p class="muted">Не отправляй в запросах пароли, API-ключи и персональные данные клиентов. При подключённом ИИ текст задачи передаётся внешнему провайдеру.</p>
+      <form id="planner-form" class="form-grid">
+        <label for="planner-request">Задача компании
+          <textarea id="planner-request" minlength="10" maxlength="2000" required placeholder="Например: напоминай каждый день в 9 утра проверить новые заявки и отправляй сообщение в Telegram."></textarea>
+        </label>
+        <div class="form-footer">
+          <p class="muted">Пока работает безопасный разбор по правилам. Новые типы автоматизаций будут добавляться после реализации и тестирования.</p>
+          <button id="planner-submit" class="button primary" type="submit">Разобрать задачу</button>
+        </div>
+      </form>
+      <div id="planner-result" class="planner-result" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="ai-usage-panel" class="panel" hidden>
+      <div class="section-head"><div><p class="eyebrow">КОНТРОЛЬ РАСХОДОВ</p><h2>Использование ИИ</h2></div></div>
+      <div id="ai-usage-summary" class="muted">Загрузка статистики…</div>
+      <div id="ai-usage-providers"></div>
+      <p id="ai-usage-note" class="muted"></p>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">ВАШИ ПРОЦЕССЫ</p><h2>Мои задачи</h2></div>
+      <button id="refresh-btn" class="button secondary">Обновить</button>
+    </section>
+    <section id="tasks" class="tasks panel">
+      <p class="muted">Подключите рабочее пространство, чтобы увидеть задачи.</p>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">РУЧНАЯ НАСТРОЙКА · ТЕСТ</p><h2>Параметры напоминания</h2></div>
+    </section>
+    <form id="task-form" class="panel form-grid">
+      <label>Название задачи<input id="task-name" maxlength="80" required placeholder="Например, ежедневный контроль"></label>
+      <label>Что отправлять в Telegram?<textarea id="task-message" maxlength="1500" required placeholder="Напоминание: проверить новые заявки и обновить отчёт."></textarea></label>
+      <label>Повторять каждые
+        <select id="task-interval">
+          <option value="60">1 час</option>
+          <option value="360">6 часов</option>
+          <option value="720">12 часов</option>
+          <option value="1440" selected>24 часа</option>
+          <option value="10080">7 дней</option>
+        </select>
+      </label>
+      <div class="form-footer">
+        <p class="muted">Сейчас сохраняется конфигурация автоматизации в выбранном рабочем пространстве. Автоматическое исполнение клиентских задач будет включено после запуска отдельного защищённого обработчика.</p>
+        <button class="button primary" type="submit">Сохранить автоматизацию</button>
+      </div>
+      <p id="form-status" class="status-text" role="status"></p>
+    </form>
+
+    <footer><span>TaskPilot AI · Prototype 0.1</span><span>Создано для автоматизации бизнеса</span></footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
