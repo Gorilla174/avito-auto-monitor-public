@@ -977,8 +977,12 @@
               const label = jobLabels[job.status] || job.status;
               const attempts = "попытка " + job.attempts + "/" + job.max_attempts;
               const error = job.last_error ? " · код: " + job.last_error : "";
+              const resumeButton = job.status === "dead" && job.resume_supported
+                ? " <button type=\\"button\\" class=\\"resume-dead-job\\" data-job-id=\\"" +
+                  escapeHtml(job.id) + "\\">Безопасно продолжить</button>"
+                : "";
               return "<p>" + escapeHtml(when) + " · " + escapeHtml(label) + " · " +
-                escapeHtml(attempts) + escapeHtml(error) + "</p>";
+                escapeHtml(attempts) + escapeHtml(error) + resumeButton + "</p>";
             }).join("")
           : "<p>Заданий в очереди пока нет.</p>";
         const unresolvedHtml = unresolved.length
@@ -1008,6 +1012,22 @@
                 " · шаг " + (Number(resolveButton.dataset.stepIndex) + 1) + " · подтверждено администратором";
             } catch (error) {
               resolveButton.disabled = false;
+              setStatus($("account-status"), error.message, "error");
+            }
+          });
+        });
+        block.querySelectorAll(".resume-dead-job").forEach(resumeButton => {
+          resumeButton.addEventListener("click", async () => {
+            if (!confirm("Продолжить этот запуск с сохранением уже выполненных шагов? Неопределённые внешние действия должны быть сначала подтверждены администратором.")) return;
+            resumeButton.disabled = true;
+            try {
+              await customerApi(base + "/jobs/" + encodeURIComponent(resumeButton.dataset.jobId) + "/resume", {
+                method: "POST"
+              });
+              resumeButton.textContent = "Возобновлено · в очереди";
+              setStatus($("account-status"), "Запуск поставлен в очередь. Уже выполненные действия повторно отправляться не должны.", "success");
+            } catch (error) {
+              resumeButton.disabled = false;
               setStatus($("account-status"), error.message, "error");
             }
           });
