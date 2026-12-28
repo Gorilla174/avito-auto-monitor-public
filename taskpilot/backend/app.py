@@ -2195,6 +2195,19 @@ def _migration_token_matches(supplied: str, expected: str | None = None) -> bool
     return bool(configured and len(configured) >= 32 and hmac.compare_digest(supplied, configured))
 
 
+def _migration_child_environment(
+    migration_url: str,
+    source_path: str | Path,
+    parent_environment: dict[str, str] | None = None,
+) -> dict[str, str]:
+    """Build an isolated child-process environment without mutating the live app."""
+    child = dict(os.environ if parent_environment is None else parent_environment)
+    child["TASKPILOT_MIGRATION_DATABASE_URL"] = migration_url
+    child["TASKPILOT_SQLITE_SOURCE"] = str(Path(source_path).resolve())
+    child["DATABASE_URL"] = migration_url
+    return child
+
+
 def _start_background_runtime() -> None:
     global WORKER_THREAD, CUSTOMER_WORKER_THREAD
     STOP_EVENT.clear()
@@ -2297,10 +2310,7 @@ async def run_database_migration(request: Request) -> HTMLResponse:
                 allow_submit=False,
             )
 
-        child_env = os.environ.copy()
-        child_env["TASKPILOT_MIGRATION_DATABASE_URL"] = migration_url
-        child_env["TASKPILOT_SQLITE_SOURCE"] = str(DB_PATH.resolve())
-        child_env["DATABASE_URL"] = migration_url
+        child_env = _migration_child_environment(migration_url, DB_PATH)
         command = [sys.executable, str(script_path)]
         completed = await asyncio.to_thread(
             subprocess.run,
