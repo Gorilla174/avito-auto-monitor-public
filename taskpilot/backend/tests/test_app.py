@@ -268,7 +268,7 @@ class TaskPilotMvpTests(unittest.TestCase):
         customer, workflow_id = self._create_active_http_workflow("dispatch-replay@example.com")
         calls = []
 
-        def send(action, payload, dry_run, idempotency_key=None):
+        def send(workspace_id, action, payload, dry_run, idempotency_key=None):
             calls.append(idempotency_key)
             return {"type": "http_request", "status": 200, "data": {"ok": True}}
 
@@ -324,7 +324,7 @@ class TaskPilotMvpTests(unittest.TestCase):
         customer, workflow_id = self._create_active_http_workflow("dispatch-fingerprint@example.com")
         calls = []
 
-        def send(action, payload, dry_run, idempotency_key=None):
+        def send(workspace_id, action, payload, dry_run, idempotency_key=None):
             calls.append(action["path"])
             return {"type": "http_request", "status": 200}
 
