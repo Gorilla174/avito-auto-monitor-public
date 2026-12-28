@@ -4657,7 +4657,9 @@
     "200k|listing:drom:388686359",
     "200k|listing:drom:906766140",
     "200k|246128657.html",
-    "200k|listing:drom:246128657"
+    "200k|listing:drom:246128657",
+    "200k|531775556.html",
+    "200k|listing:drom:531775556"
   ],
   "messages": {
     "avito:8497548831": {
@@ -55976,6 +55978,32 @@
       "canonical_key": "listing:drom:246128657",
       "mode": "200k",
       "sent_at": "2026-12-28T13:33:15.898367+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|531775556.html": {
+      "message_id": 4841,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Very A13, 2011 1.5 MT VR14LX 1.5 л (109 л.с.) , бензин , механика , передний , 183 574 км 109 000 ₽ Челябинск 5 ми\\n💰 Цена: 109,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/very/531775556.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/jm6aIwcS0xDuCg3hXyA_d6jgsCE81HOAEk3EdAp_Qa7jdnAO021DiyafVEHtT6gk7hYvkS6Jm2_Z_IOc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/very/531775556.html",
+      "source": "Drom",
+      "title": "Chery Very A13, 2011 1.5 MT VR14LX 1.5 л (109 л.с.) , бензин , механика , передний , 183 574 км 109 000 ₽ Челябинск 5 ми",
+      "price": 109000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery very a13 2011 1 5 mt vr14lx 1 5 л 109 л с бензин механика передний 183 574 км 109 000 челябинск 5 ми",
+        "price": 109000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 183574
+      },
+      "canonical_key": "listing:drom:531775556",
+      "mode": "200k",
+      "sent_at": "2026-12-28T13:37:50.030341+00:00",
       "unavailable_checks": 0
     }
   },
