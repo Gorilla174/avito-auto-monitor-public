@@ -73,6 +73,13 @@ if FADEHOST_VOLUME_AVAILABLE and (
 else:
     LEGACY_DB_PATH = None
     DB_PATH = CONFIGURED_DB_PATH
+
+# The one-deploy migration writes this protected URL file on the persistent volume.
+# DATABASE_URL from the platform environment always takes precedence.
+os.environ.setdefault(
+    "TASKPILOT_DATABASE_URL_FILE",
+    str(DB_PATH.parent / ".taskpilot-postgres-url"),
+)
 API_KEY = os.getenv("TASKPILOT_API_KEY", "")
 TELEGRAM_TOKEN = os.getenv("TASKPILOT_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TASKPILOT_CHAT_ID", "")
@@ -507,12 +514,9 @@ async def lifespan(_: FastAPI):
     prepare_persistent_database()
     marker_state = _read_migration_marker()
     rollback_requested = os.getenv("TASKPILOT_ALLOW_SQLITE_ROLLBACK", "").lower() == "true"
-    if (
-        not configured_database_url()
-        and marker_state == "complete"
-        and rollback_requested
-    ):
+    if marker_state == "complete" and rollback_requested and not os.getenv("DATABASE_URL", "").strip():
         # Explicit operator opt-in is required before resuming the pre-migration SQLite copy.
+        _remove_database_url_override()
         _remove_migration_marker()
         os.environ.pop("TASKPILOT_ALLOW_SQLITE_ROLLBACK", None)
         marker_state = None
@@ -2177,8 +2181,37 @@ app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 
 
 MIGRATION_MARKER_PATH = DB_PATH.parent / ".taskpilot-postgres-migration"
+DATABASE_URL_OVERRIDE_PATH = DB_PATH.parent / ".taskpilot-postgres-url"
 MIGRATION_THREAD: threading.Thread | None = None
 MIGRATION_LAST_MESSAGE = ""
+
+
+def _write_database_url_override(database_url: str) -> None:
+    """Persist the verified PostgreSQL URL securely so cutover needs no second deploy."""
+    from postgres_database import configured_database_url
+
+    configured_database_url({"DATABASE_URL": database_url})
+    DATABASE_URL_OVERRIDE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = DATABASE_URL_OVERRIDE_PATH.with_name(DATABASE_URL_OVERRIDE_PATH.name + ".tmp")
+    descriptor = os.open(str(temporary), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(database_url + "\\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, 0o600)
+        os.replace(temporary, DATABASE_URL_OVERRIDE_PATH)
+        directory_fd = os.open(str(DATABASE_URL_OVERRIDE_PATH.parent), os.O_RDONLY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _remove_database_url_override() -> None:
+    DATABASE_URL_OVERRIDE_PATH.unlink(missing_ok=True)
 
 
 def _read_migration_marker() -> str | None:
@@ -2232,9 +2265,9 @@ def _migration_html(
 {refresh}<title>TaskPilot — перенос базы</title>
 <body style="font:16px system-ui;max-width:680px;margin:40px auto;padding:0 18px;line-height:1.5">
 <h1>Перенос TaskPilot на PostgreSQL</h1>
-<p>Операция сначала остановит фоновые задания, создаст проверенную копию SQLite,
-затем перенесёт данные и сверит содержимое таблиц. После успеха приложение останется
-в режиме обслуживания до переключения DATABASE_URL и единственного финального Redeploy.</p>
+<p>Операция остановит фоновые задания, создаст проверенную копию SQLite,
+перенесёт данные и сверит содержимое таблиц. После успеха приложение автоматически
+переключится на PostgreSQL и возобновит работу без второго развертывания.</p>
 <p role="status">{safe_message}</p>{form}
 <p><strong>Важно:</strong> не обновляйте и не закрывайте страницу во время переноса.
 Ключ вводится только в это поле и не добавляется в адрес страницы.</p>
@@ -2343,12 +2376,21 @@ def _perform_database_migration() -> None:
             )
             return
 
+        # Persist the private URL only after the child verified every migrated table.
+        # The app then switches its own new connections to PostgreSQL without another deploy.
+        _write_database_url_override(migration_url)
+        from postgres_database import check_postgres_connection
+        if not check_postgres_connection():
+            raise RuntimeError("PostgreSQL health check failed after migration.")
+        init_db()
+        _start_background_runtime()
         _write_migration_marker("complete")
         MIGRATION_COMPLETED = True
+        with MIGRATION_STATE_LOCK:
+            MIGRATION_MAINTENANCE.clear()
         MIGRATION_LAST_MESSAGE = (
-            "УСПЕХ: перенос данных и проверка содержимого завершены. Создана резервная копия SQLite. "
-            "Приложение остаётся в режиме обслуживания. Теперь можно установить DATABASE_URL "
-            "и выполнить финальный Redeploy."
+            "УСПЕХ: перенос и проверка завершены. TaskPilot уже переключён на PostgreSQL "
+            "и возобновил работу без второго развертывания. Резервная копия SQLite сохранена."
         )
     except subprocess.TimeoutExpired:
         logging.error("TaskPilot database migration subprocess timed out; maintenance marker retained.")
@@ -2360,8 +2402,11 @@ def _perform_database_migration() -> None:
     except Exception as exc:
         logging.exception("TaskPilot protected migration worker failed: %s", type(exc).__name__)
         if marker_written and subprocess_started:
-            # The child may have committed before the transport/process error.
-            # Keep the durable marker and maintenance mode until an operator verifies state.
+            # The child may have committed; never resume SQLite or retry automatically.
+            try:
+                _stop_background_runtime()
+            except Exception:
+                logging.exception("TaskPilot workers could not be stopped after cutover error.")
             MIGRATION_LAST_MESSAGE = (
                 "Состояние переноса требует проверки. Приложение оставлено в режиме обслуживания; "
                 "не запускайте перенос повторно."
