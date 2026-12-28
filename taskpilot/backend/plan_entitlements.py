@@ -19,6 +19,7 @@ PLANS: dict[str, dict[str, Any]] = {
             "reminders": 3,
             "connections": 2,
             "members": 1,
+            "ai_requests": 20,
         },
     },
     "starter": {
@@ -29,6 +30,7 @@ PLANS: dict[str, dict[str, Any]] = {
             "reminders": 15,
             "connections": 5,
             "members": 3,
+            "ai_requests": 200,
         },
     },
     "business": {
@@ -39,6 +41,7 @@ PLANS: dict[str, dict[str, Any]] = {
             "reminders": 100,
             "connections": 25,
             "members": 15,
+            "ai_requests": 1000,
         },
     },
     "professional": {
@@ -49,6 +52,7 @@ PLANS: dict[str, dict[str, Any]] = {
             "reminders": 500,
             "connections": 100,
             "members": 100,
+            "ai_requests": 5000,
         },
     },
 }
@@ -86,10 +90,16 @@ def _usage(conn: sqlite3.Connection, workspace_id: str) -> dict[str, int]:
         "connections": ("workspace_integrations", "workspace_id=?"),
         "members": ("workspace_memberships", "workspace_id=?"),
     }
+    month_start = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
     result: dict[str, int] = {}
     for key, (table, where) in counts.items():
         row = conn.execute(f"SELECT COUNT(*) FROM {table} WHERE {where}", (workspace_id,)).fetchone()
         result[key] = int(row[0])
+    ai_row = conn.execute(
+        "SELECT COUNT(*) FROM workspace_ai_usage WHERE workspace_id=? AND created_at>=?",
+        (workspace_id, month_start),
+    ).fetchone()
+    result["ai_requests"] = int(ai_row[0])
     return result
 
 
@@ -133,3 +143,21 @@ def require_capacity(conn: sqlite3.Connection, workspace_id: str, resource: str)
     limit = snapshot["limits"][resource]
     if used >= limit:
         raise QuotaExceeded(resource, limit, used)
+
+
+def reserve_ai_request(conn: sqlite3.Connection, workspace_id: str, user_id: str, request_id: str, created_at: str) -> None:
+    """Atomically reserve one monthly planner request before calling an AI provider."""
+    conn.execute("BEGIN IMMEDIATE")
+    snapshot = workspace_entitlements(conn, workspace_id)
+    used = snapshot["usage"]["ai_requests"]
+    limit = snapshot["limits"]["ai_requests"]
+    if used >= limit:
+        conn.rollback()
+        raise QuotaExceeded("ai_requests", limit, used)
+    conn.execute(
+        """INSERT INTO workspace_ai_usage
+           (id, workspace_id, user_id, provider, status, created_at)
+           VALUES (?, ?, ?, 'pending', 'pending', ?)""",
+        (request_id, workspace_id, user_id, created_at),
+    )
+    conn.commit()
