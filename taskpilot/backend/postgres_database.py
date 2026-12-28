@@ -84,7 +84,7 @@ def translate_sql(query: str) -> str | None:
         return None
     if upper.startswith("PRAGMA QUICK_CHECK"):
         return "SELECT 'ok' AS integrity_check"
-    match = re.fullmatch(r"PRAGMA\\s+table_info\\(['\\"]?([A-Za-z_][A-Za-z0-9_]*)['\\"]?\\)\\s*;?", raw, re.I)
+    match = re.fullmatch(r"PRAGMA\s+table_info\(['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?\)\s*;?", raw, re.I)
     if match:
         table = match.group(1).replace("'", "''")
         return (
@@ -97,15 +97,15 @@ def translate_sql(query: str) -> str | None:
     if upper.startswith("BEGIN IMMEDIATE"):
         return "BEGIN; SELECT pg_advisory_xact_lock(741928364)"
     if "COLLATE NOCASE" in upper:
-        raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*\\?\\s+COLLATE\\s+NOCASE",
-                     r"LOWER(\\1)=LOWER(?)", raw, flags=re.I)
-    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+NOT NULL\\s+UNIQUE\\s+COLLATE\\s+NOCASE",
-                 r"\\1 TEXT NOT NULL UNIQUE", raw, flags=re.I)
-    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+PRIMARY KEY\\s+COLLATE\\s+NOCASE",
-                 r"\\1 TEXT PRIMARY KEY", raw, flags=re.I)
-    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\s+TEXT\\s+NOT NULL\\s+COLLATE\\s+NOCASE",
-                 r"\\1 TEXT NOT NULL", raw, flags=re.I)
-    raw = re.sub(r"\\b([A-Za-z_][A-Za-z0-9_]*)\\.rowid\\b", r"\\1.created_at", raw, flags=re.I)
+        raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\?\s+COLLATE\s+NOCASE",
+                     r"LOWER(\1)=LOWER(?)", raw, flags=re.I)
+    raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\s+TEXT\s+NOT NULL\s+UNIQUE\s+COLLATE\s+NOCASE",
+                 r"\1 TEXT NOT NULL UNIQUE", raw, flags=re.I)
+    raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\s+TEXT\s+PRIMARY KEY\s+COLLATE\s+NOCASE",
+                 r"\1 TEXT PRIMARY KEY", raw, flags=re.I)
+    raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\s+TEXT\s+NOT NULL\s+COLLATE\s+NOCASE",
+                 r"\1 TEXT NOT NULL", raw, flags=re.I)
+    raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\.rowid\b", r"\1.created_at", raw, flags=re.I)
     return raw.replace("?", "%s")
 
 
