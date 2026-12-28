@@ -32,7 +32,7 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
                     "POSTGRES-INTEGRATION@example.test",
                     "A-long-test-password-2026",
                 )
-                self.assertEqual(login["user"]["id"], user["user_id"])
+                self.assertEqual(login["user_id"], user["user_id"])
                 self.assertEqual(
                     conn.execute("SELECT COUNT(*) FROM workspace_memberships").fetchone()[0],
                     1,
