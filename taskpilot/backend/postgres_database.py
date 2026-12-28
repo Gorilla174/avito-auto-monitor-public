@@ -105,6 +105,7 @@ def translate_sql(query: str) -> str | None:
                  r"\1 TEXT PRIMARY KEY", raw, flags=re.I)
     raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\s+TEXT\s+NOT NULL\s+COLLATE\s+NOCASE",
                  r"\1 TEXT NOT NULL", raw, flags=re.I)
+    raw = re.sub(r"\bBLOB\b", "BYTEA", raw, flags=re.I)
     raw = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)\.rowid\b", r"\1.created_at", raw, flags=re.I)
     return raw.replace("?", "%s")
 
