@@ -4551,7 +4551,9 @@
     "200k|258285024.html",
     "200k|listing:drom:258285024",
     "200k|avito:8618852079",
-    "200k|listing:avito:8618852079"
+    "200k|listing:avito:8618852079",
+    "200k|avito:8573697180",
+    "200k|listing:avito:8573697180"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54492,6 +54494,32 @@
       "canonical_key": "listing:avito:8618852079",
       "mode": "200k",
       "sent_at": "2026-12-28T00:47:36.153927+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573697180": {
+      "message_id": 4731,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2003, 270 000 км\\n💰 Цена: 50,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2003_270_000_km_8573697180",
+      "photo_url": "https://b20.img.avito.st/image/1/1.c-mKmba43wC8Ll0N4MgbzPo53QY0OF0WvDXdAjow1wo8.o6MOIjqm3S0FtDr4YtLwEFOa_EhzTSIbHZ426VtKhXU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2112_1.5_mt_2003_270_000_km_8573697180",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2003, 270 000 км",
+      "price": 50000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2003 270 000 км",
+        "price": 50000,
+        "location": "екатеринбург",
+        "year": 2003,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:avito:8573697180",
+      "mode": "200k",
+      "sent_at": "2026-12-28T02:47:43.409135+00:00",
       "unavailable_checks": 0
     }
   },
