@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from workflow_engine import (
     init_workflow_db, validate_workflow, condition_matches, render_message,
-    create_workflow, get_workflow, set_workflow_status, record_run, finish_run, list_runs, claim_due_workflows
+    create_workflow, update_workflow, get_workflow, set_workflow_status, record_run, finish_run, list_runs, claim_due_workflows
 )
 
 
@@ -32,6 +32,35 @@ class WorkflowEngineTests(unittest.TestCase):
         self.assertEqual(item["status"], "draft")
         self.assertEqual(item["config"]["trigger"]["type"], "webhook")
         self.assertIsNone(get_workflow(self.conn, "other", item["id"]))
+
+    def test_update_workflow_versioning_and_validation(self):
+        item = create_workflow(self.conn, "w1", "u1", "Сценарий", "", self.config, self.now)
+        updated_config = {
+            "trigger": {"type": "manual"}, "conditions": [],
+            "actions": [
+                {"type": "log", "message": "Первый шаг"},
+                {"type": "telegram_message", "message": "Второй шаг {{lead.name}}"},
+            ],
+        }
+        updated = update_workflow(
+            self.conn, "w1", item["id"], "Обновлённый сценарий", "Описание",
+            updated_config, 1, self.now
+        )
+        self.assertEqual(updated["version"], 2)
+        self.assertEqual(len(updated["config"]["actions"]), 2)
+        self.assertEqual(updated["trigger_type"], "manual")
+        with self.assertRaises(RuntimeError):
+            update_workflow(self.conn, "w1", item["id"], "Устаревшая правка", "",
+                            self.config, 1, self.now)
+        self.assertIsNone(update_workflow(self.conn, "other", item["id"], "Чужой", "",
+                                          self.config, 2, self.now))
+
+    def test_active_workflow_must_be_paused_before_edit(self):
+        item = create_workflow(self.conn, "w1", "u1", "Активный", "", self.config, self.now)
+        set_workflow_status(self.conn, "w1", item["id"], "active", self.now)
+        with self.assertRaises(ValueError):
+            update_workflow(self.conn, "w1", item["id"], "Нельзя менять", "",
+                            self.config, 1, self.now)
 
     def test_rejects_unknown_action_and_code_fields(self):
         with self.assertRaises(ValueError):
