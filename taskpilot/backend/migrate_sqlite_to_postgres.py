@@ -21,8 +21,11 @@ from typing import Any
 
 # A one-off migration URL is scoped to this process and never written to app config.
 _migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
-if _migration_url and not os.getenv("DATABASE_URL"):
-    os.environ["DATABASE_URL"] = _migration_url
+if not _migration_url:
+    raise RuntimeError("TASKPILOT_MIGRATION_DATABASE_URL is required; no migration was started.")
+# Always target the explicitly supplied one-off database, even if the process
+# inherited a different DATABASE_URL from the app environment.
+os.environ["DATABASE_URL"] = _migration_url
 
 from app import DB_PATH, connect, init_db
 
