@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import hmac
 import ipaddress
 import json
@@ -1264,7 +1265,9 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                 if not dry_run and execution_id and action.get("type") in {"email_send", "http_request"}:
                     with db() as ledger_conn:
                         reservation = begin_action_execution(
-                            ledger_conn, workspace_id, execution_id, step_index, now_utc()
+                            ledger_conn, workspace_id, execution_id, step_index,
+                            hashlib.sha256(json.dumps(action, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest(),
+                            now_utc()
                         )
                     if reservation["state"] == "succeeded":
                         planned.append(reservation["result"] or {
