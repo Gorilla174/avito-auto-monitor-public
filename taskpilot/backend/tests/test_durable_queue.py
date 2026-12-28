@@ -122,7 +122,7 @@ class DurableQueueTests(unittest.TestCase):
         self.assertTrue(complete_action_execution(
             self.conn, "w1", "job-1", 0, {"type": "http_request", "status": 200}, self.now
         ))
-        replay = begin_action_execution(self.conn, "w1", "job-1", 0, self.now)
+        replay = begin_action_execution(self.conn, "w1", "job-1", 0, "a" * 64, self.now)
         self.assertEqual(replay["state"], "succeeded")
         self.assertEqual(replay["result"]["status"], 200)
 
@@ -132,7 +132,7 @@ class DurableQueueTests(unittest.TestCase):
         self.assertTrue(mark_action_execution_uncertain(
             self.conn, "w1", "job-2", 1, self.now
         ))
-        replay = begin_action_execution(self.conn, "w1", "job-2", 1, self.now)
+        replay = begin_action_execution(self.conn, "w1", "job-2", 1, "b" * 64, self.now)
         self.assertEqual(replay["state"], "uncertain")
 
     def test_action_config_change_conflicts_with_saved_execution(self):
