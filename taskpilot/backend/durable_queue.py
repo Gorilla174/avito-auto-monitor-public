@@ -38,6 +38,7 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
             max_attempts INTEGER NOT NULL DEFAULT 5,
             available_at TEXT NOT NULL,
             locked_until TEXT,
+            lease_token TEXT,
             last_error TEXT,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL,
@@ -49,6 +50,9 @@ def init_queue_db(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS workflow_jobs_scope_idx
             ON workflow_jobs(workspace_id, workflow_id, created_at DESC);
     """)
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(workflow_jobs)").fetchall()}
+    if "lease_token" not in columns:
+        conn.execute("ALTER TABLE workflow_jobs ADD COLUMN lease_token TEXT")
     conn.commit()
 
 
@@ -141,13 +145,22 @@ def claim_jobs(conn: sqlite3.Connection, now: datetime, limit: int = 10) -> list
            ORDER BY available_at,created_at LIMIT ?""",
         (stamp, stamp, max(1, min(int(limit), 100))),
     ).fetchall()
+    # A worker that crashed on its final attempt must not leave a job running forever.
+    conn.execute(
+        """UPDATE workflow_jobs SET status='dead',locked_until=NULL,lease_token=NULL,
+           last_error='WorkerLeaseExpired',updated_at=?,finished_at=?
+           WHERE status='running' AND locked_until IS NOT NULL AND locked_until<=?
+             AND attempts>=max_attempts""",
+        (stamp, stamp, stamp),
+    )
     claimed: list[dict[str, Any]] = []
     for row in rows:
         job_id = row["id"]
+        lease_token = str(uuid.uuid4())
         conn.execute(
             """UPDATE workflow_jobs SET status='running',attempts=attempts+1,
-               locked_until=?,updated_at=? WHERE id=?""",
-            (lease, stamp, job_id),
+               locked_until=?,lease_token=?,updated_at=? WHERE id=?""",
+            (lease, lease_token, stamp, job_id),
         )
         item = conn.execute("SELECT * FROM workflow_jobs WHERE id=?", (job_id,)).fetchone()
         data = dict(item)
@@ -157,21 +170,21 @@ def claim_jobs(conn: sqlite3.Connection, now: datetime, limit: int = 10) -> list
     return claimed
 
 
-def complete_job(conn: sqlite3.Connection, job_id: str, now: datetime) -> bool:
+def complete_job(conn: sqlite3.Connection, job_id: str, lease_token: str, now: datetime) -> bool:
     cursor = conn.execute(
-        """UPDATE workflow_jobs SET status='succeeded',locked_until=NULL,
+        """UPDATE workflow_jobs SET status='succeeded',locked_until=NULL,lease_token=NULL,
            last_error=NULL,updated_at=?,finished_at=?
-           WHERE id=? AND status='running'""",
-        (_stamp(now), _stamp(now), job_id),
+           WHERE id=? AND status='running' AND lease_token=?""",
+        (_stamp(now), _stamp(now), job_id, lease_token),
     )
     conn.commit()
     return cursor.rowcount == 1
 
 
-def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: datetime, *, retryable: bool = True) -> dict[str, Any] | None:
+def fail_job(conn: sqlite3.Connection, job_id: str, lease_token: str, error_code: str, now: datetime, *, retryable: bool = True) -> dict[str, Any] | None:
     row = conn.execute(
-        "SELECT attempts,max_attempts FROM workflow_jobs WHERE id=? AND status='running'",
-        (job_id,),
+        "SELECT attempts,max_attempts FROM workflow_jobs WHERE id=? AND status='running' AND lease_token=?",
+        (job_id, lease_token),
     ).fetchone()
     if not row:
         return None
@@ -187,9 +200,9 @@ def fail_job(conn: sqlite3.Connection, job_id: str, error_code: str, now: dateti
         available_at = _stamp(now + timedelta(seconds=delay))
         finished_at = None
     conn.execute(
-        """UPDATE workflow_jobs SET status=?,available_at=?,locked_until=NULL,
-           last_error=?,updated_at=?,finished_at=? WHERE id=?""",
-        (status, available_at, safe_error, _stamp(now), finished_at, job_id),
+        """UPDATE workflow_jobs SET status=?,available_at=?,locked_until=NULL,lease_token=NULL,
+           last_error=?,updated_at=?,finished_at=? WHERE id=? AND status='running' AND lease_token=?""",
+        (status, available_at, safe_error, _stamp(now), finished_at, job_id, lease_token),
     )
     conn.commit()
     return {"status": status, "attempts": attempts, "available_at": available_at}
