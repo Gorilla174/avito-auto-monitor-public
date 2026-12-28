@@ -4,11 +4,14 @@ on:
   push:
     branches:
       - feature/taskpilot-mvp
-      - feature/taskpilot-postgresql
   pull_request:
     paths:
       - "taskpilot/**"
       - ".github/workflows/taskpilot-ci.yml"
+
+concurrency:
+  group: taskpilot-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   backend-checks:
