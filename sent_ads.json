@@ -4561,7 +4561,9 @@
     "200k|listing:avito:8476491382",
     "200k|listing:avito:8685450521",
     "200k|listing:telegram:atvochelyabinsk:40492",
-    "200k|tg:AtvoChelyabinsk/40492"
+    "200k|tg:AtvoChelyabinsk/40492",
+    "200k|134156725.html",
+    "200k|listing:drom:134156725"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54632,6 +54634,32 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:40492",
       "mode": "200k",
       "sent_at": "2026-12-28T04:52:17.596453+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|134156725.html": {
+      "message_id": 4743,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2115 Самара, 2005\\n💰 Цена: 99,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2115/134156725.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2115/134156725.html",
+      "source": "Drom",
+      "title": "Лада 2115 Самара, 2005",
+      "price": 99000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2115 самара 2005",
+        "price": 99000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:134156725",
+      "mode": "200k",
+      "sent_at": "2026-12-28T05:37:16.717586+00:00",
       "unavailable_checks": 0
     }
   },
