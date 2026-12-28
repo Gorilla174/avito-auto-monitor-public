@@ -1272,7 +1272,7 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
                         })
                         continue
                     if reservation["state"] != "new":
-                        raise RuntimeError("ActionOutcomeUnknown")
+                        raise ValueError("ActionOutcomeUnknown")
                     try:
                         outcome = execute_registered_action(
                             action, payload, dry_run=False,
