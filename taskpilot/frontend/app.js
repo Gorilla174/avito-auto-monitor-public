@@ -109,7 +109,8 @@
     const plan = await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/plan");
     const labels = {
       workflows: "Сценарии всего", active_workflows: "Активные сценарии",
-      reminders: "Напоминания", connections: "Подключения", members: "Участники"
+      reminders: "Напоминания", connections: "Подключения", members: "Участники",
+      ai_requests: "Запросы планировщика в месяц"
     };
     $("plan-title").textContent = plan.plan_title;
     $("plan-status").textContent = plan.subscription_status === "active" ? "Активен" : plan.subscription_status;
