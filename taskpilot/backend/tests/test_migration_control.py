@@ -54,6 +54,34 @@ class ProtectedMigrationFlowTests(unittest.TestCase):
                 app._remove_migration_marker()
                 self.assertIsNone(app._read_migration_marker())
 
+    def test_postgres_url_override_is_private_and_readable(self):
+        import stat
+        import app
+        from postgres_database import configured_database_url
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / ".taskpilot-postgres-url"
+            with patch.object(app, "DATABASE_URL_OVERRIDE_PATH", path):
+                url = "postgresql://user:pass@db.example.test/taskpilot"
+                app._write_database_url_override(url)
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+                self.assertEqual(
+                    configured_database_url({"TASKPILOT_DATABASE_URL_FILE": str(path)}),
+                    url,
+                )
+                app._remove_database_url_override()
+                self.assertFalse(path.exists())
+
+    def test_postgres_url_override_rejects_permissive_permissions(self):
+        from postgres_database import PostgreSQLConfigurationError, configured_database_url
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / ".taskpilot-postgres-url"
+            path.write_text("postgresql://user:pass@db.example.test/taskpilot", encoding="utf-8")
+            path.chmod(0o644)
+            with self.assertRaises(PostgreSQLConfigurationError):
+                configured_database_url({"TASKPILOT_DATABASE_URL_FILE": str(path)})
+
     def test_migration_page_never_places_token_in_markup_or_url(self):
         import app
 
