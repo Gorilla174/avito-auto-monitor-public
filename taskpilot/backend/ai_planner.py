@@ -42,14 +42,68 @@ PLAN_SCHEMA = {
 }
 
 
+PROVIDERS = {
+    "openrouter": {
+        "label": "OpenRouter",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "key_env": "TASKPILOT_LLM_API_KEY",
+        "model_env": "TASKPILOT_LLM_MODEL",
+        "default_model": "openrouter/free",
+    },
+    "openai": {
+        "label": "OpenAI",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "key_env": "TASKPILOT_OPENAI_API_KEY",
+        "model_env": "TASKPILOT_OPENAI_MODEL",
+        "default_model": "gpt-4o-mini",
+    },
+}
+
+
+def configured_providers() -> list[dict[str, str]]:
+    """Return configured providers in the administrator-defined failover order."""
+    order = [item.strip().lower() for item in os.getenv(
+        "TASKPILOT_LLM_PROVIDER_ORDER", "openrouter,openai"
+    ).split(",") if item.strip()]
+    result = []
+    seen = set()
+    for provider_id in order:
+        config = PROVIDERS.get(provider_id)
+        if not config or provider_id in seen:
+            continue
+        key = os.getenv(config["key_env"], "").strip()
+        if not key:
+            continue
+        model = os.getenv(config["model_env"], config["default_model"]).strip()
+        result.append({
+            "id": provider_id,
+            "label": config["label"],
+            "url": config["url"],
+            "api_key": key,
+            "model": (model or config["default_model"])[:120],
+        })
+        seen.add(provider_id)
+    return result
+
+
 def llm_is_configured() -> bool:
-    return bool(os.getenv("TASKPILOT_LLM_API_KEY", "").strip())
+    return bool(configured_providers())
 
 
 def llm_model_name() -> str:
-    value = os.getenv("TASKPILOT_LLM_MODEL", MODEL_DEFAULT).strip()
-    return value[:120] if value else MODEL_DEFAULT
+    providers = configured_providers()
+    return providers[0]["model"] if providers else MODEL_DEFAULT
 
+
+def llm_provider_status() -> dict[str, Any]:
+    providers = configured_providers()
+    return {
+        "configured": bool(providers),
+        "provider": providers[0]["label"] if providers else "rules_fallback",
+        "model": providers[0]["model"] if providers else None,
+        "fallback_providers": [item["label"] for item in providers[1:]],
+        "mode": "llm" if providers else "rules",
+    }
 
 def _normalise_result(raw: dict[str, Any], request: str) -> dict[str, Any]:
     capability_id = raw.get("capability_id")
@@ -157,15 +211,9 @@ def _normalise_result(raw: dict[str, Any], request: str) -> dict[str, Any]:
     return result
 
 
-def build_ai_plan(request: str) -> dict[str, Any]:
-    """Use OpenRouter when configured; never fail the planning endpoint."""
-    api_key = os.getenv("TASKPILOT_LLM_API_KEY", "").strip()
-    if not api_key:
-        return build_plan(request)
-
-    model = llm_model_name()
+def _request_provider(provider: dict[str, str], request: str) -> dict[str, Any]:
     body = {
-        "model": model,
+        "model": provider["model"],
         "temperature": 0.1,
         "max_tokens": 700,
         "messages": [
@@ -188,32 +236,55 @@ def build_ai_plan(request: str) -> dict[str, Any]:
         },
     }
     encoded = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
-        API_URL,
-        data=encoded,
-        headers={
-            "Authorization": "Bearer " + api_key,
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://taskpilot-ai.fadehost.app",
-            "X-Title": "TaskPilot AI",
-        },
-        method="POST",
+    headers = {
+        "Authorization": "Bearer " + provider["api_key"],
+        "Content-Type": "application/json",
+    }
+    if provider["id"] == "openrouter":
+        headers["HTTP-Referer"] = "https://taskpilot-ai.fadehost.app"
+        headers["X-Title"] = "TaskPilot AI"
+    req = urllib.request.Request(provider["url"], data=encoded, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        payload = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(payload) > MAX_RESPONSE_BYTES:
+        raise ValueError("LLM response is too large")
+    decoded = json.loads(payload.decode("utf-8"))
+    content = decoded["choices"][0]["message"]["content"]
+    if not isinstance(content, str) or len(content) > 8000:
+        raise ValueError("LLM returned an invalid response")
+    raw = json.loads(content)
+    if not isinstance(raw, dict):
+        raise ValueError("LLM response must be an object")
+    return _normalise_result(raw, request)
+
+
+def build_ai_plan(request: str) -> dict[str, Any]:
+    """Try configured providers in order, then use the deterministic local planner."""
+    providers = configured_providers()
+    if not providers:
+        return build_plan(request)
+
+    failures = []
+    for provider in providers:
+        try:
+            result = _request_provider(provider, request)
+            result["provider_used"] = provider["label"]
+            if failures:
+                result["notice"] = (
+                    "Основной ИИ-провайдер был недоступен; сработал резервный провайдер. "
+                    + str(result.get("notice", ""))
+                ).strip()
+            return result
+        except (
+            urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError,
+            ValueError, KeyError, TypeError, IndexError, json.JSONDecodeError
+        ) as exc:
+            failures.append(type(exc).__name__)
+
+    fallback = build_plan(request)
+    fallback["planner"] = "rules_fallback"
+    fallback["notice"] = (
+        "Все настроенные ИИ-провайдеры временно недоступны. "
+        "Использован безопасный локальный разбор по правилам."
     )
-    try:
-        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-            payload = response.read(MAX_RESPONSE_BYTES + 1)
-        if len(payload) > MAX_RESPONSE_BYTES:
-            raise ValueError("LLM response is too large")
-        decoded = json.loads(payload.decode("utf-8"))
-        content = decoded["choices"][0]["message"]["content"]
-        if not isinstance(content, str) or len(content) > 8000:
-            raise ValueError("LLM returned an invalid response")
-        raw = json.loads(content)
-        if not isinstance(raw, dict):
-            raise ValueError("LLM response must be an object")
-        return _normalise_result(raw, request)
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, IndexError, json.JSONDecodeError):
-        fallback = build_plan(request)
-        fallback["planner"] = "rules_fallback"
-        fallback["notice"] = "ИИ-провайдер временно недоступен или вернул некорректный ответ. Использован безопасный разбор по правилам."
-        return fallback
+    return fallback
