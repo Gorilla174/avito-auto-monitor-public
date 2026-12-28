@@ -235,7 +235,7 @@ WORKSPACE_ROLES = {"owner", "admin", "member", "viewer"}
 
 def create_workspace_invite(
     conn: sqlite3.Connection, workspace_id: str, actor_id: str,
-    email: str, role: str
+    email: str, role: str, *, commit: bool = True
 ) -> dict[str, Any]:
     email = _normalise_email(email)
     if role not in {"admin", "member", "viewer"}:
@@ -267,7 +267,8 @@ def create_workspace_invite(
          hashlib.sha256(token.encode()).hexdigest(), actor_id,
          _iso(now), _iso(now + timedelta(hours=INVITE_HOURS)))
     )
-    conn.commit()
+    if commit:
+        conn.commit()
     return {"invite_id": invite_id, "email": email, "role": role,
             "token": token, "expires_at": _iso(now + timedelta(hours=INVITE_HOURS))}
 
