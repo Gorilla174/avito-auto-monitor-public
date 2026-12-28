@@ -7,6 +7,7 @@ and parity tests pass. Never log DATABASE_URL or connection exceptions verbatim.
 from __future__ import annotations
 
 import os
+import sqlite3
 from urllib.parse import urlsplit
 
 import psycopg
@@ -119,10 +120,15 @@ class PostgreSQLConnection:
         translated = translate_sql(query)
         if translated is None:
             return self._conn.cursor()
-        if translated.startswith("BEGIN; SELECT pg_advisory_xact_lock"):
-            self._conn.execute("BEGIN")
-            return self._conn.execute("SELECT pg_advisory_xact_lock(741928364)")
-        return self._conn.execute(translated, tuple(params or ()))
+        try:
+            if translated.startswith("BEGIN; SELECT pg_advisory_xact_lock"):
+                self._conn.execute("BEGIN")
+                return self._conn.execute("SELECT pg_advisory_xact_lock(741928364)")
+            return self._conn.execute(translated, tuple(params or ()))
+        except psycopg.IntegrityError as exc:
+            raise sqlite3.IntegrityError("PostgreSQL constraint violation.") from None
+        except psycopg.OperationalError:
+            raise sqlite3.OperationalError("PostgreSQL operation failed.") from None
 
     def executemany(self, query: str, params_seq):
         translated = translate_sql(query)
