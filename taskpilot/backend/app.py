@@ -32,7 +32,9 @@ from workflow_planner import build_plan
 from ai_planner import build_ai_plan, llm_provider_status
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
 from workflow_engine import (init_workflow_db, create_workflow, update_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
-from durable_queue import init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs, complete_job, fail_job, list_jobs
+from durable_queue import (init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs,
+                           complete_job, fail_job, list_jobs, begin_action_execution,
+                           complete_action_execution, mark_action_execution_uncertain)
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
 from audit_log import init_audit_db, write_audit_event, list_audit_events
@@ -350,7 +352,8 @@ def customer_scheduler_loop() -> None:
                 try:
                     outcomes = _dispatch_registered_workflows(
                         job["workspace_id"], job["payload"], job["trigger_type"],
-                        dry_run=False, only_workflow_id=job["workflow_id"], raise_on_failure=True
+                        dry_run=False, only_workflow_id=job["workflow_id"], raise_on_failure=True,
+                        execution_id=job["id"],
                     )
                     with db() as conn:
                         complete_job(conn, job["id"], job["lease_token"], now_utc())
@@ -1218,16 +1221,19 @@ def customer_task_runs(workspace_id: str, task_id: str, user: dict[str, Any] = D
 
 
 def _execute_workspace_integration(workspace_id: str, action: dict[str, Any],
-                                   payload: dict[str, Any], dry_run: bool) -> dict[str, Any]:
+                                   payload: dict[str, Any], dry_run: bool,
+                                   idempotency_key: str | None = None) -> dict[str, Any]:
     with db() as conn:
         return execute_workspace_integration_action(
-            conn, workspace_id, action, payload, dry_run=dry_run, render=render_message
+            conn, workspace_id, action, payload, dry_run=dry_run, render=render_message,
+            idempotency_key=idempotency_key,
         )
 
 
 def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], trigger_type: str,
                                    dry_run: bool = False, only_workflow_id: str | None = None,
-                                   raise_on_failure: bool = False) -> list[dict[str, Any]]:
+                                   raise_on_failure: bool = False,
+                                   execution_id: str | None = None) -> list[dict[str, Any]]:
     """Run only active workflows whose registered trigger and conditions match."""
     with db() as conn:
         rows = conn.execute(
@@ -1254,18 +1260,52 @@ def _dispatch_registered_workflows(workspace_id: str, payload: dict[str, Any], t
             with db() as conn:
                 run_id = record_run(conn, workspace_id, row["id"], trigger_type, payload, now_utc())
         try:
-            for action in config["actions"]:
-                planned.append(execute_registered_action(
-                    action,
-                    payload,
-                    dry_run=dry_run,
-                    destination=destination["chat_id"] if destination else None,
-                    render=render_message,
-                    send_telegram=telegram_send_to_chat,
-                    execute_integration=lambda item, data, test: _execute_workspace_integration(
-                        workspace_id, item, data, test
-                    ),
-                ))
+            for step_index, action in enumerate(config["actions"]):
+                if not dry_run and execution_id and action.get("type") in {"email_send", "http_request"}:
+                    with db() as ledger_conn:
+                        reservation = begin_action_execution(
+                            ledger_conn, workspace_id, execution_id, step_index, now_utc()
+                        )
+                    if reservation["state"] == "succeeded":
+                        planned.append(reservation["result"] or {
+                            "type": action["type"], "status": "completed"
+                        })
+                        continue
+                    if reservation["state"] != "new":
+                        raise RuntimeError("ActionOutcomeUnknown")
+                    try:
+                        outcome = execute_registered_action(
+                            action, payload, dry_run=False,
+                            destination=destination["chat_id"] if destination else None,
+                            render=render_message, send_telegram=telegram_send_to_chat,
+                            execute_integration=lambda item, data, test: _execute_workspace_integration(
+                                workspace_id, item, data, test,
+                                idempotency_key=f"taskpilot:{execution_id}:{step_index}",
+                            ),
+                        )
+                    except Exception:
+                        with db() as ledger_conn:
+                            mark_action_execution_uncertain(
+                                ledger_conn, workspace_id, execution_id, step_index, now_utc()
+                            )
+                        raise
+                    with db() as ledger_conn:
+                        complete_action_execution(
+                            ledger_conn, workspace_id, execution_id, step_index, outcome, now_utc()
+                        )
+                    planned.append(outcome)
+                else:
+                    planned.append(execute_registered_action(
+                        action,
+                        payload,
+                        dry_run=dry_run,
+                        destination=destination["chat_id"] if destination else None,
+                        render=render_message,
+                        send_telegram=telegram_send_to_chat,
+                        execute_integration=lambda item, data, test: _execute_workspace_integration(
+                            workspace_id, item, data, test
+                        ),
+                    ))
             if run_id:
                 with db() as conn:
                     finish_run(conn, run_id, "success", planned, None, now_utc())
