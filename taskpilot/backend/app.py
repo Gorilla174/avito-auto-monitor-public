@@ -30,7 +30,7 @@ from tenant_auth import (
 )
 from workflow_planner import build_plan
 from customer_runtime import (init_customer_runtime_db, create_pairing_code, consume_pairing_code, telegram_connection_status, disconnect_telegram, set_task_enabled, task_runtime_state, claim_due_tasks, finish_task_run, create_manual_run, finish_manual_run, list_task_runs)
-from workflow_engine import (init_workflow_db, create_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
+from workflow_engine import (init_workflow_db, create_workflow, update_workflow, list_workflows, get_workflow, condition_matches, render_message, record_run, finish_run, list_runs, set_workflow_status, claim_due_workflows)
 from durable_queue import init_queue_db, enqueue_job, enqueue_due_schedules, claim_jobs, complete_job, fail_job, list_jobs
 from integration_registry import public_registry, execute_registered_action
 from integration_connections import (init_connection_db, list_connections, create_connection, update_connection, delete_connection)
@@ -619,6 +619,13 @@ class WorkflowCreateRequest(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     description: str = Field(default="", max_length=500)
     config: dict[str, Any]
+
+
+class WorkflowUpdateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    description: str = Field(default="", max_length=500)
+    config: dict[str, Any]
+    expected_version: int = Field(ge=1)
 
 
 class WorkflowStatusRequest(BaseModel):
@@ -1287,6 +1294,34 @@ def customer_workflow_create(workspace_id: str, payload: WorkflowCreateRequest,
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.put("/api/workspaces/{workspace_id}/workflows/{workflow_id}")
+def customer_workflow_update(workspace_id: str, workflow_id: str, payload: WorkflowUpdateRequest,
+                             user: dict[str, Any] = Depends(require_customer_user)) -> dict[str, Any]:
+    with db() as conn:
+        role = _workspace_role(conn, workspace_id, user["id"])
+        workflow = get_workflow(conn, workspace_id, workflow_id)
+        if not role or not workflow:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        if role == "viewer" or (role == "member" and workflow["created_by"] != user["id"]):
+            raise HTTPException(status_code=403, detail="Недостаточно прав для редактирования сценария.")
+        try:
+            updated = update_workflow(
+                conn, workspace_id, workflow_id, payload.name, payload.description,
+                payload.config, payload.expected_version, now_utc()
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if not updated:
+            raise HTTPException(status_code=404, detail="Сценарий не найден.")
+        write_audit_event(conn, workspace_id, user["id"], "workflow.updated",
+                          "workflow", workflow_id,
+                          {"name": updated["name"], "version": updated["version"],
+                           "trigger_type": updated["trigger_type"]})
+        return updated
 
 
 @app.patch("/api/workspaces/{workspace_id}/workflows/{workflow_id}")
