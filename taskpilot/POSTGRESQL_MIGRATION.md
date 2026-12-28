@@ -14,14 +14,14 @@ The TaskPilot workflow runs the existing SQLite unit suite and a disposable Post
 
 ## One-time migration on FadeHost
 
-1. Keep the current app on SQLite. Do not set its `DATABASE_URL`.
-2. Take a separate copy of the SQLite file from the persistent volume before migration.
-3. Run the migration script as a short-lived process in the app environment, with:
-   - `TASKPILOT_MIGRATION_DATABASE_URL` set to the private PostgreSQL connection URL;
-   - `TASKPILOT_SQLITE_SOURCE` set to the exact SQLite file path if it differs from the app's `DB_PATH`.
-4. Run `python migrate_sqlite_to_postgres.py`.
-5. Confirm the script reports successful verification for every table.
-6. Only then, in a planned maintenance window, set `DATABASE_URL` on the main app to the same private PostgreSQL URL and redeploy once.
+1. Keep the live app on SQLite. Do not set its `DATABASE_URL` yet.
+2. The current default SQLite file is `/data/storage/taskpilot.sqlite3` when FadeHost's `/data` volume is mounted. If `TASKPILOT_DB` is customized, use that actual path instead.
+3. In the app's Settings → Environment variables, add `TASKPILOT_MIGRATION_DATABASE_URL` with the private PostgreSQL connection URL. Do not enable public database access. This variable is read only by the one-off migration process; the live app continues using SQLite because `DATABASE_URL` remains unset.
+4. On the free plan, the app Terminal is unavailable, but the Schedules tab is available. Temporarily add a schedule that runs this command from the app checkout:
+   `cd /data/app/taskpilot/backend && TASKPILOT_SQLITE_SOURCE=/data/storage/taskpilot.sqlite3 python migrate_sqlite_to_postgres.py`
+   Set it to run once at the next convenient minute using a temporary cron expression, then remove the schedule immediately after it reports success or failure. FadeHost stops scheduled commands after 60 seconds; if migration exceeds that limit, do not repeat blindly—use a supported one-off shell or ask FadeHost support for a migration run.
+5. Confirm the command output says `TaskPilot SQLite -> PostgreSQL migration verified` and lists every table. The script first creates and integrity-checks a timestamped SQLite safety copy, refuses a non-empty PostgreSQL destination, and rolls back PostgreSQL writes if row/hash verification fails.
+6. Only after successful migration, set `DATABASE_URL` on the main app to the same private PostgreSQL URL and redeploy once.
 7. Verify login, workspace isolation, workflows, queue claims, webhooks, integration connections, audit history, and AI usage.
 8. Keep the SQLite copy unchanged until the PostgreSQL deployment has been verified. Rollback means removing `DATABASE_URL` and redeploying the previous app configuration.
 
