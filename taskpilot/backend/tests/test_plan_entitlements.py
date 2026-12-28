@@ -90,6 +90,7 @@ class PlanEntitlementsTests(unittest.TestCase):
         )
         self.assertEqual(workspace_entitlements(self.conn, "w1")["limits"]["ai_requests"], 200)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["limits"]["ai_requests"], 20)
+        self.conn.commit()
         reserve_ai_request(self.conn, "w2", "user-2", "w2-request", "2026-12-28T10:00:00+00:00")
         self.assertEqual(workspace_entitlements(self.conn, "w1")["usage"]["ai_requests"], 0)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["usage"]["ai_requests"], 1)
