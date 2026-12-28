@@ -64,7 +64,7 @@ class DurableQueueTests(unittest.TestCase):
 
     def test_permanent_error_goes_to_dead_letter_without_retry(self):
         job = enqueue_job(self.conn, "w1", "wf1", "manual", {}, "request:permanent", self.now)
-        claim_jobs(self.conn, self.now, 1)
+        claimed = claim_jobs(self.conn, self.now, 1)
         outcome = fail_job(self.conn, job["id"], claimed[0]["lease_token"], "ValueError", self.now, retryable=False)
         self.assertEqual(outcome["status"], "dead")
         self.assertEqual(self.conn.execute("SELECT attempts FROM workflow_jobs").fetchone()[0], 1)
