@@ -4575,7 +4575,9 @@
     "200k|722672393.html",
     "200k|listing:drom:722672393",
     "200k|260526872.html",
-    "200k|listing:drom:260526872"
+    "200k|listing:drom:260526872",
+    "200k|avito:8672302129",
+    "200k|listing:avito:8672302129"
   ],
   "messages": {
     "avito:8497548831": {
@@ -54828,6 +54830,32 @@
       "canonical_key": "listing:drom:260526872",
       "mode": "200k",
       "sent_at": "2026-12-28T06:37:15.116073+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672302129": {
+      "message_id": 4757,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz 0.8 MT, 2011, 127 000 км\\n💰 Цена: 154,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/daewoo_matiz_0.8_mt_2011_127_000_km_8672302129",
+      "photo_url": "https://c60.img.avito.st/image/1/1.gYOjkLa4LWqVJ69nrd61pdMwL2wdMa98lTwvaBM5JWAV.MIgps-Fws-i92bly4uUAj5HjJZVbgvK4m6PpMzVzZnY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/daewoo_matiz_0.8_mt_2011_127_000_km_8672302129",
+      "source": "Avito",
+      "title": "Daewoo Matiz 0.8 MT, 2011, 127 000 км",
+      "price": 154000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo matiz 0 8 mt 2011 127 000 км",
+        "price": 154000,
+        "location": "екатеринбург",
+        "year": 2011,
+        "mileage": 127000
+      },
+      "canonical_key": "listing:avito:8672302129",
+      "mode": "200k",
+      "sent_at": "2026-12-28T06:48:05.499003+00:00",
       "unavailable_checks": 0
     }
   },
