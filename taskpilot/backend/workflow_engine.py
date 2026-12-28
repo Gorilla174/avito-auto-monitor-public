@@ -143,6 +143,39 @@ def create_workflow(conn: sqlite3.Connection, workspace_id: str, user_id: str,
     return get_workflow(conn, workspace_id, workflow_id)
 
 
+def update_workflow(conn: sqlite3.Connection, workspace_id: str, workflow_id: str,
+                    name: str, description: str, config: dict[str, Any],
+                    expected_version: int, now: datetime) -> dict[str, Any] | None:
+    """Update a non-active workflow with optimistic version checking."""
+    clean = validate_workflow(name, config)
+    if not isinstance(expected_version, int) or isinstance(expected_version, bool) or expected_version < 1:
+        raise ValueError("Некорректная версия сценария.")
+    row = conn.execute(
+        "SELECT status, version FROM workspace_workflows WHERE id=? AND workspace_id=?",
+        (workflow_id, workspace_id)
+    ).fetchone()
+    if not row:
+        return None
+    if row["status"] == "active":
+        raise ValueError("Перед редактированием поставь сценарий на паузу.")
+    if row["version"] != expected_version:
+        raise RuntimeError("Сценарий уже изменён. Обнови список и повтори редактирование.")
+    stamp = now.astimezone(timezone.utc).isoformat()
+    cursor = conn.execute(
+        """UPDATE workspace_workflows
+           SET name=?, description=?, trigger_type=?, config_json=?,
+               version=version+1, updated_at=?, next_run_at=NULL
+           WHERE id=? AND workspace_id=? AND version=? AND status!='active'""",
+        (name.strip(), description[:500], clean["trigger"]["type"],
+         json.dumps(clean, ensure_ascii=False), stamp, workflow_id,
+         workspace_id, expected_version)
+    )
+    if cursor.rowcount != 1:
+        raise RuntimeError("Сценарий изменился параллельно. Обнови список и повтори.")
+    conn.commit()
+    return get_workflow(conn, workspace_id, workflow_id)
+
+
 def get_workflow(conn: sqlite3.Connection, workspace_id: str, workflow_id: str) -> dict[str, Any] | None:
     row = conn.execute(
         "SELECT * FROM workspace_workflows WHERE id=? AND workspace_id=?",
