@@ -4681,7 +4681,9 @@
     "200k|avito:8500001357",
     "200k|avito:8568648866",
     "200k|listing:avito:8500001357",
-    "200k|listing:avito:8568648866"
+    "200k|listing:avito:8568648866",
+    "200k|134221593.html",
+    "200k|listing:drom:134221593"
   ],
   "messages": {
     "avito:8497548831": {
@@ -56312,6 +56314,32 @@
       "canonical_key": "listing:avito:8568648866",
       "mode": "200k",
       "sent_at": "2026-12-28T16:47:29.115577+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|134221593.html": {
+      "message_id": 4865,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Tribute, 2001 2.0 л (124 л.с.) , бензин , механика , 4WD , 400 000 км 119 000 ₽ Челябинск 2 минуты назад\\n💰 Цена: 119,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/tribute/134221593.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/NPV3haPSF1QLqdSgplPVB2bq1vDYG674xKYpFEpLJBx8rcOLchUC5WAyQIgZkQ___CMIkh-9N_1TdzCn/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/tribute/134221593.html",
+      "source": "Drom",
+      "title": "Mazda Tribute, 2001 2.0 л (124 л.с.) , бензин , механика , 4WD , 400 000 км 119 000 ₽ Челябинск 2 минуты назад",
+      "price": 119000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda tribute 2001 2 0 л 124 л с бензин механика 4wd 400 000 км 119 000 челябинск 2 минуты назад",
+        "price": 119000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 400000
+      },
+      "canonical_key": "listing:drom:134221593",
+      "mode": "200k",
+      "sent_at": "2026-12-28T17:52:35.169142+00:00",
       "unavailable_checks": 0
     }
   },
