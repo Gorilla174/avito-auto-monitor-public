@@ -40,8 +40,8 @@ class IntegrationActionExecutorTests(unittest.TestCase):
         self.calls.append(("email", kwargs))
         return {"status":"sent","recipients":len(kwargs["recipients"])}
 
-    def http_sender(self, url, payload, token):
-        self.calls.append(("http", url, payload, token))
+    def http_sender(self, url, payload, token, **kwargs):
+        self.calls.append(("http", url, payload, token, kwargs))
         return {"status":200,"data":{"ok":True}}
 
     def execute(self, action, payload=None, dry_run=False, workspace="w1"):
@@ -49,6 +49,7 @@ class IntegrationActionExecutorTests(unittest.TestCase):
             self.conn, workspace, action, payload or {"name":"Alex"},
             dry_run=dry_run, render=self.render, encryption_key=self.key,
             email_sender=self.email_sender, http_sender=self.http_sender,
+            idempotency_key="taskpilot:test:0",
         )
 
     def test_smtp_action_uses_only_workspace_connection_and_never_returns_secret(self):
@@ -64,6 +65,7 @@ class IntegrationActionExecutorTests(unittest.TestCase):
         self.assertEqual(result["status"], 200)
         self.assertEqual(self.calls[0][1], "https://api.example.com/v1/events")
         self.assertEqual(self.calls[0][3], "api-secret")
+        self.assertEqual(self.calls[0][4], {"idempotency_key": "taskpilot:test:0"})
         self.assertNotIn("api-secret", json.dumps(result))
 
     def test_cross_workspace_connection_is_not_found(self):
