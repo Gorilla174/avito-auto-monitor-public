@@ -2391,6 +2391,12 @@ def migration_control_page() -> HTMLResponse:
             ),
             allow_submit=False,
         )
+    if marker_state is None and MIGRATION_EXECUTION_LOCK.locked():
+        return _migration_html(
+            "Подготовка переноса: завершаются текущие запросы и останавливаются фоновые задания.",
+            allow_submit=False,
+            refresh_seconds=5,
+        )
     if marker_state == "in-progress":
         if MIGRATION_EXECUTION_LOCK.locked():
             return _migration_html(
