@@ -136,6 +136,11 @@ def workspace_entitlements(conn: sqlite3.Connection, workspace_id: str) -> dict[
     }
 
 
+def begin_capacity_transaction(conn: sqlite3.Connection) -> None:
+    """Lock SQLite writers before checking and creating a quota-limited resource."""
+    conn.execute("BEGIN IMMEDIATE")
+
+
 def require_capacity(conn: sqlite3.Connection, workspace_id: str, resource: str) -> None:
     if resource not in PLANS["free"]["limits"]:
         raise ValueError("Неизвестный ресурс квоты.")
