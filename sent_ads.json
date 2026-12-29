@@ -4927,7 +4927,13 @@
     "200k|listing:avito:8659195792",
     "200k|listing:avito:8705263232",
     "200k|582672099.html",
-    "200k|listing:drom:582672099"
+    "200k|listing:drom:582672099",
+    "200k|162395261.html",
+    "200k|174055558.html",
+    "200k|195877354.html",
+    "200k|listing:drom:162395261",
+    "200k|listing:drom:174055558",
+    "200k|listing:drom:195877354"
   ],
   "messages": {
     "avito:8497548831": {
@@ -59756,6 +59762,84 @@
       "canonical_key": "listing:drom:582672099",
       "mode": "200k",
       "sent_at": "2026-12-29T21:12:53.380084+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|195877354.html": {
+      "message_id": 5113,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2112, 2006 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км только на Дроме 1\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2112/195877354.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/6hJ0VG8YoKo-wfxPXvVKbbP-PH5V8ZpFWC_-w5d030Ucmi8h-EZWPKPneZu7GKIJsKi-kUzlHqWPZORn/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2112/195877354.html",
+      "source": "Drom",
+      "title": "Лада 2112, 2006 1.6 MT Базовая 5-дв. 21124 1.6 л (89 л.с.) , бензин , механика , передний , 260 000 км только на Дроме 1",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2112 2006 1 6 mt базовая 5 дв 21124 1 6 л 89 л с бензин механика передний 260 000 км только на дроме 1",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:drom:195877354",
+      "mode": "200k",
+      "sent_at": "2026-12-29T21:17:50.487657+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|174055558.html": {
+      "message_id": 5115,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 3110 Волга, 2003 2.3 MT 2.3 л (130 л.с.) , бензин , механика , задний , 194 580 км только на Дроме 115 000 ₽ хорошая\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/gaz/3110_volga/174055558.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/jr5eR-erJSNi875rFURqXpIIEtZPlAgc6rvzycWErL9J5cpmfrC0N-qW4PEza03HF-oZIAlyg3tZ8QES/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/3110_volga/174055558.html",
+      "source": "Drom",
+      "title": "ГАЗ 3110 Волга, 2003 2.3 MT 2.3 л (130 л.с.) , бензин , механика , задний , 194 580 км только на Дроме 115 000 ₽ хорошая",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 3110 волга 2003 2 3 mt 2 3 л 130 л с бензин механика задний 194 580 км только на дроме 115 000 хорошая",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 194580
+      },
+      "canonical_key": "listing:drom:174055558",
+      "mode": "200k",
+      "sent_at": "2026-12-29T21:17:55.349444+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|162395261.html": {
+      "message_id": 5117,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Tino, 1999 2.0 л (150 л.с.) , бензин , автомат , передний , 258 806 км только на Дроме 110 000 ₽ без оценки Челяб\\n💰 Цена: 110,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/tino/162395261.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/gtLQo_UhBEH6FkzBa9ULaFh0uDW87Ku2Qma436VoT4gENebbjVHklNkFDycCTAWhTVh5vVrXs1hftvkY/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/tino/162395261.html",
+      "source": "Drom",
+      "title": "Nissan Tino, 1999 2.0 л (150 л.с.) , бензин , автомат , передний , 258 806 км только на Дроме 110 000 ₽ без оценки Челяб",
+      "price": 110000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan tino 1999 2 0 л 150 л с бензин автомат передний 258 806 км только на дроме 110 000 без оценки челяб",
+        "price": 110000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 258806
+      },
+      "canonical_key": "listing:drom:162395261",
+      "mode": "200k",
+      "sent_at": "2026-12-29T21:18:01.354413+00:00",
       "unavailable_checks": 0
     }
   },
