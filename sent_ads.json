@@ -4767,7 +4767,9 @@
     "200k|120683263.html",
     "200k|listing:drom:120683263",
     "200k|527036366.html",
-    "200k|listing:drom:527036366"
+    "200k|listing:drom:527036366",
+    "200k|avito:8580159584",
+    "200k|listing:avito:8580159584"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57516,6 +57518,32 @@
       "canonical_key": "listing:drom:527036366",
       "mode": "200k",
       "sent_at": "2026-12-29T00:23:00.491462+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580159584": {
+      "message_id": 4951,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2111 1.6 MT, 2007, 350 000 км\\n💰 Цена: 100,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.6_mt_2007_350_000_km_8580159584",
+      "photo_url": "https://c70.img.avito.st/image/1/1.cswxTra43iUH-VwoWWNWz0Hu3COP71wzB-LcJ4Hn1i-H.Zxf9tmKjBza-3xy7qP1ZIW0juJJhRUvI4dnfIYZ061g",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2111_1.6_mt_2007_350_000_km_8580159584",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2111 1.6 MT, 2007, 350 000 км",
+      "price": 100000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2111 1 6 mt 2007 350 000 км",
+        "price": 100000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:avito:8580159584",
+      "mode": "200k",
+      "sent_at": "2026-12-29T02:47:23.058093+00:00",
       "unavailable_checks": 0
     }
   },
