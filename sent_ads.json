@@ -4763,7 +4763,9 @@
     "200k|listing:drom:888123621",
     "200k|listing:drom:911190981",
     "200k|avito:8644815250",
-    "200k|listing:avito:8644815250"
+    "200k|listing:avito:8644815250",
+    "200k|120683263.html",
+    "200k|listing:drom:120683263"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57460,6 +57462,32 @@
       "canonical_key": "listing:avito:8644815250",
       "mode": "200k",
       "sent_at": "2026-12-28T22:47:32.370875+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|120683263.html": {
+      "message_id": 4947,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Megane, 2001 1.6 MT 1.6 л (107 л.с.) , бензин , механика , передний , 300 000 км только на Дроме 100 000 ₽ без о\\n💰 Цена: 100,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/renault/megane/120683263.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/i9hTI7jbHDKTBYinwguPa-ND8etCZufBqug7jkBC6ejHSm6KZGEenhTW8Mk34X0HYIINXZ2YVyPqXsHx/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/renault/megane/120683263.html",
+      "source": "Drom",
+      "title": "Renault Megane, 2001 1.6 MT 1.6 л (107 л.с.) , бензин , механика , передний , 300 000 км только на Дроме 100 000 ₽ без о",
+      "price": 100000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "renault megane 2001 1 6 mt 1 6 л 107 л с бензин механика передний 300 000 км только на дроме 100 000 без о",
+        "price": 100000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:drom:120683263",
+      "mode": "200k",
+      "sent_at": "2026-12-29T00:17:41.807095+00:00",
       "unavailable_checks": 0
     }
   },
