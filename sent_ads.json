@@ -4769,7 +4769,9 @@
     "200k|527036366.html",
     "200k|listing:drom:527036366",
     "200k|avito:8580159584",
-    "200k|listing:avito:8580159584"
+    "200k|listing:avito:8580159584",
+    "200k|740254339.html",
+    "200k|listing:drom:740254339"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57544,6 +57546,32 @@
       "canonical_key": "listing:avito:8580159584",
       "mode": "200k",
       "sent_at": "2026-12-29T02:47:23.058093+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|740254339.html": {
+      "message_id": 4953,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2105, 2004 1.5 MT5 21053 1.5 л (71 л.с.) , бензин , механика , задний , 250 000 км 120 000 ₽ нормальная цена Челяби\\n💰 Цена: 120,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2105/740254339.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/h2POTMv-qGQKJdmrZU145JBYfKO7wTrL6L3C7Q-6898_FtY39s9EEbNSLUNL-rVUN7tv2Ocfz450wctT/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2105/740254339.html",
+      "source": "Drom",
+      "title": "Лада 2105, 2004 1.5 MT5 21053 1.5 л (71 л.с.) , бензин , механика , задний , 250 000 км 120 000 ₽ нормальная цена Челяби",
+      "price": 120000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2105 2004 1 5 mt5 21053 1 5 л 71 л с бензин механика задний 250 000 км 120 000 нормальная цена челяби",
+        "price": 120000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:740254339",
+      "mode": "200k",
+      "sent_at": "2026-12-29T04:17:22.025752+00:00",
       "unavailable_checks": 0
     }
   },
