@@ -4891,7 +4891,19 @@
     "200k|103913070.html",
     "200k|listing:drom:103913070",
     "200k|792200266.html",
-    "200k|listing:drom:792200266"
+    "200k|listing:drom:792200266",
+    "200k|avito:8551363228",
+    "200k|avito:8570803145",
+    "200k|avito:8580247569",
+    "200k|avito:8600905971",
+    "200k|avito:8642761921",
+    "200k|avito:8703494603",
+    "200k|listing:avito:8551363228",
+    "200k|listing:avito:8570803145",
+    "200k|listing:avito:8580247569",
+    "200k|listing:avito:8600905971",
+    "200k|listing:avito:8642761921",
+    "200k|listing:avito:8703494603"
   ],
   "messages": {
     "avito:8497548831": {
@@ -59252,6 +59264,162 @@
       "canonical_key": "listing:drom:792200266",
       "mode": "200k",
       "sent_at": "2026-12-29T18:27:29.086605+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642761921": {
+      "message_id": 5077,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2011, 187 000 км\\n💰 Цена: 155,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2011_187_000_km_8642761921",
+      "photo_url": "https://b00.img.avito.st/image/1/1.vEj6eLa4EKHMz5Ksjg7sX4rYEqdE2ZK3zNQSo0rRGKtM.zepreEMqpEc7Q2Rh3PeuAIt0p3IHjYBz8MaMwUru3BM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.6_mt_2011_187_000_km_8642761921",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2011, 187 000 км",
+      "price": 155000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2011 187 000 км",
+        "price": 155000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 187000
+      },
+      "canonical_key": "listing:avito:8642761921",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:04.753993+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8600905971": {
+      "message_id": 5079,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 LIFAN Solano 1.6 MT, 2014, 115 000 км\\n💰 Цена: 175,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/lifan_solano_1.6_mt_2014_115_000_km_8600905971",
+      "photo_url": "https://b00.img.avito.st/image/1/1.hYUvhba4KWwZMqthKefEk18lK2qRJKt6GSkrbp8sIWaZ.9yFimK5Qg5oSLig4AK_qfuESMeGXAvgUXfiqGlcU6k8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/lifan_solano_1.6_mt_2014_115_000_km_8600905971",
+      "source": "Avito",
+      "title": "LIFAN Solano 1.6 MT, 2014, 115 000 км",
+      "price": 175000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "lifan solano 1 6 mt 2014 115 000 км",
+        "price": 175000,
+        "location": "екатеринбург",
+        "year": 2014,
+        "mileage": 115000
+      },
+      "canonical_key": "listing:avito:8600905971",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:12.202424+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703494603": {
+      "message_id": 5081,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2006, 200 000 км\\n💰 Цена: 89,000 ₽\\n📍 Пласт\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/plast/avtomobili/vaz_lada_kalina_1.6_mt_2006_200_000_km_8703494603",
+      "photo_url": "https://30.img.avito.st/image/1/1.OiQY7ra4ls0uWRTAYKoKT2lOlMumTxTbLkKUz6hHnseu.dB2Q-Gz3W4aKAMCA1t518NNVaw8xPvq9uIKfXzzj3qs?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/plast/avtomobili/vaz_lada_kalina_1.6_mt_2006_200_000_km_8703494603",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2006, 200 000 км",
+      "price": 89000,
+      "location": "Пласт",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2006 200 000 км",
+        "price": 89000,
+        "location": "пласт",
+        "year": 2006,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8703494603",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:16.498406+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551363228": {
+      "message_id": 5083,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Logan 1.4 MT, 2010, 368 000 км\\n💰 Цена: 200,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2010_368_000_km_8551363228",
+      "photo_url": "https://10.img.avito.st/image/1/1.zYc_nba4YW4JKuNjKdaj-kw9Y2iBPON4CTFjbI80aWSJ.8JfaLq32yt1NTMlLRKO3-j6WQgyx39q4YQixOEfU2Ro?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/renault_logan_1.4_mt_2010_368_000_km_8551363228",
+      "source": "Avito",
+      "title": "Renault Logan 1.4 MT, 2010, 368 000 км",
+      "price": 200000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "renault logan 1 4 mt 2010 368 000 км",
+        "price": 200000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 368000
+      },
+      "canonical_key": "listing:avito:8551363228",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:21.570284+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8570803145": {
+      "message_id": 5085,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 145 000 км\\n💰 Цена: 79,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_145_000_km_8570803145",
+      "photo_url": "https://c50.img.avito.st/image/1/1.65ArZLa4R3kd08V0cV_9-lrERX-VxcVvHchFe5vNT3Od.Avx2JIyrFp_HnT2a8yu-0y1qXsAj-xFlGAmUxLq-lto",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_145_000_km_8570803145",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 145 000 км",
+      "price": 79000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2007 145 000 км",
+        "price": 79000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 145000
+      },
+      "canonical_key": "listing:avito:8570803145",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:31.175968+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580247569": {
+      "message_id": 5087,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Chance 1.3 MT, 2012, 110 000 км\\n💰 Цена: 95,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/zaz_chance_1.3_mt_2012_110_000_km_8580247569",
+      "photo_url": "https://30.img.avito.st/image/1/1.Z_a1Bba4yx-DskkS91R04sWlyRkLpEkJg6nJHQWswxUD.z4d_0uz1IaLn4xx2DomUNFdNwZrQDigjonrShUIZs3U?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/zaz_chance_1.3_mt_2012_110_000_km_8580247569",
+      "source": "Avito",
+      "title": "ЗАЗ Chance 1.3 MT, 2012, 110 000 км",
+      "price": 95000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "заз chance 1 3 mt 2012 110 000 км",
+        "price": 95000,
+        "location": "копейск",
+        "year": 2012,
+        "mileage": 110000
+      },
+      "canonical_key": "listing:avito:8580247569",
+      "mode": "200k",
+      "sent_at": "2026-12-29T18:48:34.696881+00:00",
       "unavailable_checks": 0
     }
   },
