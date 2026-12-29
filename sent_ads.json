@@ -4781,7 +4781,13 @@
     "200k|559956587.html",
     "200k|691296412.html",
     "200k|listing:drom:559956587",
-    "200k|listing:drom:691296412"
+    "200k|listing:drom:691296412",
+    "200k|avito:8580250921",
+    "200k|avito:8591465851",
+    "200k|avito:8704810950",
+    "200k|listing:avito:8580250921",
+    "200k|listing:avito:8591465851",
+    "200k|listing:avito:8704810950"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57712,6 +57718,84 @@
       "canonical_key": "listing:drom:559956587",
       "mode": "200k",
       "sent_at": "2026-12-29T05:32:45.610729+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8704810950": {
+      "message_id": 4966,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2104 1.5 MT, 2002, 110 000 км\\n💰 Цена: 155,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2104_1.5_mt_2002_110_000_km_8704810950",
+      "photo_url": "https://50.img.avito.st/image/1/1.wFPCWba4bLr07u63zgrwSbL5brx8-O6s9PVuuHLwZLB0.zYC18uv3nuXwLFGGMHWOawLVPoms0upORihrE-LQS8k",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2104_1.5_mt_2002_110_000_km_8704810950",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2104 1.5 MT, 2002, 110 000 км",
+      "price": 155000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2104 1 5 mt 2002 110 000 км",
+        "price": 155000,
+        "location": "екатеринбург",
+        "year": 2002,
+        "mileage": 110000
+      },
+      "canonical_key": "listing:avito:8704810950",
+      "mode": "200k",
+      "sent_at": "2026-12-29T06:47:22.581060+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580250921": {
+      "message_id": 4968,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2006, 190 000 км\\n💰 Цена: 105,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2006_190_000_km_8580250921",
+      "photo_url": "https://10.img.avito.st/image/1/1.iEHCWra4JKj07aal3ijaW7L6Jq58-6a-9PYmqnLzLKJ0.VKrlV3ZLa_Dj92ISESWxVUVoQY1gy33oqqT81cVSOzg?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.6_mt_2006_190_000_km_8580250921",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2006, 190 000 км",
+      "price": 105000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2006 190 000 км",
+        "price": 105000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:avito:8580250921",
+      "mode": "200k",
+      "sent_at": "2026-12-29T06:47:24.880684+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591465851": {
+      "message_id": 4970,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2012, 238 000 км\\n💰 Цена: 135,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2012_238_000_km_8591465851",
+      "photo_url": "https://c80.img.avito.st/image/1/1._oB3b7a4UmlB2NBkBzzH4gTPUG_JztB_QcNQa8fGWmPB.cQ9sOwFvJW9Vt0z97yFCje9mCi7hPS1WgPP1jGjT1qg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_nexia_1.5_mt_2012_238_000_km_8591465851",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2012, 238 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2012 238 000 км",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 238000
+      },
+      "canonical_key": "listing:avito:8591465851",
+      "mode": "200k",
+      "sent_at": "2026-12-29T06:48:26.543650+00:00",
       "unavailable_checks": 0
     }
   },
