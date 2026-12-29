@@ -4777,7 +4777,11 @@
     "200k|avito:8551742394",
     "200k|listing:avito:8551742394",
     "200k|110334173.html",
-    "200k|listing:drom:110334173"
+    "200k|listing:drom:110334173",
+    "200k|559956587.html",
+    "200k|691296412.html",
+    "200k|listing:drom:559956587",
+    "200k|listing:drom:691296412"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57656,6 +57660,58 @@
       "canonical_key": "listing:drom:110334173",
       "mode": "200k",
       "sent_at": "2026-12-29T05:07:40.957935+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|691296412.html": {
+      "message_id": 4962,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos, 2007 1.5 л (86 л.с.) , бензин , механика , передний , 150 000 км 55 000 ₽ без оценки Челябинск 3 минуты\\n💰 Цена: 55,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/lanos/691296412.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/aOxyDIj8usfy7xrfw5l-WHURgThMWUvahU_FU5DfKHI1worfPRz51CuIxF90doroXMf9si6La0iHisib/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/lanos/691296412.html",
+      "source": "Drom",
+      "title": "Chevrolet Lanos, 2007 1.5 л (86 л.с.) , бензин , механика , передний , 150 000 км 55 000 ₽ без оценки Челябинск 3 минуты",
+      "price": 55000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet lanos 2007 1 5 л 86 л с бензин механика передний 150 000 км 55 000 без оценки челябинск 3 минуты",
+        "price": 55000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:691296412",
+      "mode": "200k",
+      "sent_at": "2026-12-29T05:32:42.292595+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|559956587.html": {
+      "message_id": 4964,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2007 1.6 л (81 л.с.) , бензин , механика , передний , 101 450 км 135 000 ₽ без оценки Челябинск 5 минут наз\\n💰 Цена: 135,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/559956587.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/7iKpyskGpaUvls6gvr9sPlOe8cD7YoYat3kHWlprr6ly1HvCt061InlKbMHLxqfq6WuAdxUGai3q-t_K/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/559956587.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007 1.6 л (81 л.с.) , бензин , механика , передний , 101 450 км 135 000 ₽ без оценки Челябинск 5 минут наз",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007 1 6 л 81 л с бензин механика передний 101 450 км 135 000 без оценки челябинск 5 минут наз",
+        "price": 135000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 101450
+      },
+      "canonical_key": "listing:drom:559956587",
+      "mode": "200k",
+      "sent_at": "2026-12-29T05:32:45.610729+00:00",
       "unavailable_checks": 0
     }
   },
