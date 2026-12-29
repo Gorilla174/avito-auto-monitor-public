@@ -4993,7 +4993,9 @@
     "200k|listing:drom:783656718",
     "200k|listing:drom:863128016",
     "200k|listing:drom:903469353",
-    "200k|listing:drom:934214221"
+    "200k|listing:drom:934214221",
+    "200k|avito:8649374774",
+    "200k|listing:avito:8649374774"
   ],
   "messages": {
     "avito:8497548831": {
@@ -60680,6 +60682,32 @@
       "canonical_key": "listing:drom:763648700",
       "mode": "200k",
       "sent_at": "2026-12-29T21:33:20.430149+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8649374774": {
+      "message_id": 5179,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Avenir 1.6 MT, 1997, 336 742 км\\n💰 Цена: 164,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/nissan_avenir_1.6_mt_1997_336_742_km_8649374774",
+      "photo_url": "https://b20.img.avito.st/image/1/1.ODKJF7a4lNu_oBbW9Tt4IPm3lt03thbNv7uW2Tm-nNE_.W2eu5_Qo_Yeb_MYcSYHhoNahLcFHRYAty2IqKvYw6kY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/nissan_avenir_1.6_mt_1997_336_742_km_8649374774",
+      "source": "Avito",
+      "title": "Nissan Avenir 1.6 MT, 1997, 336 742 км",
+      "price": 164000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "nissan avenir 1 6 mt 1997 336 742 км",
+        "price": 164000,
+        "location": "екатеринбург",
+        "year": 1997,
+        "mileage": 336742
+      },
+      "canonical_key": "listing:avito:8649374774",
+      "mode": "200k",
+      "sent_at": "2026-12-29T22:47:19.308781+00:00",
       "unavailable_checks": 0
     }
   },
