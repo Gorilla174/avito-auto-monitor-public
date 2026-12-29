@@ -4843,7 +4843,9 @@
     "200k|183566345.html",
     "200k|listing:drom:183566345",
     "200k|419489788.html",
-    "200k|listing:drom:419489788"
+    "200k|listing:drom:419489788",
+    "200k|922382774.html",
+    "200k|listing:drom:922382774"
   ],
   "messages": {
     "avito:8497548831": {
@@ -58580,6 +58582,32 @@
       "canonical_key": "listing:drom:419489788",
       "mode": "200k",
       "sent_at": "2026-12-29T11:57:40.138296+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|922382774.html": {
+      "message_id": 5029,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 4x4 2121 Нива, 1982\\n💰 Цена: 105,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/922382774.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2121_4x4_niva/922382774.html",
+      "source": "Drom",
+      "title": "Лада 4x4 2121 Нива, 1982",
+      "price": 105000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 4x4 2121 нива 1982",
+        "price": 105000,
+        "location": "chelyabinsk",
+        "year": 1982,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:922382774",
+      "mode": "200k",
+      "sent_at": "2026-12-29T12:12:35.533556+00:00",
       "unavailable_checks": 0
     }
   },
