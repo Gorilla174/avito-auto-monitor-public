@@ -4801,7 +4801,9 @@
     "200k|avito:8528897714",
     "200k|listing:avito:8528897714",
     "200k|482124815.html",
-    "200k|listing:drom:482124815"
+    "200k|listing:drom:482124815",
+    "200k|531330506.html",
+    "200k|listing:drom:531330506"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57992,6 +57994,32 @@
       "canonical_key": "listing:drom:482124815",
       "mode": "200k",
       "sent_at": "2026-12-29T09:07:50.431151+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|531330506.html": {
+      "message_id": 4986,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent, 2004 1.5 MT MT6 1.5 л (90 л.с.) , бензин , механика , передний , 310 000 км только на Дроме 188 000 ₽ хо\\n💰 Цена: 188,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/626/531330506.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/GW91pWTeXVxAwJM2JUUeTe901UML1rba54biw4fvH7WybKY2il36WcionmRxjVVj7L-tb-1GDbXocoiT/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/626/531330506.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2004 1.5 MT MT6 1.5 л (90 л.с.) , бензин , механика , передний , 310 000 км только на Дроме 188 000 ₽ хо",
+      "price": 188000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2004 1 5 mt mt6 1 5 л 90 л с бензин механика передний 310 000 км только на дроме 188 000 хо",
+        "price": 188000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 310000
+      },
+      "canonical_key": "listing:drom:531330506",
+      "mode": "200k",
+      "sent_at": "2026-12-29T09:32:47.867763+00:00",
       "unavailable_checks": 0
     }
   },
