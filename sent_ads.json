@@ -4851,7 +4851,13 @@
     "200k|861685721.html",
     "200k|listing:drom:861685721",
     "200k|323471145.html",
-    "200k|listing:drom:323471145"
+    "200k|listing:drom:323471145",
+    "200k|avito:8567900827",
+    "200k|avito:8580172756",
+    "200k|avito:8617882406",
+    "200k|listing:avito:8567900827",
+    "200k|listing:avito:8580172756",
+    "200k|listing:avito:8617882406"
   ],
   "messages": {
     "avito:8497548831": {
@@ -58692,6 +58698,84 @@
       "canonical_key": "listing:drom:323471145",
       "mode": "200k",
       "sent_at": "2026-12-29T12:32:48.424932+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580172756": {
+      "message_id": 5037,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia 1.5 AT, 2000, 270 000 км\\n💰 Цена: 185,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2000_270_000_km_8580172756",
+      "photo_url": "https://c70.img.avito.st/image/1/1.EJjRdba4vHHnwj58_UUN5aLVvndv1D5n59m-c2HctHtn.byl1_ZfWbP9qG-Y5uDiTb-IiJfETz25cGKOL0m7sdKs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2000_270_000_km_8580172756",
+      "source": "Avito",
+      "title": "Mazda Familia 1.5 AT, 2000, 270 000 км",
+      "price": 185000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda familia 1 5 at 2000 270 000 км",
+        "price": 185000,
+        "location": "екатеринбург",
+        "year": 2000,
+        "mileage": 270000
+      },
+      "canonical_key": "listing:avito:8580172756",
+      "mode": "200k",
+      "sent_at": "2026-12-29T12:47:59.541133+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8567900827": {
+      "message_id": 5039,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2007, 214 000 км\\n💰 Цена: 98,000 ₽\\n📍 Аргаяш\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/argayash/avtomobili/vaz_lada_priora_1.6_mt_2007_214_000_km_8567900827",
+      "photo_url": "https://40.img.avito.st/image/1/1.YjRrl7a4zt1dIEzQI7ZqJBs3zNvVNkzLXTvM39s-xtfd.x-aOW_yYGy5MMNgy2fzxKrC2VW0lejNX83BoxrlGgiM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/argayash/avtomobili/vaz_lada_priora_1.6_mt_2007_214_000_km_8567900827",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2007, 214 000 км",
+      "price": 98000,
+      "location": "Аргаяш",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2007 214 000 км",
+        "price": 98000,
+        "location": "аргаяш",
+        "year": 2007,
+        "mileage": 214000
+      },
+      "canonical_key": "listing:avito:8567900827",
+      "mode": "200k",
+      "sent_at": "2026-12-29T12:48:01.304243+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8617882406": {
+      "message_id": 5041,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.5 MT, 2003, 140 000 км\\n💰 Цена: 105,000 ₽\\n📍 Сатка\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/satka/avtomobili/vaz_lada_2110_1.5_mt_2003_140_000_km_8617882406",
+      "photo_url": "https://b40.img.avito.st/image/1/1.mDKQV7a4NNum4LbWrG3bIOD3Nt0u9rbNpvs22SD-PNEm.r31RiRI4aYTBja8zdpShC3dq5q9MBBtG7Zjg9AhUBZk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/satka/avtomobili/vaz_lada_2110_1.5_mt_2003_140_000_km_8617882406",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.5 MT, 2003, 140 000 км",
+      "price": 105000,
+      "location": "Сатка",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 5 mt 2003 140 000 км",
+        "price": 105000,
+        "location": "сатка",
+        "year": 2003,
+        "mileage": 140000
+      },
+      "canonical_key": "listing:avito:8617882406",
+      "mode": "200k",
+      "sent_at": "2026-12-29T12:48:09.711293+00:00",
       "unavailable_checks": 0
     }
   },
