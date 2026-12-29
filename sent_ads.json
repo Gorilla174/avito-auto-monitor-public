@@ -4793,7 +4793,9 @@
     "200k|554324517.html",
     "200k|listing:drom:554324517",
     "200k|696650143.html",
-    "200k|listing:drom:696650143"
+    "200k|listing:drom:696650143",
+    "200k|301577085.html",
+    "200k|listing:drom:301577085"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57880,6 +57882,32 @@
       "canonical_key": "listing:drom:696650143",
       "mode": "200k",
       "sent_at": "2026-12-29T07:23:07.375588+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|301577085.html": {
+      "message_id": 4978,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2013\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/301577085.html",
+      "photo_url": "https://r2.drom.ru/js/bundles/media/drom-logo-mark.1bab1f050fa5edf7.svg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/301577085.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2013",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2013",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2013,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:301577085",
+      "mode": "200k",
+      "sent_at": "2026-12-29T07:33:12.193762+00:00",
       "unavailable_checks": 0
     }
   },
