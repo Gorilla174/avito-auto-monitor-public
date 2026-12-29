@@ -4865,7 +4865,13 @@
     "200k|933127300.html",
     "200k|listing:drom:933127300",
     "200k|330058900.html",
-    "200k|listing:drom:330058900"
+    "200k|listing:drom:330058900",
+    "200k|avito:8550205217",
+    "200k|avito:8565426128",
+    "200k|avito:8645409379",
+    "200k|listing:avito:8550205217",
+    "200k|listing:avito:8565426128",
+    "200k|listing:avito:8645409379"
   ],
   "messages": {
     "avito:8497548831": {
@@ -58888,6 +58894,84 @@
       "canonical_key": "listing:drom:330058900",
       "mode": "200k",
       "sent_at": "2026-12-29T14:32:56.890578+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565426128": {
+      "message_id": 5051,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2008, 190 000 км\\n💰 Цена: 120,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_190_000_km_8565426128",
+      "photo_url": "https://80.img.avito.st/image/1/1.ASIsRba4rcsa8i_GIkV_X1_lr82S5C_dGumvyZzspcGa.KAiXgITJMHTHm0TW3laeq-Zfr-UI-iDs9110QL_xQ1s",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2008_190_000_km_8565426128",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2008, 190 000 км",
+      "price": 120000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2008 190 000 км",
+        "price": 120000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:avito:8565426128",
+      "mode": "200k",
+      "sent_at": "2026-12-29T14:47:28.089024+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550205217": {
+      "message_id": 5053,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Granta 1.6 MT, 2012, 120 000 км\\n💰 Цена: 118,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_granta_1.6_mt_2012_120_000_km_8550205217",
+      "photo_url": "https://00.img.avito.st/image/1/1.H3jDYLa4s5H11zGc8Vw1QLXAsZd9wTGH9cyxk3PJu5t1.wKDFY0mla2p06wPAqmOqb138QZN-Clb-t4H00hkzUWI?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_granta_1.6_mt_2012_120_000_km_8550205217",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Granta 1.6 MT, 2012, 120 000 км",
+      "price": 118000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada granta 1 6 mt 2012 120 000 км",
+        "price": 118000,
+        "location": "челябинск",
+        "year": 2012,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8550205217",
+      "mode": "200k",
+      "sent_at": "2026-12-29T14:47:34.365768+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645409379": {
+      "message_id": 5055,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2005, 150 000 км\\n💰 Цена: 157,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2112_1.6_mt_2005_150_000_km_8645409379",
+      "photo_url": "https://c30.img.avito.st/image/1/1.bjj3qra4wtHBHUDcp9sBKIcKwNdJC0DHwQbA00cDyttB.2Rh5WAmHx9sWYZpcW8lar74NzFyOhQWruFoPcIJrFx0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2112_1.6_mt_2005_150_000_km_8645409379",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2005, 150 000 км",
+      "price": 157000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2005 150 000 км",
+        "price": 157000,
+        "location": "миасс",
+        "year": 2005,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8645409379",
+      "mode": "200k",
+      "sent_at": "2026-12-29T14:47:42.578583+00:00",
       "unavailable_checks": 0
     }
   },
