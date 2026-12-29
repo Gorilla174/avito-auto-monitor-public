@@ -4905,7 +4905,11 @@
     "200k|listing:avito:8642761921",
     "200k|listing:avito:8703494603",
     "200k|828376395.html",
-    "200k|listing:drom:828376395"
+    "200k|listing:drom:828376395",
+    "200k|765696957.html",
+    "200k|768440332.html",
+    "200k|listing:drom:765696957",
+    "200k|listing:drom:768440332"
   ],
   "messages": {
     "avito:8497548831": {
@@ -59448,6 +59452,58 @@
       "canonical_key": "listing:drom:828376395",
       "mode": "200k",
       "sent_at": "2026-12-29T19:27:22.658919+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|768440332.html": {
+      "message_id": 5091,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2007 1.6 MT 21074-30-011 1.6 л (74 л.с.) , бензин , механика , задний , 156 494 км 60 000 ₽ без оценки Челяби\\n💰 Цена: 60,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/768440332.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/XkL3nGlwKNUiOSTXEPTWguHusUyIEuVYAoJM3Y9OKBGn2G81X_a9ktgS_rFUuDqLG0ZA7O970owNqk-5/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/768440332.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2007 1.6 MT 21074-30-011 1.6 л (74 л.с.) , бензин , механика , задний , 156 494 км 60 000 ₽ без оценки Челяби",
+      "price": 60000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2007 1 6 mt 21074 30 011 1 6 л 74 л с бензин механика задний 156 494 км 60 000 без оценки челяби",
+        "price": 60000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 156494
+      },
+      "canonical_key": "listing:drom:768440332",
+      "mode": "200k",
+      "sent_at": "2026-12-29T20:22:32.228079+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|765696957.html": {
+      "message_id": 5093,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2007 1.5 MT SOHC GL +++ 1.5 л (75 л.с.) , бензин , механика , передний , 100 000 км 85 000 ₽ отличная цена\\n💰 Цена: 85,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/765696957.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/WJZadIbNuvSOVBtb5ldDoOVBTaR7FFmOBdmg9duFQQ7HpWEbrN4-P-nv7qH_FhfzOlXsv5R3Vfp3g0Sz/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/765696957.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2007 1.5 MT SOHC GL +++ 1.5 л (75 л.с.) , бензин , механика , передний , 100 000 км 85 000 ₽ отличная цена",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2007 1 5 mt sohc gl 1 5 л 75 л с бензин механика передний 100 000 км 85 000 отличная цена",
+        "price": 85000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:765696957",
+      "mode": "200k",
+      "sent_at": "2026-12-29T20:22:41.495942+00:00",
       "unavailable_checks": 0
     }
   },
