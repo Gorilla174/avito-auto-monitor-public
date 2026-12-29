@@ -4791,7 +4791,9 @@
     "200k|834512879.html",
     "200k|listing:drom:834512879",
     "200k|554324517.html",
-    "200k|listing:drom:554324517"
+    "200k|listing:drom:554324517",
+    "200k|696650143.html",
+    "200k|listing:drom:696650143"
   ],
   "messages": {
     "avito:8497548831": {
@@ -57852,6 +57854,32 @@
       "canonical_key": "listing:drom:554324517",
       "mode": "200k",
       "sent_at": "2026-12-29T07:20:21.296226+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|696650143.html": {
+      "message_id": 4976,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2003 1.5i MT 21103 1.5 л (92 л.с.) , бензин , механика , передний , 250 000 км 115 000 ₽ нормальная цена Челя\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/696650143.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/xgh-CgM3D0zhnG1-7kPJZFmNEDxkVXvYGuzjbOR8pxtgzVYi87RWeG1maC-bZJMDoxJ3CrSQ7BFiWVT4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/696650143.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2003 1.5i MT 21103 1.5 л (92 л.с.) , бензин , механика , передний , 250 000 км 115 000 ₽ нормальная цена Челя",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2003 1 5i mt 21103 1 5 л 92 л с бензин механика передний 250 000 км 115 000 нормальная цена челя",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:696650143",
+      "mode": "200k",
+      "sent_at": "2026-12-29T07:23:07.375588+00:00",
       "unavailable_checks": 0
     }
   },
