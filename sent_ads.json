@@ -4875,7 +4875,19 @@
     "200k|306170439.html",
     "200k|listing:drom:306170439",
     "200k|802803021.html",
-    "200k|listing:drom:802803021"
+    "200k|listing:drom:802803021",
+    "200k|805666744.html",
+    "200k|avito:8492266906",
+    "200k|avito:8507619121",
+    "200k|avito:8551641082",
+    "200k|avito:8601279273",
+    "200k|avito:8672274274",
+    "200k|listing:avito:8492266906",
+    "200k|listing:avito:8507619121",
+    "200k|listing:avito:8551641082",
+    "200k|listing:avito:8601279273",
+    "200k|listing:avito:8672274274",
+    "200k|listing:drom:805666744"
   ],
   "messages": {
     "avito:8497548831": {
@@ -59028,6 +59040,162 @@
       "canonical_key": "listing:drom:802803021",
       "mode": "200k",
       "sent_at": "2026-12-29T15:02:43.380830+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672274274": {
+      "message_id": 5061,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2005, 123 456 км\\n💰 Цена: 69,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2005_123_456_km_8672274274",
+      "photo_url": "https://b10.img.avito.st/image/1/1.obrGR7a4DVPw8I9eiBmDgrDnD1V45o9F8OsPUXbuBVlw.uwgqC4hJ9yjiVgkYmO-i2yViiN54ViHdpZx6GXgqlR4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2005_123_456_km_8672274274",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2005, 123 456 км",
+      "price": 69000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2005 123 456 км",
+        "price": 69000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 123456
+      },
+      "canonical_key": "listing:avito:8672274274",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:47:48.965382+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8507619121": {
+      "message_id": 5063,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2010, 130 000 км\\n💰 Цена: 129,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/sverdlovskaya_oblast_berezovskiy/avtomobili/vaz_lada_2107_1.6_mt_2010_130_000_km_8507619121",
+      "photo_url": "https://30.img.avito.st/image/1/1.WtiSfra49jGkyXQ8qh8vz-Le9Dcs33QnpNL0MyLX_jsk.-UD61QMkRW5xHu58Qsw7AlcUkwWx-WZCUWL8V2SSQr8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/sverdlovskaya_oblast_berezovskiy/avtomobili/vaz_lada_2107_1.6_mt_2010_130_000_km_8507619121",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2010, 130 000 км",
+      "price": 129000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2010 130 000 км",
+        "price": 129000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 130000
+      },
+      "canonical_key": "listing:avito:8507619121",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:47:52.042235+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551641082": {
+      "message_id": 5065,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.6 MT, 2010, 40 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.6_mt_2010_40_000_km_8551641082",
+      "photo_url": "https://b20.img.avito.st/image/1/1.P03Q6ra4k6TmXRGpoq5BWqBKkaJuSxGy5kaRpmBDm65m.mrNv4-5zqREh7zIPYsS6_RKDB7Ugl2w-YOk3Ow692qs?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2105_1.6_mt_2010_40_000_km_8551641082",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.6 MT, 2010, 40 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 6 mt 2010 40 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 40000
+      },
+      "canonical_key": "listing:avito:8551641082",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:47:55.564226+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8492266906": {
+      "message_id": 5067,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia 1.5 MT, 2010, 124 294 км\\n💰 Цена: 159,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/sverdlovskaya_oblast_berezovskiy/avtomobili/daewoo_nexia_1.5_mt_2010_124_294_km_8492266906",
+      "photo_url": "https://b20.img.avito.st/image/1/1.ZWboz7a4yY_eeEuCrrYPG5tvy4lWbkuZ3mPLjVhmwYVe.KFDNmw_dT2QWJjPdPpj3ms4lirETYw7IDe1VZlYy1t8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/sverdlovskaya_oblast_berezovskiy/avtomobili/daewoo_nexia_1.5_mt_2010_124_294_km_8492266906",
+      "source": "Avito",
+      "title": "Daewoo Nexia 1.5 MT, 2010, 124 294 км",
+      "price": 159000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "daewoo nexia 1 5 mt 2010 124 294 км",
+        "price": 159000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 124294
+      },
+      "canonical_key": "listing:avito:8492266906",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:47:58.948176+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8601279273": {
+      "message_id": 5069,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2010, 59 900 км\\n💰 Цена: 130,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2010_59_900_km_8601279273",
+      "photo_url": "https://c30.img.avito.st/image/1/1.xzsxGra4a9IHrenfM0HiUUC6adSPu-nEB7Zp0IGzY9iH.-ptUT9Cdsko76xanBgs0nLUtSCPeHPuapglFuYQUYp8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2107_1.6_mt_2010_59_900_km_8601279273",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2010, 59 900 км",
+      "price": 130000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2010 59 900 км",
+        "price": 130000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 59900
+      },
+      "canonical_key": "listing:avito:8601279273",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:48:07.925833+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|805666744.html": {
+      "message_id": 5071,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2003 1.5 MT DOHC GL +++ 1.5 л (85 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 27 000\\n💰 Цена: 27,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/805666744.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/5oT1X16gM5NmjEi2-zOy7ju5yiuPTRe9RIL7vnywOeaxn4HCb2sGTdlR8G-i5Z2sA4iY1Da7Qd6uimit/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/805666744.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2003 1.5 MT DOHC GL +++ 1.5 л (85 л.с.) , бензин , механика , передний , 250 000 км только на Дроме 27 000",
+      "price": 27000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2003 1 5 mt dohc gl 1 5 л 85 л с бензин механика передний 250 000 км только на дроме 27 000",
+        "price": 27000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:drom:805666744",
+      "mode": "200k",
+      "sent_at": "2026-12-29T16:48:13.309617+00:00",
       "unavailable_checks": 0
     }
   },
