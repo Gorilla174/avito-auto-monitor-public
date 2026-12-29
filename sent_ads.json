@@ -4841,7 +4841,9 @@
     "200k|857499999.html",
     "200k|listing:drom:857499999",
     "200k|183566345.html",
-    "200k|listing:drom:183566345"
+    "200k|listing:drom:183566345",
+    "200k|419489788.html",
+    "200k|listing:drom:419489788"
   ],
   "messages": {
     "avito:8497548831": {
@@ -58552,6 +58554,32 @@
       "canonical_key": "listing:drom:183566345",
       "mode": "200k",
       "sent_at": "2026-12-29T11:42:34.073520+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|419489788.html": {
+      "message_id": 5027,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2000 1.3 MT 21072 1.3 л (64 л.с.) , бензин , механика , задний , 111 111 км 80 000 ₽ хорошая цена Челябинск 4\\n💰 Цена: 80,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/419489788.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/ubaRuIw_cqCNBYvkYrf3JMo9OU0OGskRN96Y0LhpcrUuXQ2jJuDQ3CY5lOCbyLEformYCzPSQI-cbRC4/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/419489788.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2000 1.3 MT 21072 1.3 л (64 л.с.) , бензин , механика , задний , 111 111 км 80 000 ₽ хорошая цена Челябинск 4",
+      "price": 80000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2000 1 3 mt 21072 1 3 л 64 л с бензин механика задний 111 111 км 80 000 хорошая цена челябинск 4",
+        "price": 80000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 111111
+      },
+      "canonical_key": "listing:drom:419489788",
+      "mode": "200k",
+      "sent_at": "2026-12-29T11:57:40.138296+00:00",
       "unavailable_checks": 0
     }
   },
