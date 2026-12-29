@@ -4859,7 +4859,9 @@
     "200k|listing:avito:8580172756",
     "200k|listing:avito:8617882406",
     "200k|605696841.html",
-    "200k|listing:drom:605696841"
+    "200k|listing:drom:605696841",
+    "200k|854585359.html",
+    "200k|listing:drom:854585359"
   ],
   "messages": {
     "avito:8497548831": {
@@ -58804,6 +58806,32 @@
       "canonical_key": "listing:drom:605696841",
       "mode": "200k",
       "sent_at": "2026-12-29T13:27:18.630882+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|854585359.html": {
+      "message_id": 5045,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz, 2007 0.8 MT MX delux M 30 Exl 0.8 л (51 л.с.) , бензин , механика , передний , 131 200 км 195 000 ₽ высока\\n💰 Цена: 195,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/matiz/854585359.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/IMBxfLA5rCGAOihggtJr9Zd6Ld6svs3On1bgxctoM-LDiIDKDCkK3RVM6NbsnPeQYlYznS5NADzthRBV/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/854585359.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2007 0.8 MT MX delux M 30 Exl 0.8 л (51 л.с.) , бензин , механика , передний , 131 200 км 195 000 ₽ высока",
+      "price": 195000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2007 0 8 mt mx delux m 30 exl 0 8 л 51 л с бензин механика передний 131 200 км 195 000 высока",
+        "price": 195000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 131200
+      },
+      "canonical_key": "listing:drom:854585359",
+      "mode": "200k",
+      "sent_at": "2026-12-29T13:37:33.293522+00:00",
       "unavailable_checks": 0
     }
   },
