@@ -19,9 +19,10 @@ class FakeResult:
 
 
 class FakePostgres:
-    def __init__(self, columns, counts=None):
+    def __init__(self, columns, counts=None, required=None):
         self.columns = columns
         self.counts = counts or {}
+        self.required = required or {}
         self.closed = False
 
     def execute(self, query):
@@ -29,7 +30,14 @@ class FakePostgres:
             return FakeResult([(1,)])
         if "information_schema.columns" in query:
             return FakeResult([
-                {"table_name": table, "column_name": column}
+                {
+                    "table_name": table,
+                    "column_name": column,
+                    "is_nullable": "NO" if column in self.required.get(table, []) else "YES",
+                    "column_default": None,
+                    "is_identity": "NO",
+                    "is_generated": "NEVER",
+                }
                 for table, names in self.columns.items()
                 for column in names
             ])
@@ -73,12 +81,17 @@ class MigrationInspectorTests(unittest.TestCase):
     def test_reports_missing_columns_and_nonempty_postgres(self):
         path = self.make_source()
         target = FakePostgres(
-            {"tasks": ["id"], "legacy_notes": ["id", "body"]},
+            {"tasks": ["id", "name", "must_fill"], "legacy_notes": ["id", "body"]},
             counts={"tasks": 1},
+            required={"tasks": ["must_fill"]},
         )
         with patch("migration_inspector.connect_postgres", return_value=target):
             result = inspect_databases(path, "postgresql://test.invalid/db")
-        self.assertEqual(result["missing_columns"], [{"table": "tasks", "columns": ["name"]}])
+        self.assertEqual(result["missing_columns"], [])
+        self.assertEqual(
+            result["required_destination_columns"],
+            [{"table": "tasks", "columns": ["must_fill"]}],
+        )
         self.assertEqual(result["postgres_nonempty_tables"], ["tasks"])
         self.assertFalse(result["compatible"])
 
