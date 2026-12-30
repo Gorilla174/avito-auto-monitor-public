@@ -1,15 +1,38 @@
 """Read-only preflight for the guarded SQLite -> PostgreSQL migration."""
 from __future__ import annotations
 
+import os
 import sqlite3
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 from postgres_database import connect_postgres
 
 
+def initialize_target_schema(target_url: str) -> None:
+    """Initialize current-app tables in an isolated process targeting PostgreSQL."""
+    if not target_url.strip():
+        raise ValueError("Migration target URL is required.")
+    child_env = os.environ.copy()
+    child_env["DATABASE_URL"] = target_url.strip()
+    completed = subprocess.run(
+        [sys.executable, "-c", "from app import init_db; init_db()"],
+        cwd=str(Path(__file__).resolve().parent),
+        env=child_env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    if completed.returncode != 0:
+        # Child output may contain connection details; never expose it.
+        raise RuntimeError("PostgreSQL schema initialization failed in isolated process.")
+
+
 def inspect_databases(source_path: str | Path, target_url: str) -> dict[str, Any]:
-    """Compare SQLite tables/columns with PostgreSQL without writing to either DB."""
+    """Compare SQLite and PostgreSQL schemas after target schema initialization."""
     path = Path(source_path).resolve()
     if not path.is_file():
         raise FileNotFoundError("SQLite source database was not found.")
