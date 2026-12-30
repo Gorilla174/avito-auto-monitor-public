@@ -5109,7 +5109,13 @@
     "200k|438077220.html",
     "200k|listing:drom:438077220",
     "200k|avito:8618928503",
-    "200k|listing:avito:8618928503"
+    "200k|listing:avito:8618928503",
+    "200k|118437444.html",
+    "200k|169502802.html",
+    "200k|304239644.html",
+    "200k|listing:drom:118437444",
+    "200k|listing:drom:169502802",
+    "200k|listing:drom:304239644"
   ],
   "messages": {
     "avito:8497548831": {
@@ -62304,6 +62310,84 @@
       "canonical_key": "listing:avito:8618928503",
       "mode": "200k",
       "sent_at": "2026-12-30T20:47:32.409308+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|304239644.html": {
+      "message_id": 5296,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2106, 1998 1.6 MT5 2106 1.6 л (75 л.с.) , бензин , механика , задний , 98 742 км только на Дроме 102 000 ₽ нормальн\\n💰 Цена: 102,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2106/304239644.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/fe9x6awHHiaguRuR8HNAfFhhdkuibRl0qlyn0RHAw1BDH8mQd_4SZX8B5uRripwNmzU5BWhcHXtONoh8/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/304239644.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1998 1.6 MT5 2106 1.6 л (75 л.с.) , бензин , механика , задний , 98 742 км только на Дроме 102 000 ₽ нормальн",
+      "price": 102000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1998 1 6 mt5 2106 1 6 л 75 л с бензин механика задний 98 742 км только на дроме 102 000 нормальн",
+        "price": 102000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 98742
+      },
+      "canonical_key": "listing:drom:304239644",
+      "mode": "200k",
+      "sent_at": "2026-12-30T21:17:40.638583+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|169502802.html": {
+      "message_id": 5298,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra, 2007 1.6 MT Комфорт 1.6 л (101 л.с.) , бензин , механика , передний , 258 000 км только на Дроме 200 000 ₽ \\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/kia/spectra/169502802.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/CX9eKpFvagjlTiD8AGDVl_PwgaslwCIWebw3XrjKKR0TcqntvID9Ir3RixhyQNlfZUwdZn4ummPNDNl1/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/kia/spectra/169502802.html",
+      "source": "Drom",
+      "title": "Kia Spectra, 2007 1.6 MT Комфорт 1.6 л (101 л.с.) , бензин , механика , передний , 258 000 км только на Дроме 200 000 ₽ ",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "kia spectra 2007 1 6 mt комфорт 1 6 л 101 л с бензин механика передний 258 000 км только на дроме 200 000",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 258000
+      },
+      "canonical_key": "listing:drom:169502802",
+      "mode": "200k",
+      "sent_at": "2026-12-30T21:17:46.325372+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|118437444.html": {
+      "message_id": 5300,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Volkswagen Golf, 1997 1.6 MT Comfortline 5dr. 1.6 л (75 л.с.) , бензин , механика , передний , 255 000 км от собственник\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/volkswagen/golf/118437444.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/IFDm53xKDn5rhUtGTfUKgBQo1CYKKHlmgUrk_g1yEPtUujPwysWDqzp9lWnq1xCjIZy6D-oecyR7K6nb/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/golf/118437444.html",
+      "source": "Drom",
+      "title": "Volkswagen Golf, 1997 1.6 MT Comfortline 5dr. 1.6 л (75 л.с.) , бензин , механика , передний , 255 000 км от собственник",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen golf 1997 1 6 mt comfortline 5dr 1 6 л 75 л с бензин механика передний 255 000 км от собственник",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 255000
+      },
+      "canonical_key": "listing:drom:118437444",
+      "mode": "200k",
+      "sent_at": "2026-12-30T21:17:53.424296+00:00",
       "unavailable_checks": 0
     }
   },
