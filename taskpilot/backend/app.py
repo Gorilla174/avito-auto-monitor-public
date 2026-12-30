@@ -2250,7 +2250,12 @@ def _migration_html(
         if refresh_seconds else ""
     )
     form = (
-        '<form method="post" action="/__migration/run">'
+        '<form method="post" action="/__migration/inspect">'
+        '<label>Одноразовый ключ миграции — для безопасной проверки<br>'
+        '<input type="password" name="token" autocomplete="off" required '
+        'minlength="32" maxlength="256" style="width:100%;padding:12px;margin:10px 0">'
+        '</label><button type="submit" style="padding:12px 18px">Проверить базы без переноса</button></form>'
+        '<hr><form method="post" action="/__migration/run">'
         '<label>Одноразовый ключ миграции<br>'
         '<input type="password" name="token" autocomplete="off" required '
         'minlength="32" maxlength="256" style="width:100%;padding:12px;margin:10px 0">'
@@ -2510,6 +2515,66 @@ def migration_control_page() -> HTMLResponse:
         MIGRATION_LAST_MESSAGE or "Панель готова. Запускайте перенос только один раз.",
         allow_submit=True,
     )
+
+
+@app.post("/__migration/inspect", response_class=HTMLResponse)
+async def inspect_database_migration(request: Request) -> HTMLResponse:
+    """Read-only preflight: inspect source and destination schemas; never copy or alter data."""
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Не настроены обязательные переменные миграции. Проверка не выполнена.", allow_submit=False)
+    raw_bytes = await request.body()
+    if len(raw_bytes) > 2048:
+        return HTMLResponse("Request too large.", status_code=413, headers={"Cache-Control": "no-store"})
+    supplied = urllib.parse.parse_qs(raw_bytes.decode("utf-8", "replace")).get("token", [""])[0]
+    if not _migration_token_matches(supplied):
+        return HTMLResponse(
+            "<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1><p>Ключ неверен.</p>",
+            status_code=403, headers={"Cache-Control": "no-store"},
+        )
+    if configured_database_url():
+        return _migration_html(
+            "Проверка остановлена: приложение уже использует PostgreSQL, а не SQLite.",
+            allow_submit=False,
+        )
+    if not DB_PATH.is_file():
+        return _migration_html("Проверка остановлена: файл SQLite не найден.", allow_submit=False)
+    if FADEHOST_VOLUME_AVAILABLE and (
+        not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve())
+        or DB_PATH.resolve().is_relative_to((FADEHOST_DATA_ROOT / "app").resolve())
+    ):
+        return _migration_html(
+            "Проверка остановлена: SQLite не находится в постоянном хранилище /data.",
+            allow_submit=False,
+        )
+    try:
+        from migration_inspector import inspect_databases
+        result = inspect_databases(DB_PATH, os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip())
+        lines = [
+            "ПРОВЕРКА ЗАВЕРШЕНА. Данные не копировались и не изменялись.",
+            f"SQLite: целостность {result['sqlite_integrity']}; таблиц: {result['sqlite_table_count']}.",
+            f"PostgreSQL: таблиц: {result['postgres_table_count']}.",
+        ]
+        if result["missing_tables"]:
+            lines.append("Нет таблиц в PostgreSQL: " + ", ".join(result["missing_tables"]))
+        if result["missing_columns"]:
+            lines.append("Нет столбцов: " + "; ".join(
+                item["table"] + " → " + ", ".join(item["columns"])
+                for item in result["missing_columns"]
+            ))
+        if result["postgres_nonempty_tables"]:
+            lines.append("В PostgreSQL уже есть данные: " + ", ".join(result["postgres_nonempty_tables"]))
+        if result["compatible"]:
+            lines.append("Схемы совместимы, PostgreSQL пуст. Можно переходить к отдельной проверке готовности.")
+        else:
+            lines.append("ПЕРЕНОС НЕ ЗАПУСКАТЬ. Сначала устранить перечисленные несовпадения.")
+        return _migration_html("\\n".join(lines), allow_submit=True)
+    except Exception as exc:
+        logging.warning("TaskPilot read-only migration preflight failed: %s", type(exc).__name__)
+        return _migration_html(
+            "Проверка не завершена: ошибка чтения одной из баз (" + type(exc).__name__ + "). "
+            "Данные не изменялись. Проверьте журнал приложения.",
+            allow_submit=True,
+        )
 
 
 @app.get("/__migration/run", response_class=HTMLResponse)
