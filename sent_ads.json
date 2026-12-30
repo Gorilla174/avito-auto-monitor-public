@@ -5035,7 +5035,11 @@
     "200k|782585657.html",
     "200k|listing:drom:782585657",
     "200k|100071775.html",
-    "200k|listing:drom:100071775"
+    "200k|listing:drom:100071775",
+    "200k|avito:8550768812",
+    "200k|avito:8645211408",
+    "200k|listing:avito:8550768812",
+    "200k|listing:avito:8645211408"
   ],
   "messages": {
     "avito:8497548831": {
@@ -61268,6 +61272,58 @@
       "canonical_key": "listing:drom:100071775",
       "mode": "200k",
       "sent_at": "2026-12-30T10:42:54.872474+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8550768812": {
+      "message_id": 5222,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 2001, 200 000 км\\n💰 Цена: 65,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_2001_200_000_km_8550768812",
+      "photo_url": "https://b10.img.avito.st/image/1/1.WireLra49sPomXTO5lsJT6-O9MVgj3TV6IL0wW6H_slo.H7HBB6pE2NkLtNYnzcKbr1HF0sybVLA5QiF_amEvxzc?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_21099_1.5_mt_2001_200_000_km_8550768812",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 2001, 200 000 км",
+      "price": 65000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 2001 200 000 км",
+        "price": 65000,
+        "location": "челябинск",
+        "year": 2001,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8550768812",
+      "mode": "200k",
+      "sent_at": "2026-12-30T10:47:20.901224+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645211408": {
+      "message_id": 5224,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Vortex Tingo 1.8 MT, 2013, 188 122 км\\n💰 Цена: 177,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vortex_tingo_1.8_mt_2013_188_122_km_8645211408",
+      "photo_url": "https://60.img.avito.st/image/1/1.SxqtK7a45_ObnGX-t14QetyL5fUTimXlm4fl8R2C7_kb.ABQEzv40mZzZl_gU7vcLF3LwCGFkjebjl2oSbIIeZLM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vortex_tingo_1.8_mt_2013_188_122_km_8645211408",
+      "source": "Avito",
+      "title": "Vortex Tingo 1.8 MT, 2013, 188 122 км",
+      "price": 177000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "vortex tingo 1 8 mt 2013 188 122 км",
+        "price": 177000,
+        "location": "челябинск",
+        "year": 2013,
+        "mileage": 188122
+      },
+      "canonical_key": "listing:avito:8645211408",
+      "mode": "200k",
+      "sent_at": "2026-12-30T10:47:22.639025+00:00",
       "unavailable_checks": 0
     }
   },
