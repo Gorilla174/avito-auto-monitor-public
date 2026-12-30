@@ -1,0 +1,87 @@
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from migration_inspector import inspect_databases
+
+
+class FakeResult:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def fetchone(self):
+        return self.rows[0] if self.rows else None
+
+    def fetchall(self):
+        return self.rows
+
+
+class FakePostgres:
+    def __init__(self, columns, counts=None):
+        self.columns = columns
+        self.counts = counts or {}
+        self.closed = False
+
+    def execute(self, query):
+        if query == "SELECT 1":
+            return FakeResult([(1,)])
+        if "information_schema.columns" in query:
+            return FakeResult([
+                {"table_name": table, "column_name": column}
+                for table, names in self.columns.items()
+                for column in names
+            ])
+        if query.startswith("SELECT COUNT(*) FROM "):
+            table = query.split("FROM ", 1)[1].strip('"')
+            return FakeResult([(self.counts.get(table, 0),)])
+        raise AssertionError("Unexpected query in read-only inspection: " + query)
+
+    def close(self):
+        self.closed = True
+
+
+class MigrationInspectorTests(unittest.TestCase):
+    def make_source(self):
+        handle = tempfile.NamedTemporaryFile(suffix=".sqlite3", delete=False)
+        path = Path(handle.name)
+        handle.close()
+        conn = sqlite3.connect(path)
+        conn.execute("CREATE TABLE tasks (id TEXT PRIMARY KEY, name TEXT NOT NULL)")
+        conn.execute("CREATE TABLE legacy_notes (id TEXT PRIMARY KEY, body TEXT)")
+        conn.commit()
+        conn.close()
+        self.addCleanup(path.unlink, missing_ok=True)
+        return path
+
+    def test_reports_missing_legacy_table_without_writing(self):
+        path = self.make_source()
+        target = FakePostgres({"tasks": ["id", "name"]})
+        with patch("migration_inspector.connect_postgres", return_value=target):
+            result = inspect_databases(path, "postgresql://test.invalid/db")
+        self.assertEqual(result["sqlite_integrity"], "ok")
+        self.assertEqual(result["missing_tables"], ["legacy_notes"])
+        self.assertFalse(result["compatible"])
+        self.assertTrue(target.closed)
+        conn = sqlite3.connect(path)
+        try:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM tasks").fetchone()[0], 0)
+        finally:
+            conn.close()
+
+    def test_reports_missing_columns_and_nonempty_postgres(self):
+        path = self.make_source()
+        target = FakePostgres(
+            {"tasks": ["id"], "legacy_notes": ["id", "body"]},
+            counts={"tasks": 1},
+        )
+        with patch("migration_inspector.connect_postgres", return_value=target):
+            result = inspect_databases(path, "postgresql://test.invalid/db")
+        self.assertEqual(result["missing_columns"], [{"table": "tasks", "columns": ["name"]}])
+        self.assertEqual(result["postgres_nonempty_tables"], ["tasks"])
+        self.assertFalse(result["compatible"])
+
+
+if __name__ == "__main__":
+    unittest.main()
