@@ -2385,7 +2385,21 @@ def _perform_database_migration() -> None:
             check=False,
         )
         if completed.returncode != 0:
-            logging.error("TaskPilot database migration subprocess failed (exit=%s).", completed.returncode)
+            def _safe_diagnostic(value: str) -> str:
+                # Child output can include driver diagnostics; never expose database credentials.
+                import re
+                cleaned = re.sub(
+                    r"(?i)(postgres(?:ql)?://)[^\\s\\\"'<>]+",
+                    r"\\1[REDACTED]",
+                    value or "",
+                )
+                return "\\n".join(cleaned.splitlines()[-30:]) or "(empty)"
+            logging.error(
+                "TaskPilot database migration subprocess failed (exit=%s). stdout_tail=%s stderr_tail=%s",
+                completed.returncode,
+                _safe_diagnostic(completed.stdout),
+                _safe_diagnostic(completed.stderr),
+            )
             _remove_migration_marker()
             marker_written = False
             _start_background_runtime()
