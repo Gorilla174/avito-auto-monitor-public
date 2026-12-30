@@ -108,5 +108,105 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
                 self.assertEqual(workspace_entitlements(conn, workspace_id)["plan_id"], "free")
 
 
+    def test_sqlite_to_postgres_migration_copies_and_verifies_real_rows(self):
+        import sqlite3
+        import tempfile
+        import uuid
+        from pathlib import Path
+        from urllib.parse import urlsplit, urlunsplit
+        import psycopg
+        from psycopg import sql
+
+        # Use a separate disposable database: the application integration tests
+        # above intentionally populate TASKPILOT_TEST_POSTGRES_URL.
+        database_name = "taskpilot_migration_" + uuid.uuid4().hex[:12]
+        admin = psycopg.connect(POSTGRES_URL, autocommit=True)
+        source_file = None
+        backup_files = []
+        created = False
+        try:
+            admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database_name)))
+            created = True
+            parts = urlsplit(POSTGRES_URL)
+            migration_url = urlunsplit(parts._replace(path="/" + database_name))
+
+            with tempfile.NamedTemporaryFile(prefix="taskpilot-migration-", suffix=".sqlite3", delete=False) as handle:
+                source_file = Path(handle.name)
+            source = sqlite3.connect(source_file)
+            try:
+                source.executescript("""
+                    CREATE TABLE taskpilot_settings (
+                        key TEXT PRIMARY KEY, value TEXT NOT NULL
+                    );
+                    CREATE TABLE tasks (
+                        id TEXT PRIMARY KEY, name TEXT NOT NULL, task_type TEXT NOT NULL,
+                        message TEXT NOT NULL, interval_minutes INTEGER NOT NULL,
+                        status TEXT NOT NULL DEFAULT 'active', next_run_at TEXT NOT NULL,
+                        created_at TEXT NOT NULL, last_run_at TEXT
+                    );
+                    CREATE TABLE task_runs (
+                        id TEXT PRIMARY KEY, task_id TEXT NOT NULL,
+                        started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
+                        result TEXT, error TEXT,
+                        FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
+                    );
+                """)
+                source.execute(
+                    "INSERT INTO taskpilot_settings(key,value) VALUES(?,?)",
+                    ("telegram_chat_id", "ci-chat"),
+                )
+                source.execute(
+                    """INSERT INTO tasks
+                       (id,name,task_type,message,interval_minutes,status,next_run_at,created_at)
+                       VALUES(?,?,?,?,?,?,?,?)""",
+                    ("task-1", "CI migration task", "telegram_reminder", "test payload",
+                     15, "active", "2026-01-01T00:15:00+00:00", "2026-01-01T00:00:00+00:00"),
+                )
+                source.execute(
+                    """INSERT INTO task_runs
+                       (id,task_id,started_at,status,result)
+                       VALUES(?,?,?,?,?)""",
+                    ("run-1", "task-1", "2026-01-01T00:01:00+00:00", "success", "copied"),
+                )
+                source.commit()
+            finally:
+                source.close()
+
+            with patch.dict(os.environ, {
+                "TASKPILOT_MIGRATION_DATABASE_URL": migration_url,
+                "DATABASE_URL": "",
+            }):
+                from migrate_sqlite_to_postgres import migrate
+                copied = migrate(source_file)
+
+            self.assertEqual(copied, {"taskpilot_settings": 1, "tasks": 1, "task_runs": 1})
+            from postgres_database import connect_postgres
+            with connect_postgres(migration_url) as migrated:
+                self.assertEqual(
+                    migrated.execute("SELECT value FROM taskpilot_settings WHERE key=?",
+                                     ("telegram_chat_id",)).fetchone()[0],
+                    "ci-chat",
+                )
+                self.assertEqual(
+                    migrated.execute("SELECT name FROM tasks WHERE id=?", ("task-1",)).fetchone()[0],
+                    "CI migration task",
+                )
+                self.assertEqual(
+                    migrated.execute("SELECT result FROM task_runs WHERE id=?", ("run-1",)).fetchone()[0],
+                    "copied",
+                )
+        finally:
+            if source_file is not None:
+                backup_files = list(source_file.parent.glob(source_file.stem + ".pre-postgres-*" + source_file.suffix))
+                source_file.unlink(missing_ok=True)
+                for backup in backup_files:
+                    backup.unlink(missing_ok=True)
+            if created:
+                admin.execute(
+                    sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database_name))
+                )
+            admin.close()
+
+
 if __name__ == "__main__":
     unittest.main()
