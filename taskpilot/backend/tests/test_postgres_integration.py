@@ -116,13 +116,15 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
         from urllib.parse import urlsplit, urlunsplit
         import psycopg
         from psycopg import sql
+        import app
 
-        # Use a separate disposable database: the application integration tests
-        # above intentionally populate TASKPILOT_TEST_POSTGRES_URL.
+        # Create a disposable database for this migration test. Unlike a
+        # hand-written three-table fixture, the source is initialized by the
+        # complete application's SQLite schema, so every current app table
+        # must have a PostgreSQL counterpart and all rows must verify.
         database_name = "taskpilot_migration_" + uuid.uuid4().hex[:12]
         admin = psycopg.connect(POSTGRES_URL, autocommit=True)
         source_file = None
-        backup_files = []
         created = False
         try:
             admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database_name)))
@@ -132,25 +134,13 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
 
             with tempfile.NamedTemporaryFile(prefix="taskpilot-migration-", suffix=".sqlite3", delete=False) as handle:
                 source_file = Path(handle.name)
+
+            with patch.object(app, "DB_PATH", source_file), patch.dict(os.environ, {"DATABASE_URL": ""}):
+                app.init_db()
+
             source = sqlite3.connect(source_file)
+            source.row_factory = sqlite3.Row
             try:
-                source.executescript("""
-                    CREATE TABLE taskpilot_settings (
-                        key TEXT PRIMARY KEY, value TEXT NOT NULL
-                    );
-                    CREATE TABLE tasks (
-                        id TEXT PRIMARY KEY, name TEXT NOT NULL, task_type TEXT NOT NULL,
-                        message TEXT NOT NULL, interval_minutes INTEGER NOT NULL,
-                        status TEXT NOT NULL DEFAULT 'active', next_run_at TEXT NOT NULL,
-                        created_at TEXT NOT NULL, last_run_at TEXT
-                    );
-                    CREATE TABLE task_runs (
-                        id TEXT PRIMARY KEY, task_id TEXT NOT NULL,
-                        started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
-                        result TEXT, error TEXT,
-                        FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
-                    );
-                """)
                 source.execute(
                     "INSERT INTO taskpilot_settings(key,value) VALUES(?,?)",
                     ("telegram_chat_id", "ci-chat"),
@@ -169,17 +159,26 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
                     ("run-1", "task-1", "2026-01-01T00:01:00+00:00", "success", "copied"),
                 )
                 source.commit()
+                expected_tables = {
+                    row[0] for row in source.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+                    )
+                }
             finally:
                 source.close()
 
-            with patch.dict(os.environ, {
+            with patch.object(app, "DB_PATH", source_file), patch.dict(os.environ, {
                 "TASKPILOT_MIGRATION_DATABASE_URL": migration_url,
                 "DATABASE_URL": "",
             }):
                 from migrate_sqlite_to_postgres import migrate
                 copied = migrate(source_file)
 
-            self.assertEqual(copied, {"taskpilot_settings": 1, "tasks": 1, "task_runs": 1})
+            self.assertEqual(set(copied), expected_tables)
+            self.assertEqual(copied["taskpilot_settings"], 1)
+            self.assertEqual(copied["tasks"], 1)
+            self.assertEqual(copied["task_runs"], 1)
+
             from postgres_database import connect_postgres
             with connect_postgres(migration_url) as migrated:
                 self.assertEqual(
@@ -197,9 +196,11 @@ class PostgreSQLApplicationIntegrationTests(unittest.TestCase):
                 )
         finally:
             if source_file is not None:
-                backup_files = list(source_file.parent.glob(source_file.stem + ".pre-postgres-*" + source_file.suffix))
                 source_file.unlink(missing_ok=True)
-                for backup in backup_files:
+                source_file.with_name(
+                    f"{source_file.stem}.pre-postgres-"
+                ).unlink(missing_ok=True)
+                for backup in source_file.parent.glob(f"{source_file.stem}.pre-postgres-*{source_file.suffix}"):
                     backup.unlink(missing_ok=True)
             if created:
                 admin.execute(
