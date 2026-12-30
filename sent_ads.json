@@ -5159,7 +5159,11 @@
     "200k|listing:drom:732435260",
     "200k|listing:drom:735235055",
     "200k|listing:drom:789625623",
-    "200k|listing:drom:908828564"
+    "200k|listing:drom:908828564",
+    "200k|863551570.html",
+    "200k|943047406.html",
+    "200k|listing:drom:863551570",
+    "200k|listing:drom:943047406"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63004,6 +63008,58 @@
       "canonical_key": "listing:drom:514424763",
       "mode": "200k",
       "sent_at": "2026-12-30T21:28:18.316750+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|943047406.html": {
+      "message_id": 5346,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2008 1.6 л (72 л.с.) , бензин , механика , задний , 57 167 км 190 000 ₽ высокая цена Челябинск 5 минут назад\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/943047406.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uBRnkIhkkDUGtU7CIiQwIwFxJYULQwc-SxqhexP7isf5wdZ0YGRNDUwdGPbnH8xkMiMNNzw6BN-vuw49/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/943047406.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2008 1.6 л (72 л.с.) , бензин , механика , задний , 57 167 км 190 000 ₽ высокая цена Челябинск 5 минут назад",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2008 1 6 л 72 л с бензин механика задний 57 167 км 190 000 высокая цена челябинск 5 минут назад",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 57167
+      },
+      "canonical_key": "listing:drom:943047406",
+      "mode": "200k",
+      "sent_at": "2026-12-30T21:32:56.994612+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|863551570.html": {
+      "message_id": 5348,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan March, 2004 1.2 12c B package 1.2 л (90 л.с.) , бензин , АКПП , передний , 200 000 км только на Дроме 200 000 ₽ б\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/march/863551570.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/IGHyccf4iTwSPxCi0_pfaJdmlZdiyJUf0FSUBD2wHK1015qpfr-qIYKUWT3hamlGlykmIYv5ZnYnYXKm/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/march/863551570.html",
+      "source": "Drom",
+      "title": "Nissan March, 2004 1.2 12c B package 1.2 л (90 л.с.) , бензин , АКПП , передний , 200 000 км только на Дроме 200 000 ₽ б",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan march 2004 1 2 12c b package 1 2 л 90 л с бензин акпп передний 200 000 км только на дроме 200 000 б",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:863551570",
+      "mode": "200k",
+      "sent_at": "2026-12-30T21:33:03.010874+00:00",
       "unavailable_checks": 0
     }
   },
