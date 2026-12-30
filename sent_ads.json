@@ -5065,7 +5065,21 @@
     "200k|listing:avito:8618096234",
     "200k|listing:avito:8717338618",
     "200k|745334799.html",
-    "200k|listing:drom:745334799"
+    "200k|listing:drom:745334799",
+    "200k|avito:8529640482",
+    "200k|avito:8580423924",
+    "200k|avito:8598682200",
+    "200k|avito:8642412334",
+    "200k|avito:8643225970",
+    "200k|avito:8643292241",
+    "200k|avito:8645319738",
+    "200k|listing:avito:8529640482",
+    "200k|listing:avito:8580423924",
+    "200k|listing:avito:8598682200",
+    "200k|listing:avito:8642412334",
+    "200k|listing:avito:8643225970",
+    "200k|listing:avito:8643292241",
+    "200k|listing:avito:8645319738"
   ],
   "messages": {
     "avito:8497548831": {
@@ -61688,6 +61702,188 @@
       "canonical_key": "listing:drom:745334799",
       "mode": "200k",
       "sent_at": "2026-12-30T13:32:41.315628+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8580423924": {
+      "message_id": 5252,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mitsubishi Lancer 1.3 MT, 2005, 237 444 км\\n💰 Цена: 189,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_1.3_mt_2005_237_444_km_8580423924",
+      "photo_url": "https://40.img.avito.st/image/1/1.mToRTba4NdMn-rfeLyfkRGDtN9Wv7LfFJ-E30aHkPdmn.HdLLy7vued5zv-gFC0Vwe8tlRw76KSo5q6fNBT0wHl0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mitsubishi_lancer_1.3_mt_2005_237_444_km_8580423924",
+      "source": "Avito",
+      "title": "Mitsubishi Lancer 1.3 MT, 2005, 237 444 км",
+      "price": 189000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mitsubishi lancer 1 3 mt 2005 237 444 км",
+        "price": 189000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 237444
+      },
+      "canonical_key": "listing:avito:8580423924",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:31.845291+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642412334": {
+      "message_id": 5254,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2007, 230 000 км\\n💰 Цена: 140,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2007_230_000_km_8642412334",
+      "photo_url": "https://b10.img.avito.st/image/1/1.rjYpVba4At8f4oDSeVu2S1j1ANmX9IDJH_kA3Zn8CtWf.tp4DeTTGmPvwDm84Env1aSbCgptZPi7UPvtLCR4gL7w?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chevrolet_lanos_1.5_mt_2007_230_000_km_8642412334",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 230 000 км",
+      "price": 140000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 230 000 км",
+        "price": 140000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8642412334",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:34.646076+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643225970": {
+      "message_id": 5256,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Damas 0.8 MT, 1994, 20 000 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/daewoo_damas_0.8_mt_1994_20_000_km_8643225970",
+      "photo_url": "https://00.img.avito.st/image/1/1.ReXHLra46QzxmWsBwX8vorSO6wp5j2sa8YLrDneH4QZx.jsq2yzjo5t8FT2dexyQMUJ-OYyQTo731XrAk42AAnG0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/daewoo_damas_0.8_mt_1994_20_000_km_8643225970",
+      "source": "Avito",
+      "title": "Daewoo Damas 0.8 MT, 1994, 20 000 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "daewoo damas 0 8 mt 1994 20 000 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 1994,
+        "mileage": 20000
+      },
+      "canonical_key": "listing:avito:8643225970",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:39.183571+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645319738": {
+      "message_id": 5258,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Kia Spectra 1.6 MT, 2007, 230 000 км\\n💰 Цена: 145,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/kia_spectra_1.6_mt_2007_230_000_km_8645319738",
+      "photo_url": "https://b00.img.avito.st/image/1/1.R84N-7a46yc7TGkqD-ZAsHxb6SGzWmkxO1fpJb1S4y27.9LhS8GJt-DtCaXYn9DcpAz0lv-XoIpVu47Ge7qhOvnY?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/kia_spectra_1.6_mt_2007_230_000_km_8645319738",
+      "source": "Avito",
+      "title": "Kia Spectra 1.6 MT, 2007, 230 000 км",
+      "price": 145000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "kia spectra 1 6 mt 2007 230 000 км",
+        "price": 145000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 230000
+      },
+      "canonical_key": "listing:avito:8645319738",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:45.214571+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643292241": {
+      "message_id": 5260,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 21099 1.5 MT, 2002, 300 000 км\\n💰 Цена: 55,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_2002_300_000_km_8643292241",
+      "photo_url": "https://c30.img.avito.st/image/1/1.5QR5rba4Se1PGsvgP_7NfwgNS-vHDMv7TwFL78kEQefP.M69Ooh72f0hm1GaVND3uUBEhyaGK93Ow4dCVnQ02thM?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_21099_1.5_mt_2002_300_000_km_8643292241",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 21099 1.5 MT, 2002, 300 000 км",
+      "price": 55000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 21099 1 5 mt 2002 300 000 км",
+        "price": 55000,
+        "location": "екатеринбург",
+        "year": 2002,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8643292241",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:48.125036+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8598682200": {
+      "message_id": 5262,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ 1102 Таврия 1.2 MT, 2003, 110 959 км\\n💰 Цена: 99,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/zaz_1102_tavriya_1.2_mt_2003_110_959_km_8598682200",
+      "photo_url": "https://50.img.avito.st/image/1/1.v2IqCLa4E4scv5GGWE72I1moEY2UqZGdHKQRiZqhG4Gc.U28qK7xw6Q7CmxW0zad2rwiBq4Of8o7FjPoMon0gnJY",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/zaz_1102_tavriya_1.2_mt_2003_110_959_km_8598682200",
+      "source": "Avito",
+      "title": "ЗАЗ 1102 Таврия 1.2 MT, 2003, 110 959 км",
+      "price": 99000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "заз 1102 таврия 1 2 mt 2003 110 959 км",
+        "price": 99000,
+        "location": "екатеринбург",
+        "year": 2003,
+        "mileage": 110959
+      },
+      "canonical_key": "listing:avito:8598682200",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:50.658019+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8529640482": {
+      "message_id": 5264,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 180 000 км\\n💰 Цена: 77,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_180_000_km_8529640482",
+      "photo_url": "https://c90.img.avito.st/image/1/1.I7ADFLa4j1k1ow1USSgpznK0jV-9tQ1PNbiNW7O9h1O1.pVwTblkJGmIGXcO9ymn7V1xqH7wpZWM_XGKRVBeYG54",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.5_mt_2004_180_000_km_8529640482",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.5 MT, 2004, 180 000 км",
+      "price": 77000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 5 mt 2004 180 000 км",
+        "price": 77000,
+        "location": "челябинск",
+        "year": 2004,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:avito:8529640482",
+      "mode": "200k",
+      "sent_at": "2026-12-30T14:47:53.569610+00:00",
       "unavailable_checks": 0
     }
   },
