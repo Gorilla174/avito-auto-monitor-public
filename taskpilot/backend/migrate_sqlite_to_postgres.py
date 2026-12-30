@@ -78,7 +78,7 @@ def digest_rows(rows: list[tuple[Any, ...]]) -> str:
     digest = hashlib.sha256()
     for row in rows:
         digest.update(json.dumps(row, ensure_ascii=False, separators=(",", ":"), default=str).encode())
-        digest.update(b"\n")
+        digest.update(b"\\n")
     return digest.hexdigest()
 
 
@@ -130,8 +130,13 @@ def migrate(source_path: str | Path | None = None) -> dict[str, int]:
         for table in tables:
             try:
                 existing = target.execute(f"SELECT COUNT(*) FROM {quote_identifier(table)}").fetchone()
-            except Exception:
-                raise RuntimeError("PostgreSQL schema is incomplete; run current schema initialization first.") from None
+            except Exception as exc:
+                # Report only the local table name and exception type. Never expose
+                # connection strings, credentials, or raw driver error messages.
+                raise RuntimeError(
+                    f"PostgreSQL schema is incomplete; table unavailable: {table} "
+                    f"({type(exc).__name__}). Run current schema initialization first."
+                ) from None
             if int(existing[0]) != 0:
                 raise RuntimeError("Destination database is not empty; refusing to overwrite data.")
 
