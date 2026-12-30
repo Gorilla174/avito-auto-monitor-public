@@ -1,10 +1,11 @@
+import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from migration_inspector import inspect_databases
+from migration_inspector import initialize_target_schema, inspect_databases
 
 
 class FakeResult:
@@ -62,6 +63,25 @@ class MigrationInspectorTests(unittest.TestCase):
         conn.close()
         self.addCleanup(path.unlink, missing_ok=True)
         return path
+
+    def test_target_schema_initialization_uses_isolated_child_environment(self):
+        with patch("migration_inspector.subprocess.run") as run:
+            run.return_value.returncode = 0
+            initialize_target_schema("postgresql://test.invalid/db")
+        args, kwargs = run.call_args
+        self.assertIn("from app import init_db; init_db()", args[0])
+        self.assertEqual(kwargs["env"]["DATABASE_URL"], "postgresql://test.invalid/db")
+        self.assertNotEqual(os.environ.get("DATABASE_URL"), "postgresql://test.invalid/db")
+        self.assertTrue(kwargs["capture_output"])
+        self.assertEqual(kwargs["timeout"], 120)
+
+    def test_target_schema_initialization_hides_child_output_on_failure(self):
+        with patch("migration_inspector.subprocess.run") as run:
+            run.return_value.returncode = 1
+            run.return_value.stdout = "postgresql://secret"
+            run.return_value.stderr = "password=secret"
+            with self.assertRaisesRegex(RuntimeError, "isolated process"):
+                initialize_target_schema("postgresql://test.invalid/db")
 
     def test_reports_missing_legacy_table_without_writing(self):
         path = self.make_source()
