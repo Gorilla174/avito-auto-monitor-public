@@ -5011,7 +5011,9 @@
     "200k|731813286.html",
     "200k|listing:drom:731813286",
     "200k|827591112.html",
-    "200k|listing:drom:827591112"
+    "200k|listing:drom:827591112",
+    "200k|583070060.html",
+    "200k|listing:drom:583070060"
   ],
   "messages": {
     "avito:8497548831": {
@@ -60932,6 +60934,32 @@
       "canonical_key": "listing:drom:827591112",
       "mode": "200k",
       "sent_at": "2026-12-30T08:07:45.325059+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|583070060.html": {
+      "message_id": 5198,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Сенс, 2011 1.3i MT SE 1.3 л (70 л.с.) , бензин , механика , передний , 179 900 км 127 000 ₽ без оценки Челябинск мин\\n💰 Цена: 127,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/zaz/sens/583070060.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/sZJL0XVBw40ubYgI6d8Vbpov2wbJj2uRQKToCVxdK9gD7bsgxMw3Rpgc7KG3c6K8YWO5MnyAU5vjXIv6/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/zaz/sens/583070060.html",
+      "source": "Drom",
+      "title": "ЗАЗ Сенс, 2011 1.3i MT SE 1.3 л (70 л.с.) , бензин , механика , передний , 179 900 км 127 000 ₽ без оценки Челябинск мин",
+      "price": 127000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "заз сенс 2011 1 3i mt se 1 3 л 70 л с бензин механика передний 179 900 км 127 000 без оценки челябинск мин",
+        "price": 127000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 179900
+      },
+      "canonical_key": "listing:drom:583070060",
+      "mode": "200k",
+      "sent_at": "2026-12-30T08:27:55.406988+00:00",
       "unavailable_checks": 0
     }
   },
