@@ -2554,10 +2554,14 @@ async def inspect_database_migration(request: Request) -> HTMLResponse:
             allow_submit=False,
         )
     try:
-        from migration_inspector import inspect_databases
-        result = inspect_databases(DB_PATH, os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip())
+        from migration_inspector import initialize_target_schema, inspect_databases
+        migration_url = os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip()
+        # Prepare missing current-app tables in PostgreSQL in a child process.
+        # The live app process keeps using SQLite; only schema DDL is performed.
+        initialize_target_schema(migration_url)
+        result = inspect_databases(DB_PATH, migration_url)
         lines = [
-            "ПРОВЕРКА ЗАВЕРШЕНА. Данные не копировались и не изменялись.",
+            "ПРОВЕРКА ЗАВЕРШЕНА. Данные не копировались. Схема PostgreSQL подготовлена.",
             f"SQLite: целостность {result['sqlite_integrity']}; таблиц: {result['sqlite_table_count']}.",
             f"PostgreSQL: таблиц: {result['postgres_table_count']}.",
         ]
