@@ -5099,7 +5099,9 @@
     "200k|931945680.html",
     "200k|listing:drom:931945680",
     "200k|103566361.html",
-    "200k|listing:drom:103566361"
+    "200k|listing:drom:103566361",
+    "200k|avito:8507262272",
+    "200k|listing:avito:8507262272"
   ],
   "messages": {
     "avito:8497548831": {
@@ -62164,6 +62166,32 @@
       "canonical_key": "listing:drom:103566361",
       "mode": "200k",
       "sent_at": "2026-12-30T18:42:38.660691+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8507262272": {
+      "message_id": 5286,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Chance 1.3 MT, 2010, 190 000 км\\n💰 Цена: 90,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/zaz_chance_1.3_mt_2010_190_000_km_8507262272",
+      "photo_url": "https://20.img.avito.st/image/1/1.vYVeV7a4EWxo4JNhKDWu8C_3E2rg9pN6aPsTbu7-GWbo.gG4jQ0TPJW2LSBHH615NRonhsV-4oJpLuSt2T_iw9Vo?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/zaz_chance_1.3_mt_2010_190_000_km_8507262272",
+      "source": "Avito",
+      "title": "ЗАЗ Chance 1.3 MT, 2010, 190 000 км",
+      "price": 90000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "заз chance 1 3 mt 2010 190 000 км",
+        "price": 90000,
+        "location": "екатеринбург",
+        "year": 2010,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:avito:8507262272",
+      "mode": "200k",
+      "sent_at": "2026-12-30T18:47:44.293836+00:00",
       "unavailable_checks": 0
     }
   },
