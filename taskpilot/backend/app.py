@@ -2526,7 +2526,7 @@ def migration_control_page() -> HTMLResponse:
 
 @app.post("/__migration/inspect", response_class=HTMLResponse)
 async def inspect_database_migration(request: Request) -> HTMLResponse:
-    """Read-only preflight: inspect source and destination schemas; never copy or alter data."""
+    """Prepare destination schema, then inspect source/destination without copying user data."""
     if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
         return _migration_html("Не настроены обязательные переменные миграции. Проверка не выполнена.", allow_submit=False)
     raw_bytes = await request.body()
@@ -2588,7 +2588,7 @@ async def inspect_database_migration(request: Request) -> HTMLResponse:
         logging.warning("TaskPilot read-only migration preflight failed: %s", type(exc).__name__)
         return _migration_html(
             "Проверка не завершена: ошибка чтения одной из баз (" + type(exc).__name__ + "). "
-            "Данные не изменялись. Проверьте журнал приложения.",
+            "Данные не копировались; подготовка схемы могла быть выполнена частично. Проверьте журнал приложения.",
             allow_submit=True,
         )
 
