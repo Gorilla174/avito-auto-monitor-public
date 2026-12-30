@@ -5107,7 +5107,9 @@
     "200k|381916334.html",
     "200k|listing:drom:381916334",
     "200k|438077220.html",
-    "200k|listing:drom:438077220"
+    "200k|listing:drom:438077220",
+    "200k|avito:8618928503",
+    "200k|listing:avito:8618928503"
   ],
   "messages": {
     "avito:8497548831": {
@@ -62276,6 +62278,32 @@
       "canonical_key": "listing:drom:438077220",
       "mode": "200k",
       "sent_at": "2026-12-30T19:32:40.562885+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8618928503": {
+      "message_id": 5294,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга 2.4 MT, 2008, 100 000 км\\n💰 Цена: 165,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/gaz_31105_volga_2.4_mt_2008_100_000_km_8618928503",
+      "photo_url": "https://c50.img.avito.st/image/1/1.Yr6LcLa4zle9x0xaw2kvyfrQzFE10UxBvdzMVTvZxl09.sv7Gy5GOJhjkXHJfwgmtOsgAHISepfbq6OGcZAlrUAw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/gaz_31105_volga_2.4_mt_2008_100_000_km_8618928503",
+      "source": "Avito",
+      "title": "ГАЗ 31105 Волга 2.4 MT, 2008, 100 000 км",
+      "price": 165000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "газ 31105 волга 2 4 mt 2008 100 000 км",
+        "price": 165000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:avito:8618928503",
+      "mode": "200k",
+      "sent_at": "2026-12-30T20:47:32.409308+00:00",
       "unavailable_checks": 0
     }
   },
