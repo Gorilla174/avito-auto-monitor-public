@@ -41,21 +41,36 @@ def inspect_databases(source_path: str | Path, target_url: str) -> dict[str, Any
         target = connect_postgres(target_url)
         target.execute("SELECT 1").fetchone()
         pg_rows = target.execute(
-            "SELECT table_name, column_name FROM information_schema.columns "
+            "SELECT table_name, column_name, is_nullable, column_default, "
+            "is_identity, is_generated FROM information_schema.columns "
             "WHERE table_schema=current_schema() ORDER BY table_name, ordinal_position"
         ).fetchall()
         pg_columns: dict[str, list[str]] = {}
+        pg_required: dict[str, list[str]] = {}
         for row in pg_rows:
-            pg_columns.setdefault(row["table_name"], []).append(row["column_name"])
+            table = row["table_name"]
+            column = row["column_name"]
+            pg_columns.setdefault(table, []).append(column)
+            if (
+                row["is_nullable"] == "NO"
+                and row["column_default"] is None
+                and row["is_identity"] == "NO"
+                and row["is_generated"] == "NEVER"
+            ):
+                pg_required.setdefault(table, []).append(column)
 
         missing_tables = sorted(set(sqlite_tables) - set(pg_columns))
         missing_columns = []
+        required_destination_columns = []
         for table in sqlite_tables:
             if table not in pg_columns:
                 continue
             absent = sorted(set(sqlite_columns[table]) - set(pg_columns[table]))
             if absent:
                 missing_columns.append({"table": table, "columns": absent})
+            required_extra = sorted(set(pg_required.get(table, [])) - set(sqlite_columns[table]))
+            if required_extra:
+                required_destination_columns.append({"table": table, "columns": required_extra})
 
         # A migration is permitted only into a completely empty destination.
         target_tables = sorted(pg_columns)
@@ -72,9 +87,13 @@ def inspect_databases(source_path: str | Path, target_url: str) -> dict[str, Any
             "sqlite_tables": sqlite_tables,
             "missing_tables": missing_tables,
             "missing_columns": missing_columns,
+            "required_destination_columns": required_destination_columns,
             "postgres_table_count": len(target_tables),
             "postgres_nonempty_tables": nonempty_tables,
-            "compatible": not missing_tables and not missing_columns and not nonempty_tables,
+            "compatible": (
+                not missing_tables and not missing_columns
+                and not required_destination_columns and not nonempty_tables
+            ),
         }
     finally:
         if target is not None:
