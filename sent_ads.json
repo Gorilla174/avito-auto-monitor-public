@@ -5163,7 +5163,9 @@
     "200k|863551570.html",
     "200k|943047406.html",
     "200k|listing:drom:863551570",
-    "200k|listing:drom:943047406"
+    "200k|listing:drom:943047406",
+    "200k|avito:8573398742",
+    "200k|listing:avito:8573398742"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63060,6 +63062,32 @@
       "canonical_key": "listing:drom:863551570",
       "mode": "200k",
       "sent_at": "2026-12-30T21:33:03.010874+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573398742": {
+      "message_id": 5350,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Astra 1.6 AT, 2003, 300 000 км\\n💰 Цена: 70,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/opel_astra_1.6_at_2003_300_000_km_8573398742",
+      "photo_url": "https://b40.img.avito.st/image/1/1.L153Gba4g7dBrgG6JU0fLwa5gbHJuAGhQbWBtcewi73B.YBE-l-IXhDYMc3v8J3RMJx8j_5qM3567dVCHfVbbC0I",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/opel_astra_1.6_at_2003_300_000_km_8573398742",
+      "source": "Avito",
+      "title": "Opel Astra 1.6 AT, 2003, 300 000 км",
+      "price": 70000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "opel astra 1 6 at 2003 300 000 км",
+        "price": 70000,
+        "location": "екатеринбург",
+        "year": 2003,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8573398742",
+      "mode": "200k",
+      "sent_at": "2026-12-30T22:48:05.947940+00:00",
       "unavailable_checks": 0
     }
   },
