@@ -5063,7 +5063,9 @@
     "200k|listing:avito:8568206091",
     "200k|listing:avito:8570225245",
     "200k|listing:avito:8618096234",
-    "200k|listing:avito:8717338618"
+    "200k|listing:avito:8717338618",
+    "200k|745334799.html",
+    "200k|listing:drom:745334799"
   ],
   "messages": {
     "avito:8497548831": {
@@ -61660,6 +61662,32 @@
       "canonical_key": "listing:avito:8530225939",
       "mode": "200k",
       "sent_at": "2026-12-30T12:48:20.377960+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|745334799.html": {
+      "message_id": 5250,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Peugeot 307, 2003 1.6 AT Base 1.6 л (109 л.с.) , бензин , АКПП , передний , 283 000 км 175 000 ₽ без оценки Челябинск 4 \\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/peugeot/307/745334799.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/bFPmxZFun6p8Kxk4Wnkx088-p0csrYY-V4J7NvpmzPlQqExxvhGZQY40v7Le_G2PQQAfPU6Ak2bTG5OX/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/peugeot/307/745334799.html",
+      "source": "Drom",
+      "title": "Peugeot 307, 2003 1.6 AT Base 1.6 л (109 л.с.) , бензин , АКПП , передний , 283 000 км 175 000 ₽ без оценки Челябинск 4 ",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "peugeot 307 2003 1 6 at base 1 6 л 109 л с бензин акпп передний 283 000 км 175 000 без оценки челябинск 4",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2003,
+        "mileage": 283000
+      },
+      "canonical_key": "listing:drom:745334799",
+      "mode": "200k",
+      "sent_at": "2026-12-30T13:32:41.315628+00:00",
       "unavailable_checks": 0
     }
   },
