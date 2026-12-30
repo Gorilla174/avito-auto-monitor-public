@@ -5103,7 +5103,9 @@
     "200k|avito:8507262272",
     "200k|listing:avito:8507262272",
     "200k|888585853.html",
-    "200k|listing:drom:888585853"
+    "200k|listing:drom:888585853",
+    "200k|381916334.html",
+    "200k|listing:drom:381916334"
   ],
   "messages": {
     "avito:8497548831": {
@@ -62220,6 +62222,32 @@
       "canonical_key": "listing:drom:888585853",
       "mode": "200k",
       "sent_at": "2026-12-30T19:12:55.203167+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|381916334.html": {
+      "message_id": 5290,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2106, 1998 1.6 л (75 л.с.) , бензин , механика , задний , 200 000 км 63 000 ₽ нормальная цена Челябинск 2 минуты на\\n💰 Цена: 63,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2106/381916334.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/yoQC9Q9STEsss-lXH5bGFWmXLvhb-U79yrBrCvgci4hzNBXP1O00RAXL7cTdRsl-s4L4pMATx5kQaJvO/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/381916334.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1998 1.6 л (75 л.с.) , бензин , механика , задний , 200 000 км 63 000 ₽ нормальная цена Челябинск 2 минуты на",
+      "price": 63000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1998 1 6 л 75 л с бензин механика задний 200 000 км 63 000 нормальная цена челябинск 2 минуты на",
+        "price": 63000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:381916334",
+      "mode": "200k",
+      "sent_at": "2026-12-30T19:17:42.935755+00:00",
       "unavailable_checks": 0
     }
   },
