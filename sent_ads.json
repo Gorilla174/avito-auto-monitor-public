@@ -5007,7 +5007,9 @@
     "200k|929346592.html",
     "200k|listing:drom:929346592",
     "200k|avito:8542504110",
-    "200k|listing:avito:8542504110"
+    "200k|listing:avito:8542504110",
+    "200k|731813286.html",
+    "200k|listing:drom:731813286"
   ],
   "messages": {
     "avito:8497548831": {
@@ -60876,6 +60878,32 @@
       "canonical_key": "listing:avito:8542504110",
       "mode": "200k",
       "sent_at": "2026-12-30T06:47:39.178883+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|731813286.html": {
+      "message_id": 5194,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Matiz, 2010 0.8 MT MX 18 0.8 л (51 л.с.) , бензин , механика , передний , 170 000 км только на Дроме 180 000 ₽ но\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/matiz/731813286.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/hDtC7G327u4c2yeLetAZsnMCQl0j6vR0K-PxXWQIY4fh2FTYIn92z52eh_CeG_2168TloduW6A8XRjVu/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/matiz/731813286.html",
+      "source": "Drom",
+      "title": "Daewoo Matiz, 2010 0.8 MT MX 18 0.8 л (51 л.с.) , бензин , механика , передний , 170 000 км только на Дроме 180 000 ₽ но",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo matiz 2010 0 8 mt mx 18 0 8 л 51 л с бензин механика передний 170 000 км только на дроме 180 000 но",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 170000
+      },
+      "canonical_key": "listing:drom:731813286",
+      "mode": "200k",
+      "sent_at": "2026-12-30T07:52:35.186170+00:00",
       "unavailable_checks": 0
     }
   },
