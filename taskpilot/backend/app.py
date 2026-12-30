@@ -2557,9 +2557,14 @@ async def inspect_database_migration(request: Request) -> HTMLResponse:
         if result["missing_tables"]:
             lines.append("Нет таблиц в PostgreSQL: " + ", ".join(result["missing_tables"]))
         if result["missing_columns"]:
-            lines.append("Нет столбцов: " + "; ".join(
+            lines.append("Нет столбцов в PostgreSQL: " + "; ".join(
                 item["table"] + " → " + ", ".join(item["columns"])
                 for item in result["missing_columns"]
+            ))
+        if result["required_destination_columns"]:
+            lines.append("Обязательные столбцы PostgreSQL без источника: " + "; ".join(
+                item["table"] + " → " + ", ".join(item["columns"])
+                for item in result["required_destination_columns"]
             ))
         if result["postgres_nonempty_tables"]:
             lines.append("В PostgreSQL уже есть данные: " + ", ".join(result["postgres_nonempty_tables"]))
