@@ -4995,7 +4995,9 @@
     "200k|listing:drom:903469353",
     "200k|listing:drom:934214221",
     "200k|avito:8649374774",
-    "200k|listing:avito:8649374774"
+    "200k|listing:avito:8649374774",
+    "200k|757189096.html",
+    "200k|listing:drom:757189096"
   ],
   "messages": {
     "avito:8497548831": {
@@ -60708,6 +60710,32 @@
       "canonical_key": "listing:avito:8649374774",
       "mode": "200k",
       "sent_at": "2026-12-29T22:47:19.308781+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|757189096.html": {
+      "message_id": 5181,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2010 1.6 MT Стандарт 11173-31-040 1.6 л (80 л.с.) , бензин , механика , передний , 100 000 км от собственни\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 1 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/757189096.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/R-4ckyqbxtSwTBMIef7qSlT4iyYcN9n3pQpK2toqkCqjupTKYly2TMnifMI_rxt1Grj38VtpqneRPnBP/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/757189096.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2010 1.6 MT Стандарт 11173-31-040 1.6 л (80 л.с.) , бензин , механика , передний , 100 000 км от собственни",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2010 1 6 mt стандарт 11173 31 040 1 6 л 80 л с бензин механика передний 100 000 км от собственни",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 100000
+      },
+      "canonical_key": "listing:drom:757189096",
+      "mode": "200k",
+      "sent_at": "2026-12-30T00:47:43.692644+00:00",
       "unavailable_checks": 0
     }
   },
