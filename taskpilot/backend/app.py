@@ -2265,9 +2265,35 @@ def _migration_html(
 <p>Операция остановит фоновые задания, создаст проверенную копию SQLite,
 перенесёт данные и сверит содержимое таблиц. После успеха приложение автоматически
 переключится на PostgreSQL и возобновит работу без второго развертывания.</p>
-<p role="status">{safe_message}</p>{form}
+<p role="status" id="migration-status">{safe_message}</p>{form}
 <p><strong>Важно:</strong> не обновляйте и не закрывайте страницу во время переноса.
 Ключ вводится только в это поле и не добавляется в адрес страницы.</p>
+<script>
+async function submitMigration(event, form) {{
+  event.preventDefault();
+  const status = document.getElementById("migration-status");
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  status.textContent = "Отправляем защищённый запрос на запуск переноса…";
+  try {{
+    const response = await fetch(form.action, {{
+      method: "POST",
+      headers: {{ "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }},
+      body: new URLSearchParams(new FormData(form)).toString(),
+      credentials: "same-origin",
+      cache: "no-store"
+    }});
+    const html = await response.text();
+    document.open();
+    document.write(html);
+    document.close();
+  }} catch (error) {{
+    status.textContent = "Не удалось отправить запрос. Перенос не подтверждён. Не нажимайте повторно; обновите панель и проверьте журнал приложения.";
+    button.disabled = false;
+  }}
+  return false;
+}}
+</script>
 </body></html>"""
     return HTMLResponse(page, headers={"Cache-Control": "no-store", "Pragma": "no-cache"})
 
@@ -2468,6 +2494,17 @@ def migration_control_page() -> HTMLResponse:
         )
     return _migration_html(
         MIGRATION_LAST_MESSAGE or "Панель готова. Запускайте перенос только один раз.",
+        allow_submit=True,
+    )
+
+
+@app.get("/__migration/run", response_class=HTMLResponse)
+def migration_run_get() -> HTMLResponse:
+    # A browser opening this endpoint directly must never start a migration.
+    # Return a safe explanation instead of FastAPI's opaque 405 JSON response.
+    return _migration_html(
+        "Открыт адрес запуска без POST-запроса. Перенос не запускался. "
+        "Вернитесь в панель переноса и отправьте форму кнопкой.",
         allow_submit=True,
     )
 
