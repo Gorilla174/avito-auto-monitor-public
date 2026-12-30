@@ -5087,7 +5087,9 @@
     "200k|932928461.html",
     "200k|listing:drom:932928461",
     "200k|915060199.html",
-    "200k|listing:drom:915060199"
+    "200k|listing:drom:915060199",
+    "200k|617731219.html",
+    "200k|listing:drom:617731219"
   ],
   "messages": {
     "avito:8497548831": {
@@ -61996,6 +61998,32 @@
       "canonical_key": "listing:drom:915060199",
       "mode": "200k",
       "sent_at": "2026-12-30T15:52:25.466993+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|617731219.html": {
+      "message_id": 5274,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia, 1999\\n💰 Цена: 180,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/familia/617731219.html",
+      "photo_url": "https://r2.drom.ru/images/og/drom.png",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/familia/617731219.html",
+      "source": "Drom",
+      "title": "Mazda Familia, 1999",
+      "price": 180000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda familia 1999",
+        "price": 180000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:617731219",
+      "mode": "200k",
+      "sent_at": "2026-12-30T16:27:52.512167+00:00",
       "unavailable_checks": 0
     }
   },
