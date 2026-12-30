@@ -88,10 +88,25 @@ class ProtectedMigrationFlowTests(unittest.TestCase):
         with patch.dict(os.environ, {"TASKPILOT_MIGRATION_TOKEN": "x" * 48}):
             response = app._migration_html("Панель готова")
         self.assertEqual(response.status_code, 200)
-        self.assertIn('action="/__migration/run"', response.body.decode())
-        self.assertIn('name="token"', response.body.decode())
-        self.assertNotIn("x" * 48, response.body.decode())
+        html = response.body.decode()
+        self.assertIn('action="/__migration/run"', html)
+        self.assertIn('name="token"', html)
+        self.assertIn('method: "POST"', html)
+        self.assertIn('fetch(form.action', html)
+        self.assertNotIn("x" * 48, html)
         self.assertEqual(response.headers["cache-control"], "no-store")
+
+    def test_migration_run_has_safe_get_handler_and_post_handler(self):
+        import app
+
+        methods_by_path = {}
+        for route in app.app.routes:
+            path = getattr(route, "path", None)
+            methods = getattr(route, "methods", set())
+            if path == "/__migration/run":
+                methods_by_path.setdefault(path, set()).update(methods)
+        self.assertIn("GET", methods_by_path.get("/__migration/run", set()))
+        self.assertIn("POST", methods_by_path.get("/__migration/run", set()))
 
 
 if __name__ == "__main__":
