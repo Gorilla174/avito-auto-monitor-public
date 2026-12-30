@@ -162,6 +162,13 @@ def init_db() -> None:
                 value TEXT NOT NULL
             )
         """)
+        # Persist the GitHub command bridge cursor in PostgreSQL as well.
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS command_bridge_state (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            )
+        """)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS tasks (
                 id TEXT PRIMARY KEY,
