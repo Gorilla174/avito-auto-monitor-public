@@ -2389,11 +2389,11 @@ def _perform_database_migration() -> None:
                 # Child output can include driver diagnostics; never expose database credentials.
                 import re
                 cleaned = re.sub(
-                    r"(?i)(postgres(?:ql)?://)[^\\s\\\"'<>]+",
-                    r"\\1[REDACTED]",
+                    r"(?i)(postgres(?:ql)?://)[^\s\"'<>]+",
+                    r"\1[REDACTED]",
                     value or "",
                 )
-                return "\\n".join(cleaned.splitlines()[-30:]) or "(empty)"
+                return "\n".join(cleaned.splitlines()[-30:]) or "(empty)"
             logging.error(
                 "TaskPilot database migration subprocess failed (exit=%s). stdout_tail=%s stderr_tail=%s",
                 completed.returncode,
