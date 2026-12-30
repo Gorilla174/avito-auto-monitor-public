@@ -5031,7 +5031,9 @@
     "200k|274901638.html",
     "200k|741283332.html",
     "200k|listing:drom:274901638",
-    "200k|listing:drom:741283332"
+    "200k|listing:drom:741283332",
+    "200k|782585657.html",
+    "200k|listing:drom:782585657"
   ],
   "messages": {
     "avito:8497548831": {
@@ -61212,6 +61214,32 @@
       "canonical_key": "listing:drom:274901638",
       "mode": "200k",
       "sent_at": "2026-12-30T09:37:26.617507+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|782585657.html": {
+      "message_id": 5218,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2009 1.6 MT Люкс 21723-01-018 1.6 л (98 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 1\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/782585657.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/7848BJieuLoOnG2X-fl2mASkBWy976oc9AUtIdCTRulhYdfnAk3NCoxEAlpH7fFcKWtC_8GbFcvxW2Pv/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/782585657.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2009 1.6 MT Люкс 21723-01-018 1.6 л (98 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 1",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2009 1 6 mt люкс 21723 01 018 1 6 л 98 л с бензин механика передний 200 000 км только на дроме 1",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2009,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:782585657",
+      "mode": "200k",
+      "sent_at": "2026-12-30T10:33:01.889973+00:00",
       "unavailable_checks": 0
     }
   },
