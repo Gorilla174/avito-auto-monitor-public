@@ -5169,7 +5169,13 @@
     "200k|560818288.html",
     "200k|listing:drom:560818288",
     "200k|listing:telegram:atvochelyabinsk:40682",
-    "200k|tg:AtvoChelyabinsk/40682"
+    "200k|tg:AtvoChelyabinsk/40682",
+    "200k|avito:8591363312",
+    "200k|avito:8703054260",
+    "200k|avito:8717667589",
+    "200k|listing:avito:8591363312",
+    "200k|listing:avito:8703054260",
+    "200k|listing:avito:8717667589"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63144,6 +63150,84 @@
       "canonical_key": "listing:telegram:atvochelyabinsk:40682",
       "mode": "200k",
       "sent_at": "2026-12-31T04:52:27.884028+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591363312": {
+      "message_id": 5358,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 1111 Ока 0.7 MT, 2005, 83 880 км\\n💰 Цена: 80,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_1111_oka_0.7_mt_2005_83_880_km_8591363312",
+      "photo_url": "https://90.img.avito.st/image/1/1.H5F_Hra4s3hJqTF1TVoT3g6-sX7BvzFuSbKxes-3u3LJ.VG9yDUk3XxEWsCzDor4FaJCEnsl8InZ_l_jgZrl04ys",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_1111_oka_0.7_mt_2005_83_880_km_8591363312",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 1111 Ока 0.7 MT, 2005, 83 880 км",
+      "price": 80000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 1111 ока 0 7 mt 2005 83 880 км",
+        "price": 80000,
+        "location": "миасс",
+        "year": 2005,
+        "mileage": 83880
+      },
+      "canonical_key": "listing:avito:8591363312",
+      "mode": "200k",
+      "sent_at": "2026-12-31T06:47:32.462035+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8717667589": {
+      "message_id": 5360,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ ГАЗель 3302 2.9 MT, 1996, 120 000 км\\n💰 Цена: 121,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/gaz_gazel_3302_2.9_mt_1996_120_000_km_8717667589",
+      "photo_url": "https://b20.img.avito.st/image/1/1.0X0-zba4fZQIev-ZENreC09tf5KAbP-CCGF_lo5kdZ6I.Jn7QbNbrVtBjsEzMuow9BHZUqilmJMjuCfew4S_A3tE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/gaz_gazel_3302_2.9_mt_1996_120_000_km_8717667589",
+      "source": "Avito",
+      "title": "ГАЗ ГАЗель 3302 2.9 MT, 1996, 120 000 км",
+      "price": 121000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "газ газель 3302 2 9 mt 1996 120 000 км",
+        "price": 121000,
+        "location": "екатеринбург",
+        "year": 1996,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8717667589",
+      "mode": "200k",
+      "sent_at": "2026-12-31T06:47:35.530981+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703054260": {
+      "message_id": 5362,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 234 000 км\\n💰 Цена: 135,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_234_000_km_8703054260",
+      "photo_url": "https://c90.img.avito.st/image/1/1.00tIuLa4f6J-D_2vYq-LPzkYfaT2Gf20fhR9oPgRd6j-.orCzrB5l63-ENGX6CwTTvOZX6SzRkQViInoFbRtOLck",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2008_234_000_km_8703054260",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2008, 234 000 км",
+      "price": 135000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2008 234 000 км",
+        "price": 135000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 234000
+      },
+      "canonical_key": "listing:avito:8703054260",
+      "mode": "200k",
+      "sent_at": "2026-12-31T06:47:38.622628+00:00",
       "unavailable_checks": 0
     }
   },
