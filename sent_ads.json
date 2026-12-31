@@ -5179,7 +5179,11 @@
     "200k|137895864.html",
     "200k|listing:drom:137895864",
     "200k|807793431.html",
-    "200k|listing:drom:807793431"
+    "200k|listing:drom:807793431",
+    "200k|avito:8551581205",
+    "200k|avito:8643690686",
+    "200k|listing:avito:8551581205",
+    "200k|listing:avito:8643690686"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63284,6 +63288,58 @@
       "canonical_key": "listing:drom:807793431",
       "mode": "200k",
       "sent_at": "2026-12-31T07:17:48.167516+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643690686": {
+      "message_id": 5369,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2002, 260 000 км\\n💰 Цена: 190,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2002_260_000_km_8643690686",
+      "photo_url": "https://b10.img.avito.st/image/1/1.Dk5oU7a4oqde5CCqeBNsBRnzoKHW8iCxXv-gpdj6qq3e.ru9kGSOHGhELrTRY3laSgkanuE8cWZ5XFlJcLVyQVwk?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2002_260_000_km_8643690686",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2002, 260 000 км",
+      "price": 190000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2002 260 000 км",
+        "price": 190000,
+        "location": "челябинск",
+        "year": 2002,
+        "mileage": 260000
+      },
+      "canonical_key": "listing:avito:8643690686",
+      "mode": "200k",
+      "sent_at": "2026-12-31T08:47:25.366713+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551581205": {
+      "message_id": 5371,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Tiggo (T11) 2.4 MT, 2006, 243 000 км\\n💰 Цена: 139,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chery_tiggo_t11_2.4_mt_2006_243_000_km_8551581205",
+      "photo_url": "https://b00.img.avito.st/image/1/1.5JDyKLa4SHnEn8p0tneK2YOISn9MicpvxIRKe0KBQHNE.GxX06KlKlSP5cKp-BL-fD86-EokFSF70E8wlu6dzuqU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chery_tiggo_t11_2.4_mt_2006_243_000_km_8551581205",
+      "source": "Avito",
+      "title": "Chery Tiggo (T11) 2.4 MT, 2006, 243 000 км",
+      "price": 139000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chery tiggo t11 2 4 mt 2006 243 000 км",
+        "price": 139000,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 243000
+      },
+      "canonical_key": "listing:avito:8551581205",
+      "mode": "200k",
+      "sent_at": "2026-12-31T08:47:32.153314+00:00",
       "unavailable_checks": 0
     }
   },
