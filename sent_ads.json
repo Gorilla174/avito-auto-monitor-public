@@ -5213,7 +5213,11 @@
     "200k|478956540.html",
     "200k|listing:drom:478956540",
     "200k|749622646.html",
-    "200k|listing:drom:749622646"
+    "200k|listing:drom:749622646",
+    "200k|avito:8551640022",
+    "200k|avito:8619270432",
+    "200k|listing:avito:8551640022",
+    "200k|listing:avito:8619270432"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63760,6 +63764,58 @@
       "canonical_key": "listing:drom:749622646",
       "mode": "200k",
       "sent_at": "2026-12-31T13:37:41.660250+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8551640022": {
+      "message_id": 5405,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Demio 1.4 AT, 2003, 383 000 км\\n💰 Цена: 137,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/mazda_demio_1.4_at_2003_383_000_km_8551640022",
+      "photo_url": "https://30.img.avito.st/image/1/1.CYTDC7a4pW31vCdg3R80zrKrp2t9qid79aenb3OirWd1.N6DwlnwhaFYxXx2t0X9nmp7YGbhEjJAaaCkBuDo5OGQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/mazda_demio_1.4_at_2003_383_000_km_8551640022",
+      "source": "Avito",
+      "title": "Mazda Demio 1.4 AT, 2003, 383 000 км",
+      "price": 137000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "mazda demio 1 4 at 2003 383 000 км",
+        "price": 137000,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 383000
+      },
+      "canonical_key": "listing:avito:8551640022",
+      "mode": "200k",
+      "sent_at": "2026-12-31T14:47:30.507121+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8619270432": {
+      "message_id": 5407,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2008, 200 000 км\\n💰 Цена: 105,000 ₽\\n📍 Кыштым\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kyshtym/avtomobili/vaz_lada_2112_1.6_mt_2008_200_000_km_8619270432",
+      "photo_url": "https://b00.img.avito.st/image/1/1.Az8TGLa4r9Ylry3bGXhNcWK4rdCtuS3AJbSt1KOxp9yl.UDicfINtAjk-fpD7v7HMbytsrCvWaqSUzAUrrG0lCZ4?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kyshtym/avtomobili/vaz_lada_2112_1.6_mt_2008_200_000_km_8619270432",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2008, 200 000 км",
+      "price": 105000,
+      "location": "Кыштым",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2008 200 000 км",
+        "price": 105000,
+        "location": "кыштым",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8619270432",
+      "mode": "200k",
+      "sent_at": "2026-12-31T14:47:33.101005+00:00",
       "unavailable_checks": 0
     }
   },
