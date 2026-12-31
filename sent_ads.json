@@ -5183,7 +5183,9 @@
     "200k|avito:8551581205",
     "200k|avito:8643690686",
     "200k|listing:avito:8551581205",
-    "200k|listing:avito:8643690686"
+    "200k|listing:avito:8643690686",
+    "200k|648316650.html",
+    "200k|listing:drom:648316650"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63340,6 +63342,32 @@
       "canonical_key": "listing:avito:8551581205",
       "mode": "200k",
       "sent_at": "2026-12-31T08:47:32.153314+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|648316650.html": {
+      "message_id": 5373,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2106, 1985 1.3 MT 21063 1.3 л (64 л.с.) , бензин , механика , задний , 144 000 км только на Дроме 79 000 ₽ без оцен\\n💰 Цена: 79,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2106/648316650.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/NaAYh_jSmdSPnp2eP7Q4L8fsp62WG88NlS41AXMGKMutLjbe4D6oSdSNzvVENNWmJ6A1qSkFd-DkWdN_/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2106/648316650.html",
+      "source": "Drom",
+      "title": "Лада 2106, 1985 1.3 MT 21063 1.3 л (64 л.с.) , бензин , механика , задний , 144 000 км только на Дроме 79 000 ₽ без оцен",
+      "price": 79000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2106 1985 1 3 mt 21063 1 3 л 64 л с бензин механика задний 144 000 км только на дроме 79 000 без оцен",
+        "price": 79000,
+        "location": "chelyabinsk",
+        "year": 1985,
+        "mileage": 144000
+      },
+      "canonical_key": "listing:drom:648316650",
+      "mode": "200k",
+      "sent_at": "2026-12-31T10:27:23.797448+00:00",
       "unavailable_checks": 0
     }
   },
