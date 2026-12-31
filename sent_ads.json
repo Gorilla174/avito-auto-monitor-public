@@ -5219,7 +5219,11 @@
     "200k|listing:avito:8551640022",
     "200k|listing:avito:8619270432",
     "200k|307480424.html",
-    "200k|listing:drom:307480424"
+    "200k|listing:drom:307480424",
+    "200k|avito:8549822352",
+    "200k|avito:8631208237",
+    "200k|listing:avito:8549822352",
+    "200k|listing:avito:8631208237"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63844,6 +63848,58 @@
       "canonical_key": "listing:drom:307480424",
       "mode": "200k",
       "sent_at": "2026-12-31T16:57:26.928817+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8631208237": {
+      "message_id": 5411,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 2006, 80 000 км\\n💰 Цена: 89,999 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2006_80_000_km_8631208237",
+      "photo_url": "https://10.img.avito.st/image/1/1.0gAxfra4fukHyfzkGV32T0DefO-P3_z_B9J864HXduOH.ZixMG1vfTdXj2NMc0_nHX6ToGfQiN84Iand5R48B798?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2105_1.5_mt_2006_80_000_km_8631208237",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 2006, 80 000 км",
+      "price": 89999,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 2006 80 000 км",
+        "price": 89999,
+        "location": "екатеринбург",
+        "year": 2006,
+        "mileage": 80000
+      },
+      "canonical_key": "listing:avito:8631208237",
+      "mode": "200k",
+      "sent_at": "2026-12-31T18:47:19.384785+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8549822352": {
+      "message_id": 5413,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Priora 1.6 MT, 2008, 797 585 км\\n💰 Цена: 145,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_797_585_km_8549822352",
+      "photo_url": "https://90.img.avito.st/image/1/1.53S2mra4S52ALcmQ9L2AKMU6SZsIO8mLgDZJnwYzQ5cA.GvbthUSyYbhScWVy8XsJjaMs1zsucN6pEeX3X4x1pw0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_priora_1.6_mt_2008_797_585_km_8549822352",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Priora 1.6 MT, 2008, 797 585 км",
+      "price": 145000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada priora 1 6 mt 2008 797 585 км",
+        "price": 145000,
+        "location": "екатеринбург",
+        "year": 2008,
+        "mileage": 797585
+      },
+      "canonical_key": "listing:avito:8549822352",
+      "mode": "200k",
+      "sent_at": "2026-12-31T18:47:21.235840+00:00",
       "unavailable_checks": 0
     }
   },
