@@ -5211,7 +5211,9 @@
     "200k|listing:avito:8568099250",
     "200k|listing:avito:8641939339",
     "200k|478956540.html",
-    "200k|listing:drom:478956540"
+    "200k|listing:drom:478956540",
+    "200k|749622646.html",
+    "200k|listing:drom:749622646"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63732,6 +63734,32 @@
       "canonical_key": "listing:drom:478956540",
       "mode": "200k",
       "sent_at": "2026-12-31T13:12:29.312939+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|749622646.html": {
+      "message_id": 5403,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 21099, 2001 1.5 л (70 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 50 000 ₽ без оценки Челябин\\n💰 Цена: 50,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/21099/749622646.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/ZLZbFJWDubX9FlaYeo-vvY6IIs8by30P80TvkpdtHSqH1ii1hp7VuWdA_QNK-i1rRUXgUh8zlbUSprA3/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/21099/749622646.html",
+      "source": "Drom",
+      "title": "Лада 21099, 2001 1.5 л (70 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 50 000 ₽ без оценки Челябин",
+      "price": 50000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 21099 2001 1 5 л 70 л с бензин механика передний 200 000 км только на дроме 50 000 без оценки челябин",
+        "price": 50000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:749622646",
+      "mode": "200k",
+      "sent_at": "2026-12-31T13:37:41.660250+00:00",
       "unavailable_checks": 0
     }
   },
