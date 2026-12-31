@@ -5167,7 +5167,9 @@
     "200k|avito:8573398742",
     "200k|listing:avito:8573398742",
     "200k|560818288.html",
-    "200k|listing:drom:560818288"
+    "200k|listing:drom:560818288",
+    "200k|listing:telegram:atvochelyabinsk:40682",
+    "200k|tg:AtvoChelyabinsk/40682"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63116,6 +63118,32 @@
       "canonical_key": "listing:drom:560818288",
       "mode": "200k",
       "sent_at": "2026-12-31T02:32:36.670562+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|tg:AtvoChelyabinsk/40682": {
+      "message_id": 5356,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 🚗 ПРОДАМ ВАЗ 2114, 2004 г. 🚗 📍 Город: Касли 📌 Небольшой торг ✅ СОСТОЯНИЕ: • Крашена в круг, вид имее\\n💰 Цена: 110,000 ₽\\n📍 Касли — 91 км от Челябинска\\n📡 Источник: Telegram / AtvoChelyabinsk\\n📅 Объявление: 0 дн.\\n\\n🚗 ПРОДАМ ВАЗ 2114, 2004 г. 🚗 📍 Город: Касли 📌 Небольшой торг ✅ СОСТОЯНИЕ: • Крашена в круг, вид имеет • Коробка без вылетов и хрустов • Двигатель без нареканий • Печка жарит как надо • Аккумулятор без проблем, запускает в любые морозы ⚠️ Из вложений: капот (открылся на ходу), требуется покрасить передний бампер 📊 ХАРАКТЕРИСТИКИ: • Двигатель 1,5 л • Коробка механика 📄 Документы чистые, без залогов и запретов, на учете ━━━━━━━━━━━━━━━━━━ 💰 Цена: 110 000 ₽ (небольшой торг) 📞 Тел: +7 906 107-64-90 ━━━━━━━━━━━━━━━━━━ ✅ Мы в ТГ 📱 Мы в MAX 💠 Мы в Вконтакте 🔰 Список Авторынков ЮГА ➡️ Разместить своё авто 🚘\\n\\n🔗 https://t.me/AtvoChelyabinsk/40682",
+      "photo_url": "https://cdn4.telesco.pe/file/CYDskFWW3likpvYEBrEwcISMujcvkZXsUwwuHPuUHO16_lw7fDpW7ZXA-jt2tPyHr-bLXPXBM9XXGoljf5dw2sYNCNw7NyGwmGre_tVEWdHgwXEiQ0miu9PVr16t7N7fS4avtC3rPIKg3OGr_Eys3Le39axRKxintpBpNRf6eqBWlfAiLyZMUQhVRzDCdr00vs7YTxBFnAc_FyBZIFq78tGbxHdYfvAMwahQZInipbuscM8tKUbGzNFaqJRNP_qbwWArgDjtiAqHbS65rGp1HKr_02ogjib2_8V7t2e_7-gIm18b2aor1EHmBpyLa-3a-URwvmIsA3GuEAd7bPZOMA.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://t.me/AtvoChelyabinsk/40682",
+      "source": "Telegram",
+      "title": "🚗 ПРОДАМ ВАЗ 2114, 2004 г. 🚗 📍 Город: Касли 📌 Небольшой торг ✅ СОСТОЯНИЕ: • Крашена в круг, вид имее",
+      "price": 110000,
+      "location": "Касли",
+      "fingerprint": {
+        "title": "продам ваз 2114 2004 г город касли небольшой торг состояние крашена в круг вид имее",
+        "price": 110000,
+        "location": "касли",
+        "year": 2004,
+        "mileage": null
+      },
+      "canonical_key": "listing:telegram:atvochelyabinsk:40682",
+      "mode": "200k",
+      "sent_at": "2026-12-31T04:52:27.884028+00:00",
       "unavailable_checks": 0
     }
   },
