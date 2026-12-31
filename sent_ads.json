@@ -5241,7 +5241,25 @@
     "200k|listing:drom:239526325",
     "200k|listing:drom:259448792",
     "200k|listing:drom:395762889",
-    "200k|listing:drom:446195881"
+    "200k|listing:drom:446195881",
+    "200k|625511876.html",
+    "200k|656846334.html",
+    "200k|679919818.html",
+    "200k|690388775.html",
+    "200k|736906599.html",
+    "200k|750367146.html",
+    "200k|753982885.html",
+    "200k|756075940.html",
+    "200k|876865710.html",
+    "200k|listing:drom:625511876",
+    "200k|listing:drom:656846334",
+    "200k|listing:drom:679919818",
+    "200k|listing:drom:690388775",
+    "200k|listing:drom:736906599",
+    "200k|listing:drom:750367146",
+    "200k|listing:drom:753982885",
+    "200k|listing:drom:756075940",
+    "200k|listing:drom:876865710"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64152,6 +64170,240 @@
       "canonical_key": "listing:drom:184563257",
       "mode": "200k",
       "sent_at": "2026-12-31T21:23:08.733382+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|876865710.html": {
+      "message_id": 5433,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2008 1.6 MT Люкс 21723-83-039 1.6 л (98 л.с.) , бензин , механика , передний , 155 000 км только на Дроме 1\\n💰 Цена: 188,888 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/876865710.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/D2RQBOeoQwqNK851qnoCgWpS_McBDrV1Xv6B-FMB9dNPfRcqQXqTJYK67xVas4SUgo5PU3xdCnywd5hY/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/876865710.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2008 1.6 MT Люкс 21723-83-039 1.6 л (98 л.с.) , бензин , механика , передний , 155 000 км только на Дроме 1",
+      "price": 188888,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2008 1 6 mt люкс 21723 83 039 1 6 л 98 л с бензин механика передний 155 000 км только на дроме 1",
+        "price": 188888,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 155000
+      },
+      "canonical_key": "listing:drom:876865710",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:38.914959+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|756075940.html": {
+      "message_id": 5435,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Kimo A1, 2008 1.3T MT Сomfort 1.3 л (83 л.с.) , бензин , механика , передний , 135 000 км 125 000 ₽ хорошая цена Ч\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/kimo/756075940.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/0qfKFG2odZdMLKc_mQ1N-As5LbISZ7ofa1vckLe4EJZA4pV24z1G4vYr8RBrp6sOiIedX9RUW1evnNdC/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/kimo/756075940.html",
+      "source": "Drom",
+      "title": "Chery Kimo A1, 2008 1.3T MT Сomfort 1.3 л (83 л.с.) , бензин , механика , передний , 135 000 км 125 000 ₽ хорошая цена Ч",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery kimo a1 2008 1 3t mt сomfort 1 3 л 83 л с бензин механика передний 135 000 км 125 000 хорошая цена ч",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2008,
+        "mileage": 135000
+      },
+      "canonical_key": "listing:drom:756075940",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:42.539859+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|753982885.html": {
+      "message_id": 5437,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2007 1.6 л (98 л.с.) , бензин , механика , передний , 240 000 км от собственника только на Дроме 170 000 ₽ \\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/753982885.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/gK8N14SajXQSzq_-Vs_8-pOIb7Ok7LysQRulNbUzSUW3GI8WmPVPS9X_a7b-vj98jUiguxihgGGFguuE/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/753982885.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2007 1.6 л (98 л.с.) , бензин , механика , передний , 240 000 км от собственника только на Дроме 170 000 ₽ ",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2007 1 6 л 98 л с бензин механика передний 240 000 км от собственника только на дроме 170 000",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 240000
+      },
+      "canonical_key": "listing:drom:753982885",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:46.033484+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|750367146.html": {
+      "message_id": 5439,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ГАЗ 31105 Волга, 2004 2.3 MT 2.3 л (131 л.с.) , бензин , механика , задний , 99 999 км только на Дроме 175 000 ₽ отлична\\n💰 Цена: 175,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/gaz/31105_volga/750367146.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uEz9C4331g3Sk9_zNOfw3LhnEV8XSjoscp3a9QK5JqYqSwHuEZeut-yvlSUOPHSEQ6s2cTdveYgVa2pM/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/gaz/31105_volga/750367146.html",
+      "source": "Drom",
+      "title": "ГАЗ 31105 Волга, 2004 2.3 MT 2.3 л (131 л.с.) , бензин , механика , задний , 99 999 км только на Дроме 175 000 ₽ отлична",
+      "price": 175000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "газ 31105 волга 2004 2 3 mt 2 3 л 131 л с бензин механика задний 99 999 км только на дроме 175 000 отлична",
+        "price": 175000,
+        "location": "chelyabinsk",
+        "year": 2004,
+        "mileage": 99999
+      },
+      "canonical_key": "listing:drom:750367146",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:51.939216+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|736906599.html": {
+      "message_id": 5441,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2110, 2001 1.5 MT 2110 1.5 л (73 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 70 000 ₽ без оце\\n💰 Цена: 70,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2110/736906599.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/cPDJDxb_9TWXOuat120XOxupFrftNOddwCZeY2x6xQPtIB1UR3kjJzWzsmpzuzubDkd4_tS4XL62Z5Id/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2110/736906599.html",
+      "source": "Drom",
+      "title": "Лада 2110, 2001 1.5 MT 2110 1.5 л (73 л.с.) , бензин , механика , передний , 200 000 км только на Дроме 70 000 ₽ без оце",
+      "price": 70000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2110 2001 1 5 mt 2110 1 5 л 73 л с бензин механика передний 200 000 км только на дроме 70 000 без оце",
+        "price": 70000,
+        "location": "chelyabinsk",
+        "year": 2001,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:736906599",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:55.773201+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|690388775.html": {
+      "message_id": 5443,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Niva, 2006 1.7 л (80 л.с.) , бензин , механика , 4WD , 178 996 км только на Дроме 199 000 ₽ без оценки Сатурн,\\n💰 Цена: 199,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/niva/690388775.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/HiFMXMXf6gK9EUJBry8uARHeOFE31FbZ4v7SVdsy2W0mUswuFd897zFZK2UUUGbBSMVnEd81H83B6r_V/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/niva/690388775.html",
+      "source": "Drom",
+      "title": "Chevrolet Niva, 2006 1.7 л (80 л.с.) , бензин , механика , 4WD , 178 996 км только на Дроме 199 000 ₽ без оценки Сатурн,",
+      "price": 199000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet niva 2006 1 7 л 80 л с бензин механика 4wd 178 996 км только на дроме 199 000 без оценки сатурн",
+        "price": 199000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 178996
+      },
+      "canonical_key": "listing:drom:690388775",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:27:59.414445+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|679919818.html": {
+      "message_id": 5445,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2107, 2000 1.5 л (71 л.с.) , бензин , механика , задний , 330 000 км только на Дроме 150 000 ₽ высокая цена Челябин\\n💰 Цена: 150,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2107/679919818.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/wsakuhcRfG2WDRIrg6DAt3sOOmT2eH8hPMG1HP382Z1juyJkt6vOwiCLFx8_IyyBQBrCRSOfuySGtriA/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2107/679919818.html",
+      "source": "Drom",
+      "title": "Лада 2107, 2000 1.5 л (71 л.с.) , бензин , механика , задний , 330 000 км только на Дроме 150 000 ₽ высокая цена Челябин",
+      "price": 150000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2107 2000 1 5 л 71 л с бензин механика задний 330 000 км только на дроме 150 000 высокая цена челябин",
+        "price": 150000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 330000
+      },
+      "canonical_key": "listing:drom:679919818",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:28:03.207340+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|656846334.html": {
+      "message_id": 5447,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Приора, 2011 1.6 MT Люкс 21703-03-033 1.6 л (98 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 1\\n💰 Цена: 190,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/priora/656846334.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/nfrUGFczDmJGjYGkJuRpOZPvFZrVogii4S5nl1q5dxG55ZIK8IMKUvQczwIHf2dRNXh4E2zYcmWwDW6_/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/priora/656846334.html",
+      "source": "Drom",
+      "title": "Лада Приора, 2011 1.6 MT Люкс 21703-03-033 1.6 л (98 л.с.) , бензин , механика , передний , 180 000 км только на Дроме 1",
+      "price": 190000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада приора 2011 1 6 mt люкс 21703 03 033 1 6 л 98 л с бензин механика передний 180 000 км только на дроме 1",
+        "price": 190000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 180000
+      },
+      "canonical_key": "listing:drom:656846334",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:28:07.312117+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|625511876.html": {
+      "message_id": 5449,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Astra, 2006 1.2 CDTI MT Astra 1.2 л (90 л.с.) , дизель , механика , передний , 190 000 км только на Дроме 200 000 ₽\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/astra/625511876.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/s2QKZNqmOYG5btDsN7Apb-voEq45OsN702Bb1FDt6Rmze-dng1F_nFAO8MHw_hZdfs3IQpFQq3Tuneo3/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/astra/625511876.html",
+      "source": "Drom",
+      "title": "Opel Astra, 2006 1.2 CDTI MT Astra 1.2 л (90 л.с.) , дизель , механика , передний , 190 000 км только на Дроме 200 000 ₽",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel astra 2006 1 2 cdti mt astra 1 2 л 90 л с дизель механика передний 190 000 км только на дроме 200 000",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 190000
+      },
+      "canonical_key": "listing:drom:625511876",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:28:10.692256+00:00",
       "unavailable_checks": 0
     }
   },
