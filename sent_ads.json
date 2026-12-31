@@ -5197,7 +5197,11 @@
     "200k|156662752.html",
     "200k|listing:drom:156662752",
     "200k|602107296.html",
-    "200k|listing:drom:602107296"
+    "200k|listing:drom:602107296",
+    "200k|397873338.html",
+    "200k|425682067.html",
+    "200k|listing:drom:397873338",
+    "200k|listing:drom:425682067"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63536,6 +63540,58 @@
       "canonical_key": "listing:drom:602107296",
       "mode": "200k",
       "sent_at": "2026-12-31T12:12:29.419904+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|397873338.html": {
+      "message_id": 5389,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2010\\n💰 Цена: 145,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/397873338.html",
+      "photo_url": "https://r2.drom.ru/js/bundles/media/drom-logo-mark.1bab1f050fa5edf7.svg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/397873338.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2010",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2010",
+        "price": 145000,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:397873338",
+      "mode": "200k",
+      "sent_at": "2026-12-31T12:27:48.982504+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|425682067.html": {
+      "message_id": 5391,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Aveo, 2011\\n💰 Цена: 170,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chevrolet/aveo/425682067.html",
+      "photo_url": "https://r2.drom.ru/js/bundles/media/drom-logo-mark.1bab1f050fa5edf7.svg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chevrolet/aveo/425682067.html",
+      "source": "Drom",
+      "title": "Chevrolet Aveo, 2011",
+      "price": 170000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chevrolet aveo 2011",
+        "price": 170000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": null
+      },
+      "canonical_key": "listing:drom:425682067",
+      "mode": "200k",
+      "sent_at": "2026-12-31T12:27:55.401461+00:00",
       "unavailable_checks": 0
     }
   },
