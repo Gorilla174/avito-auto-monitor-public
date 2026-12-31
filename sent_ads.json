@@ -5223,7 +5223,11 @@
     "200k|avito:8549822352",
     "200k|avito:8631208237",
     "200k|listing:avito:8549822352",
-    "200k|listing:avito:8631208237"
+    "200k|listing:avito:8631208237",
+    "200k|105790037.html",
+    "200k|266124359.html",
+    "200k|listing:drom:105790037",
+    "200k|listing:drom:266124359"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63900,6 +63904,58 @@
       "canonical_key": "listing:avito:8549822352",
       "mode": "200k",
       "sent_at": "2026-12-31T18:47:21.235840+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|266124359.html": {
+      "message_id": 5415,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада 2113 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 201 472 км только на Дроме 75 000\\n💰 Цена: 75,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/2113/266124359.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/IP6acOAE_jdjsT90UBRol2J-6klZ776W4ACeEMnFU9yHshkowEr_Mp9jQcc_y5mWeV1fdL4ML_5L9NmK/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/2113/266124359.html",
+      "source": "Drom",
+      "title": "Лада 2113 Самара, 2005 1.5 MT Базовая 1.5 л (77 л.с.) , бензин , механика , передний , 201 472 км только на Дроме 75 000",
+      "price": 75000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада 2113 самара 2005 1 5 mt базовая 1 5 л 77 л с бензин механика передний 201 472 км только на дроме 75 000",
+        "price": 75000,
+        "location": "chelyabinsk",
+        "year": 2005,
+        "mileage": 201472
+      },
+      "canonical_key": "listing:drom:266124359",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:17:27.054597+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|105790037.html": {
+      "message_id": 5417,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent, 2007 1.5 л (102 л.с.) , бензин , механика , передний , 193 000 км 200 000 ₽ без оценки Челябинск 3 минут\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/hyundai/accent/105790037.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/oCntPnsNwQHIjHcoRa3RUxP3qB-M8WO9LH_Qp500zgF9WfZq9C5r_etYXR7Km7NcmwD8LYruA8Id07XU/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/hyundai/accent/105790037.html",
+      "source": "Drom",
+      "title": "Hyundai Accent, 2007 1.5 л (102 л.с.) , бензин , механика , передний , 193 000 км 200 000 ₽ без оценки Челябинск 3 минут",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "hyundai accent 2007 1 5 л 102 л с бензин механика передний 193 000 км 200 000 без оценки челябинск 3 минут",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 193000
+      },
+      "canonical_key": "listing:drom:105790037",
+      "mode": "200k",
+      "sent_at": "2026-12-31T21:17:30.121773+00:00",
       "unavailable_checks": 0
     }
   },
