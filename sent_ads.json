@@ -5165,7 +5165,9 @@
     "200k|listing:drom:863551570",
     "200k|listing:drom:943047406",
     "200k|avito:8573398742",
-    "200k|listing:avito:8573398742"
+    "200k|listing:avito:8573398742",
+    "200k|560818288.html",
+    "200k|listing:drom:560818288"
   ],
   "messages": {
     "avito:8497548831": {
@@ -63088,6 +63090,32 @@
       "canonical_key": "listing:avito:8573398742",
       "mode": "200k",
       "sent_at": "2026-12-30T22:48:05.947940+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|560818288.html": {
+      "message_id": 5352,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2011 1.6 л (84 л.с.) , бензин , механика , передний , 225 000 км только на Дроме 200 000 ₽ нормальная цена \\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/560818288.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/q-tSHwzKnBUAhOzxbywSrf3Q5ZWI7tqhwjIJkJH-vLkToqI2JI6inmntz7fmkx3TTeI5BK9GNoPiCCD-/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/560818288.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2011 1.6 л (84 л.с.) , бензин , механика , передний , 225 000 км только на Дроме 200 000 ₽ нормальная цена ",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2011 1 6 л 84 л с бензин механика передний 225 000 км только на дроме 200 000 нормальная цена",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2011,
+        "mileage": 225000
+      },
+      "canonical_key": "listing:drom:560818288",
+      "mode": "200k",
+      "sent_at": "2026-12-31T02:32:36.670562+00:00",
       "unavailable_checks": 0
     }
   },
