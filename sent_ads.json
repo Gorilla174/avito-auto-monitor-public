@@ -5275,7 +5275,9 @@
     "200k|792808452.html",
     "200k|listing:drom:792808452",
     "200k|303730134.html",
-    "200k|listing:drom:303730134"
+    "200k|listing:drom:303730134",
+    "200k|519501264.html",
+    "200k|listing:drom:519501264"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64628,6 +64630,32 @@
       "canonical_key": "listing:drom:303730134",
       "mode": "200k",
       "sent_at": "2027-01-01T06:12:56.257349+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|519501264.html": {
+      "message_id": 5468,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Volkswagen Passat, 1990 1.8 MT GL 1.8 л (112 л.с.) , бензин , механика , передний , 242 769 км 140 000 ₽ нормальная цена\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/volkswagen/passat/519501264.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/y-ZPz5U7EgWIaC1RrVVrC-eW6rHDBXi3OHPmZz6D_SszOT_E1pbnVvjLVW51afG4iXVoDi4gdnkcF2il/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/volkswagen/passat/519501264.html",
+      "source": "Drom",
+      "title": "Volkswagen Passat, 1990 1.8 MT GL 1.8 л (112 л.с.) , бензин , механика , передний , 242 769 км 140 000 ₽ нормальная цена",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "volkswagen passat 1990 1 8 mt gl 1 8 л 112 л с бензин механика передний 242 769 км 140 000 нормальная цена",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 1990,
+        "mileage": 242769
+      },
+      "canonical_key": "listing:drom:519501264",
+      "mode": "200k",
+      "sent_at": "2027-01-01T06:17:23.294451+00:00",
       "unavailable_checks": 0
     }
   },
