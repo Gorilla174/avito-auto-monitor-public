@@ -1188,7 +1188,7 @@
       button.textContent = "Черновик сохранён";
       const notice = document.createElement("p");
       notice.className = "status-text ok";
-      notice.textContent = "Сохранено в рабочем пространстве. Автоматическое выполнение пока не включено.";
+      notice.textContent = "Напоминание сохранено. Оно будет отправляться по расписанию в подключённый Telegram компании.";
       button.insertAdjacentElement("afterend", notice);
       await loadCustomerTasks();
     } catch (error) {
@@ -1220,7 +1220,7 @@
         await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks", {
           method: "POST", body: JSON.stringify(payload)
         });
-        setStatus($("form-status"), "Конфигурация сохранена в рабочем пространстве. Автоматическое исполнение пока отключено.", "ok");
+        setStatus($("form-status"), "Напоминание сохранено и будет отправляться по расписанию в подключённый Telegram компании.", "ok");
       } else {
         await api("/api/tasks", {method: "POST", body: JSON.stringify(payload)});
         setStatus($("form-status"), "Задача создана в старом режиме разработчика.", "ok");
