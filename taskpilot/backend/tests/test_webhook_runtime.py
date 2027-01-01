@@ -60,6 +60,30 @@ class WebhookRuntimeTests(unittest.TestCase):
         self.assertTrue(duplicate)
         self.assertEqual(recent_event_count(self.conn, self.webhook["id"], self.now + timedelta(seconds=2)), 1)
 
+    def test_duplicate_does_not_consume_rate_limit_quota(self):
+        hook = get_webhook_for_auth(
+            self.conn, self.webhook["id"], self.webhook["secret"]
+        )
+        first_id, _ = reserve_webhook_event(
+            self.conn, hook, "same-event", "{}", self.now
+        )
+        finish_webhook_event(self.conn, first_id, True)
+        for index in range(29):
+            event_id, _ = reserve_webhook_event(
+                self.conn, hook, f"other-{index}", "{}", self.now
+            )
+            finish_webhook_event(self.conn, event_id, True)
+
+        duplicate_id, duplicate = reserve_webhook_event(
+            self.conn, hook, "same-event", "{}", self.now + timedelta(seconds=30)
+        )
+        self.assertIsNone(duplicate_id)
+        self.assertTrue(duplicate)
+        self.assertEqual(
+            recent_event_count(self.conn, self.webhook["id"], self.now + timedelta(seconds=30)),
+            30,
+        )
+
     def test_failed_idempotent_event_can_be_retried(self):
         hook = get_webhook_for_auth(
             self.conn, self.webhook["id"], self.webhook["secret"]
