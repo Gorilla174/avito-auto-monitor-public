@@ -5287,7 +5287,13 @@
     "200k|731120384.html",
     "200k|listing:drom:731120384",
     "200k|423712266.html",
-    "200k|listing:drom:423712266"
+    "200k|listing:drom:423712266",
+    "200k|avito:8642394281",
+    "200k|avito:8645218648",
+    "200k|avito:8672570671",
+    "200k|listing:avito:8642394281",
+    "200k|listing:avito:8645218648",
+    "200k|listing:avito:8672570671"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64796,6 +64802,84 @@
       "canonical_key": "listing:drom:423712266",
       "mode": "200k",
       "sent_at": "2027-01-01T10:07:19.381582+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8645218648": {
+      "message_id": 5480,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 FAW V5 1.5 MT, 2013, 189 552 км\\n💰 Цена: 195,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/faw_v5_1.5_mt_2013_189_552_km_8645218648",
+      "photo_url": "https://00.img.avito.st/image/1/1.vDjOera4ENH4zZLcunzof7_aEtdw25LH-NYS037TGNt4.cuyty0JnAsorFlliARjtpUfxvRpytATpuK629CDfb-g?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/faw_v5_1.5_mt_2013_189_552_km_8645218648",
+      "source": "Avito",
+      "title": "FAW V5 1.5 MT, 2013, 189 552 км",
+      "price": 195000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "faw v5 1 5 mt 2013 189 552 км",
+        "price": 195000,
+        "location": "копейск",
+        "year": 2013,
+        "mileage": 189552
+      },
+      "canonical_key": "listing:avito:8645218648",
+      "mode": "200k",
+      "sent_at": "2027-01-01T10:47:41.478592+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642394281": {
+      "message_id": 5482,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1997, 269 000 км\\n💰 Цена: 180,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1997_269_000_km_8642394281",
+      "photo_url": "https://c90.img.avito.st/image/1/1.4yfLeLa4T879z83DgRebZbrYTch12c3Y_dRNzHvRR8R9.DtQCyYFR0_CiFFSlcRWneqJD4GxL9BJIbqA8adKu8-k",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_4x4_niva_1.7_mt_1997_269_000_km_8642394281",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 4x4 (Нива) 1.7 MT, 1997, 269 000 км",
+      "price": 180000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 4x4 нива 1 7 mt 1997 269 000 км",
+        "price": 180000,
+        "location": "челябинск",
+        "year": 1997,
+        "mileage": 269000
+      },
+      "canonical_key": "listing:avito:8642394281",
+      "mode": "200k",
+      "sent_at": "2027-01-01T10:47:44.740422+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8672570671": {
+      "message_id": 5484,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Hyundai Accent 1.5 MT, 2006, 380 000 км\\n💰 Цена: 185,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2006_380_000_km_8672570671",
+      "photo_url": "https://b10.img.avito.st/image/1/1.kTLZvba4PdvvCr_W96ObdagdP91nHL_N7xE_2WkUNdFv.Soqybtwk9GDimF3Qj6Esp63n8ayYctX4TAhn5v8isk8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/hyundai_accent_1.5_mt_2006_380_000_km_8672570671",
+      "source": "Avito",
+      "title": "Hyundai Accent 1.5 MT, 2006, 380 000 км",
+      "price": 185000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "hyundai accent 1 5 mt 2006 380 000 км",
+        "price": 185000,
+        "location": "челябинск",
+        "year": 2006,
+        "mileage": 380000
+      },
+      "canonical_key": "listing:avito:8672570671",
+      "mode": "200k",
+      "sent_at": "2027-01-01T10:47:52.098440+00:00",
       "unavailable_checks": 0
     }
   },
