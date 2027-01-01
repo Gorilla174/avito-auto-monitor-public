@@ -364,6 +364,20 @@ def telegram_send_to_chat(chat_id: str, message: str) -> None:
         raise RuntimeError("Telegram rejected the customer notification")
 
 
+def get_telegram_operator_chat_id() -> str:
+    """Read the legacy operator chat binding through the active database adapter."""
+    try:
+        with db() as conn:
+            row = conn.execute(
+                "SELECT value FROM taskpilot_settings WHERE key = 'telegram_chat_id'"
+            ).fetchone()
+        if row and row["value"]:
+            return str(row["value"])
+    except Exception:
+        logging.exception("TaskPilot Telegram operator lookup failed")
+    return TELEGRAM_CHAT_ID
+
+
 def handle_customer_telegram_connect(code: str, chat_id: int) -> str:
     with db() as conn:
         result = consume_pairing_code(conn, code, chat_id, now_utc())
@@ -2343,8 +2357,16 @@ def _start_background_runtime() -> None:
         target=customer_scheduler_loop, daemon=True, name="taskpilot-customer-worker"
     )
     CUSTOMER_WORKER_THREAD.start()
-    if TELEGRAM_TOKEN:
-        start_polling(TELEGRAM_TOKEN, handle_github_command, handle_customer_telegram_connect)
+    if TELEGRAM_TOKEN.strip():
+        logging.info("TaskPilot Telegram polling is being started (token configured).")
+        start_polling(
+            TELEGRAM_TOKEN.strip(),
+            handle_github_command,
+            handle_customer_telegram_connect,
+            get_telegram_operator_chat_id,
+        )
+    else:
+        logging.error("TaskPilot Telegram polling was NOT started: TASKPILOT_BOT_TOKEN is empty.")
     start_command_bridge(handle_github_command, telegram_send)
 
 
