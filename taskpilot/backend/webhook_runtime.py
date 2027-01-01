@@ -186,18 +186,22 @@ def reserve_webhook_event(
 ) -> tuple[str | None, bool]:
     now_text = now.isoformat()
     conn.execute("BEGIN IMMEDIATE")
-    if recent_event_count(conn, webhook["id"], now) >= MAX_EVENTS_PER_MINUTE:
-        conn.rollback()
-        raise ValueError("Превышен лимит входящих событий. Повтори запрос позже.")
+    existing = None
     if idempotency_key:
         existing = conn.execute(
             """SELECT id,status FROM workspace_webhook_events
                WHERE webhook_id=? AND idempotency_key=?""",
             (webhook["id"], idempotency_key)
         ).fetchone()
+        # A replay of an already accepted event is not a new event and must
+        # not consume the per-minute quota or be rejected by that quota.
         if existing and existing["status"] in {"processing", "delivered"}:
             conn.rollback()
             return None, True
+    if recent_event_count(conn, webhook["id"], now) >= MAX_EVENTS_PER_MINUTE:
+        conn.rollback()
+        raise ValueError("Превышен лимит входящих событий. Повтори запрос позже.")
+    if idempotency_key:
         if existing and existing["status"] == "failed":
             conn.execute(
                 """UPDATE workspace_webhook_events SET status='processing',outcome='sent',
