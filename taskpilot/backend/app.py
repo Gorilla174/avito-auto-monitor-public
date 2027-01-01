@@ -1622,11 +1622,16 @@ def customer_workflow_action_execution_resolve(
         if role not in {"owner", "admin"}:
             raise HTTPException(status_code=403, detail="Разбирать неопределённые действия может владелец или администратор.")
         job = conn.execute(
-            "SELECT 1 FROM workflow_jobs WHERE id=? AND workspace_id=? AND workflow_id=?",
+            "SELECT status FROM workflow_jobs WHERE id=? AND workspace_id=? AND workflow_id=?",
             (execution_id, workspace_id, workflow_id),
         ).fetchone()
         if not job:
             raise HTTPException(status_code=404, detail="Запуск не найден.")
+        if job["status"] != "dead":
+            raise HTTPException(
+                status_code=409,
+                detail="Подтверждать внешнее действие можно только после остановки запуска.",
+            )
         if not confirm_action_execution_succeeded(
             conn, workspace_id, execution_id, step_index, now_utc()
         ):
