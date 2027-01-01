@@ -1188,7 +1188,7 @@
       button.textContent = "Черновик сохранён";
       const notice = document.createElement("p");
       notice.className = "status-text ok";
-      notice.textContent = "Напоминание сохранено. Оно будет отправляться по расписанию в подключённый Telegram компании.";
+      notice.textContent = "Черновик сохранён. Чтобы включить отправку по расписанию, нажми «Запустить» в списке задач.";
       button.insertAdjacentElement("afterend", notice);
       await loadCustomerTasks();
     } catch (error) {
@@ -1220,7 +1220,7 @@
         await customerApi("/api/workspaces/" + encodeURIComponent(activeWorkspaceId) + "/tasks", {
           method: "POST", body: JSON.stringify(payload)
         });
-        setStatus($("form-status"), "Напоминание сохранено и будет отправляться по расписанию в подключённый Telegram компании.", "ok");
+        setStatus($("form-status"), "Напоминание сохранено как черновик. Нажми «Запустить» в списке задач, чтобы включить отправку по расписанию.", "ok");
       } else {
         await api("/api/tasks", {method: "POST", body: JSON.stringify(payload)});
         setStatus($("form-status"), "Задача создана в старом режиме разработчика.", "ok");
