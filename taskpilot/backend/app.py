@@ -2262,6 +2262,11 @@ def _migration_html(
         '<input type="password" name="token" autocomplete="off" required '
         'minlength="32" maxlength="256" style="width:100%;padding:12px;margin:10px 0">'
         '</label><button type="submit" style="padding:12px 18px">Проверить базы без переноса</button></form>'
+        '<hr><form method="post" action="/__migration/readiness">'
+        '<label>Одноразовый ключ миграции — проверка готовности<br>'
+        '<input type="password" name="token" autocomplete="off" required '
+        'minlength="32" maxlength="256" style="width:100%;padding:12px;margin:10px 0">'
+        '</label><button type="submit" style="padding:12px 18px">Проверить готовность к переносу</button></form>'
         '<hr><form method="post" action="/__migration/run">'
         '<label>Одноразовый ключ миграции<br>'
         '<input type="password" name="token" autocomplete="off" required '
@@ -2592,6 +2597,60 @@ async def inspect_database_migration(request: Request) -> HTMLResponse:
             allow_submit=True,
         )
 
+
+@app.post("/__migration/readiness", response_class=HTMLResponse)
+async def check_database_migration_readiness(request: Request) -> HTMLResponse:
+    """Check migration prerequisites without copying data or changing app routing."""
+    if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
+        return _migration_html("Проверка готовности невозможна: не настроены переменные миграции.", allow_submit=False)
+    raw_bytes = await request.body()
+    if len(raw_bytes) > 2048:
+        return HTMLResponse("Request too large.", status_code=413, headers={"Cache-Control": "no-store"})
+    supplied = urllib.parse.parse_qs(raw_bytes.decode("utf-8", "replace")).get("token", [""])[0]
+    if not _migration_token_matches(supplied):
+        return HTMLResponse("<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1>", status_code=403, headers={"Cache-Control": "no-store"})
+    if configured_database_url() or not DB_PATH.is_file():
+        return _migration_html("Проверка остановлена: приложение уже использует PostgreSQL или SQLite не найден.", allow_submit=False)
+    if FADEHOST_VOLUME_AVAILABLE and not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()):
+        return _migration_html("Проверка остановлена: SQLite не находится в постоянном хранилище /data.", allow_submit=False)
+    if MIGRATION_COMPLETED or _read_migration_marker() is not None or MIGRATION_EXECUTION_LOCK.locked():
+        return _migration_html("Проверка остановлена: миграция уже начата, завершена или выполняется.", allow_submit=False)
+    try:
+        import shutil
+        import tempfile
+        from migration_inspector import inspect_databases
+        source_size = DB_PATH.stat().st_size
+        free_bytes = shutil.disk_usage(DB_PATH.parent).free
+        checks = [("SQLite-файл доступен", True),
+                  ("Свободное место для резервной копии", free_bytes >= max(source_size * 2, 10 * 1024 * 1024))]
+        probe_path = None
+        try:
+            with tempfile.NamedTemporaryFile(prefix=".taskpilot-migration-check-", dir=DB_PATH.parent, delete=False) as probe:
+                probe.write(b"taskpilot-migration-readiness")
+                probe.flush()
+                os.fsync(probe.fileno())
+                probe_path = Path(probe.name)
+            checks.append(("Каталог SQLite доступен для записи", True))
+        finally:
+            if probe_path is not None:
+                probe_path.unlink(missing_ok=True)
+        with sqlite3.connect(str(DB_PATH), timeout=10) as source:
+            integrity = source.execute("PRAGMA quick_check").fetchone()[0]
+            fk_errors = source.execute("PRAGMA foreign_key_check").fetchall()
+        checks.append(("Целостность SQLite", integrity == "ok"))
+        checks.append(("Связи SQLite (foreign keys)", not fk_errors))
+        result = inspect_databases(DB_PATH, os.getenv("TASKPILOT_MIGRATION_DATABASE_URL", "").strip())
+        checks.append(("Схемы баз совместимы", result["compatible"]))
+        checks.append(("PostgreSQL пуст", not result["postgres_nonempty_tables"]))
+        checks.append(("Миграция ещё не начиналась", _read_migration_marker() is None and not MIGRATION_COMPLETED))
+        lines = ["ПРОВЕРКА ГОТОВНОСТИ ЗАВЕРШЕНА. Данные не копировались и приложение не переключалось."]
+        lines.extend(("✓ " if ok else "ОШИБКА: ") + name for name, ok in checks)
+        lines.append(f"Свободно места: {free_bytes // (1024 * 1024)} МБ; размер SQLite: {source_size // (1024 * 1024)} МБ.")
+        lines.append("ГОТОВО К ПЕРЕНОСУ: все проверки пройдены." if all(ok for _, ok in checks) else "ПЕРЕНОС НЕ ЗАПУСКАТЬ: есть непрошедшие проверки.")
+        return _migration_html("\\n".join(lines), allow_submit=True)
+    except Exception as exc:
+        logging.warning("TaskPilot migration readiness check failed: %s", type(exc).__name__)
+        return _migration_html("Проверка готовности не завершена: " + type(exc).__name__ + ". Данные не копировались.", allow_submit=True)
 
 @app.get("/__migration/run", response_class=HTMLResponse)
 def migration_run_get() -> HTMLResponse:
