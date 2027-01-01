@@ -1,8 +1,10 @@
-"""Durable SQLite queue for tenant workflow execution.
+"""Durable database-backed queue for tenant workflow execution.
 
-Delivery semantics are at-least-once: a worker crash after an external side effect
-but before acknowledgement can cause a retry. Consumers should use provider
-idempotency keys where supported.
+The application uses its configured database adapter (PostgreSQL in the
+deployed configuration, SQLite for local fallback). Delivery semantics are
+at-least-once: a worker crash after an external side effect but before
+acknowledgement can cause a retry. Consumers should use provider idempotency
+keys where supported.
 """
 from __future__ import annotations
 
