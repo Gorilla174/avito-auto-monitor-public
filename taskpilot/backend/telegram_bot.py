@@ -16,6 +16,12 @@ COMMAND_HANDLER: Callable[[str], str] | None = None
 CONNECT_HANDLER: Callable[[str, int], str] | None = None
 OPERATOR_CHAT_ID_GETTER: Callable[[], str] | None = None
 
+def _save_chat_id(chat_id: int) -> None:
+    """Legacy compatibility hook; operator binding is managed by the app database."""
+    # Public /start must never claim or persist an operator chat automatically.
+    return None
+
+
 def _api(token: str, method: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
     url = f"https://api.telegram.org/bot{token}/{method}"
     payload = urllib.parse.urlencode(data or {}).encode("utf-8") if data is not None else None
