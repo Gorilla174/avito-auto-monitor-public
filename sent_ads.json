@@ -5325,7 +5325,9 @@
     "200k|avito:8644872052",
     "200k|listing:avito:8528233438",
     "200k|listing:avito:8591404490",
-    "200k|listing:avito:8644872052"
+    "200k|listing:avito:8644872052",
+    "200k|avito:8573655669",
+    "200k|listing:avito:8573655669"
   ],
   "messages": {
     "avito:8497548831": {
@@ -65328,6 +65330,32 @@
       "canonical_key": "listing:avito:8528233438",
       "mode": "200k",
       "sent_at": "2027-01-01T16:47:20.494605+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8573655669": {
+      "message_id": 5519,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.6 MT, 2005, 72 000 км\\n💰 Цена: 87,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2005_72_000_km_8573655669",
+      "photo_url": "https://b20.img.avito.st/image/1/1.WxOT-La49_qlT3X3qYU1S-JY9fwtWXXspVT1-CNR__Al.eeZHEso4XCrGawTSwITG1x13u3VB16jNNBrLM4dYBJU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.6_mt_2005_72_000_km_8573655669",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.6 MT, 2005, 72 000 км",
+      "price": 87000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 6 mt 2005 72 000 км",
+        "price": 87000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 72000
+      },
+      "canonical_key": "listing:avito:8573655669",
+      "mode": "200k",
+      "sent_at": "2027-01-01T18:47:28.839904+00:00",
       "unavailable_checks": 0
     }
   },
