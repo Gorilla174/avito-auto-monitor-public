@@ -1,8 +1,9 @@
-"""PostgreSQL connection bootstrap for the staged SQLite migration.
+"""PostgreSQL connection adapter used by the TaskPilot application.
 
-This module deliberately does not switch the application database. The live
-application remains on SQLite until every repository module has been migrated
-and parity tests pass. Never log DATABASE_URL or connection exceptions verbatim.
+The application selects PostgreSQL when DATABASE_URL (or the protected
+persistent-volume URL file) is configured, and otherwise retains SQLite as a
+local fallback. Keep SQL translation covered by the PostgreSQL integration
+tests. Never log DATABASE_URL or connection exceptions verbatim.
 """
 from __future__ import annotations
 
