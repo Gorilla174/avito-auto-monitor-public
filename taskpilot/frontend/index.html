@@ -27,7 +27,7 @@
 
     <section class="section-head">
       <div><p class="eyebrow">ВАШ АККАУНТ</p><h2>Рабочее пространство</h2></div>
-      <span class="muted">Новая система аккаунтов · тестовая версия</span>
+      <span class="muted">Управление автоматизациями компании</span>
     </section>
     <section class="panel account-panel" id="account-panel">
       <div class="account-grid">
@@ -157,7 +157,7 @@
           </form>
           <div id="connections-list" class="webhook-list"></div>
           <p id="connections-status" class="status-text" role="status"></p>
-          <p class="muted">Пока сохраняются и изолируются реквизиты подключения. Реальная отправка почты и внешние API-вызовы будут включены после сетевых проверок и тестирования провайдеров.</p>
+          <p class="muted">Подключения сохраняются отдельно для каждой компании. Перед использованием проверь работу сервиса тестовым запросом.</p>
         </section>
         <section id="team-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">КОМАНДА</p><h3>Участники компании</h3></div></div>
@@ -182,7 +182,7 @@
             <input id="accept-invite-token" required minlength="20" maxlength="256" placeholder="Вставь токен приглашения">
             <button class="button secondary" type="submit">Присоединиться</button>
           </form>
-          <p class="muted">Приглашения действуют 72 часа и принимаются один раз. Отправка email пока не подключена.</p>
+          <p class="muted">Приглашения действуют 72 часа и принимаются один раз. Приглашения пока создаются по одноразовому токену; автоматическая отправка приглашений по email появится после подключения почтового сервиса.</p>
         </section>
         <section id="audit-panel" class="team-panel" hidden>
           <div class="section-head"><div><p class="eyebrow">БЕЗОПАСНОСТЬ</p><h3>Журнал действий компании</h3></div>
@@ -192,20 +192,10 @@
         </section>
         <button id="logout-btn" class="small-btn" type="button" hidden>Выйти</button>
       </div>
-      <p class="muted">Важно: это ранняя разработка. Не используй здесь пароль от других сервисов и не храни реальные данные клиентов.</p>
+      <p class="muted">Не используй пароль от других сервисов. Для тестирования используй отдельный рабочий адрес электронной почты.</p>
     </section>
 
-    <section class="connect panel" id="connect-panel">
-      <div>
-        <h2>Режим разработчика (старый прототип)</h2>
-        <p class="muted">Оставлен для проверки старого тестового контура. Клиентские аккаунты пока не управляют задачами.</p>
-      </div>
-      <div class="connect-row">
-        <input id="api-key" type="password" placeholder="TASKPILOT_API_KEY" autocomplete="off">
-        <button id="connect-btn" class="button primary">Подключить</button>
-      </div>
-      <p id="connection-status" class="status-text">Не подключено</p>
-    </section>
+
 
     <section class="section-head">
       <div><p class="eyebrow">КАТАЛОГ</p><h2>Что поручим TaskPilot?</h2></div>
