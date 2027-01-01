@@ -5305,7 +5305,19 @@
     "200k|204335893.html",
     "200k|listing:drom:204335893",
     "200k|171850658.html",
-    "200k|listing:drom:171850658"
+    "200k|listing:drom:171850658",
+    "200k|avito:8565466901",
+    "200k|avito:8565541204",
+    "200k|avito:8565725721",
+    "200k|avito:8568532987",
+    "200k|avito:8583689090",
+    "200k|avito:8703662859",
+    "200k|listing:avito:8565466901",
+    "200k|listing:avito:8565541204",
+    "200k|listing:avito:8565725721",
+    "200k|listing:avito:8568532987",
+    "200k|listing:avito:8583689090",
+    "200k|listing:avito:8703662859"
   ],
   "messages": {
     "avito:8497548831": {
@@ -65048,6 +65060,162 @@
       "canonical_key": "listing:drom:171850658",
       "mode": "200k",
       "sent_at": "2027-01-01T13:52:41.786749+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565466901": {
+      "message_id": 5499,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ЗАЗ Chance 1.5 MT, 2010, 211 678 км\\n💰 Цена: 150,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/zaz_chance_1.5_mt_2010_211_678_km_8565466901",
+      "photo_url": "https://50.img.avito.st/image/1/1.INmPu7a4jDC5DA49w-9k8_wbjjYxGg4muReOMj8ShDo5.sECsJB08PJG9nCey3kM4670XLUf5pONThNwx4Y7r86M",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/zaz_chance_1.5_mt_2010_211_678_km_8565466901",
+      "source": "Avito",
+      "title": "ЗАЗ Chance 1.5 MT, 2010, 211 678 км",
+      "price": 150000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "заз chance 1 5 mt 2010 211 678 км",
+        "price": 150000,
+        "location": "челябинск",
+        "year": 2010,
+        "mileage": 211678
+      },
+      "canonical_key": "listing:avito:8565466901",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:22.759458+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568532987": {
+      "message_id": 5501,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Astra 1.6 MT, 2007, 325 000 км\\n💰 Цена: 139,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/opel_astra_1.6_mt_2007_325_000_km_8568532987",
+      "photo_url": "https://b10.img.avito.st/image/1/1.fi5o0ra40sdeZVDKGJMXbRly0MHWc1DRXn7Qxdh72s3e.drMkhGvVZdgqLrXnPR-rC-vqjNkHVtAkDPnwaBMnFaQ?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/opel_astra_1.6_mt_2007_325_000_km_8568532987",
+      "source": "Avito",
+      "title": "Opel Astra 1.6 MT, 2007, 325 000 км",
+      "price": 139000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "opel astra 1 6 mt 2007 325 000 км",
+        "price": 139000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 325000
+      },
+      "canonical_key": "listing:avito:8568532987",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:29.581367+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8583689090": {
+      "message_id": 5503,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daihatsu Mira 0.7 AT, 2008, 212 000 км\\n💰 Цена: 195,000 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/daihatsu_mira_0.7_at_2008_212_000_km_8583689090",
+      "photo_url": "https://c80.img.avito.st/image/1/1.X1d8sra4875KBXGzTscQFQ0S8bjCE3GoSh7xvMwb-7TK.77QuuXSpnysCeHZI7yyjfw4wYRrDH59JfPl4lRwZHLk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/daihatsu_mira_0.7_at_2008_212_000_km_8583689090",
+      "source": "Avito",
+      "title": "Daihatsu Mira 0.7 AT, 2008, 212 000 км",
+      "price": 195000,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "daihatsu mira 0 7 at 2008 212 000 км",
+        "price": 195000,
+        "location": "копейск",
+        "year": 2008,
+        "mileage": 212000
+      },
+      "canonical_key": "listing:avito:8583689090",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:32.427764+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8703662859": {
+      "message_id": 5505,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.2 MT, 1982, 75 000 км\\n💰 Цена: 72,000 ₽\\n📍 Снежинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2105_1.2_mt_1982_75_000_km_8703662859",
+      "photo_url": "https://c30.img.avito.st/image/1/1.AI8XkLa4rGYhJy5rG9Rz8mQwrmCpMS5wITyuZKc5pGyh.ku2b086vpIGv49tZMdcaac4s7n97KQp3hdWBQh_Qsmo?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/snezhinsk/avtomobili/vaz_lada_2105_1.2_mt_1982_75_000_km_8703662859",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.2 MT, 1982, 75 000 км",
+      "price": 72000,
+      "location": "Снежинск",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 2 mt 1982 75 000 км",
+        "price": 72000,
+        "location": "снежинск",
+        "year": 1982,
+        "mileage": 75000
+      },
+      "canonical_key": "listing:avito:8703662859",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:35.526063+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565541204": {
+      "message_id": 5507,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery QQ6 (S21) 1.1 MT, 2009, 200 000 км\\n💰 Цена: 65,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/chery_qq6_s21_1.1_mt_2009_200_000_km_8565541204",
+      "photo_url": "https://60.img.avito.st/image/1/1.t1fL7La4G779W5mzqaalELpMGbh1TZmo_UAZvHtFE7R9.nyiHZbrxeunUmBsItF-JNosBa2n-PlUQU-TAhszwB40",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/chery_qq6_s21_1.1_mt_2009_200_000_km_8565541204",
+      "source": "Avito",
+      "title": "Chery QQ6 (S21) 1.1 MT, 2009, 200 000 км",
+      "price": 65000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "chery qq6 s21 1 1 mt 2009 200 000 км",
+        "price": 65000,
+        "location": "екатеринбург",
+        "year": 2009,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8565541204",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:37.427176+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565725721": {
+      "message_id": 5509,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chevrolet Lanos 1.5 MT, 2007, 281 000 км\\n💰 Цена: 93,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_281_000_km_8565725721",
+      "photo_url": "https://b20.img.avito.st/image/1/1.GfZAwra4tR92dTcSfvpvnjditxn-YzcJdm63HfBrvRX2.Ki-AqLwSI_d32hFCdqljEHJdvdWSl-_3zWPc5ebcFS0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/chevrolet_lanos_1.5_mt_2007_281_000_km_8565725721",
+      "source": "Avito",
+      "title": "Chevrolet Lanos 1.5 MT, 2007, 281 000 км",
+      "price": 93000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "chevrolet lanos 1 5 mt 2007 281 000 км",
+        "price": 93000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 281000
+      },
+      "canonical_key": "listing:avito:8565725721",
+      "mode": "200k",
+      "sent_at": "2027-01-01T14:47:40.370539+00:00",
       "unavailable_checks": 0
     }
   },
