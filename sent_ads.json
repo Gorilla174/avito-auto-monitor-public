@@ -5265,7 +5265,11 @@
     "200k|891673690.html",
     "200k|listing:drom:837923499",
     "200k|listing:drom:846880940",
-    "200k|listing:drom:891673690"
+    "200k|listing:drom:891673690",
+    "200k|379937182.html",
+    "200k|872685264.html",
+    "200k|listing:drom:379937182",
+    "200k|listing:drom:872685264"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64488,6 +64492,58 @@
       "canonical_key": "listing:drom:837923499",
       "mode": "200k",
       "sent_at": "2026-12-31T21:32:39.582890+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|872685264.html": {
+      "message_id": 5458,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Daewoo Nexia, 2010 1.6 DOHC MT НД16 1.6 л (109 л.с.) , бензин , механика , передний , 200 000 км 44 900 ₽ без оценки Чел\\n💰 Цена: 44,900 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/daewoo/nexia/872685264.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/CZLBoY-IlnIfD9uh5PPVvMeDbSSRbKwIlPfO3KRN4Lo_mEHzGsxqBNJGvbM_ZupdE3M1A_zdBznsYcFH/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/daewoo/nexia/872685264.html",
+      "source": "Drom",
+      "title": "Daewoo Nexia, 2010 1.6 DOHC MT НД16 1.6 л (109 л.с.) , бензин , механика , передний , 200 000 км 44 900 ₽ без оценки Чел",
+      "price": 44900,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "daewoo nexia 2010 1 6 dohc mt нд16 1 6 л 109 л с бензин механика передний 200 000 км 44 900 без оценки чел",
+        "price": 44900,
+        "location": "chelyabinsk",
+        "year": 2010,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:872685264",
+      "mode": "200k",
+      "sent_at": "2027-01-01T04:27:16.224959+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|379937182.html": {
+      "message_id": 5460,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Гранта, 2012 1.6 MT Норма 013 1.6 л (87 л.с.) , бензин , механика , передний , 176 500 км 149 500 ₽ без оценки Челя\\n💰 Цена: 149,500 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/granta/379937182.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/WItLKT4fcV_kbo-nNw1Ne0A4u6-umtRtzsMWzTO7J1NN7jbO6V3kdH3Qp_bpBA-w4XsLY9uMFzti8Ehl/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/granta/379937182.html",
+      "source": "Drom",
+      "title": "Лада Гранта, 2012 1.6 MT Норма 013 1.6 л (87 л.с.) , бензин , механика , передний , 176 500 км 149 500 ₽ без оценки Челя",
+      "price": 149500,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада гранта 2012 1 6 mt норма 013 1 6 л 87 л с бензин механика передний 176 500 км 149 500 без оценки челя",
+        "price": 149500,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 176500
+      },
+      "canonical_key": "listing:drom:379937182",
+      "mode": "200k",
+      "sent_at": "2027-01-01T04:27:19.732495+00:00",
       "unavailable_checks": 0
     }
   },
