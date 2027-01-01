@@ -5295,7 +5295,9 @@
     "200k|listing:avito:8645218648",
     "200k|listing:avito:8672570671",
     "200k|460981061.html",
-    "200k|listing:drom:460981061"
+    "200k|listing:drom:460981061",
+    "200k|673717067.html",
+    "200k|listing:drom:673717067"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64908,6 +64910,32 @@
       "canonical_key": "listing:drom:460981061",
       "mode": "200k",
       "sent_at": "2027-01-01T11:37:15.992551+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|673717067.html": {
+      "message_id": 5489,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia, 1998 1.5 LS 1.5 л (110 л.с.) , бензин , механика , 4WD , 308 389 км 145 000 ₽ без оценки Челябинск 14 мин\\n💰 Цена: 145,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/familia/673717067.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/UJf0qJC2pDKmHRUY4OV_ulva3iBzCXIsNY6GMyawk6nFVATpsnBUs7Jh2vmS0mjmAQSXa8sdCoxkcbC3/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/familia/673717067.html",
+      "source": "Drom",
+      "title": "Mazda Familia, 1998 1.5 LS 1.5 л (110 л.с.) , бензин , механика , 4WD , 308 389 км 145 000 ₽ без оценки Челябинск 14 мин",
+      "price": 145000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda familia 1998 1 5 ls 1 5 л 110 л с бензин механика 4wd 308 389 км 145 000 без оценки челябинск 14 мин",
+        "price": 145000,
+        "location": "chelyabinsk",
+        "year": 1998,
+        "mileage": 308389
+      },
+      "canonical_key": "listing:drom:673717067",
+      "mode": "200k",
+      "sent_at": "2027-01-01T12:22:26.136333+00:00",
       "unavailable_checks": 0
     }
   },
