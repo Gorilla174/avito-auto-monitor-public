@@ -182,8 +182,20 @@ def _normalise_result(raw: dict[str, Any], request: str) -> dict[str, Any]:
     if capability_id == "telegram_reminder":
         interval = raw.get("interval_minutes")
         if not isinstance(interval, int) or isinstance(interval, bool) or not 15 <= interval <= 43200:
-            interval = 1440
-            questions = (questions + ["Как часто повторять напоминание? В черновике указан интервал 24 часа."])[:3]
+            return {
+                "planner": "llm_openrouter",
+                "status": "needs_details",
+                "matched_capability": capability_id,
+                "matched_keywords": [],
+                "confidence": confidence,
+                "title": capability["title"],
+                "summary": summary,
+                "available_now": False,
+                "draft_available": False,
+                "questions": (questions + ["Как часто повторять напоминание? Укажи интервал от 15 минут до 30 дней."])[:3],
+                "config": None,
+                "notice": "Интервал не указан или выходит за допустимые пределы. Черновик не создан, пока частота не уточнена."
+            }
         config = {
             "task_type": "telegram_reminder",
             "name": request.strip()[:77] + ("..." if len(request.strip()) > 80 else ""),
