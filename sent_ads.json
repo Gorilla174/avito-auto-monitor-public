@@ -5279,7 +5279,11 @@
     "200k|519501264.html",
     "200k|listing:drom:519501264",
     "200k|238561148.html",
-    "200k|listing:drom:238561148"
+    "200k|listing:drom:238561148",
+    "200k|avito:8549849737",
+    "200k|avito:8569901989",
+    "200k|listing:avito:8549849737",
+    "200k|listing:avito:8569901989"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64684,6 +64688,58 @@
       "canonical_key": "listing:drom:238561148",
       "mode": "200k",
       "sent_at": "2027-01-01T08:32:37.690499+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8549849737": {
+      "message_id": 5472,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2109 1.5 MT, 1996, 82 000 км\\n💰 Цена: 170,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.5_mt_1996_82_000_km_8549849737",
+      "photo_url": "https://50.img.avito.st/image/1/1.WHAVlLa49JkjI3aUKfFLMmQ09p-rNXaPIzj2m6U9_JOj.GFnQM2WDmf9nBnaeYjvANntAsHGgglOIBW-EYJyQu1Q",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.5_mt_1996_82_000_km_8549849737",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2109 1.5 MT, 1996, 82 000 км",
+      "price": 170000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2109 1 5 mt 1996 82 000 км",
+        "price": 170000,
+        "location": "челябинск",
+        "year": 1996,
+        "mileage": 82000
+      },
+      "canonical_key": "listing:avito:8549849737",
+      "mode": "200k",
+      "sent_at": "2027-01-01T08:47:23.070562+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8569901989": {
+      "message_id": 5474,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.3 MT, 1999, 150 000 км\\n💰 Цена: 65,000 ₽\\n📍 Кунашак\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kunashak/avtomobili/vaz_lada_2105_1.3_mt_1999_150_000_km_8569901989",
+      "photo_url": "https://90.img.avito.st/image/1/1.zJIMcLa4YHs6x-J2GHfe0H3QYn2y0eJtOtxiebzZaHG6.CWRmgWPZfLuCKf_YeceosTcggc47o_dc6oESm9DPs1M",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kunashak/avtomobili/vaz_lada_2105_1.3_mt_1999_150_000_km_8569901989",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.3 MT, 1999, 150 000 км",
+      "price": 65000,
+      "location": "Кунашак",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 3 mt 1999 150 000 км",
+        "price": 65000,
+        "location": "кунашак",
+        "year": 1999,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:avito:8569901989",
+      "mode": "200k",
+      "sent_at": "2027-01-01T08:47:25.173845+00:00",
       "unavailable_checks": 0
     }
   },
