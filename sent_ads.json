@@ -5297,7 +5297,11 @@
     "200k|460981061.html",
     "200k|listing:drom:460981061",
     "200k|673717067.html",
-    "200k|listing:drom:673717067"
+    "200k|listing:drom:673717067",
+    "200k|avito:8641982277",
+    "200k|avito:8642878605",
+    "200k|listing:avito:8641982277",
+    "200k|listing:avito:8642878605"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64936,6 +64940,58 @@
       "canonical_key": "listing:drom:673717067",
       "mode": "200k",
       "sent_at": "2027-01-01T12:22:26.136333+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8641982277": {
+      "message_id": 5491,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.6 MT, 2005, 300 000 км\\n💰 Цена: 155,000 ₽\\n📍 Варна\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/varna/avtomobili/vaz_lada_2112_1.6_mt_2005_300_000_km_8641982277",
+      "photo_url": "https://60.img.avito.st/image/1/1.LOqt2ra4gAObbQIO-ZZJqtx6ggUTewIVm3aCAR1ziAkb.Kcm-CW1YGHKyKLtmKu5h5vSQjIdGrqt6oW1dvt10Vt4",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/varna/avtomobili/vaz_lada_2112_1.6_mt_2005_300_000_km_8641982277",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.6 MT, 2005, 300 000 км",
+      "price": 155000,
+      "location": "Варна",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 6 mt 2005 300 000 км",
+        "price": 155000,
+        "location": "варна",
+        "year": 2005,
+        "mileage": 300000
+      },
+      "canonical_key": "listing:avito:8641982277",
+      "mode": "200k",
+      "sent_at": "2027-01-01T12:47:38.249530+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642878605": {
+      "message_id": 5493,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2008, 200 000 км\\n💰 Цена: 140,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2008_200_000_km_8642878605",
+      "photo_url": "https://70.img.avito.st/image/1/1.sdHsTLa4HTja-581gk7zkp3sHz5S7Z8u2uAfOlzlFTJa.Xd1QM2uVKYHFVnEhi_63SXIWilVSmnMjK5xmeL3H9p8",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2008_200_000_km_8642878605",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2008, 200 000 км",
+      "price": 140000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2008 200 000 км",
+        "price": 140000,
+        "location": "троицк",
+        "year": 2008,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8642878605",
+      "mode": "200k",
+      "sent_at": "2027-01-01T12:47:40.390230+00:00",
       "unavailable_checks": 0
     }
   },
