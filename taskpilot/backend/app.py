@@ -2671,6 +2671,7 @@ def migration_run_get() -> HTMLResponse:
 
 @app.post("/__migration/run", response_class=HTMLResponse)
 async def run_database_migration(request: Request) -> HTMLResponse:
+    global MIGRATION_READINESS_PASSED
     if not os.getenv("TASKPILOT_MIGRATION_TOKEN") or not os.getenv("TASKPILOT_MIGRATION_DATABASE_URL"):
         return _migration_html("Не настроены обязательные переменные миграции. Ничего не изменено.", allow_submit=False)
     raw_bytes = await request.body()
