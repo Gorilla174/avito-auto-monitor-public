@@ -5285,7 +5285,9 @@
     "200k|listing:avito:8549849737",
     "200k|listing:avito:8569901989",
     "200k|731120384.html",
-    "200k|listing:drom:731120384"
+    "200k|listing:drom:731120384",
+    "200k|423712266.html",
+    "200k|listing:drom:423712266"
   ],
   "messages": {
     "avito:8497548831": {
@@ -64768,6 +64770,32 @@
       "canonical_key": "listing:drom:731120384",
       "mode": "200k",
       "sent_at": "2027-01-01T09:07:13.330271+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|423712266.html": {
+      "message_id": 5478,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Chery Amulet A15, 2007 1.6 л (88 л.с.) , бензин , механика , передний , 150 000 км 125 000 ₽ нормальная цена Челябинск 3\\n💰 Цена: 125,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/chery/amulet/423712266.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/WHoZ4NSlbyhE4BBD9etqJde4Vw8fXMIWSRncf3H1FA2_ahi1xQSVXIFDEcFB5boTHSc9KXZIxAwJb_jV/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/chery/amulet/423712266.html",
+      "source": "Drom",
+      "title": "Chery Amulet A15, 2007 1.6 л (88 л.с.) , бензин , механика , передний , 150 000 км 125 000 ₽ нормальная цена Челябинск 3",
+      "price": 125000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "chery amulet a15 2007 1 6 л 88 л с бензин механика передний 150 000 км 125 000 нормальная цена челябинск 3",
+        "price": 125000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 150000
+      },
+      "canonical_key": "listing:drom:423712266",
+      "mode": "200k",
+      "sent_at": "2027-01-01T10:07:19.381582+00:00",
       "unavailable_checks": 0
     }
   },
