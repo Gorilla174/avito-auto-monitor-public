@@ -5319,7 +5319,13 @@
     "200k|listing:avito:8583689090",
     "200k|listing:avito:8703662859",
     "200k|399647639.html",
-    "200k|listing:drom:399647639"
+    "200k|listing:drom:399647639",
+    "200k|avito:8528233438",
+    "200k|avito:8591404490",
+    "200k|avito:8644872052",
+    "200k|listing:avito:8528233438",
+    "200k|listing:avito:8591404490",
+    "200k|listing:avito:8644872052"
   ],
   "messages": {
     "avito:8497548831": {
@@ -65244,6 +65250,84 @@
       "canonical_key": "listing:drom:399647639",
       "mode": "200k",
       "sent_at": "2027-01-01T15:22:18.878608+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8591404490": {
+      "message_id": 5513,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2107 1.5 MT, 2005, 89 000 км\\n💰 Цена: 130,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2005_89_000_km_8591404490",
+      "photo_url": "https://b10.img.avito.st/image/1/1.tjWjSba4GtyV_pjRwzf-cNLpGNod6JjKleUY3hPgEtYV.V-RVhKGqlG4XK9wk1GddrxcPw6wLZaJJeUYA2AmGnKE?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_2107_1.5_mt_2005_89_000_km_8591404490",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2107 1.5 MT, 2005, 89 000 км",
+      "price": 130000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada 2107 1 5 mt 2005 89 000 км",
+        "price": 130000,
+        "location": "екатеринбург",
+        "year": 2005,
+        "mileage": 89000
+      },
+      "canonical_key": "listing:avito:8591404490",
+      "mode": "200k",
+      "sent_at": "2027-01-01T16:47:16.361200+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8644872052": {
+      "message_id": 5515,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.4 MT, 2011, 280 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.4_mt_2011_280_000_km_8644872052",
+      "photo_url": "https://50.img.avito.st/image/1/1.35YJY7a4c38_1PFyO0y5zHjDcXm3wvFpP89xfbnKe3W_.msriC2JbDmyxrjX9L_gm95tE-nZHMLxWaYzIBAyr-KI",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_kalina_1.4_mt_2011_280_000_km_8644872052",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.4 MT, 2011, 280 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 4 mt 2011 280 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 2011,
+        "mileage": 280000
+      },
+      "canonical_key": "listing:avito:8644872052",
+      "mode": "200k",
+      "sent_at": "2027-01-01T16:47:18.159860+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528233438": {
+      "message_id": 5517,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2109 1.1 MT, 1997, 250 000 км\\n💰 Цена: 80,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.1_mt_1997_250_000_km_8528233438",
+      "photo_url": "https://30.img.avito.st/image/1/1.UXXZgba4_ZzvNn-R96QfNagh_5pnIH-K7y3_nmko9ZZv.k8qU7Icmh_ndY9HVnJ0HN0j6PQc39focSftYnTFRX5o?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2109_1.1_mt_1997_250_000_km_8528233438",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2109 1.1 MT, 1997, 250 000 км",
+      "price": 80000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2109 1 1 mt 1997 250 000 км",
+        "price": 80000,
+        "location": "челябинск",
+        "year": 1997,
+        "mileage": 250000
+      },
+      "canonical_key": "listing:avito:8528233438",
+      "mode": "200k",
+      "sent_at": "2027-01-01T16:47:20.494605+00:00",
       "unavailable_checks": 0
     }
   },
