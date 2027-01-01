@@ -90,6 +90,7 @@ MIGRATION_STATE_LOCK = threading.Condition()
 MIGRATION_EXECUTION_LOCK = threading.Lock()
 MIGRATION_MAINTENANCE = threading.Event()
 MIGRATION_COMPLETED = False
+MIGRATION_READINESS_PASSED = False
 ACTIVE_API_REQUESTS = 0
 MIN_INTERVAL_MINUTES = 15
 MAX_INTERVAL_MINUTES = 43200
@@ -2609,6 +2610,8 @@ async def check_database_migration_readiness(request: Request) -> HTMLResponse:
     supplied = urllib.parse.parse_qs(raw_bytes.decode("utf-8", "replace")).get("token", [""])[0]
     if not _migration_token_matches(supplied):
         return HTMLResponse("<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1>", status_code=403, headers={"Cache-Control": "no-store"})
+    global MIGRATION_READINESS_PASSED
+    MIGRATION_READINESS_PASSED = False
     if configured_database_url() or not DB_PATH.is_file():
         return _migration_html("Проверка остановлена: приложение уже использует PostgreSQL или SQLite не найден.", allow_submit=False)
     if FADEHOST_VOLUME_AVAILABLE and not DB_PATH.resolve().is_relative_to(FADEHOST_DATA_ROOT.resolve()):
@@ -2646,11 +2649,14 @@ async def check_database_migration_readiness(request: Request) -> HTMLResponse:
         lines = ["ПРОВЕРКА ГОТОВНОСТИ ЗАВЕРШЕНА. Данные не копировались и приложение не переключалось."]
         lines.extend(("✓ " if ok else "ОШИБКА: ") + name for name, ok in checks)
         lines.append(f"Свободно места: {free_bytes // (1024 * 1024)} МБ; размер SQLite: {source_size // (1024 * 1024)} МБ.")
-        lines.append("ГОТОВО К ПЕРЕНОСУ: все проверки пройдены." if all(ok for _, ok in checks) else "ПЕРЕНОС НЕ ЗАПУСКАТЬ: есть непрошедшие проверки.")
-        return _migration_html("\\n".join(lines), allow_submit=True)
+        readiness_ok = all(ok for _, ok in checks)
+        MIGRATION_READINESS_PASSED = readiness_ok
+        lines.append("ГОТОВО К ПЕРЕНОСУ: все проверки пройдены." if readiness_ok else "ПЕРЕНОС НЕ ЗАПУСКАТЬ: есть непрошедшие проверки.")
+        return _migration_html("\\n".join(lines), allow_submit=readiness_ok)
     except Exception as exc:
+        MIGRATION_READINESS_PASSED = False
         logging.warning("TaskPilot migration readiness check failed: %s", type(exc).__name__)
-        return _migration_html("Проверка готовности не завершена: " + type(exc).__name__ + ". Данные не копировались.", allow_submit=True)
+        return _migration_html("Проверка готовности не завершена: " + type(exc).__name__ + ". Данные не копировались.", allow_submit=False)
 
 @app.get("/__migration/run", response_class=HTMLResponse)
 def migration_run_get() -> HTMLResponse:
@@ -2677,6 +2683,8 @@ async def run_database_migration(request: Request) -> HTMLResponse:
             "<!doctype html><meta charset=utf-8><h1>Доступ запрещён</h1><p>Ключ неверен.</p>",
             status_code=403, headers={"Cache-Control": "no-store"},
         )
+    if not MIGRATION_READINESS_PASSED:
+        return _migration_html("Перенос заблокирован: сначала выполните успешную проверку готовности.", allow_submit=False)
     if configured_database_url():
         return _migration_html(
             "ОШИБКА: приложение уже настроено на DATABASE_URL. Для безопасного переноса "
@@ -2704,6 +2712,7 @@ async def run_database_migration(request: Request) -> HTMLResponse:
         )
     if not MIGRATION_EXECUTION_LOCK.acquire(blocking=False):
         return _migration_html("Перенос уже запущен.", allow_submit=False)
+    MIGRATION_READINESS_PASSED = False
 
     global MIGRATION_THREAD, MIGRATION_LAST_MESSAGE
     with MIGRATION_STATE_LOCK:
