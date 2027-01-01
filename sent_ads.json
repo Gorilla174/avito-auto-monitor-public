@@ -5333,7 +5333,9 @@
     "200k|846446133.html",
     "200k|listing:drom:846446133",
     "200k|827999309.html",
-    "200k|listing:drom:827999309"
+    "200k|listing:drom:827999309",
+    "200k|avito:8629975902",
+    "200k|listing:avito:8629975902"
   ],
   "messages": {
     "avito:8497548831": {
@@ -65440,6 +65442,32 @@
       "canonical_key": "listing:drom:827999309",
       "mode": "200k",
       "sent_at": "2027-01-01T20:32:56.232807+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8629975902": {
+      "message_id": 5527,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 259 010 км\\n💰 Цена: 155,000 ₽\\n📍 Троицк\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_259_010_km_8629975902",
+      "photo_url": "https://b00.img.avito.st/image/1/1.gFmSsra4LLCkBa69nvzldOESLrYsE66mpB4usiIbJLok.p0OXP5_p5jZjAu4T_krF7G7GeIiFZKy5RZ13OoG0MCU?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_troitsk/avtomobili/vaz_lada_2115_samara_1.6_mt_2007_259_010_km_8629975902",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.6 MT, 2007, 259 010 км",
+      "price": 155000,
+      "location": "Троицк",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 6 mt 2007 259 010 км",
+        "price": 155000,
+        "location": "троицк",
+        "year": 2007,
+        "mileage": 259010
+      },
+      "canonical_key": "listing:avito:8629975902",
+      "mode": "200k",
+      "sent_at": "2027-01-01T20:47:36.618462+00:00",
       "unavailable_checks": 0
     }
   },
