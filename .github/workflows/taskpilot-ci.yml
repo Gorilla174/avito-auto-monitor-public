@@ -4,14 +4,34 @@ on:
   push:
     branches:
       - feature/taskpilot-mvp
+      - feature/taskpilot-postgresql
   pull_request:
     paths:
       - "taskpilot/**"
       - ".github/workflows/taskpilot-ci.yml"
 
+concurrency:
+  group: taskpilot-ci-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
 jobs:
   backend-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: taskpilot
+          POSTGRES_PASSWORD: taskpilot_ci_password
+          POSTGRES_DB: taskpilot_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taskpilot -d taskpilot_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: taskpilot/backend
@@ -28,3 +48,7 @@ jobs:
         run: node --check ../frontend/app.js
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Run PostgreSQL integration test
+        env:
+          TASKPILOT_TEST_POSTGRES_URL: postgresql://taskpilot:taskpilot_ci_password@127.0.0.1:5432/taskpilot_ci
+        run: python -m unittest discover -s tests -p test_postgres_integration.py -v

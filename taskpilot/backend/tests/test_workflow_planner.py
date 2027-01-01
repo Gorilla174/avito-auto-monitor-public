@@ -18,6 +18,30 @@ class WorkflowPlannerTests(unittest.TestCase):
         self.assertEqual(plan["config"]["interval_minutes"], 1440)
         self.assertTrue(plan["questions"])
 
+    def test_explicit_daily_schedule_does_not_ask_for_frequency(self):
+        plan = build_plan("Напоминай каждый день проверить новые заявки")
+        self.assertEqual(plan["config"]["interval_minutes"], 1440)
+        self.assertEqual(len(plan["questions"]), 1)
+        self.assertIn("привяжи Telegram", plan["questions"][0])
+
+    def test_hourly_and_weekly_phrases_are_parsed(self):
+        hourly = build_plan("Напоминай каждый час проверить заявки")
+        weekly = build_plan("Напоминай раз в неделю проверить отчёт")
+        self.assertEqual(hourly["config"]["interval_minutes"], 60)
+        self.assertEqual(weekly["config"]["interval_minutes"], 10080)
+        self.assertEqual(len(hourly["questions"]), 1)
+        self.assertEqual(len(weekly["questions"]), 1)
+
+    def test_spelled_out_interval_is_parsed(self):
+        plan = build_plan("Напоминай каждые два часа проверить заявки")
+        self.assertEqual(plan["config"]["interval_minutes"], 120)
+        self.assertEqual(len(plan["questions"]), 1)
+
+    def test_interval_outside_supported_range_requires_clarification(self):
+        plan = build_plan("Напоминай каждые 50000 минут проверить заявки")
+        self.assertEqual(plan["config"]["interval_minutes"], 1440)
+        self.assertTrue(any("Как часто" in question for question in plan["questions"]))
+
     def test_competitor_monitor_is_not_claimed_as_available(self):
         plan = build_plan("Хочу мониторить цены конкурентов")
         self.assertEqual(plan["status"], "planned")

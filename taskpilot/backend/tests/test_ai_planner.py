@@ -40,16 +40,21 @@ class AIPlannerTests(unittest.TestCase):
         self.assertEqual(result["config"]["message"], "Проверять новые заявки")
         self.assertTrue(result["draft_available"])
 
-    def test_invalid_interval_is_clamped_to_safe_daily_draft(self):
-        result = _normalise_result({
-            "capability_id": "telegram_reminder",
-            "confidence": "medium",
-            "summary": "Напоминание.",
-            "questions": [],
-            "interval_minutes": 1,
-        }, "Проверять заявки")
-        self.assertEqual(result["config"]["interval_minutes"], 1440)
-        self.assertTrue(result["questions"])
+    def test_invalid_interval_requires_clarification_instead_of_guessing_daily(self):
+        for interval in (None, 1, 43201, True):
+            with self.subTest(interval=interval):
+                result = _normalise_result({
+                    "capability_id": "telegram_reminder",
+                    "confidence": "medium",
+                    "summary": "Напоминание.",
+                    "questions": [],
+                    "interval_minutes": interval,
+                }, "Проверять заявки")
+                self.assertEqual(result["status"], "needs_details")
+                self.assertFalse(result["available_now"])
+                self.assertFalse(result["draft_available"])
+                self.assertIsNone(result["config"])
+                self.assertTrue(any("интервал" in question.lower() for question in result["questions"]))
 
     def test_model_can_ask_clarifying_questions_without_forcing_a_match(self):
         result = _normalise_result({

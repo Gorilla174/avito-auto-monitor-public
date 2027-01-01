@@ -271,6 +271,11 @@ class TaskPilotMvpTests(unittest.TestCase):
                 conn, customer["workspace_id"], workflow_id, "manual", {},
                 "manual:" + workflow_id + ":manual-recovery", taskpilot.now_utc()
             )
+            claimed = taskpilot.claim_jobs(conn, taskpilot.now_utc(), 1)
+            taskpilot.fail_job(
+                conn, queued["id"], claimed[0]["lease_token"], "TimeoutError",
+                taskpilot.now_utc(), retryable=False
+            )
             taskpilot.begin_action_execution(
                 conn, customer["workspace_id"], queued["id"], 0,
                 "a" * 64, taskpilot.now_utc()
@@ -303,6 +308,33 @@ class TaskPilotMvpTests(unittest.TestCase):
                 customer["workspace_id"], workflow_id, {"id": customer["user_id"]}
             ), []
         )
+
+    def test_active_job_cannot_have_external_action_manually_confirmed(self):
+        customer, workflow_id = self._create_active_http_workflow("active-recovery-block@example.com")
+        with taskpilot.db() as conn:
+            queued = taskpilot.enqueue_job(
+                conn, customer["workspace_id"], workflow_id, "manual", {},
+                "active-recovery-block:" + workflow_id, taskpilot.now_utc()
+            )
+            taskpilot.begin_action_execution(
+                conn, customer["workspace_id"], queued["id"], 0,
+                "d" * 64, taskpilot.now_utc()
+            )
+
+        with self.assertRaises(taskpilot.HTTPException) as blocked:
+            taskpilot.customer_workflow_action_execution_resolve(
+                customer["workspace_id"], workflow_id, queued["id"], 0,
+                {"resolution": "confirmed_succeeded"},
+                {"id": customer["user_id"]},
+            )
+        self.assertEqual(blocked.exception.status_code, 409)
+        with taskpilot.db() as conn:
+            state = conn.execute(
+                """SELECT state FROM workflow_action_executions
+                   WHERE workspace_id=? AND execution_id=? AND step_index=0""",
+                (customer["workspace_id"], queued["id"]),
+            ).fetchone()["state"]
+        self.assertEqual(state, "started")
 
     def test_uncertain_action_recovery_is_admin_only_and_does_not_allow_retry(self):
         customer, workflow_id = self._create_active_http_workflow("manual-recovery-role@example.com")

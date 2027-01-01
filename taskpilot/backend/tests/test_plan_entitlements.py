@@ -2,6 +2,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from plan_entitlements import (
@@ -72,15 +73,14 @@ class PlanEntitlementsTests(unittest.TestCase):
     def test_ai_request_reservation_counts_before_provider_execution(self):
         # A pending reservation already consumes quota, so simultaneous requests
         # cannot all pass a separate preflight check before any usage is recorded.
+        created_at = datetime.now(timezone.utc).isoformat()
         for index in range(20):
-            reserve_ai_request(self.conn, "w1", "user-1", f"request-{index}",
-                               "2026-12-28T10:00:00+00:00")
+            reserve_ai_request(self.conn, "w1", "user-1", f"request-{index}", created_at)
         usage = workspace_entitlements(self.conn, "w1")
         self.assertEqual(usage["usage"]["ai_requests"], 20)
         self.assertEqual(usage["resources"]["ai_requests"]["remaining"], 0)
         with self.assertRaises(QuotaExceeded) as error:
-            reserve_ai_request(self.conn, "w1", "user-1", "request-over-limit",
-                               "2026-12-28T10:01:00+00:00")
+            reserve_ai_request(self.conn, "w1", "user-1", "request-over-limit", created_at)
         self.assertEqual(error.exception.limit, 20)
         self.assertEqual(error.exception.used, 20)
         self.assertEqual(self.conn.execute(
@@ -94,7 +94,7 @@ class PlanEntitlementsTests(unittest.TestCase):
         self.assertEqual(workspace_entitlements(self.conn, "w1")["limits"]["ai_requests"], 200)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["limits"]["ai_requests"], 20)
         self.conn.commit()
-        reserve_ai_request(self.conn, "w2", "user-2", "w2-request", "2026-12-28T10:00:00+00:00")
+        reserve_ai_request(self.conn, "w2", "user-2", "w2-request", datetime.now(timezone.utc).isoformat())
         self.assertEqual(workspace_entitlements(self.conn, "w1")["usage"]["ai_requests"], 0)
         self.assertEqual(workspace_entitlements(self.conn, "w2")["usage"]["ai_requests"], 1)
 

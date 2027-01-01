@@ -73,19 +73,44 @@ CAPABILITIES: dict[str, dict[str, Any]] = {
 }
 
 def _interval_minutes(text: str) -> int | None:
-    match = re.search(r"(?:кажд(?:ые|ый|ую)|через|раз в)\s*(\d{1,5})\s*(минут\w*|мин\.?|час\w*|дн\w*|сут\w*)", text, re.IGNORECASE)
+    """Parse only explicit, supported recurring intervals from Russian text."""
+    normalized = " ".join(text.casefold().replace("ё", "е").split())
+
+    fixed_intervals = (
+        (r"\b(?:ежедневно|каждый день|раз в день)\b", 1440),
+        (r"\b(?:ежечасно|каждый час|раз в час)\b", 60),
+        (r"\b(?:еженедельно|каждую неделю|раз в неделю)\b", 10080),
+    )
+    for pattern, minutes in fixed_intervals:
+        if re.search(pattern, normalized):
+            return minutes
+
+    number_words = {
+        "один": 1, "одна": 1, "одно": 1, "одну": 1,
+        "два": 2, "две": 2, "три": 3, "четыре": 4,
+        "пять": 5, "шесть": 6, "семь": 7, "восемь": 8,
+        "девять": 9, "десять": 10,
+    }
+    unit_pattern = r"(минут\w*|мин\.?|час\w*|дн\w*|сут\w*|недел\w*)"
+    prefix_pattern = r"(?:кажд(?:ые|ый|ую|ое)?|через|раз в)"
+    match = re.search(
+        prefix_pattern + r"\s*(\d{1,5}|" + "|".join(number_words) + r")\s*" + unit_pattern,
+        normalized,
+    )
     if not match:
         return None
-    amount = int(match.group(1))
-    unit = match.group(2).lower()
-    if unit.startswith(("мин",)):
+
+    raw_amount, unit = match.group(1), match.group(2)
+    amount = int(raw_amount) if raw_amount.isdigit() else number_words[raw_amount]
+    if unit.startswith("мин"):
         minutes = amount
     elif unit.startswith("час"):
         minutes = amount * 60
+    elif unit.startswith("недел"):
+        minutes = amount * 7 * 1440
     else:
         minutes = amount * 1440
     return minutes if 15 <= minutes <= 43200 else None
-
 def _score_capability(capability_id: str, capability: dict[str, Any], normalized: str) -> tuple[int, list[str]]:
     matches = [
         keyword.replace("ё", "е")

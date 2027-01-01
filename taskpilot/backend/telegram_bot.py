@@ -3,36 +3,23 @@ from __future__ import annotations
 import json
 import logging
 import os
-import sqlite3
 import threading
 import time
 import urllib.parse
 import urllib.request
 from typing import Any, Callable
-from pathlib import Path
 
 POLL_STOP = threading.Event()
 POLL_THREAD: threading.Thread | None = None
 POLL_TOKEN = ""
 COMMAND_HANDLER: Callable[[str], str] | None = None
 CONNECT_HANDLER: Callable[[str, int], str] | None = None
+OPERATOR_CHAT_ID_GETTER: Callable[[], str] | None = None
 
 def _save_chat_id(chat_id: int) -> None:
-    db_path = os.getenv(
-        "TASKPILOT_DB",
-        str(Path(__file__).resolve().parents[1] / "taskpilot.sqlite3"),
-    )
-    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(db_path, timeout=20) as conn:
-        conn.execute(
-            "CREATE TABLE IF NOT EXISTS taskpilot_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
-        )
-        conn.execute(
-            "INSERT INTO taskpilot_settings(key,value) VALUES('telegram_chat_id',?) "
-            "ON CONFLICT(key) DO NOTHING",
-            (str(chat_id),),
-        )
-        conn.commit()
+    """Legacy compatibility hook; operator binding is managed by the app database."""
+    # Public /start must never claim or persist an operator chat automatically.
+    return None
 
 
 def _api(token: str, method: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -134,15 +121,15 @@ def _handle_update(token: str, update: dict[str, Any]) -> None:
             "Доступны регулярные Telegram-напоминания и входящие webhook-уведомления для компаний; остальные сценарии каталога пока в разработке."
         )
     elif COMMAND_HANDLER is not None:
-        db_path = os.getenv(
-            "TASKPILOT_DB",
-            str(Path(__file__).resolve().parents[1] / "taskpilot.sqlite3"),
-        )
-        with sqlite3.connect(db_path, timeout=20) as conn:
-            row = conn.execute(
-                "SELECT value FROM taskpilot_settings WHERE key='telegram_chat_id'"
-            ).fetchone()
-        operator_chat_id = str(row[0]) if row else os.getenv("TASKPILOT_CHAT_ID", "")
+        try:
+            operator_chat_id = (
+                OPERATOR_CHAT_ID_GETTER()
+                if OPERATOR_CHAT_ID_GETTER is not None
+                else os.getenv("TASKPILOT_CHAT_ID", "")
+            )
+        except Exception:
+            logging.exception("TaskPilot Telegram operator lookup failed")
+            operator_chat_id = os.getenv("TASKPILOT_CHAT_ID", "")
         if operator_chat_id and operator_chat_id == str(chat_id):
             try:
                 result = COMMAND_HANDLER(text.split("@", 1)[0].strip())
@@ -185,13 +172,19 @@ def _poll(token: str) -> None:
                 POLL_STOP.wait(5)
 
 
-def start_polling(token: str, command_handler: Callable[[str], str] | None = None, connect_handler: Callable[[str, int], str] | None = None) -> None:
-    global POLL_THREAD, POLL_TOKEN, COMMAND_HANDLER, CONNECT_HANDLER
+def start_polling(
+    token: str,
+    command_handler: Callable[[str], str] | None = None,
+    connect_handler: Callable[[str, int], str] | None = None,
+    operator_chat_id_getter: Callable[[], str] | None = None,
+) -> None:
+    global POLL_THREAD, POLL_TOKEN, COMMAND_HANDLER, CONNECT_HANDLER, OPERATOR_CHAT_ID_GETTER
     if POLL_THREAD and POLL_THREAD.is_alive():
         return
     POLL_TOKEN = token
     COMMAND_HANDLER = command_handler
     CONNECT_HANDLER = connect_handler
+    OPERATOR_CHAT_ID_GETTER = operator_chat_id_getter
     POLL_STOP.clear()
     POLL_THREAD = threading.Thread(target=_poll, args=(token,), daemon=True, name="taskpilot-telegram")
     POLL_THREAD.start()
