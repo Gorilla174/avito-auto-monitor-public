@@ -5443,7 +5443,15 @@
     "200k|159996717.html",
     "200k|listing:drom:159996717",
     "200k|394751666.html",
-    "200k|listing:drom:394751666"
+    "200k|listing:drom:394751666",
+    "200k|avito:8506837292",
+    "200k|avito:8565716155",
+    "200k|avito:8572843391",
+    "200k|avito:8643686968",
+    "200k|listing:avito:8506837292",
+    "200k|listing:avito:8565716155",
+    "200k|listing:avito:8572843391",
+    "200k|listing:avito:8643686968"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66980,6 +66988,110 @@
       "canonical_key": "listing:drom:394751666",
       "mode": "200k",
       "sent_at": "2027-01-02T11:52:31.236674+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8506837292": {
+      "message_id": 5640,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2112 1.5 MT, 2003, 135 000 км\\n💰 Цена: 165,880 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.5_mt_2003_135_000_km_8506837292",
+      "photo_url": "https://c70.img.avito.st/image/1/1.GTJZYLa4tdtv1zfWZ3hDbijAt93nwTfNb8y32enJvdHv.DrXXB1anjxEBePV7IJq2ZzvSWAfBIwSuU8H1Kr60a-A",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2112_1.5_mt_2003_135_000_km_8506837292",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2112 1.5 MT, 2003, 135 000 км",
+      "price": 165880,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2112 1 5 mt 2003 135 000 км",
+        "price": 165880,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 135000
+      },
+      "canonical_key": "listing:avito:8506837292",
+      "mode": "200k",
+      "sent_at": "2027-01-02T12:47:38.240840+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8572843391": {
+      "message_id": 5642,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan March 1.2 AT, 2002, 317 000 км\\n💰 Цена: 179,700 ₽\\n📍 Копейск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/kopeysk/avtomobili/nissan_march_1.2_at_2002_317_000_km_8572843391",
+      "photo_url": "https://c80.img.avito.st/image/1/1.RMzLcLa46CX9x2oozwEFn7rQ6iN10Woz_dzqJ3vZ4C99.cuChDPh7AZTuftXFtGYtELH7idfwwV7myDQyjiOCwqk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/kopeysk/avtomobili/nissan_march_1.2_at_2002_317_000_km_8572843391",
+      "source": "Avito",
+      "title": "Nissan March 1.2 AT, 2002, 317 000 км",
+      "price": 179700,
+      "location": "Копейск",
+      "fingerprint": {
+        "title": "nissan march 1 2 at 2002 317 000 км",
+        "price": 179700,
+        "location": "копейск",
+        "year": 2002,
+        "mileage": 317000
+      },
+      "canonical_key": "listing:avito:8572843391",
+      "mode": "200k",
+      "sent_at": "2027-01-02T12:47:41.138565+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8565716155": {
+      "message_id": 5644,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 288 241 км\\n💰 Цена: 86,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_288_241_km_8565716155",
+      "photo_url": "https://b00.img.avito.st/image/1/1.5JdcWLa4SH5q78pzGHfWwC34Snji-cpoavRKfOzxQHTq._BVf5_u6-o7D1DOsWU4-ugTT3zxMcFo-ue_hkcesPJ8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_288_241_km_8565716155",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 288 241 км",
+      "price": 86000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 288 241 км",
+        "price": 86000,
+        "location": "челябинск",
+        "year": 2007,
+        "mileage": 288241
+      },
+      "canonical_key": "listing:avito:8565716155",
+      "mode": "200k",
+      "sent_at": "2027-01-02T12:47:44.581774+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8643686968": {
+      "message_id": 5646,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2101 1.3 MT, 1980, 30 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1980_30_000_km_8643686968",
+      "photo_url": "https://20.img.avito.st/image/1/1.ch1yPra43vREiVz5Gk93TwOe3PLMn1ziRJLc9sKX1v7E.WLaXKxhs9i7D25DBv1Op5hbGZQYAMVhTxEKmoe3g_O8?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/vaz_lada_2101_1.3_mt_1980_30_000_km_8643686968",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2101 1.3 MT, 1980, 30 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "ваз lada 2101 1 3 mt 1980 30 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 1980,
+        "mileage": 30000
+      },
+      "canonical_key": "listing:avito:8643686968",
+      "mode": "200k",
+      "sent_at": "2027-01-02T12:47:48.257082+00:00",
       "unavailable_checks": 0
     }
   },
