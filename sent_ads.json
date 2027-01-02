@@ -5419,7 +5419,13 @@
     "200k|845246293.html",
     "200k|listing:drom:845246293",
     "200k|653107177.html",
-    "200k|listing:drom:653107177"
+    "200k|listing:drom:653107177",
+    "200k|448961077.html",
+    "200k|avito:8528275667",
+    "200k|avito:8659114375",
+    "200k|listing:avito:8528275667",
+    "200k|listing:avito:8659114375",
+    "200k|listing:drom:448961077"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66644,6 +66650,84 @@
       "canonical_key": "listing:drom:653107177",
       "mode": "200k",
       "sent_at": "2027-01-02T08:42:43.834034+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8659114375": {
+      "message_id": 5614,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) Kalina 1.6 MT, 2007, 265 000 км\\n💰 Цена: 130,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2007_265_000_km_8659114375",
+      "photo_url": "https://c70.img.avito.st/image/1/1.qgtJvra4BuJ_CYTvEayyTzgeBOT3H4T0fxIE4PkXDuj_.lThn78At6wVI-4CCmb_ymnlyXW36WHHCYtnX7D1FZEw",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/vaz_lada_kalina_1.6_mt_2007_265_000_km_8659114375",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) Kalina 1.6 MT, 2007, 265 000 км",
+      "price": 130000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "ваз lada kalina 1 6 mt 2007 265 000 км",
+        "price": 130000,
+        "location": "екатеринбург",
+        "year": 2007,
+        "mileage": 265000
+      },
+      "canonical_key": "listing:avito:8659114375",
+      "mode": "200k",
+      "sent_at": "2027-01-02T08:47:58.508847+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8528275667": {
+      "message_id": 5616,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2115 Samara 1.5 MT, 2002, 200 000 км\\n💰 Цена: 52,000 ₽\\n📍 Еманжелинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2002_200_000_km_8528275667",
+      "photo_url": "https://c50.img.avito.st/image/1/1.shNtXra4Hvpb6Zz3BXS4Txz-HPzT_5zsW_Ic-N33FvDb.e4XfyVURwD2UdRt5VUqyBW66np1drIDdM2fxxKBehM0",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/emanzhelinsk/avtomobili/vaz_lada_2115_samara_1.5_mt_2002_200_000_km_8528275667",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2115 Samara 1.5 MT, 2002, 200 000 км",
+      "price": 52000,
+      "location": "Еманжелинск",
+      "fingerprint": {
+        "title": "ваз lada 2115 samara 1 5 mt 2002 200 000 км",
+        "price": 52000,
+        "location": "еманжелинск",
+        "year": 2002,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:avito:8528275667",
+      "mode": "200k",
+      "sent_at": "2027-01-02T08:48:01.542524+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|448961077.html": {
+      "message_id": 5618,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Opel Vectra, 2006 1.8 SAT 1.8 л (140 л.с.) , бензин , робот , передний , 220 000 км только на Дроме 200 000 ₽ без оценки\\n💰 Цена: 200,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/opel/vectra/448961077.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/uiYGudbucL1LW5UuNdZbwORe7aXv3L5bquN44kGB8AU0TRMi-BxlxFBPyoZUstFYUHq7usGZu6B5DQCc/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/opel/vectra/448961077.html",
+      "source": "Drom",
+      "title": "Opel Vectra, 2006 1.8 SAT 1.8 л (140 л.с.) , бензин , робот , передний , 220 000 км только на Дроме 200 000 ₽ без оценки",
+      "price": 200000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "opel vectra 2006 1 8 sat 1 8 л 140 л с бензин робот передний 220 000 км только на дроме 200 000 без оценки",
+        "price": 200000,
+        "location": "chelyabinsk",
+        "year": 2006,
+        "mileage": 220000
+      },
+      "canonical_key": "listing:drom:448961077",
+      "mode": "200k",
+      "sent_at": "2027-01-02T08:48:05.161139+00:00",
       "unavailable_checks": 0
     }
   },
