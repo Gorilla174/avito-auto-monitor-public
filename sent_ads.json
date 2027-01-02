@@ -5415,7 +5415,9 @@
     "200k|listing:avito:8642234193",
     "200k|listing:drom:221686348",
     "200k|880876231.html",
-    "200k|listing:drom:880876231"
+    "200k|listing:drom:880876231",
+    "200k|845246293.html",
+    "200k|listing:drom:845246293"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66588,6 +66590,32 @@
       "canonical_key": "listing:drom:880876231",
       "mode": "200k",
       "sent_at": "2027-01-02T07:27:06.563881+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|845246293.html": {
+      "message_id": 5610,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia, 2002 1.5 л (110 л.с.) , бензин , АКПП , передний , 319 700 км 135 000 ₽ отличная цена Челябинск 7 минут н\\n💰 Цена: 135,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mazda/familia/845246293.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/n8aPTUyf2VHNb4M0R3hNcVk3SQqFFal5mWY_bxmNjbSXkmKOGAhECQk8MLwQU2hEeGOSx22O6j9QpbOT/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mazda/familia/845246293.html",
+      "source": "Drom",
+      "title": "Mazda Familia, 2002 1.5 л (110 л.с.) , бензин , АКПП , передний , 319 700 км 135 000 ₽ отличная цена Челябинск 7 минут н",
+      "price": 135000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda familia 2002 1 5 л 110 л с бензин акпп передний 319 700 км 135 000 отличная цена челябинск 7 минут н",
+        "price": 135000,
+        "location": "chelyabinsk",
+        "year": 2002,
+        "mileage": 319700
+      },
+      "canonical_key": "listing:drom:845246293",
+      "mode": "200k",
+      "sent_at": "2027-01-02T07:52:27.983896+00:00",
       "unavailable_checks": 0
     }
   },
