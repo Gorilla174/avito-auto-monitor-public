@@ -5431,7 +5431,13 @@
     "200k|485137872.html",
     "200k|listing:drom:485137872",
     "200k|603140625.html",
-    "200k|listing:drom:603140625"
+    "200k|listing:drom:603140625",
+    "200k|avito:8500480341",
+    "200k|avito:8507696917",
+    "200k|avito:8530144974",
+    "200k|listing:avito:8500480341",
+    "200k|listing:avito:8507696917",
+    "200k|listing:avito:8530144974"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66812,6 +66818,84 @@
       "canonical_key": "listing:drom:603140625",
       "mode": "200k",
       "sent_at": "2027-01-02T10:32:32.008989+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8530144974": {
+      "message_id": 5626,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia 1.5 AT, 2001, 350 000 км\\n💰 Цена: 159,000 ₽\\n📍 Екатеринбург\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2001_350_000_km_8530144974",
+      "photo_url": "https://70.img.avito.st/image/1/1.R7gJhba461E_MmlcC_Q55Xgl6Ve3JGlHPynpU7ks41u_.y7-WcY9M_pLmW9BA3uj_VnUHnNiduUCdVruqx8MYCDs",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/ekaterinburg/avtomobili/mazda_familia_1.5_at_2001_350_000_km_8530144974",
+      "source": "Avito",
+      "title": "Mazda Familia 1.5 AT, 2001, 350 000 км",
+      "price": 159000,
+      "location": "Екатеринбург",
+      "fingerprint": {
+        "title": "mazda familia 1 5 at 2001 350 000 км",
+        "price": 159000,
+        "location": "екатеринбург",
+        "year": 2001,
+        "mileage": 350000
+      },
+      "canonical_key": "listing:avito:8530144974",
+      "mode": "200k",
+      "sent_at": "2027-01-02T10:47:11.495643+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8500480341": {
+      "message_id": 5628,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2105 1.5 MT, 1998, 91 104 км\\n💰 Цена: 120,000 ₽\\n📍 Коркино\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/korkino/avtomobili/vaz_lada_2105_1.5_mt_1998_91_104_km_8500480341",
+      "photo_url": "https://b10.img.avito.st/image/1/1.KS9ZFLa4hcZvowfLB2QyfSi0h8DntQfQb7iHxOm9jczv.V452HHxQvkjW3Gc_C-M6QaevvshZxq84NrQIBfImnR0?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/korkino/avtomobili/vaz_lada_2105_1.5_mt_1998_91_104_km_8500480341",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2105 1.5 MT, 1998, 91 104 км",
+      "price": 120000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "ваз lada 2105 1 5 mt 1998 91 104 км",
+        "price": 120000,
+        "location": "коркино",
+        "year": 1998,
+        "mileage": 91104
+      },
+      "canonical_key": "listing:avito:8500480341",
+      "mode": "200k",
+      "sent_at": "2027-01-02T10:47:13.857404+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8507696917": {
+      "message_id": 5630,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 221 500 км\\n💰 Цена: 65,000 ₽\\n📍 Миасс\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/miass/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_221_500_km_8507696917",
+      "photo_url": "https://c60.img.avito.st/image/1/1.9RVNWra4Wfx77dvxK3HrRjz6W_rz-9vqe_Zb_v3zUfb7.lfznz3FThFgGix6DhXsy7muQHEvydjmLf85kHTh2cEM",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/miass/avtomobili/vaz_lada_2114_samara_1.6_mt_2011_221_500_km_8507696917",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2011, 221 500 км",
+      "price": 65000,
+      "location": "Миасс",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2011 221 500 км",
+        "price": 65000,
+        "location": "миасс",
+        "year": 2011,
+        "mileage": 221500
+      },
+      "canonical_key": "listing:avito:8507696917",
+      "mode": "200k",
+      "sent_at": "2027-01-02T10:47:16.311089+00:00",
       "unavailable_checks": 0
     }
   },
