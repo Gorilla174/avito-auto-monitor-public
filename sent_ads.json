@@ -5407,7 +5407,13 @@
     "200k|490287510.html",
     "200k|listing:drom:490287510",
     "200k|329048926.html",
-    "200k|listing:drom:329048926"
+    "200k|listing:drom:329048926",
+    "200k|221686348.html",
+    "200k|avito:8568307399",
+    "200k|avito:8642234193",
+    "200k|listing:avito:8568307399",
+    "200k|listing:avito:8642234193",
+    "200k|listing:drom:221686348"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66476,6 +66482,84 @@
       "canonical_key": "listing:drom:329048926",
       "mode": "200k",
       "sent_at": "2027-01-02T06:12:24.515798+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8642234193": {
+      "message_id": 5602,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2110 1.6 MT, 2005, 286 000 км\\n💰 Цена: 120,000 ₽\\n📍 Коркино\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/korkino/avtomobili/vaz_lada_2110_1.6_mt_2005_286_000_km_8642234193",
+      "photo_url": "https://b20.img.avito.st/image/1/1.13v8mra4e5LKLfmf3r2YXY86eZRCO_mEyjZ5kEwzc5hK.E0Zp1_UuM-sH4TpCbJ1HAZz-oOMLYgVV9b9PXeO3o9I?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/korkino/avtomobili/vaz_lada_2110_1.6_mt_2005_286_000_km_8642234193",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2110 1.6 MT, 2005, 286 000 км",
+      "price": 120000,
+      "location": "Коркино",
+      "fingerprint": {
+        "title": "ваз lada 2110 1 6 mt 2005 286 000 км",
+        "price": 120000,
+        "location": "коркино",
+        "year": 2005,
+        "mileage": 286000
+      },
+      "canonical_key": "listing:avito:8642234193",
+      "mode": "200k",
+      "sent_at": "2027-01-02T06:47:24.914821+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8568307399": {
+      "message_id": 5604,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 189 000 км\\n💰 Цена: 60,000 ₽\\n📍 Красногорский\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinskaya_oblast_krasnogorskiy/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_189_000_km_8568307399",
+      "photo_url": "https://40.img.avito.st/image/1/1.8R3V7ba4XfTjWt_5u86idaJNX_JrTN_i40Ff9mVEVf5j.xGF1ctLO6XVjvmIpetpcpMIniLefm9qBzGXvZwUCI68",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinskaya_oblast_krasnogorskiy/avtomobili/vaz_lada_2114_samara_1.6_mt_2007_189_000_km_8568307399",
+      "source": "Avito",
+      "title": "ВАЗ (LADA) 2114 Samara 1.6 MT, 2007, 189 000 км",
+      "price": 60000,
+      "location": "Красногорский",
+      "fingerprint": {
+        "title": "ваз lada 2114 samara 1 6 mt 2007 189 000 км",
+        "price": 60000,
+        "location": "красногорский",
+        "year": 2007,
+        "mileage": 189000
+      },
+      "canonical_key": "listing:avito:8568307399",
+      "mode": "200k",
+      "sent_at": "2027-01-02T06:47:26.795102+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|221686348.html": {
+      "message_id": 5606,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Nissan Pulsar, 2000 1.5 л (105 л.с.) , бензин , АКПП , передний , 370 000 км только на Дроме 165 000 ₽ нормальная цена Ч\\n💰 Цена: 165,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/nissan/pulsar/221686348.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/Du5xS3BgSYQmadFxv1aX_Jq3NP18V5dFh97ex8JMu0bXEsmcHESjnaIIl3bXjqiy3v-KDdbnL0Z5NfEp/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/nissan/pulsar/221686348.html",
+      "source": "Drom",
+      "title": "Nissan Pulsar, 2000 1.5 л (105 л.с.) , бензин , АКПП , передний , 370 000 км только на Дроме 165 000 ₽ нормальная цена Ч",
+      "price": 165000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "nissan pulsar 2000 1 5 л 105 л с бензин акпп передний 370 000 км только на дроме 165 000 нормальная цена ч",
+        "price": 165000,
+        "location": "chelyabinsk",
+        "year": 2000,
+        "mileage": 370000
+      },
+      "canonical_key": "listing:drom:221686348",
+      "mode": "200k",
+      "sent_at": "2027-01-02T06:47:30.489975+00:00",
       "unavailable_checks": 0
     }
   },
