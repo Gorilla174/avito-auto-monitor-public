@@ -5413,7 +5413,9 @@
     "200k|avito:8642234193",
     "200k|listing:avito:8568307399",
     "200k|listing:avito:8642234193",
-    "200k|listing:drom:221686348"
+    "200k|listing:drom:221686348",
+    "200k|880876231.html",
+    "200k|listing:drom:880876231"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66560,6 +66562,32 @@
       "canonical_key": "listing:drom:221686348",
       "mode": "200k",
       "sent_at": "2027-01-02T06:47:30.489975+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|880876231.html": {
+      "message_id": 5608,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Toyota Cami, 1999 1.3 л (92 л.с.) , бензин , АКПП , 4WD , 200 000 км только на Дроме 193 000 ₽ без оценки Челябинск 30 д\\n💰 Цена: 193,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 3 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/toyota/cami/880876231.html",
+      "photo_url": "https://s12.auto.drom.ru/photo/v2/Sa2OTdEOAv2ddPjtb9XEuMlX8OiIuTESZ_rGTmcKvGyrDwMaX7WSjLxvdOY8nOBxPmymsdJF6jyNRD5I/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/toyota/cami/880876231.html",
+      "source": "Drom",
+      "title": "Toyota Cami, 1999 1.3 л (92 л.с.) , бензин , АКПП , 4WD , 200 000 км только на Дроме 193 000 ₽ без оценки Челябинск 30 д",
+      "price": 193000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "toyota cami 1999 1 3 л 92 л с бензин акпп 4wd 200 000 км только на дроме 193 000 без оценки челябинск 30 д",
+        "price": 193000,
+        "location": "chelyabinsk",
+        "year": 1999,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:880876231",
+      "mode": "200k",
+      "sent_at": "2027-01-02T07:27:06.563881+00:00",
       "unavailable_checks": 0
     }
   },
