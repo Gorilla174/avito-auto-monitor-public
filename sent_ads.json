@@ -5453,7 +5453,9 @@
     "200k|listing:avito:8572843391",
     "200k|listing:avito:8643686968",
     "200k|221131394.html",
-    "200k|listing:drom:221131394"
+    "200k|listing:drom:221131394",
+    "200k|444925253.html",
+    "200k|listing:drom:444925253"
   ],
   "messages": {
     "avito:8497548831": {
@@ -67120,6 +67122,32 @@
       "canonical_key": "listing:drom:221131394",
       "mode": "200k",
       "sent_at": "2027-01-02T13:12:57.049365+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|444925253.html": {
+      "message_id": 5650,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Mazda Familia, 1997 1.6 л (115 л.с.) , бензин , АКПП , 4WD , 200 000 км только на Дроме 140 000 ₽ отличная цена Челябинс\\n💰 Цена: 140,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/444925253.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/NRxXXW0rzMlk6Gth-qTpvd9rlMz2ajpGatLcMJRr8SmqPM91BhFJwBLEzINXA4jsacSol6cQN7UAKvkV/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/mitsubishi/lancer_cedia/444925253.html",
+      "source": "Drom",
+      "title": "Mazda Familia, 1997 1.6 л (115 л.с.) , бензин , АКПП , 4WD , 200 000 км только на Дроме 140 000 ₽ отличная цена Челябинс",
+      "price": 140000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "mazda familia 1997 1 6 л 115 л с бензин акпп 4wd 200 000 км только на дроме 140 000 отличная цена челябинс",
+        "price": 140000,
+        "location": "chelyabinsk",
+        "year": 1997,
+        "mileage": 200000
+      },
+      "canonical_key": "listing:drom:444925253",
+      "mode": "200k",
+      "sent_at": "2027-01-02T14:32:27.715634+00:00",
       "unavailable_checks": 0
     }
   },
