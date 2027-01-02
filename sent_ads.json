@@ -5463,7 +5463,9 @@
     "200k|listing:avito:8568497664",
     "200k|listing:avito:8619350500",
     "200k|249445425.html",
-    "200k|listing:drom:249445425"
+    "200k|listing:drom:249445425",
+    "200k|812744404.html",
+    "200k|listing:drom:812744404"
   ],
   "messages": {
     "avito:8497548831": {
@@ -67260,6 +67262,32 @@
       "canonical_key": "listing:drom:249445425",
       "mode": "200k",
       "sent_at": "2027-01-02T15:27:09.753641+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|812744404.html": {
+      "message_id": 5660,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2012 1.4 MT Норма 11174-40-034 1.4 л (89 л.с.) , бензин , механика , передний , 73 038 км 85 000 ₽ без оцен\\n💰 Цена: 85,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/812744404.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/LIWA-S8e_WGYiJdNGcti9Jaho7cPfGzDD2-_e4iMf-ikHPQ2XmxlGvg9V4Ty403RjdXG2KYcMva95gfL/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/812744404.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2012 1.4 MT Норма 11174-40-034 1.4 л (89 л.с.) , бензин , механика , передний , 73 038 км 85 000 ₽ без оцен",
+      "price": 85000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2012 1 4 mt норма 11174 40 034 1 4 л 89 л с бензин механика передний 73 038 км 85 000 без оцен",
+        "price": 85000,
+        "location": "chelyabinsk",
+        "year": 2012,
+        "mileage": 73038
+      },
+      "canonical_key": "listing:drom:812744404",
+      "mode": "200k",
+      "sent_at": "2027-01-02T17:32:24.904277+00:00",
       "unavailable_checks": 0
     }
   },
