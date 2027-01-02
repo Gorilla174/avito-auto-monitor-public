@@ -5467,7 +5467,11 @@
     "200k|812744404.html",
     "200k|listing:drom:812744404",
     "200k|152743538.html",
-    "200k|listing:drom:152743538"
+    "200k|listing:drom:152743538",
+    "200k|avito:8508386032",
+    "200k|avito:8530401239",
+    "200k|listing:avito:8508386032",
+    "200k|listing:avito:8530401239"
   ],
   "messages": {
     "avito:8497548831": {
@@ -67316,6 +67320,58 @@
       "canonical_key": "listing:drom:152743538",
       "mode": "200k",
       "sent_at": "2027-01-02T18:17:32.573361+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8530401239": {
+      "message_id": 5664,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Renault Symbol 1.4 MT, 2003, 426 000 км\\n💰 Цена: 140,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/renault_symbol_1.4_mt_2003_426_000_km_8530401239",
+      "photo_url": "https://00.img.avito.st/image/1/1.oOvAmba4DAL2Lo4PjMuHwbE5DgR-OI4U9jUOAHAwBAh2.OzUzkvrzaImzx3ZzK3gzywvlwoRo03io6mdEkoQ8Uuk?cqp=2.YBwmTzZlbpX573VbvavQFFUVtmWJYKEGxBU3sPUqKDeblTtUL2CMETSjSJIL_7YdOSfKEVJ-1A==",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/renault_symbol_1.4_mt_2003_426_000_km_8530401239",
+      "source": "Avito",
+      "title": "Renault Symbol 1.4 MT, 2003, 426 000 км",
+      "price": 140000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "renault symbol 1 4 mt 2003 426 000 км",
+        "price": 140000,
+        "location": "челябинск",
+        "year": 2003,
+        "mileage": 426000
+      },
+      "canonical_key": "listing:avito:8530401239",
+      "mode": "200k",
+      "sent_at": "2027-01-02T18:47:19.540247+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|avito:8508386032": {
+      "message_id": 5666,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 УАЗ 3962 2.9 MT, 2008, 120 000 км\\n💰 Цена: 200,000 ₽\\n📍 Челябинск\\n📅 Объявление: 0 дн.\\n🌐 Источник: Avito\\n🔗 https://www.avito.ru/chelyabinsk/avtomobili/uaz_3962_2.9_mt_2008_120_000_km_8508386032",
+      "photo_url": "https://c70.img.avito.st/image/1/1.GPyAmra4tBW2LTYYvL5d1vE6thM-OzYDtja2FzAzvB82.wDzqQQtY2hFezJ4FCQ7slNjo82p7VTs1akhRhs6urOk",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://www.avito.ru/chelyabinsk/avtomobili/uaz_3962_2.9_mt_2008_120_000_km_8508386032",
+      "source": "Avito",
+      "title": "УАЗ 3962 2.9 MT, 2008, 120 000 км",
+      "price": 200000,
+      "location": "Челябинск",
+      "fingerprint": {
+        "title": "уаз 3962 2 9 mt 2008 120 000 км",
+        "price": 200000,
+        "location": "челябинск",
+        "year": 2008,
+        "mileage": 120000
+      },
+      "canonical_key": "listing:avito:8508386032",
+      "mode": "200k",
+      "sent_at": "2027-01-02T18:47:22.330266+00:00",
       "unavailable_checks": 0
     }
   },
