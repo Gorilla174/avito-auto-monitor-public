@@ -5417,7 +5417,9 @@
     "200k|880876231.html",
     "200k|listing:drom:880876231",
     "200k|845246293.html",
-    "200k|listing:drom:845246293"
+    "200k|listing:drom:845246293",
+    "200k|653107177.html",
+    "200k|listing:drom:653107177"
   ],
   "messages": {
     "avito:8497548831": {
@@ -66616,6 +66618,32 @@
       "canonical_key": "listing:drom:845246293",
       "mode": "200k",
       "sent_at": "2027-01-02T07:52:27.983896+00:00",
+      "unavailable_checks": 0
+    },
+    "200k|653107177.html": {
+      "message_id": 5612,
+      "message": "🔎 Поиск до 200 000 ₽\\n🚗 Лада Калина, 2007 1.6 л (80 л.с.) , бензин , механика , передний , 225 555 км только на Дроме 115 000 ₽ без оценки Челяб\\n💰 Цена: 115,000 ₽\\n📍 Chelyabinsk\\n📏 Расстояние: 0 км\\n📅 Объявление: 0 дн.\\n🔗 https://auto.drom.ru/chelyabinsk/lada/kalina/653107177.html",
+      "photo_url": "https://s.auto.drom.ru/photo/v2/mRXtN67bC5OZmVChUyPc5YEPjg38dgHwiOm-gBLk0yU_am9LoM44IN01T_dHpYTxfjmUIf2b8exw1F6e/gen272wb.jpg",
+      "chat_id": "855965031",
+      "delivered_chat_ids": [
+        "855965031",
+        "651749767"
+      ],
+      "url": "https://auto.drom.ru/chelyabinsk/lada/kalina/653107177.html",
+      "source": "Drom",
+      "title": "Лада Калина, 2007 1.6 л (80 л.с.) , бензин , механика , передний , 225 555 км только на Дроме 115 000 ₽ без оценки Челяб",
+      "price": 115000,
+      "location": "Chelyabinsk",
+      "fingerprint": {
+        "title": "лада калина 2007 1 6 л 80 л с бензин механика передний 225 555 км только на дроме 115 000 без оценки челяб",
+        "price": 115000,
+        "location": "chelyabinsk",
+        "year": 2007,
+        "mileage": 225555
+      },
+      "canonical_key": "listing:drom:653107177",
+      "mode": "200k",
+      "sent_at": "2027-01-02T08:42:43.834034+00:00",
       "unavailable_checks": 0
     }
   },
